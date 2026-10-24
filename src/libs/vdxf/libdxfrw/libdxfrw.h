@@ -1,14 +1,40 @@
-/******************************************************************************
-**  libDXFrw - Library to read/write DXF files (ascii & binary)              **
-**                                                                           **
-**  Copyright (C) 2011-2015 José F. Soriano, rallazz@gmail.com               **
-**                                                                           **
-**  This library is free software, licensed under the terms of the GNU       **
-**  General Public License as published by the Free Software Foundation,     **
-**  either version 2 of the License, or (at your option) any later version.  **
-**  You should have received a copy of the GNU General Public License        **
-**  along with this program.  If not, see <http://www.gnu.org/licenses/>.    **
-******************************************************************************/
+//---------------------------------------------------------------------------------------------------------------------
+//  @file   libdxfrw.h
+//  @author Douglas S Caskey
+//  @date   26 Nov, 2026
+//
+//  @brief
+//  @copyright
+//  This source code is part of the Seamly2D project, a pattern making
+//  program to create and model patterns of clothing.
+//  Copyright (C) 2017-2026 Seamly2D project
+//  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
+//
+//  Seamly2D is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Seamly2D is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
+//  You should have received a copy of the GNU General Public License
+//  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------------------------------------------------
+//  libDXFrw - Library to read/write DXF files (ascii & binary)
+//
+//  Copyright (C) 2011-2015 José F. Soriano, rallazz@gmail.com
+//
+//  This library is free software, licensed under the terms of the GNU
+//  General Public License as published by the Free Software Foundation,
+//  either version 2 of the License, or (at your option) any later version.
+//  You should have received a copy of the GNU General Public License
+//  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
 
 #ifndef LIBDXFRW_H
 #define LIBDXFRW_H
@@ -21,26 +47,20 @@
 
 #ifdef Q_CC_MSVC
     #include <ciso646>
-#endif /* Q_CC_MSVC */
+#endif // Q_CC_MSVC
 
 class dxfReader;
 class dxfWriter;
 
-class dxfRW {
+class dxfRW
+{
 public:
     explicit dxfRW(const char* name);
     ~dxfRW();
     static void setDebug(DRW::DBG_LEVEL lvl);
-    /// reads the file specified in constructor
-    /*!
-     * An interface must be provided. It is used by the class to signal various
-     * components being added.
-     * @param interface_ the interface to use
-     * @param ext should the extrusion be applied to convert in 2D?
-     * @return true for success
-     */
+
     bool read(DRW_Interface *interface_, bool ext);
-    void setBinary(bool b) {binFile = b;}
+    void setBinary(bool b) {m_is_binary_file = b;}
 
     bool write(DRW_Interface *interface_, DRW::Version ver, bool bin);
     bool writeLineType(DRW_LType *ent);
@@ -72,7 +92,7 @@ public:
     DRW_ImageDef *writeImage(DRW_Image *ent, const std::string &name);
     bool writeLeader(DRW_Leader *ent);
     bool writeDimension(DRW_Dimension *ent);
-    void setEllipseParts(int parts){elParts = parts;} /*!< set parts munber when convert ellipse to polyline */
+    void setEllipseParts(int parts){elParts = parts;} /// set parts munber when convert ellipse to polyline
 
 private:
     Q_DISABLE_COPY(dxfRW)
@@ -116,35 +136,35 @@ private:
     bool processDimension();
     bool processLeader();
 
-//    bool writeHeader();
+    // bool writeHeader();
     bool writeEntity(DRW_Entity *ent);
     bool writeTables();
     bool writeBlocks();
     bool writeObjects();
     bool writeExtData(const std::vector<DRW_Variant*> &ed);
-    static std::string toHexStr(int n);//RLZ removeme
+    static std::string toHexStr(int n);   //RLZ removeme
 
 private:
-    DRW::Version version;
-    std::string fileName;
-    std::string codePage;
-    bool binFile;
-    dxfReader *reader;
-    dxfWriter *writer;
+    DRW::Version   version;
+    std::string    fileName;
+    std::string    codePage;
+    bool           m_is_binary_file;
+    dxfReader     *reader;
+    dxfWriter     *writer;
     DRW_Interface *iface;
-    DRW_Header header;
+    DRW_Header     header;
 //    int section;
-    std::string nextentity;
-    int entCount;
-    bool wlayer0;
-    bool dimstyleStd;
-    bool applyExt;
-    bool writingBlock;
-    int elParts;  /*!< parts munber when convert ellipse to polyline */
-    std::map<std::string,int> blockMap;
-    std::vector<DRW_ImageDef*> imageDef;  /*!< imageDef list */
+    std::string    nextentity;
+    int            m_entity_count;
+    bool           wlayer0;
+    bool           dimstyleStd;
+    bool           applyExt;
+    bool           writingBlock;
+    int            elParts;               /// parts munber when convert ellipse to polyline
+    std::map<std::string,int>  blockMap;
+    std::vector<DRW_ImageDef*> imageDef;  /// imageDef list
 
-    int currHandle;
+    int            currHandle;
 
 };
 

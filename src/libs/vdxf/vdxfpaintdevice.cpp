@@ -1,30 +1,54 @@
-/************************************************************************
- **
- **  @file   vdxfpaintdevice.cpp
- **  @author Valentina Zhuravska <zhuravska19(at)gmail.com>
- **  @date   12 812, 2015
- **
- **  @brief
- **  @copyright
- **  This source code is part of the Valentine project, a pattern making
- **  program, whose allow create and modeling patterns of clothing.
- **  Copyright (C) 2013-2015 Seamly2D project
- **  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
- **
- **  Seamly2D is free software: you can redistribute it and/or modify
- **  it under the terms of the GNU General Public License as published by
- **  the Free Software Foundation, either version 3 of the License, or
- **  (at your option) any later version.
- **
- **  Seamly2D is distributed in the hope that it will be useful,
- **  but WITHOUT ANY WARRANTY; without even the implied warranty of
- **  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- **  GNU General Public License for more details.
- **
- **  You should have received a copy of the GNU General Public License
- **  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
- **
- *************************************************************************/
+//---------------------------------------------------------------------------------------------------------------------
+//  @file   vdxfpaintdevice.cpp
+//  @author Douglas S Caskey
+//  @date   8 Jul, 2026
+//
+//  @brief
+//  @copyright
+//  This source code is part of the Seamly2D project, a pattern making
+//  program to create and model patterns of clothing.
+//  Copyright (C) 2017-2026 Seamly2D project
+//  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
+//
+//  Seamly2D is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Seamly2D is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
+//  You should have received a copy of the GNU General Public License
+//  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------------------------------------------------
+//  @file   vdxfpaintdevice.cpp
+//  @author Valentina Zhuravska <zhuravska19(at)gmail.com>
+//  @date   12 8, 2015
+//
+//   @brief
+//   @copyright
+//   This source code is part of the Valentina project, a pattern making
+//   program, whose allow create and modeling patterns of clothing.
+//   Copyright (C) 2013-2015 Valentina project
+//   <https://bitbucket.org/dismine/valentina> All Rights Reserved.
+//
+//   Valentina is free software: you can redistribute it and/or modify
+//   it under the terms of the GNU General Public License as published by
+//   the Free Software Foundation, either version 3 of the License, or
+//   (at your option) any later version.
+//
+//   Valentina is distributed in the hope that it will be useful,
+//   but WITHOUT ANY WARRANTY; without even the implied warranty of
+//   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//   GNU General Public License for more details.
+//
+//   You should have received a copy of the GNU General Public License
+//   along with Valentina.  If not, see <http://www.gnu.org/licenses/>.
+//---------------------------------------------------------------------------------------------------------------------
 
 #include "vdxfpaintdevice.h"
 
@@ -33,33 +57,33 @@
 
 #include "vdxfengine.h"
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 VDxfPaintDevice::VDxfPaintDevice()
     :QPaintDevice(), engine(new VDxfEngine()), fileName()
 {
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 VDxfPaintDevice::~VDxfPaintDevice()
 {
     delete engine;
 }
 
- //---------------------------------------------------------------------------------------------------------------------
- // cppcheck-suppress unusedFunction
+//---------------------------------------------------------------------------------------------------------------------
+// cppcheck-suppress unusedFunction
 QPaintEngine *VDxfPaintDevice::paintEngine() const
 {
     return engine;
 }
 
- //---------------------------------------------------------------------------------------------------------------------
- // cppcheck-suppress unusedFunction
+//---------------------------------------------------------------------------------------------------------------------
+// cppcheck-suppress unusedFunction
 QString VDxfPaintDevice::getFileName() const
 {
     return fileName;
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 void VDxfPaintDevice::setFileName(const QString &value)
 {
     if (engine->isActive())
@@ -72,13 +96,13 @@ void VDxfPaintDevice::setFileName(const QString &value)
     engine->setFileName(fileName);
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 QSize VDxfPaintDevice::getSize()
 {
     return engine->getSize();
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 void VDxfPaintDevice::setSize(const QSize &size)
 {
     if (engine->isActive())
@@ -89,13 +113,13 @@ void VDxfPaintDevice::setSize(const QSize &size)
     engine->setSize(size);
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 double VDxfPaintDevice::getResolution() const
 {
     return engine->getResolution();
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 void VDxfPaintDevice::setResolution(double dpi)
 {
     if (engine->isActive())
@@ -107,9 +131,9 @@ void VDxfPaintDevice::setResolution(double dpi)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-DRW::Version VDxfPaintDevice::GetVersion() const
+DRW::Version VDxfPaintDevice::getVersion() const
 {
-    return engine->GetVersion();
+    return engine->getVersion();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -124,20 +148,20 @@ void VDxfPaintDevice::setVersion(DRW::Version version)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void VDxfPaintDevice::SetBinaryFormat(bool binary)
+void VDxfPaintDevice::setBinaryFormat(bool binary)
 {
     if (engine->isActive())
     {
-        qWarning("VDxfPaintDevice::SetBinaryFormat(), cannot set binary format while Dxf is being generated");
+        qWarning("VDxfPaintDevice::setBinaryFormat(), cannot set binary format while Dxf is being generated");
         return;
     }
-    engine->SetBinaryFormat(binary);
+    engine->setBinaryFormat(binary);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-bool VDxfPaintDevice::IsBinaryFormat() const
+bool VDxfPaintDevice::isBinaryFormat() const
 {
-    return engine->IsBinaryFormat();
+    return engine->isBinaryFormat();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -163,18 +187,18 @@ void VDxfPaintDevice::setInsunits(const VarInsunits &var)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-bool VDxfPaintDevice::ExportToAAMA(const QVector<VLayoutPiece> &details) const
+bool VDxfPaintDevice::exportToAAMA(const QVector<VLayoutPiece> &details) const
 {
     engine->setActive(true);
-    const bool res = engine->ExportToAAMA(details);
+    const bool res = engine->exportToAAMA(details);
     engine->setActive(false);
     return res;
 }
 
- //---------------------------------------------------------------------------------------------------------------------
+//---------------------------------------------------------------------------------------------------------------------
 QString VDxfPaintDevice::exportError() const
 {
-    return engine->export_error;
+    return engine->m_export_error;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
