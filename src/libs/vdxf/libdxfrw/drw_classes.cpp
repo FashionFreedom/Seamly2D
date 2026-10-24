@@ -11,12 +11,14 @@
 ******************************************************************************/
 
 #include "drw_classes.h"
+#include "intern/drw_dbg.h"
 #include "intern/dxfreader.h"
 #include "intern/dxfwriter.h"
-#include "intern/drw_dbg.h"
 
-void DRW_Class::parseCode(int code, dxfReader *reader){
-    switch (code) {
+void DRW_Class::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 1:
         recName = reader->getUtf8String();
         break;
@@ -43,14 +45,17 @@ void DRW_Class::parseCode(int code, dxfReader *reader){
     }
 }
 
-void DRW_Class::write(dxfWriter *writer, DRW::Version ver){
-    if (ver > DRW::AC1009) {
+void DRW_Class::write(dxfWriter *writer, DRW::Version ver)
+{
+    if (ver > DRW::AC1009)
+    {
         writer->writeString(0, "CLASS");
         writer->writeString(1, recName);
         writer->writeString(2, className);
         writer->writeString(3, appName);
         writer->writeInt32(90, proxyFlag);
-        if (ver > DRW::AC1015) { //2004+
+        if (ver > DRW::AC1015)
+        { //2004+
             writer->writeInt32(91, instanceCount);
         }
         writer->writeInt16(280, wasaProxyFlag);

@@ -1,29 +1,58 @@
-/******************************************************************************
-**  libDXFrw - Library to read/write DXF files (ascii & binary)              **
-**                                                                           **
-**  Copyright (C) 2011-2015 José F. Soriano, rallazz@gmail.com               **
-**                                                                           **
-**  This library is free software, licensed under the terms of the GNU       **
-**  General Public License as published by the Free Software Foundation,     **
-**  either version 2 of the License, or (at your option) any later version.  **
-**  You should have received a copy of the GNU General Public License        **
-**  along with this program.  If not, see <http://www.gnu.org/licenses/>.    **
-******************************************************************************/
+//---------------------------------------------------------------------------------------------------------------------
+//  @file   dxiface.cpp
+//  @author Douglas S Caskey
+//  @date   26 Nov, 2026
+//
+//  @brief
+//  @copyright
+//  This source code is part of the Seamly2D project, a pattern making
+//  program to create and model patterns of clothing.
+//  Copyright (C) 2017-2026 Seamly2D project
+//  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
+//
+//  Seamly2D is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Seamly2D is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
+//  You should have received a copy of the GNU General Public License
+//  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
 
-#include <iostream>
-#include <cmath>
+// ---------------------------------------------------------------------------------------------------------------------
+// libDXFrw - Library to read/write DXF files (ascii & binary)
+//
+// Copyright (C) 2011-2015 José F. Soriano, rallazz@gmail.com
+//
+// This library is free software, licensed under the terms of the GNU
+// General Public License as published by the Free Software Foundation,
+// either version 2 of the License, or (at your option) any later version.
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
+
 #include "drw_objects.h"
+#include "intern/drw_dbg.h"
 #include "intern/dxfreader.h"
 #include "intern/dxfwriter.h"
-#include "intern/drw_dbg.h"
+#include <cmath>
+#include <iostream>
 
-//! Base class for tables entries
-/*!
-*  Base class for tables entries
-*  @author Rallaz
-*/
-void DRW_TableEntry::parseCode(int code, dxfReader *reader){
-    switch (code) {
+//---------------------------------------------------------------------------------------------------------------------
+/// Base class for tables entries
+///
+/// Base class for tables entries
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+void DRW_TableEntry::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 5:
         handle = static_cast<duint32>(reader->getHandleString());
         break;
@@ -67,7 +96,7 @@ void DRW_TableEntry::parseCode(int code, dxfReader *reader){
     case 1033:
         if (curr)
             curr->setCoordZ(reader->getDouble());
-        curr=nullptr;
+        curr = nullptr;
         break;
     case 1040:
     case 1041:
@@ -76,20 +105,23 @@ void DRW_TableEntry::parseCode(int code, dxfReader *reader){
         break;
     case 1070:
     case 1071:
-        extData.push_back(new DRW_Variant(code, reader->getInt32() ));
+        extData.push_back(new DRW_Variant(code, reader->getInt32()));
         break;
     default:
         break;
     }
 }
 
-//! Class to handle dimstyle entries
-/*!
-*  Class to handle ldim style symbol table entries
-*  @author Rallaz
-*/
-void DRW_Dimstyle::parseCode(int code, dxfReader *reader){
-    switch (code) {
+//---------------------------------------------------------------------------------------------------------------------
+/// Class to handle dimstyle entries
+///
+/// Class to handle ldim style symbol table entries
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+void DRW_Dimstyle::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 105:
         handle = static_cast<duint32>(reader->getHandleString());
         break;
@@ -306,13 +338,16 @@ void DRW_Dimstyle::parseCode(int code, dxfReader *reader){
     }
 }
 
-//! Class to handle line type entries
-/*!
-*  Class to handle line type symbol table entries
-*  @author Rallaz
-*/
-void DRW_LType::parseCode(int code, dxfReader *reader){
-    switch (code) {
+//---------------------------------------------------------------------------------------------------------------------
+/// Class to handle line type entries
+///
+/// Class to handle line type symbol table entries
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+void DRW_LType::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 3:
         desc = reader->getUtf8String();
         break;
@@ -328,39 +363,45 @@ void DRW_LType::parseCode(int code, dxfReader *reader){
         path.push_back(reader->getDouble());
         pathIdx++;
         break;
-/*    case 74:
-        haveShape = reader->getInt32();
-        break;*/
+    //case 74:
+    //    haveShape = reader->getInt32();
+    //    break;
     default:
         DRW_TableEntry::parseCode(code, reader);
         break;
     }
 }
 
-//! Update line type
-/*!
-*  Update the size and length of line type acording to the path
-*  @author Rallaz
-*/
-/*TODO: control max length permited */
-void DRW_LType::update(){
-    double d =0;
+//---------------------------------------------------------------------------------------------------------------------
+/// Update line type
+///
+/// Update the size and length of line type acording to the path
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+// TODO: control max length permited
+void DRW_LType::update()
+{
+    double d = 0;
     size = static_cast<int>(path.size());
-    for (int i = 0;  i< size; i++){
+    for (int i = 0; i < size; i++)
+    {
         d += fabs(path.at(static_cast<size_t>(i)));
     }
     length = d;
 }
 
-//! Class to handle layer entries
-/*!
-*  Class to handle layer symbol table entries
-*  @author Rallaz
-*/
-void DRW_Layer::parseCode(int code, dxfReader *reader){
-    switch (code) {
+//---------------------------------------------------------------------------------------------------------------------
+/// Class to handle layer entries
+///
+/// Class to handle layer symbol table entries
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+void DRW_Layer::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 6:
-        lineType = reader->getUtf8String();
+        line_type = reader->getUtf8String();
         break;
     case 62:
         color = reader->getInt32();
@@ -369,7 +410,7 @@ void DRW_Layer::parseCode(int code, dxfReader *reader){
         plotF = reader->getBool();
         break;
     case 370:
-        lWeight = DRW_LW_Conv::dxfInt2lineWidth(reader->getInt32());
+        line_weight = DRW_LW_Conv::dxfInt2lineWidth(reader->getInt32());
         break;
     case 390:
         handlePlotS = reader->getString();
@@ -386,13 +427,16 @@ void DRW_Layer::parseCode(int code, dxfReader *reader){
     }
 }
 
-//! Class to handle text style entries
-/*!
-*  Class to handle text style symbol table entries
-*  @author Rallaz
-*/
-void DRW_Textstyle::parseCode(int code, dxfReader *reader){
-    switch (code) {
+//---------------------------------------------------------------------------------------------------------------------
+/// Class to handle text style entries
+///
+/// Class to handle text style symbol table entries
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+void DRW_Textstyle::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 3:
         font = reader->getUtf8String();
         break;
@@ -423,13 +467,16 @@ void DRW_Textstyle::parseCode(int code, dxfReader *reader){
     }
 }
 
-//! Class to handle vport entries
-/*!
-*  Class to handle vport symbol table entries
-*  @author Rallaz
-*/
-void DRW_Vport::parseCode(int code, dxfReader *reader){
-    switch (code) {
+//---------------------------------------------------------------------------------------------------------------------
+/// Class to handle vport entries
+///
+/// Class to handle vport symbol table entries
+/// @author Rallaz
+//---------------------------------------------------------------------------------------------------------------------
+void DRW_Vport::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 10:
         lowerLeft.x = reader->getDouble();
         break;
@@ -535,8 +582,10 @@ void DRW_Vport::parseCode(int code, dxfReader *reader){
     }
 }
 
-void DRW_ImageDef::parseCode(int code, dxfReader *reader){
-    switch (code) {
+void DRW_ImageDef::parseCode(int code, dxfReader *reader)
+{
+    switch (code)
+    {
     case 1:
         fileName = reader->getUtf8String();
         break;

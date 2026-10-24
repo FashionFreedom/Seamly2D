@@ -1208,13 +1208,13 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 void MainWindowsNoGUI::FlatDxfFile(const QString &name, int version, bool binary, QGraphicsRectItem *paper,
                                QGraphicsScene *scene, const QList<QList<QGraphicsItem *> > &pieces) const
 {
-    PrepareTextForDXF(endStringPlaceholder, pieces);
+    PrepareTextForDXF(eos_place_holder, pieces);
     VDxfPaintDevice generator;
     generator.setFileName(name);
     generator.setSize(paper->rect().size().toSize());
     generator.setResolution(PrintDPI);
     generator.setVersion(static_cast<DRW::Version>(version));
-    generator.SetBinaryFormat(binary);
+    generator.setBinaryFormat(binary);
     generator.setInsunits(VarInsunits::Millimeters);// Decided to always use mm. See issue #745
 
     QPainter painter;
@@ -1223,7 +1223,7 @@ void MainWindowsNoGUI::FlatDxfFile(const QString &name, int version, bool binary
         scene->render(&painter, paper->rect(), paper->rect(), Qt::IgnoreAspectRatio);
         painter.end();
     }
-    RestoreTextAfterDXF(endStringPlaceholder, pieces);
+    RestoreTextAfterDXF(eos_place_holder, pieces);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -1235,9 +1235,9 @@ void MainWindowsNoGUI::AAMADxfFile(const QString &name, int version, bool binary
     generator.setSize(size);
     generator.setResolution(PrintDPI);
     generator.setVersion(static_cast<DRW::Version>(version));
-    generator.SetBinaryFormat(binary);
+    generator.setBinaryFormat(binary);
     generator.setInsunits(VarInsunits::Millimeters);// Decided to always use mm. See issue #745
-    if (!generator.ExportToAAMA(pieces))
+    if (!generator.exportToAAMA(pieces))
     {
         throw VException(tr("Cannot export AAMA DXF '%1': %2").arg(name, generator.exportError()));
     }
