@@ -2198,10 +2198,9 @@ void VCommonSettings::setDefaultFoldLineColor(const QString &value)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief getDefaultFoldLineLinetype returns the fold line type; dash dot by default, the usual mark of a fold.
 QString VCommonSettings::getDefaultFoldLineLinetype() const
 {
-   return value(settingDefaultFoldLineLinetype, "dashDotLine").toString();
+   return value(settingDefaultFoldLineLinetype, "solidLine").toString();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
