@@ -67,6 +67,7 @@
 #include "../vgeometry/vpointf.h"
 #include "../vgeometry/vspline.h"
 #include "../vgeometry/vsplinepath.h"
+#include "../vpatterndb/FoldLineGraphic.h"
 #include "../vpatterndb/vpiecenode.h"
 #include "../vpatterndb/vpiecepath.h"
 #include "../vpatterndb/calculator.h"
@@ -94,6 +95,24 @@
 #include <QMenu>
 #include <QMessageBox>
 #include <QPainterPathStroker>
+#include <QPolygonF>
+
+namespace
+{
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief open_at_fold_line_path draws a seam line or a cut line without its edge on the fold line.
+ * @details The drawn line starts at the fold line end and ends at the fold line start.
+ * @param points closed line; the first point may repeat at the end.
+ * @param fold fold line of the piece.
+ */
+QPainterPath open_at_fold_line_path(const QVector<QPointF>& points, const QLineF& fold)
+{
+    QPainterPath path;
+    path.addPolygon(QPolygonF(VPiece::openAtFoldLine(points, fold)));
+    return path;
+}
+} // namespace
 
 // Current version of seam allowance tag need for backward compatibility
 const quint8 PatternPieceTool::pieceVersion = 2;
@@ -1141,6 +1160,21 @@ void PatternPieceTool::paint(QPainter *painter, const QStyleOptionGraphicsItem *
     m_notches->setPen(QPen(color, scaleWidth(lineWeight, sceneScale(scene())),
                            Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
 
+    //set fold line pen
+    color      = adaptColor(QColor(qApp->Settings()->getDefaultFoldLineColor()));
+    lineType   = qApp->Settings()->getDefaultFoldLineLinetype();
+    lineWeight = ToPixel(qApp->Settings()->getDefaultFoldLineLineweight(), Unit::Mm);
+
+    m_foldLine->setPen(QPen(color, scaleWidth(lineWeight, sceneScale(scene())),
+                            lineTypeToPenStyle(lineType), Qt::FlatCap, Qt::RoundJoin));
+
+    // The fold line arrow takes the fold line style; its heads and its label are filled with the fold line color.
+    m_fold_line_arrow->setPen(QPen(color, scaleWidth(lineWeight, sceneScale(scene())),
+                                   lineTypeToPenStyle(lineType), Qt::FlatCap, Qt::MiterJoin));
+    m_fold_line_arrow_heads->setPen(Qt::NoPen);
+    m_fold_line_arrow_heads->setBrush(QBrush(color));
+    m_fold_line_label->setBrush(QBrush(color));
+
 
     if ((m_dataLabel->isIdle() == false
             || m_patternInfo->isIdle() == false
@@ -1716,6 +1750,10 @@ PatternPieceTool::PatternPieceTool(VAbstractPattern *doc, VContainer *data, cons
     , m_patternInfo(new VTextGraphicsItem(this))
     , m_grainLine(new VGrainlineItem(this))
     , m_notches(new QGraphicsPathItem(this))
+    , m_foldLine(new QGraphicsPathItem(this))
+    , m_fold_line_arrow(new QGraphicsPathItem(this))
+    , m_fold_line_arrow_heads(new QGraphicsPathItem(this))
+    , m_fold_line_label(new QGraphicsSimpleTextItem(this))
 {
     VPiece piece = data->GetPiece(id);
     initializeNodes(piece, scene);
@@ -1821,9 +1859,17 @@ void PatternPieceTool::RefreshGeometry()
 
     QPainterPath path = piece.mainPath(this->getData());
 
+    // The drawn seam line and cut line have no edge on the fold line; the fold line completes the outer edge. The cut
+    // path and the hidden main path keep the fold line edge for the item shape. A fill adds the fold line edge back.
+    const QLineF fold_line = piece.foldLine(this->getData());
+    const QPainterPath open_main_path = fold_line.isNull()
+                                        ? path
+                                        : open_at_fold_line_path(piece.mainPathPoints(this->getData()), fold_line);
+
     if (!piece.isHideSeamLine() || !piece.hasSeamAllowance() || piece.hasSeamAllowanceBuiltIn())
     {
         m_mainPath = QPainterPath();
+        path = open_main_path;
         m_allowanceFill->setBrush(QBrush(adaptColor(QColor(qApp->Settings()->getDefaultCutColor())),
                                          Qt::Dense7Pattern));
     }
@@ -1846,7 +1892,7 @@ void PatternPieceTool::RefreshGeometry()
     if (piece.hasSeamAllowance() && !piece.hasSeamAllowanceBuiltIn() && qApp->Settings()->showSeamAllowances())
     {
         m_cutPath = piece.seamAllowancePath(seamAllowancePoints);
-        m_cutLine->setPath(m_cutPath);
+        m_cutLine->setPath(fold_line.isNull() ? m_cutPath : open_at_fold_line_path(seamAllowancePoints, fold_line));
         m_pieceRect = m_cutLine->boundingRect();
 
         QPainterPath allowancePath = path;
@@ -1868,10 +1914,58 @@ void PatternPieceTool::RefreshGeometry()
 
     m_notches->setPath(piece.getNotchesPath(this->getData(), seamAllowancePoints));
 
+    refreshFoldLine(piece, seamAllowancePoints);
+
     updatePieceDetails();
 
     this->setPos(piece.GetMx(), piece.GetMy());
     this->setFlag(QGraphicsItem::ItemSendsGeometryChanges, true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief refreshFoldLine draws the fold line, its arrow line and its label.
+ * @param piece piece of this tool.
+ * @param seam_allowance_points cut line of the piece; empty when the piece has no seam allowance or a built-in one.
+ *
+ * The seam line and the cut line stop at the fold line, so the fold line closes the outline. A shown seam allowance
+ * meets the fold line past both nodes, so the fold line is drawn out to the cut line ends.
+ */
+void PatternPieceTool::refreshFoldLine(const VPiece& piece, const QVector<QPointF>& seam_allowance_points)
+{
+    QPainterPath fold_path;
+    QPainterPath arrow_path;
+    QPainterPath arrow_heads_path;
+    const QLineF fold = piece.foldLine(this->getData());
+    const pattern_piece::FoldLineGraphic graphic(fold, piece.mainPathPoints(this->getData()));
+
+    // The fold line, out to the cut line when the cut line is shown.
+    if (!fold.isNull())
+    {
+        const bool cut_line_shown = qApp->Settings()->showSeamAllowances() && !seam_allowance_points.isEmpty();
+        const QLineF drawn_fold = cut_line_shown ? VPiece::foldLineOnCutLine(seam_allowance_points, fold) : fold;
+        fold_path.moveTo(drawn_fold.p1());
+        fold_path.lineTo(drawn_fold.p2());
+    }
+
+    // Arrow line from head base to head base; each head is a closed triangle. The label goes between the
+    // fold line and the arrow line.
+    if (!graphic.isNull())
+    {
+        arrow_path.addPolygon(QPolygonF(graphic.arrowLine()));
+        arrow_heads_path.addPolygon(QPolygonF(graphic.startArrowHead()));
+        arrow_heads_path.closeSubpath();
+        arrow_heads_path.addPolygon(QPolygonF(graphic.endArrowHead()));
+        arrow_heads_path.closeSubpath();
+
+        m_fold_line_label->setText(pattern_piece::FoldLineGraphic::labelText());
+        m_fold_line_label->setFont(graphic.labelFont(qApp->Settings()->getLabelFont()));
+        m_fold_line_label->setTransform(graphic.labelTransform(m_fold_line_label->boundingRect().size()));
+    }
+    m_foldLine->setPath(fold_path);
+    m_fold_line_arrow->setPath(arrow_path);
+    m_fold_line_arrow_heads->setPath(arrow_heads_path);
+    m_fold_line_label->setVisible(!graphic.isNull());
 }
 
 //---------------------------------------------------------------------------------------------------------------------
