@@ -129,7 +129,7 @@
     </message>
     <message>
         <source>Downloading installer %p% complete</source>
-        <translation>Asennusohjelman %p% lataus valmis</translation>
+        <translation>Asennusohjelman lataus %p% valmiina</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -530,7 +530,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Downloading installer %p% complete</source>
-        <translation>Asennusohjelman %p% lataus valmis</translation>
+        <translation>Asennusohjelman lataus %p% valmiina</translation>
     </message>
     <message>
         <source>Check For Updates</source>
@@ -5624,7 +5624,7 @@ Haluatko tallentaa muutokset?</translation>
     </message>
     <message>
         <source>Pattern Piece Info</source>
-        <translation>Kaavan osan tiedot</translation>
+        <translation>Kaavapalan tiedot</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -6100,7 +6100,7 @@ Haluatko tallentaa muutokset?</translation>
     </message>
     <message>
         <source>Pattern Piece Info (P, I)</source>
-        <translation>Kaavan osan tiedot (P, I)</translation>
+        <translation>Kaavapalan tiedot (P, I)</translation>
     </message>
     <message>
         <source>Final measurements</source>
@@ -6292,7 +6292,7 @@ Haluatko tallentaa muutokset?</translation>
     </message>
     <message>
         <source>Pattern Piece Info...</source>
-        <translation>Kaavan osan tiedot...</translation>
+        <translation>Kaavapalan tiedot...</translation>
     </message>
     <message>
         <source>Detail tools</source>
@@ -6392,11 +6392,11 @@ Haluatko tallentaa muutokset?</translation>
     </message>
     <message>
         <source>Duplicate Pattern Piece</source>
-        <translation>Monista kaavan osa</translation>
+        <translation>Monista kaavapala</translation>
     </message>
     <message>
         <source>Duplicate selected pattern piece</source>
-        <translation>Monista valittu kaavan osa</translation>
+        <translation>Monista valittu kaavapala</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
@@ -8519,7 +8519,7 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     </message>
     <message>
         <source>Duplicate Pattern Piece</source>
-        <translation>Monista kaavan osa</translation>
+        <translation>Monista kaavapala</translation>
     </message>
     <message>
         <source>(SA built in)</source>
@@ -8628,7 +8628,7 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <name>PieceInfoDialog</name>
     <message>
         <source>Pattern Piece Info</source>
-        <translation>Kaavan osan tiedot</translation>
+        <translation>Kaavapalan tiedot</translation>
     </message>
     <message>
         <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
@@ -8648,7 +8648,7 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     </message>
     <message>
         <source>Length around the piece </source>
-        <translation>Kappaleen ympärysmitta </translation>
+        <translation>Palan ympärysmitta </translation>
     </message>
     <message>
         <source>Name</source>
@@ -8656,7 +8656,7 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     </message>
     <message>
         <source>Letter</source>
-        <translation>Kirje</translation>
+        <translation>Kirjain</translation>
     </message>
     <message>
         <source>Quantity</source>
@@ -11083,7 +11083,7 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     </message>
     <message>
         <source>Pattern Piece Info</source>
-        <translation>Kaavan osan tiedot</translation>
+        <translation>Kaavapalan tiedot</translation>
     </message>
     <message>
         <source>Layout</source>
