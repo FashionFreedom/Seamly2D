@@ -63,6 +63,25 @@ public:
 private slots:
     void ClearLoop();
     void Issue620();
+    void FoldLineNodeIndexes_data() const;
+    void FoldLineNodeIndexes() const;
+    void FoldLineHasNoSeamAllowance() const;
+    void FoldLineNodeAttributeIsRead() const;
+    void EndPathAtFoldLine_data() const;
+    void EndPathAtFoldLine() const;
+    void FoldLineOnCutLine_data() const;
+    void FoldLineOnCutLine() const;
+    void FoldLineOnCutLineKeepsFoldLineWithoutRun() const;
+    void CutLineEndsWithFoldLine() const;
+    void CutLineOpensAtFoldLine_data() const;
+    void CutLineOpensAtFoldLine() const;
+    void OpenAtFoldLineKeepsLineWithoutRun() const;
+    void OpenAtFoldLineRemovesLongestRun() const;
+    void FoldLineGraphicPlacesArrowAndLabel_data() const;
+    void FoldLineGraphicPlacesArrowAndLabel() const;
+    void FoldLineGraphicNeedsFoldLineAndOutline() const;
+    void FoldLineGraphicMapsUpright() const;
+    void FoldLineLabelFitsRoom() const;
 
 private:
     Q_DISABLE_COPY(TST_VPiece)
