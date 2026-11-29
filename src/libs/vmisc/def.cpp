@@ -870,6 +870,42 @@ NotchSubType stringToNotchSubType(const QString &value)
     return NotchSubType::Straightforward;
 }
 
+// Pattern file names of the piece flip values, in PieceFlip order.
+const QStringList piece_flip_names = QStringList() << QStringLiteral("None") << QStringLiteral("Horizontal")
+                                                   << QStringLiteral("Vertical") << QStringLiteral("Both");
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the pattern file name of a piece flip.
+QString pieceFlipToString(PieceFlip flip)
+{
+    return piece_flip_names.at(static_cast<int>(flip));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the piece flip of a pattern file name; an empty or unknown name is PieceFlip::None.
+PieceFlip stringToPieceFlip(const QString &value)
+{
+    const int index = piece_flip_names.indexOf(value);
+    return index < 0 ? PieceFlip::None : static_cast<PieceFlip>(index);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the mirror that draws a piece flip about a center point.
+/// @param flip Horizontal mirrors left to right, Vertical top to bottom, Both does both.
+/// @param center point that stays in place.
+QTransform pieceFlipTransform(PieceFlip flip, const QPointF &center)
+{
+    const qreal scale_x = (flip == PieceFlip::Horizontal || flip == PieceFlip::Both) ? -1.0 : 1.0;
+    const qreal scale_y = (flip == PieceFlip::Vertical || flip == PieceFlip::Both) ? -1.0 : 1.0;
+
+    // Move the center to the origin, mirror, move it back.
+    QTransform transform;
+    transform.translate(center.x(), center.y());
+    transform.scale(scale_x, scale_y);
+    transform.translate(-center.x(), -center.y());
+    return transform;
+}
+
 
 //---------------------------------------------------------------------------------------------------------------------
 Unit StrToUnits(const QString &unit)

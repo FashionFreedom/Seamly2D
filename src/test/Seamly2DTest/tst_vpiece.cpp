@@ -820,3 +820,38 @@ void TST_VPiece::FoldLineLabelFitsRoom() const
     const QPointF box_center = graphic.labelTransform(text_size).map(QPointF(20, 6));
     QVERIFY(QLineF(box_center, graphic.labelCenter()).length() < 0.01);
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief PieceFlipNamesRoundTrip checks the pattern file names of the flip values.
+ */
+void TST_VPiece::PieceFlipNamesRoundTrip() const
+{
+    const QVector<PieceFlip> flips{PieceFlip::None, PieceFlip::Horizontal, PieceFlip::Vertical, PieceFlip::Both};
+    for (const PieceFlip flip : flips)
+    {
+        QVERIFY(stringToPieceFlip(pieceFlipToString(flip)) == flip);
+    }
+
+    QCOMPARE(pieceFlipToString(PieceFlip::Horizontal), QStringLiteral("Horizontal"));
+
+    // An empty or unknown name reads as None.
+    QVERIFY(stringToPieceFlip(QString()) == PieceFlip::None);
+    QVERIFY(stringToPieceFlip(QStringLiteral("true")) == PieceFlip::None);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief PieceFlipTransformMirrorsAboutCenter checks the mirror of each flip value.
+ */
+void TST_VPiece::PieceFlipTransformMirrorsAboutCenter() const
+{
+    const QPointF center(10, 20);
+    const QPointF point(14, 23);
+
+    QCOMPARE(pieceFlipTransform(PieceFlip::None, center).map(point), point);
+    QCOMPARE(pieceFlipTransform(PieceFlip::Horizontal, center).map(point), QPointF(6, 23));
+    QCOMPARE(pieceFlipTransform(PieceFlip::Vertical, center).map(point), QPointF(14, 17));
+    QCOMPARE(pieceFlipTransform(PieceFlip::Both, center).map(point), QPointF(6, 17));
+    QCOMPARE(pieceFlipTransform(PieceFlip::Both, center).map(center), center);
+}

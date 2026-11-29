@@ -35,8 +35,10 @@
 #include <QFileDialog>
 #include <QLineF>
 #include <QPalette>
+#include <QPointF>
 #include <QString>
 #include <QStringList>
+#include <QTransform>
 #include <Qt>
 #include <QtGlobal>
 #include <QPrinter>
@@ -269,6 +271,19 @@ enum class NotchSubType : unsigned char
 
 QString      notchSubTypeToString(NotchSubType type);
 NotchSubType stringToNotchSubType(const QString &value);
+
+/// @brief Mirror of a piece; values keep the order of the Flip choices in the piece menu and dialog.
+enum class PieceFlip : unsigned char
+{
+    None = 0, // Default
+    Horizontal,
+    Vertical,
+    Both
+};
+
+QString    pieceFlipToString(PieceFlip flip);
+PieceFlip  stringToPieceFlip(const QString &value);
+QTransform pieceFlipTransform(PieceFlip flip, const QPointF &center);
 
 
 Unit         StrToUnits(const QString &unit);
