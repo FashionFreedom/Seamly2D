@@ -6,6 +6,7 @@ SOURCES += \
     $$PWD/calculator/calculator.cpp \
     $$PWD/clearable_plain_textedit.cpp \
     $$PWD/color_combobox.cpp \
+    $$PWD/error_message_dialog.cpp \
     $$PWD/expandingtextedit.cpp \
     $$PWD/export_format_combobox.cpp \
     $$PWD/resize_handle.cpp \
@@ -44,6 +45,7 @@ HEADERS += \
     $$PWD/calculator/calculator.h \
     $$PWD/clearable_plain_textedit.h \
     $$PWD/color_combobox.h \
+    $$PWD/error_message_dialog.h \
     $$PWD/expandingtextedit.h \
     $$PWD/export_format_combobox.h \
     $$PWD/resize_handle.h \
