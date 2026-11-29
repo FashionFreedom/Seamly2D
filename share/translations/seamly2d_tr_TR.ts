@@ -7216,6 +7216,10 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Kritik hata!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>AAMA DXF &apos;%1&apos; dışa aktarılamıyor: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Yazdırma hatası</translation>
     </message>

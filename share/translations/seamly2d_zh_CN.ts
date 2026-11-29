@@ -7216,6 +7216,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>严重错误!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>无法导出 AAMA DXF &apos;%1&apos;：%2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>打印错误</translation>
     </message>

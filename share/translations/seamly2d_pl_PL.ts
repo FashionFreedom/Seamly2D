@@ -7248,6 +7248,10 @@ Czy chcesz zapisać zmiany?</translation>
         <translation>Błąd krytyczny!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nie można wyeksportować pliku AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Błąd drukowania</translation>
     </message>

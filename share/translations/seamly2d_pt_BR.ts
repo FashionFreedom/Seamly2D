@@ -7201,6 +7201,10 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Erro crítico!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Não é possível exportar AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Erro de impressão</translation>
     </message>

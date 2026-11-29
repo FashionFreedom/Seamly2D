@@ -7218,6 +7218,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Κρίσιμο σφάλμα!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Αδυναμία εξαγωγής AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Σφάλμα εκτύπωσης</translation>
     </message>

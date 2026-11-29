@@ -7199,6 +7199,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Cruciale fout!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Kan AAMA DXF &apos;%1&apos; niet exporteren: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Afdruk fout</translation>
     </message>

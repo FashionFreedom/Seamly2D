@@ -7214,6 +7214,10 @@ Stisknutím klávesy Enter jej dočasně přidáte do seznamu.</translation>
         <translation>Vážná chyba!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nelze exportovat AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Chyba tisku</translation>
     </message>

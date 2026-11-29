@@ -7217,6 +7217,10 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Eroare critică!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nu se poate exporta AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Eroare de imprimare</translation>
     </message>

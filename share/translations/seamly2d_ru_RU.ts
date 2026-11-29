@@ -7220,6 +7220,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Критическая ошибка!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Не удается экспортировать AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Ошибка печати</translation>
     </message>
