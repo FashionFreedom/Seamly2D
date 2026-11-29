@@ -182,7 +182,6 @@ const QString settingGraphicsAdaptiveColor               = QStringLiteral("graph
 
 const QString settingPatternUndo                         = QStringLiteral("pattern/undo");
 const QString settingSelectionSound                      = QStringLiteral("pattern/selectionSound");
-const QString settingPatternForbidFlipping               = QStringLiteral("pattern/forbidFlipping");
 const QString settingPatternHideSeamLine                 = QStringLiteral("pattern/hideMainPath");
 
 const QString settingDefaultNotchLength                  = QStringLiteral("pattern/defaultNotchLength");
@@ -1769,18 +1768,6 @@ void VCommonSettings::SetDateOfLastRemind(const QDate &date)
     QSettings settings(this->format(), this->scope(), this->organizationName(), commonIniFilename);
     settings.setValue(settingDateOfLastRemind, date);
     settings.sync();
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-bool VCommonSettings::getForbidPieceFlipping() const
-{
-    return value(settingPatternForbidFlipping, false).toBool();
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-void VCommonSettings::setForbidPieceFlipping(bool value)
-{
-    setValue(settingPatternForbidFlipping, value);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
