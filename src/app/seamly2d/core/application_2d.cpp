@@ -63,6 +63,7 @@
 #include "../vmisc/logging.h"
 #include "../vmisc/vmath.h"
 #include "../qmuparser/qmuparsererror.h"
+#include "../vwidgets/error_message_dialog.h"
 #include "../vwidgets/vmaingraphicsview.h"
 
 #include <Qt>
@@ -234,26 +235,27 @@ inline void noisyFailureMsgHandler(QtMsgType type, const QMessageLogContext &con
         const bool topWinAllowsPop = (QApplication::activeModalWidget() == nullptr) ||
                 !QApplication::activeModalWidget()->inherits("QFileDialog");
 
-        QMessageBox messageBox;
+        QMessageBox::Icon icon = QMessageBox::NoIcon;
+        QString title;
 
         switch (type)
         {
             case QtWarningMsg:
-                messageBox.setWindowTitle(QApplication::translate("vNoisyHandler", "Warning"));
-                messageBox.setIcon(QMessageBox::Warning);
+                title = QApplication::translate("vNoisyHandler", "Warning");
+                icon = QMessageBox::Warning;
                 break;
             case QtCriticalMsg:
-                messageBox.setWindowTitle(QApplication::translate("vNoisyHandler", "Critical Error"));
-                messageBox.setIcon(QMessageBox::Critical);
+                title = QApplication::translate("vNoisyHandler", "Critical Error");
+                icon = QMessageBox::Critical;
                 break;
             case QtFatalMsg:
-                messageBox.setWindowTitle(QApplication::translate("vNoisyHandler", "Fatal Error"));
-                messageBox.setIcon(QMessageBox::Critical);
+                title = QApplication::translate("vNoisyHandler", "Fatal Error");
+                icon = QMessageBox::Critical;
                 break;
             #if QT_VERSION > QT_VERSION_CHECK(5, 4, 2)
             case QtInfoMsg:
-                messageBox.setWindowTitle(QApplication::translate("vNoisyHandler", "Information"));
-                messageBox.setIcon(QMessageBox::Information);
+                title = QApplication::translate("vNoisyHandler", "Information");
+                icon = QMessageBox::Information;
                 break;
             #endif
             case QtDebugMsg:
@@ -267,15 +269,13 @@ inline void noisyFailureMsgHandler(QtMsgType type, const QMessageLogContext &con
             {
                 if (topWinAllowsPop)
                 {
-                    messageBox.setText(msg);
-                    messageBox.setStandardButtons(QMessageBox::Ok);
-                    messageBox.setWindowModality(Qt::ApplicationModal);
-                    messageBox.setModal(true);
                 #ifndef QT_NO_CURSOR
                     QGuiApplication::setOverrideCursor(Qt::ArrowCursor);
                 #endif
-                    messageBox.setWindowFlags(messageBox.windowFlags() & ~Qt::WindowContextHelpButtonHint);
-                    messageBox.exec();
+                    // ErrorMessageDialog shows all of the message, as tall as the main window.
+                    // A long message, such as a parse error with the XML of a tool, does not fit in a message box.
+                    ErrorMessageDialog dialog(icon, title, msg);
+                    dialog.exec();
                 #ifndef QT_NO_CURSOR
                     QGuiApplication::restoreOverrideCursor();
                 #endif
