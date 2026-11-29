@@ -922,7 +922,7 @@ void PatternPieceTool::updatePatternLabel()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief updateGrainline updates the grain line item
+/// @brief updateGrainline updates the grain line item with the same flip as the drawn piece
 //---------------------------------------------------------------------------------------------------------------------
 void PatternPieceTool::updateGrainline()
 {
@@ -945,9 +945,15 @@ void PatternPieceTool::updateGrainline()
             return;
         }
 
+        // Mirror the start point and the direction; the arrow ends keep their place on the line.
+        QLineF drawn_line(pos, pos + QPointF(1, 0));
+        drawn_line.setAngle(rotation);
+        drawn_line = m_flip.map(drawn_line);
+
         m_grainLine->setMoveType(type);
-        m_grainLine->updateGeometry(pos, rotation, ToPixel(length, *VDataTool::data.GetPatternUnit()),
-                                    data.getArrowType(), ToPixel(arrowLength, *VDataTool::data.GetPatternUnit()));
+        m_grainLine->updateGeometry(drawn_line.p1(), drawn_line.angle(),
+                                    ToPixel(length, *VDataTool::data.GetPatternUnit()), data.getArrowType(),
+                                    ToPixel(arrowLength, *VDataTool::data.GetPatternUnit()));
         m_grainLine->show();
     }
     else
@@ -1063,11 +1069,15 @@ void PatternPieceTool::SaveRotationPattern(qreal dRot)
 
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief SaveMoveGrainline saves the grainline position after the user moves it.
+/// @param ptPos drawn grainline start point, after the piece flip.
 void PatternPieceTool::SaveMoveGrainline(const QPointF &ptPos)
 {
     VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
     VPiece newPiece = oldPiece;
-    newPiece.GetGrainlineGeometry().SetPos(ptPos);
+
+    // Keep the flip mirror out of the stored pattern coordinates.
+    newPiece.GetGrainlineGeometry().SetPos(m_flip.inverted().map(ptPos));
     qDebug() << "******* new grainline pos" << ptPos;
 
     SavePieceOptions *moveCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
@@ -1076,13 +1086,15 @@ void PatternPieceTool::SaveMoveGrainline(const QPointF &ptPos)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief SaveResizeGrainline saves the grainline length after the user resizes it.
+/// @param dLength new grainline length in scene pixels.
 void PatternPieceTool::SaveResizeGrainline(qreal dLength)
 {
     VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
     VPiece newPiece = oldPiece;
 
     dLength = FromPixel(dLength, *VDataTool::data.GetPatternUnit());
-    newPiece.GetGrainlineGeometry().SetPos(m_grainLine->pos());
+    newPiece.GetGrainlineGeometry().SetPos(m_flip.inverted().map(m_grainLine->pos()));
     newPiece.GetGrainlineGeometry().setLength(QString().setNum(dLength));
     SavePieceOptions *resizeCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
     resizeCommand->setText(tr("resize grainline"));
@@ -1090,13 +1102,18 @@ void PatternPieceTool::SaveResizeGrainline(qreal dLength)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief SaveRotateGrainline saves the grainline angle and position after the user turns it.
+/// @param dRot drawn grainline angle in counterclockwise radians, after the piece flip.
+/// @param ptPos drawn grainline start point, after the piece flip.
 void PatternPieceTool::SaveRotateGrainline(qreal dRot, const QPointF &ptPos)
 {
     VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
     VPiece newPiece = oldPiece;
 
-    newPiece.GetGrainlineGeometry().setRotation(QString().setNum(qRadiansToDegrees(dRot)));
-    newPiece.GetGrainlineGeometry().SetPos(ptPos);
+    // Map the drawn start point and direction back through the flip mirror.
+    const QLineF stored_line = m_flip.inverted().map(QLineF(ptPos, ptPos + QPointF(qCos(dRot), -qSin(dRot))));
+    newPiece.GetGrainlineGeometry().setRotation(QString().setNum(stored_line.angle()));
+    newPiece.GetGrainlineGeometry().SetPos(stored_line.p1());
     SavePieceOptions *rotateCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
     rotateCommand->setText(tr("rotate grainline"));
     qApp->getUndoStack()->push(rotateCommand);
