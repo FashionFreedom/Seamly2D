@@ -1043,3 +1043,43 @@ void TST_VPiece::PieceFlipSchemaValidation() const
     }
     QVERIFY2(validated == valid, qUtf8Printable(message));
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::FlippedFoldLineLabelStaysReadable_data() const
+{
+    QTest::addColumn<int>("flip");
+    QTest::addColumn<QPointF>("labelCenter");
+
+    // Square 0..400 with the fold line on its left edge; the label center starts at (10, 200).
+    QTest::newRow("None")       << static_cast<int>(PieceFlip::None)       << QPointF(10, 200);
+    QTest::newRow("Horizontal") << static_cast<int>(PieceFlip::Horizontal) << QPointF(390, 200);
+    QTest::newRow("Vertical")   << static_cast<int>(PieceFlip::Vertical)   << QPointF(10, 200);
+    QTest::newRow("Both")       << static_cast<int>(PieceFlip::Both)       << QPointF(390, 200);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief FlippedFoldLineLabelStaysReadable checks that a piece flip moves the fold line label with the fold line
+ * and does not mirror its text.
+ */
+void TST_VPiece::FlippedFoldLineLabelStaysReadable() const
+{
+    QFETCH(int, flip);
+    QFETCH(QPointF, labelCenter);
+
+    const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
+                                  QPointF(0, 400)};
+    const QTransform mirror = pieceFlipTransform(static_cast<PieceFlip>(flip), QPointF(200, 200));
+    const pattern_piece::FoldLineGraphic graphic =
+        pattern_piece::FoldLineGraphic(QLineF(QPointF(0, 400), QPointF(0, 0)), square).mapped(mirror);
+
+    QVERIFY2(QLineF(graphic.labelCenter(), labelCenter).length() < 0.01,
+             qPrintable(pointsText({graphic.labelCenter()})));
+    QCOMPARE(graphic.labelAngle(), qreal(90));
+
+    // A text transform with a positive determinant does not mirror the text.
+    const QSizeF text_size(40, 12);
+    const QTransform text_transform = graphic.labelTransform(text_size);
+    QVERIFY(text_transform.determinant() > 0);
+    QVERIFY(QLineF(text_transform.map(QPointF(20, 6)), labelCenter).length() < 0.01);
+}

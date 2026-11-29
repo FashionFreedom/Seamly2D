@@ -90,6 +90,8 @@ private slots:
     void ConverterRemovesForbidFlipping() const;
     void PieceFlipSchemaValidation_data() const;
     void PieceFlipSchemaValidation() const;
+    void FlippedFoldLineLabelStaysReadable_data() const;
+    void FlippedFoldLineLabelStaysReadable() const;
 
 private:
     Q_DISABLE_COPY(TST_VPiece)

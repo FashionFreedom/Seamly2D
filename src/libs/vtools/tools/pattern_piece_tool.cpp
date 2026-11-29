@@ -1755,6 +1755,7 @@ PatternPieceTool::PatternPieceTool(VAbstractPattern *doc, VContainer *data, cons
     , m_fold_line_arrow(new QGraphicsPathItem(this))
     , m_fold_line_arrow_heads(new QGraphicsPathItem(this))
     , m_fold_line_label(new QGraphicsSimpleTextItem(this))
+    , m_flip()
 {
     VPiece piece = data->GetPiece(id);
     initializeNodes(piece, scene);
@@ -1915,9 +1916,16 @@ void PatternPieceTool::RefreshGeometry()
 
     m_notches->setPath(piece.getNotchesPath(this->getData(), seamAllowancePoints));
 
-    refreshFoldLine(piece, seamAllowancePoints);
+    // Flip mirror about the center of the drawn outline: the seam line plus the cut line.
+    const QRectF outline = this->path().boundingRect().united(m_cutLine->path().boundingRect());
+    m_flip = outline.isNull() ? QTransform() : pieceFlipTransform(piece.getFlip(), outline.center());
 
+    refreshFoldLine(piece, seamAllowancePoints, m_flip);
+    applyFlipToGeometry(m_flip);
+
+    // Labels and internal paths refresh from the pattern data; then the nodes and internal paths get the flip.
     updatePieceDetails();
+    applyDisplayTransformToDetails(m_flip);
 
     this->setPos(piece.GetMx(), piece.GetMy());
     this->setFlag(QGraphicsItem::ItemSendsGeometryChanges, true);
@@ -1928,25 +1936,30 @@ void PatternPieceTool::RefreshGeometry()
  * @brief refreshFoldLine draws the fold line, its arrow line and its label.
  * @param piece piece of this tool.
  * @param seam_allowance_points cut line of the piece; empty when the piece has no seam allowance or a built-in one.
+ * @param flip piece flip mirror; the label moves with it and its text stays readable.
  *
  * The seam line and the cut line stop at the fold line, so the fold line closes the outline. A shown seam allowance
  * meets the fold line past both nodes, so the fold line is drawn out to the cut line ends.
  */
-void PatternPieceTool::refreshFoldLine(const VPiece& piece, const QVector<QPointF>& seam_allowance_points)
+void PatternPieceTool::refreshFoldLine(const VPiece& piece, const QVector<QPointF>& seam_allowance_points,
+                                       const QTransform& flip)
 {
     QPainterPath fold_path;
     QPainterPath arrow_path;
     QPainterPath arrow_heads_path;
     const QLineF fold = piece.foldLine(this->getData());
-    const pattern_piece::FoldLineGraphic graphic(fold, piece.mainPathPoints(this->getData()));
+
+    // mapped() mirrors the label position, not its text.
+    const pattern_piece::FoldLineGraphic graphic =
+        pattern_piece::FoldLineGraphic(fold, piece.mainPathPoints(this->getData())).mapped(flip);
 
     // The fold line, out to the cut line when the cut line is shown.
     if (!fold.isNull())
     {
         const bool cut_line_shown = qApp->Settings()->showSeamAllowances() && !seam_allowance_points.isEmpty();
         const QLineF drawn_fold = cut_line_shown ? VPiece::foldLineOnCutLine(seam_allowance_points, fold) : fold;
-        fold_path.moveTo(drawn_fold.p1());
-        fold_path.lineTo(drawn_fold.p2());
+        fold_path.moveTo(flip.map(drawn_fold.p1()));
+        fold_path.lineTo(flip.map(drawn_fold.p2()));
     }
 
     // Arrow line from head base to head base; each head is a closed triangle. The label goes between the
@@ -1967,6 +1980,72 @@ void PatternPieceTool::refreshFoldLine(const VPiece& piece, const QVector<QPoint
     m_fold_line_arrow->setPath(arrow_path);
     m_fold_line_arrow_heads->setPath(arrow_heads_path);
     m_fold_line_label->setVisible(!graphic.isNull());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief applyFlipToGeometry mirrors the drawn outline of the piece on the Piece mode canvas.
+ * @param flip piece flip mirror; identity for flip None.
+ *
+ * The pattern data does not change. refreshFoldLine() mirrors the fold line items.
+ */
+void PatternPieceTool::applyFlipToGeometry(const QTransform& flip)
+{
+    if (flip.isIdentity())
+    {
+        return;
+    }
+
+    this->setPath(flip.map(this->path()));
+    m_cutLine->setPath(flip.map(m_cutLine->path()));
+    m_allowanceFill->setPath(flip.map(m_allowanceFill->path()));
+    m_notches->setPath(flip.map(m_notches->path()));
+
+    // Hidden paths for the item shape and bounding rect.
+    m_cutPath = flip.map(m_cutPath);
+    m_mainPath = flip.map(m_mainPath);
+    m_pieceRect = flip.mapRect(m_pieceRect);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief applyDisplayTransformToDetails moves the main path node points and the internal paths by @p transform.
+ * @param transform piece flip mirror; identity puts the node points back on their pattern positions.
+ *
+ * Call after updatePieceDetails(): it redraws the internal paths from the pattern data, so the mirror applies once.
+ */
+void PatternPieceTool::applyDisplayTransformToDetails(const QTransform& transform)
+{
+    const VPiece piece = VAbstractTool::data.GetPiece(m_id);
+    for (const VPieceNode& node : piece.GetPath().getNodes())
+    {
+        if (node.GetTypeTool() != Tool::NodePoint)
+        {
+            continue;
+        }
+
+        VNodePoint* point_tool = qobject_cast<VNodePoint*>(VAbstractPattern::getTool(node.GetId()));
+        SCASSERT(point_tool != nullptr);
+        const QSharedPointer<VPointF> point = getData()->GeometricObject<VPointF>(node.GetId());
+
+        // Move the node without a geometry change signal: the pattern position stays.
+        const bool sends_geometry_changes = point_tool->flags().testFlag(QGraphicsItem::ItemSendsGeometryChanges);
+        point_tool->setFlag(QGraphicsItem::ItemSendsGeometryChanges, false);
+        point_tool->setPos(transform.map(static_cast<QPointF>(*point)));
+        point_tool->setFlag(QGraphicsItem::ItemSendsGeometryChanges, sends_geometry_changes);
+    } // for each piece node
+
+    if (transform.isIdentity())
+    {
+        return;
+    }
+
+    for (const quint32 path_id : piece.getInternalPaths())
+    {
+        InternalPathTool* path_tool = qobject_cast<InternalPathTool*>(VAbstractPattern::getTool(path_id));
+        SCASSERT(path_tool != nullptr);
+        path_tool->setPath(transform.map(path_tool->path()));
+    } // for each internal path
 }
 
 //---------------------------------------------------------------------------------------------------------------------
