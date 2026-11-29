@@ -82,8 +82,8 @@ Q_LOGGING_CATEGORY(PatternConverter, "patternConverter")
  */
 
 const QString VPatternConverter::PatternMinVerStr = QStringLiteral("0.1.0");
-const QString VPatternConverter::PatternMaxVerStr = QStringLiteral("0.7.7");
-const QString VPatternConverter::CurrentSchema    = QStringLiteral("://schema/pattern/v0.7.7.xsd");
+const QString VPatternConverter::PatternMaxVerStr = QStringLiteral("0.7.8");
+const QString VPatternConverter::CurrentSchema    = QStringLiteral("://schema/pattern/v0.7.8.xsd");
 
 //VPatternConverter::PatternMinVer; // <== DON'T FORGET TO UPDATE TOO!!!!
 //VPatternConverter::PatternMaxVer; // <== DON'T FORGET TO UPDATE TOO!!!!
@@ -417,7 +417,9 @@ QString VPatternConverter::getSchema(int ver) const
         case (0x000706):
             return QStringLiteral("://schema/pattern/v0.7.6.xsd");
         case (0x000707):
-            qCDebug(PatternConverter, "Current schema - ://schema/pattern/v0.7.7.xsd");
+            return QStringLiteral("://schema/pattern/v0.7.7.xsd");
+        case (0x000708):
+            qCDebug(PatternConverter, "Current schema - ://schema/pattern/v0.7.8.xsd");
             return CurrentSchema;
         default:
             InvalidVersion(ver);
@@ -636,6 +638,10 @@ void VPatternConverter::applyPatches()
             ValidateXML(getSchema(0x000707), m_convertedFileName);
             V_FALLTHROUGH
         case (0x000707):
+            toVersion0_7_8();
+            ValidateXML(getSchema(0x000708), m_convertedFileName);
+            V_FALLTHROUGH
+        case (0x000708):
             break;
         default:
             InvalidVersion(m_ver);
@@ -654,7 +660,7 @@ void VPatternConverter::downgradeToCurrentMaxVersion()
 bool VPatternConverter::isReadOnly() const
 {
     // Check if attribute readOnly was not changed in file format
-    Q_STATIC_ASSERT_X(VPatternConverter::PatternMaxVer == CONVERTER_VERSION_CHECK(0, 7, 7),
+    Q_STATIC_ASSERT_X(VPatternConverter::PatternMaxVer == CONVERTER_VERSION_CHECK(0, 7, 8),
                       "Check attribute readOnly.");
 
     // Possibly in future attribute readOnly will change position etc.
@@ -1560,6 +1566,33 @@ void VPatternConverter::toVersion0_7_7()
                       "Time to refactor the code.");
     setVersion(QStringLiteral("0.7.7"));
     Save();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Version 0.7.8 replaces the piece attribute "forbidFlipping" with "flip" (None, Horizontal, Vertical, Both).
+void VPatternConverter::toVersion0_7_8()
+{
+    // TODO. Delete if minimal supported version is 0.7.8
+    Q_STATIC_ASSERT_X(VPatternConverter::PatternMinVer < CONVERTER_VERSION_CHECK(0, 7, 8),
+                      "Time to refactor the code.");
+    removeForbidFlippingV0_7_8();
+    setVersion(QStringLiteral("0.7.8"));
+    Save();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Removes "forbidFlipping" from each piece; a piece without "flip" reads as flip None.
+void VPatternConverter::removeForbidFlippingV0_7_8()
+{
+    // TODO. Delete if minimal supported version is 0.7.8
+    Q_STATIC_ASSERT_X(VPatternConverter::PatternMinVer < CONVERTER_VERSION_CHECK(0, 7, 8),
+                      "Time to refactor the code.");
+
+    const QDomNodeList piece_list = elementsByTagName(strPiece);
+    for (int i = 0; i < piece_list.size(); ++i)
+    {
+        piece_list.at(i).toElement().removeAttribute(strForbidFlipping);
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------

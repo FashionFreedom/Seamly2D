@@ -59,11 +59,16 @@
 #include "../vgeometry/vgobject.h"
 #include "../vgeometry/vsplinepath.h"
 #include "../ifc/xml/vabstractpattern.h"
+#include "../ifc/xml/vpatternconverter.h"
+#include "../ifc/exception/vexception.h"
+#include "../vlayout/vlayoutpiece.h"
 #include "../vmisc/vabstractapplication.h"
 
 #include <QtTest>
 #include <QDomDocument>
+#include <QFile>
 #include <QFontMetricsF>
+#include <QTemporaryDir>
 #include <QTransform>
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -854,4 +859,187 @@ void TST_VPiece::PieceFlipTransformMirrorsAboutCenter() const
     QCOMPARE(pieceFlipTransform(PieceFlip::Vertical, center).map(point), QPointF(14, 17));
     QCOMPARE(pieceFlipTransform(PieceFlip::Both, center).map(point), QPointF(6, 17));
     QCOMPARE(pieceFlipTransform(PieceFlip::Both, center).map(center), center);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief PieceFlipDefaultIsNone checks the flip default of a new piece and the layout flip permission.
+ */
+void TST_VPiece::PieceFlipDefaultIsNone() const
+{
+    VPiece piece;
+    QVERIFY(piece.getFlip() == PieceFlip::None);
+    QVERIFY(piece.IsForbidFlipping());
+
+    piece.setFlip(PieceFlip::Vertical);
+    QVERIFY(piece.getFlip() == PieceFlip::Vertical);
+    QVERIFY(!piece.IsForbidFlipping());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief LayoutPieceKeepsFlip checks that the layout piece keeps the flip of the piece.
+ */
+void TST_VPiece::LayoutPieceKeepsFlip() const
+{
+    const Unit unit = Unit::Mm;
+    QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
+    qApp->setPatternUnit(unit);
+
+    VPiece piece = squareSlitPiece(data.data(), false, QString());
+    piece.setFlip(PieceFlip::Both);
+
+    const VLayoutPiece layout_piece = VLayoutPiece::Create(piece, data.data());
+    QVERIFY(layout_piece.getFlip() == PieceFlip::Both);
+}
+
+namespace
+{
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief writeOnePiecePattern writes a read-only pattern file with one piece.
+ *
+ * A read-only file keeps the converter from writing a backup copy into the user backup directory.
+ * @param path file to write.
+ * @param version pattern format version, for example "0.7.6".
+ * @param piece_attributes extra attributes of the piece element, as XML text.
+ * @return true when the file was written.
+ */
+bool writeOnePiecePattern(const QString& path, const QString& version, const QString& piece_attributes)
+{
+    const QString content = QStringLiteral(R"(<?xml version="1.0" encoding="UTF-8"?>
+<pattern readOnly="true">
+    <version>%1</version>
+    <unit>cm</unit>
+    <description/>
+    <notes/>
+    <measurements/>
+    <variables/>
+    <draftBlock name="Block 1">
+        <calculation>
+            <point id="1" mx="0.1" my="0.2" name="A" type="single" x="0" y="0"/>
+        </calculation>
+        <modeling/>
+        <pieces>
+            <piece id="2" name="Back" %2>
+                <data letter="A"/>
+                <nodes>
+                    <node idObject="1" type="NodePoint"/>
+                </nodes>
+            </piece>
+        </pieces>
+    </draftBlock>
+</pattern>
+)").arg(version, piece_attributes);
+
+    QFile file(path);
+    bool written = false;
+    if (file.open(QIODevice::WriteOnly | QIODevice::Truncate))
+    {
+        written = file.write(content.toUtf8()) > 0;
+    }
+    return written;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief convertedElement converts a pattern file to the current format.
+ *
+ * The converter validates each format step and throws VException when a step is not valid.
+ * @param path pattern file of an older format.
+ * @param tag_name element to return.
+ * @return the first tag_name element of the converted file; a null element when it cannot be read.
+ */
+QDomElement convertedElement(const QString& path, const QString& tag_name)
+{
+    VPatternConverter converter(path);
+    QFile converted(converter.Convert());
+    QDomDocument doc;
+    if (converted.open(QIODevice::ReadOnly))
+    {
+        doc.setContent(&converted);
+    }
+    return doc.elementsByTagName(tag_name).at(0).toElement();
+}
+} // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::ConverterRemovesForbidFlipping_data() const
+{
+    QTest::addColumn<QString>("forbidFlipping");
+
+    QTest::newRow("forbidden") << QStringLiteral("true");
+    QTest::newRow("allowed")   << QStringLiteral("false");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief ConverterRemovesForbidFlipping checks that a 0.7.6 piece converts to the current format without
+ * forbidFlipping and without flip, which reads as None.
+ */
+void TST_VPiece::ConverterRemovesForbidFlipping() const
+{
+    QFETCH(QString, forbidFlipping);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath(QStringLiteral("flip.sm2d"));
+    QVERIFY(writeOnePiecePattern(path, QStringLiteral("0.7.6"),
+                                 QStringLiteral("forbidFlipping=\"%1\"").arg(forbidFlipping)));
+
+    try
+    {
+        // The converter steps 0.7.6 to 0.7.7 to 0.7.8 and validates each step.
+        const QDomElement piece = convertedElement(path, QStringLiteral("piece"));
+        QVERIFY(!piece.isNull());
+        QVERIFY(!piece.hasAttribute(QStringLiteral("forbidFlipping")));
+        QVERIFY(!piece.hasAttribute(QStringLiteral("flip")));
+    }
+    catch (VException &error)
+    {
+        QFAIL(qUtf8Printable(error.ErrorMessage()));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::PieceFlipSchemaValidation_data() const
+{
+    QTest::addColumn<QString>("pieceAttributes");
+    QTest::addColumn<bool>("valid");
+
+    QTest::newRow("no flip")        << QString()                                 << true;
+    QTest::newRow("None")           << QStringLiteral("flip=\"None\"")           << true;
+    QTest::newRow("Horizontal")     << QStringLiteral("flip=\"Horizontal\"")     << true;
+    QTest::newRow("Vertical")       << QStringLiteral("flip=\"Vertical\"")       << true;
+    QTest::newRow("Both")           << QStringLiteral("flip=\"Both\"")           << true;
+    QTest::newRow("unknown flip")   << QStringLiteral("flip=\"Diagonal\"")       << false;
+    QTest::newRow("forbidFlipping") << QStringLiteral("forbidFlipping=\"true\"") << false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/**
+ * @brief PieceFlipSchemaValidation checks the piece attribute flip against the current pattern schema.
+ */
+void TST_VPiece::PieceFlipSchemaValidation() const
+{
+    QFETCH(QString, pieceAttributes);
+    QFETCH(bool, valid);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath(QStringLiteral("flip.sm2d"));
+    QVERIFY(writeOnePiecePattern(path, VPatternConverter::PatternMaxVerStr, pieceAttributes));
+
+    bool validated = true;
+    QString message;
+    try
+    {
+        VDomDocument::ValidateXML(VPatternConverter::CurrentSchema, path);
+    }
+    catch (VException &error)
+    {
+        validated = false;
+        message = error.ErrorMessage();
+    }
+    QVERIFY2(validated == valid, qUtf8Printable(message));
 }

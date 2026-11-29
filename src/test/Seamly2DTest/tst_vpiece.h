@@ -84,6 +84,12 @@ private slots:
     void FoldLineLabelFitsRoom() const;
     void PieceFlipNamesRoundTrip() const;
     void PieceFlipTransformMirrorsAboutCenter() const;
+    void PieceFlipDefaultIsNone() const;
+    void LayoutPieceKeepsFlip() const;
+    void ConverterRemovesForbidFlipping_data() const;
+    void ConverterRemovesForbidFlipping() const;
+    void PieceFlipSchemaValidation_data() const;
+    void PieceFlipSchemaValidation() const;
 
 private:
     Q_DISABLE_COPY(TST_VPiece)

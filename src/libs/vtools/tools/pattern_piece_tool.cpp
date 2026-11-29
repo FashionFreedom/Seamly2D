@@ -92,6 +92,7 @@
 #include <QGraphicsView>
 #include <QInputDialog>
 #include <QKeyEvent>
+#include <QActionGroup>
 #include <QMenu>
 #include <QMessageBox>
 #include <QPainterPathStroker>
@@ -123,7 +124,7 @@ const QString PatternPieceTool::TagIPaths  = QStringLiteral("iPaths");
 const QString PatternPieceTool::TagAnchors = QStringLiteral("anchors");
 
 const QString PatternPieceTool::AttrVersion              = QStringLiteral("version");
-const QString PatternPieceTool::AttrForbidFlipping       = QStringLiteral("forbidFlipping");
+const QString PatternPieceTool::AttrFlip                 = QStringLiteral("flip");
 const QString PatternPieceTool::AttrPieceColor           = QStringLiteral("color");
 const QString PatternPieceTool::AttrPieceFill            = QStringLiteral("fill");
 const QString PatternPieceTool::AttrPieceLock            = QStringLiteral("locked");
@@ -509,7 +510,7 @@ void PatternPieceTool::addAttributes(VAbstractPattern *doc, QDomElement &domElem
     doc->SetAttribute(domElement, AttrMx,               qApp->fromPixel(piece.GetMx()));
     doc->SetAttribute(domElement, AttrMy,               qApp->fromPixel(piece.GetMy()));
     doc->SetAttribute(domElement, AttrInLayout,         piece.isInLayout());
-    doc->SetAttribute(domElement, AttrForbidFlipping,   piece.IsForbidFlipping());
+    doc->SetAttribute(domElement, AttrFlip,             pieceFlipToString(piece.getFlip()));
     doc->SetAttribute(domElement, AttrSeamAllowance,    piece.hasSeamAllowance());
     doc->SetAttribute(domElement, AttrHideSeamLine,     piece.isHideSeamLine());
 
@@ -1467,10 +1468,19 @@ void PatternPieceTool::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
     inLayoutOption->setChecked(piece.isInLayout());
     inLayoutOption->setEnabled(lock);
 
-    QAction *forbidFlipping = menu.addAction(tr("Forbid Flipping") + "\tF");
-    forbidFlipping->setCheckable(true);
-    forbidFlipping->setChecked(piece.IsForbidFlipping());
-    forbidFlipping->setEnabled(lock);
+    // Flip submenu: one checked choice; each action holds its PieceFlip value as data.
+    QMenu* flip_menu = menu.addMenu(tr("Flip"));
+    flip_menu->setEnabled(lock);
+    QActionGroup* flip_group = new QActionGroup(flip_menu);
+    const QStringList flip_names{tr("None"), tr("Horizontal"), tr("Vertical"), tr("Both")};
+    for (int i = 0; i < flip_names.size(); ++i)
+    {
+        QAction* flip_action = flip_menu->addAction(flip_names.at(i));
+        flip_action->setCheckable(true);
+        flip_action->setData(i);
+        flip_action->setChecked(static_cast<int>(piece.getFlip()) == i);
+        flip_group->addAction(flip_action);
+    }
 
     separator = new QAction(this);
     separator->setSeparator(true);
@@ -1536,9 +1546,9 @@ void PatternPieceTool::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
     {
         toggleInLayout(selectedAction->isChecked());
     }
-    else if (selectedAction == forbidFlipping)
+    else if (selectedAction != nullptr && selectedAction->actionGroup() == flip_group)
     {
-        toggleFlipping(selectedAction->isChecked());
+        setPieceFlip(static_cast<PieceFlip>(selectedAction->data().toInt()), selectedAction->text());
     }
     else if (selectedAction == raiseToTop)
     {
@@ -1642,15 +1652,6 @@ void PatternPieceTool::keyReleaseEvent(QKeyEvent *event)
                 if (!piece.isLocked())
                 {
                     toggleInLayout(!piece.isInLayout());
-                }
-                break;
-            }
-
-        case Qt::Key_F:
-            {
-                if (!piece.isLocked())
-                {
-                    toggleFlipping(!piece.IsForbidFlipping());
                 }
                 break;
             }
@@ -2619,20 +2620,21 @@ void PatternPieceTool::togglePieceLock(bool checked)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief toggleFlipping - routine to toggle forbidding flipping.
-/// @param checked - true if flipping is forbidden.
+/// @brief setPieceFlip - routine to set the mirror of the piece with an undo command.
+/// @param flip - new flip choice.
+/// @param flip_name - translated name of the choice, for the status bar.
 //---------------------------------------------------------------------------------------------------------------------
-void PatternPieceTool::toggleFlipping(bool checked)
+void PatternPieceTool::setPieceFlip(PieceFlip flip, const QString& flip_name)
 {
-    VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
-    VPiece newPiece = oldPiece;
-    newPiece.SetForbidFlipping(checked);
+    VPiece old_piece = VAbstractTool::data.GetPiece(m_id);
+    VPiece new_piece = old_piece;
+    new_piece.setFlip(flip);
 
-    SavePieceOptions *undoCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
-    undoCommand->setText(tr("Forbid Flipping"));
-    qApp->getUndoStack()->push(undoCommand);
+    SavePieceOptions* undo_command = new SavePieceOptions(old_piece, new_piece, doc, m_id);
+    undo_command->setText(tr("Flip"));
+    qApp->getUndoStack()->push(undo_command);
 
-    showStatus(tr("Forbid Flipping changed: ") + (checked ? tr("Enabled") : tr("Disabled")));
+    showStatus(tr("Flip changed: ") + flip_name);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
