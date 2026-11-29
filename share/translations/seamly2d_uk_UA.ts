@@ -6453,7 +6453,7 @@ Do you want to save your changes?</source>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Інструмент::Операції - Обертання:&lt;/b&gt; Виберіть один або кілька об'єктів — клацніть вибраний об'єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
+        <translation>&lt;b&gt;Інструмент::Операції - Обертання:&lt;/b&gt; Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
@@ -6461,7 +6461,7 @@ Do you want to save your changes?</source>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення по лінії:&lt;/b&gt; Виберіть один або кілька об'єктів — клацніть вибраний об'єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
+        <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення по лінії:&lt;/b&gt; Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
@@ -6469,7 +6469,7 @@ Do you want to save your changes?</source>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення за віссю:&lt;/b&gt;  Виберіть один або кілька об'єктів — клацніть вибраний об'єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
+        <translation>&lt;b&gt;Інструмент::Операції - Дзеркальне відображення за віссю:&lt;/b&gt;  Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
@@ -6477,7 +6477,7 @@ Do you want to save your changes?</source>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation>&lt;b&gt;Інструмент::Операції - Переміщення:&lt;/b&gt; Виберіть один або кілька об'єктів — клацніть вибраний об'єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
+        <translation>&lt;b&gt;Інструмент::Операції - Переміщення:&lt;/b&gt; Виберіть один або кілька об&apos;єктів — клацніть вибраний об&apos;єкт, щоб скасувати його вибір. Натисніть &lt;b&gt;ENTER&lt;/b&gt;, щоб підтвердити вибір</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
@@ -7211,6 +7211,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Critical error!</source>
         <translation>Критична помилка!</translation>
+    </message>
+    <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Не вдається експортувати AAMA DXF &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <source>Print error</source>
@@ -9306,7 +9310,7 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Use CTRL for multiple object selection</source>
-        <translation>Використовуйте CTRL для вибору кількох об'єктів</translation>
+        <translation>Використовуйте CTRL для вибору кількох об&apos;єктів</translation>
     </message>
     <message>
         <source>Zoom</source>

@@ -7216,6 +7216,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
         <translation>Kriittinen virhe!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>AAMA DXF &apos;%1&apos; -tiedostoa ei voi viedä: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Tulostusvirhe</translation>
     </message>

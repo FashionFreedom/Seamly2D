@@ -7216,6 +7216,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Kesalahan kritis!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Tidak dapat mengekspor AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Kesalahan cetak</translation>
     </message>

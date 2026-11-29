@@ -7247,6 +7247,10 @@ Menti a módosításokat?</translation>
         <translation>Kritikus hiba!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>Nem lehet exportálni a(z) &apos;%1&apos; AAMA DXF fájlt: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Nyomtatási hiba</translation>
     </message>

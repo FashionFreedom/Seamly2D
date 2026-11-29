@@ -7199,6 +7199,10 @@ Drücken Sie die Eingabetaste, um ihn vorübergehend in die Liste aufzunehmen.</
         <translation>Kritischer Fehler!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>AAMA DXF &apos;%1&apos; kann nicht exportiert werden: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Druckfehler</translation>
     </message>
