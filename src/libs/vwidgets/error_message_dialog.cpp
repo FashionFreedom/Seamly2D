@@ -53,9 +53,6 @@
 
 namespace
 {
-// Twice the width that QMessageBox gives a message with details.
-constexpr int dialogWidth = 1000;
-
 //---------------------------------------------------------------------------------------------------------------------
 QStyle::StandardPixmap standardPixmap(QMessageBox::Icon icon)
 {
@@ -157,30 +154,24 @@ QWidget *ErrorMessageDialog::mainWindow()
 
 //---------------------------------------------------------------------------------------------------------------------
 /**
- * @brief placeOver sets the dialog as tall as @p window, and puts it at the top of the window, in the center.
- * @param window main window. With no window, the dialog uses most of the screen height.
+ * @brief placeOver sets the dialog to half the width and half the height of @p window, and centers it over the window.
+ * @param window main window. With no window, the dialog uses half the width and half the height of the screen.
  */
 void ErrorMessageDialog::placeOver(const QWidget *window)
 {
     const QScreen *screen = window != nullptr ? window->screen() : QGuiApplication::primaryScreen();
     const QRect available = screen != nullptr ? screen->availableGeometry() : QRect(0, 0, 1280, 800);
 
-    if (window == nullptr)
-    {
-        resize(qMin(dialogWidth, available.width()), available.height() * 8 / 10);
-        move(available.center() - rect().center());
-        return;
-    }
+    // geometry() is the window without its frame. The dialog gets its own frame.
+    const QRect area = window != nullptr ? window->geometry() : available;
+    resize(area.width() / 2, area.height() / 2);
 
-    // geometry() is the window without its frame. The dialog gets the same frame, so the two are the same height.
-    // A maximized window has part of its frame off the screen, so keep the dialog on the screen.
-    const QRect frame = window->frameGeometry();
-    const int frameHeight = frame.height() - window->geometry().height();
-    const int top = qMax(frame.top(), available.top());
-    const int width = qMin(dialogWidth, available.width());
-    const int height = qMin(window->geometry().height(), available.bottom() + 1 - top - frameHeight);
-    resize(width, height);
-    move(frame.left() + (frame.width() - width) / 2, top);
+    // A window can be partly off the screen, so keep the dialog on the screen.
+    QRect placed = rect();
+    placed.moveCenter(area.center());
+    const int left = qBound(available.left(), placed.left(), qMax(available.left(), available.right() + 1 - width()));
+    const int top = qBound(available.top(), placed.top(), qMax(available.top(), available.bottom() + 1 - height()));
+    move(left, top);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
