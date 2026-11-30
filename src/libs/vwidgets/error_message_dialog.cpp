@@ -230,6 +230,13 @@ void ErrorMessageDialog::saveMessage()
     out << m_message;
     if (!m_message.endsWith(QLatin1Char('\n')))
     {
-        out << Qt::endl;
+        out << QLatin1Char('\n');
+    }
+    out.flush();
+    if (out.status() != QTextStream::Ok || !file.flush())
+    {
+        QMessageBox::warning(this, tr("Save error message"),
+                             tr("Can't save the file %1.\n%2").arg(QDir::toNativeSeparators(fileName),
+                                                                   file.errorString()));
     }
 }
