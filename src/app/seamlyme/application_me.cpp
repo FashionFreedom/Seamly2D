@@ -276,7 +276,7 @@ inline void noisyFailureMsgHandler(QtMsgType type, const QMessageLogContext &con
                 #ifndef QT_NO_CURSOR
                     QGuiApplication::setOverrideCursor(Qt::ArrowCursor);
                 #endif
-                    // ErrorMessageDialog shows all of the message, as tall as the main window.
+                    // ErrorMessageDialog shows all of the message, at half the size of the main window.
                     // A long message, such as a parse error with the XML of a tool, does not fit in a message box.
                     ErrorMessageDialog dialog(icon, title, msg);
                     dialog.exec();

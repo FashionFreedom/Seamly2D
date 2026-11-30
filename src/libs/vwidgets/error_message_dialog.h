@@ -40,7 +40,8 @@
  * @brief ErrorMessageDialog shows all of an error message, in a scroll area.
  *
  * The first line of the message shows as the error type, next to the icon. The scroll area shows all of the message.
- * The dialog opens as tall as the main window. The user can save the message to a text file.
+ * The dialog opens at half the width and half the height of the main window. The user can save the message to a
+ * text file.
  */
 class ErrorMessageDialog : public QDialog
 {
