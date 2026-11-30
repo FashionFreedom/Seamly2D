@@ -200,15 +200,21 @@ void ErrorMessageDialog::saveMessage()
         options = qApp->Settings()->getUseNativeFileDialogs();
     }
 
-    QString fileName = QFileDialog::getSaveFileName(this, tr("Save error message"), path,
-                                                    tr("Text files") + QLatin1String(" (*.txt)"), nullptr, options);
-    if (fileName.isEmpty())
+    QFileDialog saveDialog(this, tr("Save error message"));
+    saveDialog.setOptions(options);
+    saveDialog.setAcceptMode(QFileDialog::AcceptSave);
+    saveDialog.setFileMode(QFileDialog::AnyFile);
+    saveDialog.setNameFilter(tr("Text files") + QLatin1String(" (*.txt)"));
+    saveDialog.setDefaultSuffix(QStringLiteral("txt"));
+    saveDialog.selectFile(path);
+    if (saveDialog.exec() != QDialog::Accepted)
     {
         return;
     }
-    if (QFileInfo(fileName).suffix().isEmpty())
+    const QString fileName = saveDialog.selectedFiles().value(0);
+    if (fileName.isEmpty())
     {
-        fileName.append(QStringLiteral(".txt"));
+        return;
     }
 
     QFile file(fileName);
