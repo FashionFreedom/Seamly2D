@@ -65,6 +65,7 @@
 #include <QDomDocument>
 #include <QFontMetricsF>
 #include <QTransform>
+#include <QtMath>
 
 //---------------------------------------------------------------------------------------------------------------------
 TST_VPiece::TST_VPiece(QObject *parent)
@@ -651,14 +652,14 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel_data() const
     QTest::newRow("left edge, clockwise on screen")
         << QLineF(QPointF(0, 400), QPointF(0, 0)) << square
         << QVector<QPointF>{QPointF(5, 280), QPointF(20, 280), QPointF(20, 120), QPointF(5, 120)}
-        << QPointF(10, 200) << qreal(90);
+        << QPointF(10, 200) << qreal(-90);
 
     const QVector<QPointF> reversed{QPointF(0, 0), QPointF(0, 400), QPointF(400, 400), QPointF(400, 0),
                                     QPointF(200, 0)};
     QTest::newRow("left edge, counterclockwise on screen")
         << QLineF(QPointF(0, 0), QPointF(0, 400)) << reversed
         << QVector<QPointF>{QPointF(5, 120), QPointF(20, 120), QPointF(20, 280), QPointF(5, 280)}
-        << QPointF(10, 200) << qreal(90);
+        << QPointF(10, 200) << qreal(-90);
 
     QTest::newRow("top edge")
         << QLineF(QPointF(0, 0), QPointF(400, 0)) << square
@@ -724,7 +725,7 @@ void TST_VPiece::FoldLineGraphicMapsUpright() const
 
     const pattern_piece::FoldLineGraphic moved = graphic.mapped(QTransform::fromTranslate(100, 50));
     QVERIFY(QLineF(moved.labelCenter(), QPointF(110, 250)).length() < 0.01);
-    QCOMPARE(moved.labelAngle(), qreal(90));
+    QCOMPARE(moved.labelAngle(), qreal(-90));
     QCOMPARE(moved.labelRoom(), graphic.labelRoom());
 
     QTransform turn;
@@ -734,9 +735,53 @@ void TST_VPiece::FoldLineGraphicMapsUpright() const
 
     const pattern_piece::FoldLineGraphic mirrored = graphic.mapped(QTransform(-1, 0, 0, 1, 0, 0));
     QVERIFY(QLineF(mirrored.labelCenter(), QPointF(-10, 200)).length() < 0.01);
-    QCOMPARE(mirrored.labelAngle(), qreal(90));
+    QCOMPARE(mirrored.labelAngle(), qreal(-90));
 
     QVERIFY(pattern_piece::FoldLineGraphic().mapped(turn).isNull());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::FoldLineLabelReadsBottomToTop_data() const
+{
+    QTest::addColumn<QLineF>("line");
+    QTest::addColumn<qreal>("expected");
+
+    QTest::newRow("down")              << QLineF(0, 0, 0, 100) << qreal(-90);
+    QTest::newRow("up")                << QLineF(0, 100, 0, 0) << qreal(-90);
+    QTest::newRow("almost down")       << QLineF(0, 0, 1, 100) << qRadiansToDegrees(qAtan2(100, 1)) - 180;
+    QTest::newRow("almost down, flip") << QLineF(0, 0, -1, 100) << qRadiansToDegrees(qAtan2(-100, 1));
+    QTest::newRow("right")             << QLineF(0, 0, 100, 0) << qreal(0);
+    QTest::newRow("left")              << QLineF(100, 0, 0, 0) << qreal(0);
+    QTest::newRow("down right")        << QLineF(0, 0, 100, 100) << qreal(45);
+    QTest::newRow("up left")           << QLineF(100, 100, 0, 0) << qreal(45);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that a label never reads upside down, and that it reads bottom to top on a vertical line.
+void TST_VPiece::FoldLineLabelReadsBottomToTop() const
+{
+    QFETCH(QLineF, line);
+    QFETCH(qreal, expected);
+
+    const qreal angle = pattern_piece::FoldLineGraphic::uprightAngle(line);
+    QVERIFY2(qAbs(angle - expected) < 0.001, qPrintable(QString::number(angle)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that a mirror moves the label and keeps it reading bottom to top on a vertical fold line.
+void TST_VPiece::FlippedFoldLineLabelMovesOnly() const
+{
+    const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
+                                  QPointF(0, 400)};
+
+    // A fold line a little off vertical turns the other way after a mirror; its label still reads bottom to top.
+    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(2, 0)), square);
+    const pattern_piece::FoldLineGraphic flipped = graphic.mapped(QTransform(-1, 0, 0, 1, 400, 0));
+
+    QVERIFY(graphic.labelAngle() < -89 && graphic.labelAngle() > -91);
+    QVERIFY(flipped.labelAngle() < -89 && flipped.labelAngle() > -91);
+    const QPointF expected_center(400 - graphic.labelCenter().x(), graphic.labelCenter().y());
+    QVERIFY(QLineF(flipped.labelCenter(), expected_center).length() < 0.01);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

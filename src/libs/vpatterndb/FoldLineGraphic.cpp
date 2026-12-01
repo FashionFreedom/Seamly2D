@@ -57,6 +57,9 @@ constexpr qreal label_height_ratio = 0.5;
 /// @brief Largest label text width, as a part of the arrow line part parallel to the fold line.
 constexpr qreal label_width_ratio = 0.8;
 
+/// @brief Largest angle in degrees between a line and the vertical that still counts as vertical.
+constexpr qreal vertical_tolerance = 1.0;
+
 //---------------------------------------------------------------------------------------------------------------------
 /**
  * @brief signedArea returns twice the signed area of a closed polygon (shoelace formula).
@@ -230,12 +233,10 @@ qreal FoldLineGraphic::labelLength() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief mapped returns the graphic moved by @p transform.
- *
- * The label keeps reading upright: its angle follows the mapped fold line, not the transform. A mirroring
- * transform therefore mirrors the label position, not its text.
- */
+/// @brief Returns the graphic moved by @p transform.
+///
+/// The label moves with the transform but does not turn with it: its angle follows the mapped fold line. A mirror
+/// moves the label to the mirrored place, and its text still reads upright, bottom to top on a vertical fold line.
 FoldLineGraphic FoldLineGraphic::mapped(const QTransform& transform) const
 {
     FoldLineGraphic result;
@@ -301,18 +302,17 @@ QString FoldLineGraphic::labelText()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief uprightAngle returns the rotation that lays a text along @p line, never upside down.
- * @return degrees in (-90, 90], as QTransform::rotate() takes them (clockwise on screen). A vertical line gives 90.
- */
+/// @brief Returns the rotation that lays a text along @p line, never upside down.
+/// @return degrees in [-91, 89), as QTransform::rotate() takes them: clockwise on screen. A line within 1 degree of
+///         vertical gives about -90, so its text reads bottom to top in both directions and after a mirror.
 qreal FoldLineGraphic::uprightAngle(const QLineF& line)
 {
     qreal angle = qRadiansToDegrees(qAtan2(line.dy(), line.dx()));
-    if (angle > 90)
+    if (angle >= 90 - vertical_tolerance)
     {
         angle -= 180;
     }
-    else if (angle <= -90)
+    else if (angle < -90 - vertical_tolerance)
     {
         angle += 180;
     }
