@@ -326,7 +326,7 @@ void PatternPieceDialog::SetPiece(const VPiece &piece)
 
     ui->quantity_SpinBox->setValue(m_oldData.GetQuantity());
     // A saved piece with a fold line is on the fold because of the fold line, not because of a user choice.
-    m_user_on_fold = m_oldData.IsOnFold() && !piece.hasFoldLine();
+    m_user_on_fold = m_oldData.IsOnFold() && !piece.hasFoldLine(data);
     updateFoldCheckBox();
     m_pieceLabelLines = m_oldData.GetLabelTemplate();
 
@@ -938,7 +938,7 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
 
         actionRemoveNotch = menu->addAction(tr("Remove Notch"));
 
-        // A fold line needs exactly two neighbouring point nodes; isMainPathValid() reports any other choice.
+        // isMainPathValid() reports a fold line that is not two point ends with points on the line between them.
         actionFoldLine = menu->addAction(tr("Fold Line"));
         actionFoldLine->setCheckable(true);
         actionFoldLine->setChecked(rowNode.isFoldLine());
@@ -2672,7 +2672,7 @@ VPiece PatternPieceDialog::CreatePiece() const
     piece.GetPatternPieceData().SetTilt(ui->tilt_ComboBox->currentData().toString());
     piece.GetPatternPieceData().SetFoldPosition(ui->foldPosition_ComboBox->currentData().toString());
     piece.GetPatternPieceData().SetQuantity(ui->quantity_SpinBox->value());
-    piece.GetPatternPieceData().SetOnFold(ui->fold_CheckBox->isChecked() || piece.hasFoldLine());
+    piece.GetPatternPieceData().SetOnFold(ui->fold_CheckBox->isChecked() || piece.hasFoldLine(data));
     piece.GetPatternPieceData().SetLabelTemplate(m_pieceLabelLines);
     piece.GetPatternPieceData().SetVisible(ui->pieceLabel_GroupBox->isChecked());
     piece.GetPatternPieceData().SetLabelWidth(getFormulaFromUser(ui->pieceLabelWidthFormula_LineEdit));
@@ -2880,7 +2880,7 @@ bool PatternPieceDialog::isMainPathValid() const
         }
         else if (!isFoldLineValid())
         {
-            warning += tr("A fold line needs two neighbouring points!");
+            warning += tr("A fold line needs two points, with only points on the line between them!");
             ui->status_Label->setText(warning);
             return  false;
         }
@@ -2897,7 +2897,7 @@ bool PatternPieceDialog::isFoldLineValid() const
     const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
     const bool hasFoldNode = std::any_of(nodes.cbegin(), nodes.cend(),
                                          [](const VPieceNode &node) { return node.isFoldLine(); });
-    return !hasFoldNode || !VPiece::foldLineNodeIndexes(nodes).isEmpty();
+    return !hasFoldNode || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -3889,7 +3889,7 @@ void PatternPieceDialog::setFoldLineNode(QListWidgetItem *rowItem, bool foldLine
 void PatternPieceDialog::updateFoldCheckBox()
 {
     const bool has_fold_line =
-        !VPiece::foldLineNodeIndexes(GetListInternals<VPieceNode>(ui->mainPath_ListWidget)).isEmpty();
+        !VPiece::foldLineNodeIndexes(GetListInternals<VPieceNode>(ui->mainPath_ListWidget), data).isEmpty();
     ui->fold_CheckBox->setChecked(has_fold_line || m_user_on_fold);
     ui->fold_CheckBox->setEnabled(!has_fold_line);
 }

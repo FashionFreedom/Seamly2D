@@ -384,42 +384,47 @@ VPiece squareFoldPiece(VContainer* data, const QVector<int>& fold_nodes)
 //---------------------------------------------------------------------------------------------------------------------
 void TST_VPiece::FoldLineNodeIndexes_data() const
 {
-    QTest::addColumn<QVector<int>>("foldNodes");
-    QTest::addColumn<QVector<int>>("excludedNodes");
-    QTest::addColumn<int>("curveNode");
+    QTest::addColumn<QVector<int>>("fold_nodes");
+    QTest::addColumn<QVector<int>>("excluded_nodes");
+    QTest::addColumn<int>("curve_node");
     QTest::addColumn<QVector<int>>("expected");
 
-    QTest::newRow("no fold line")    << QVector<int>() << QVector<int>() << -1 << QVector<int>();
-    QTest::newRow("one node")        << QVector<int>{1} << QVector<int>() << -1 << QVector<int>();
-    QTest::newRow("neighbours")      << QVector<int>{1, 2} << QVector<int>() << -1 << QVector<int>{1, 2};
-    QTest::newRow("closing segment") << QVector<int>{0, 4} << QVector<int>() << -1 << QVector<int>{4, 0};
-    QTest::newRow("not neighbours")  << QVector<int>{0, 2} << QVector<int>() << -1 << QVector<int>();
-    QTest::newRow("three nodes")     << QVector<int>{1, 2, 3} << QVector<int>() << -1 << QVector<int>();
-    QTest::newRow("across excluded") << QVector<int>{1, 3} << QVector<int>{2} << -1 << QVector<int>{1, 3};
-    QTest::newRow("curve node")      << QVector<int>{1, 2} << QVector<int>() << 2 << QVector<int>();
+    // Square A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400).
+    QTest::newRow("no fold line")      << QVector<int>() << QVector<int>() << -1 << QVector<int>();
+    QTest::newRow("one node")          << QVector<int>{1} << QVector<int>() << -1 << QVector<int>();
+    QTest::newRow("neighbours")        << QVector<int>{2, 3} << QVector<int>() << -1 << QVector<int>{2, 3};
+    QTest::newRow("closing segment")   << QVector<int>{0, 4} << QVector<int>() << -1 << QVector<int>{4, 0};
+    QTest::newRow("point between")     << QVector<int>{0, 2} << QVector<int>() << -1 << QVector<int>{0, 1, 2};
+    QTest::newRow("corner between")    << QVector<int>{1, 3} << QVector<int>() << -1 << QVector<int>();
+    QTest::newRow("three nodes")       << QVector<int>{1, 2, 3} << QVector<int>() << -1 << QVector<int>();
+    QTest::newRow("across excluded")   << QVector<int>{1, 3} << QVector<int>{2} << -1 << QVector<int>{1, 3};
+    QTest::newRow("curve end")         << QVector<int>{1, 2} << QVector<int>() << 2 << QVector<int>();
+    QTest::newRow("curve between")     << QVector<int>{0, 2} << QVector<int>() << 1 << QVector<int>();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineNodeIndexes checks that only two neighbouring point nodes make a fold line.
- */
+/// @brief Checks that two point ends with only points on the line between them make a fold line.
 void TST_VPiece::FoldLineNodeIndexes() const
 {
-    QFETCH(QVector<int>, foldNodes);
-    QFETCH(QVector<int>, excludedNodes);
-    QFETCH(int, curveNode);
+    QFETCH(QVector<int>, fold_nodes);
+    QFETCH(QVector<int>, excluded_nodes);
+    QFETCH(int, curve_node);
     QFETCH(QVector<int>, expected);
+
+    const Unit unit = Unit::Mm;
+    QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
+    squareSlitPiece(data.data(), false, QString());
 
     QVector<VPieceNode> nodes;
     for (int i = 0; i < 5; ++i)
     {
-        VPieceNode node(static_cast<quint32>(i + 1), i == curveNode ? Tool::NodeSpline : Tool::NodePoint);
-        node.setFoldLine(foldNodes.contains(i));
-        node.SetExcluded(excludedNodes.contains(i));
+        VPieceNode node(static_cast<quint32>(i + 1), i == curve_node ? Tool::NodeSpline : Tool::NodePoint);
+        node.setFoldLine(fold_nodes.contains(i));
+        node.SetExcluded(excluded_nodes.contains(i));
         nodes.append(node);
     }
 
-    QCOMPARE(VPiece::foldLineNodeIndexes(nodes), expected);
+    QCOMPARE(VPiece::foldLineNodeIndexes(nodes, data.data()), expected);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -451,6 +456,32 @@ void TST_VPiece::FoldLineHasNoSeamAllowance() const
     }
     QVERIFY2(qAbs(left) < 0.01, qPrintable(QString::number(left)));
     QVERIFY2(qAbs(top + ToPixel(notchTestSAWidth, unit)) < 0.01, qPrintable(QString::number(top)));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that a point between the fold line ends gets no seam allowance.
+void TST_VPiece::FoldLineThroughPointHasNoSeamAllowance() const
+{
+    const Unit unit = Unit::Mm;
+    QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
+    qApp->setPatternUnit(unit);
+
+    // Fold line on the top edge, A1 (0, 0) to A3 (400, 0), through A2 (200, 0).
+    const VPiece piece = squareFoldPiece(data.data(), QVector<int>{0, 2});
+    QCOMPARE(piece.foldLine(data.data()), QLineF(QPointF(0, 0), QPointF(400, 0)));
+
+    const QVector<QPointF> cut_line = piece.seamAllowancePoints(data.data());
+    QVERIFY(!cut_line.isEmpty());
+
+    qreal left = cut_line.first().x();
+    qreal top = cut_line.first().y();
+    for (const QPointF& point : cut_line)
+    {
+        left = qMin(left, point.x());
+        top = qMin(top, point.y());
+    }
+    QVERIFY2(qAbs(top) < 0.01, qPrintable(QString::number(top)));
+    QVERIFY2(qAbs(left + ToPixel(notchTestSAWidth, unit)) < 0.01, qPrintable(QString::number(left)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

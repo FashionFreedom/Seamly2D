@@ -57,6 +57,7 @@
 #include "../vmisc/vabstractapplication.h"
 #include "../vmisc/vcommonsettings.h"
 
+#include <QSet>
 #include <QSharedPointer>
 #include <QDebug>
 #include <QPainterPath>
@@ -119,6 +120,45 @@ bool notchesPossible(const QVector<VPieceNode> &path)
 bool samePoint(const QPointF &a, const QPointF &b)
 {
     return qAbs(a.x() - b.x()) < VGObject::accuracyPointOnLine && qAbs(a.y() - b.y()) < VGObject::accuracyPointOnLine;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the position of a point node.
+QPointF nodePoint(const VPieceNode& node, const VContainer* data)
+{
+    return static_cast<QPointF>(*data->GeometricObject<VPointF>(node.GetId()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when a run of main path nodes is a straight line of point nodes.
+/// @param nodes main path nodes.
+/// @param chain main path indexes of the run, first end to last end.
+/// @param data pattern data with the node points.
+bool isStraightPointChain(const QVector<VPieceNode>& nodes, const QVector<int>& chain, const VContainer* data)
+{
+    for (int index : chain)
+    {
+        if (nodes.at(index).GetTypeTool() != Tool::NodePoint)
+        {
+            return false;
+        }
+    }
+
+    const QPointF start = nodePoint(nodes.at(chain.first()), data);
+    const QPointF end = nodePoint(nodes.at(chain.last()), data);
+    if (samePoint(start, end))
+    {
+        return false;
+    }
+
+    for (int i = 1; i < chain.size() - 1; ++i)
+    {
+        if (!VGObject::IsPointOnLineSegment(nodePoint(nodes.at(chain.at(i)), data), start, end))
+        {
+            return false;
+        }
+    }
+    return true;
 }
 }
 
@@ -193,86 +233,82 @@ QVector<VPointF> VPiece::mainPathNodePoints(const VContainer *data, bool showExc
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief foldLineNodeIndexes finds the fold line of a main path.
- * @details The fold line joins the two fold line nodes. Both must be point nodes, and they must be neighbours in
- * the path without its excluded nodes; the closing segment, last node to first node, also counts.
- * @param nodes main path nodes.
- * @return the two node indexes in path direction, segment start first; empty when the path has no valid fold line.
- */
-QVector<int> VPiece::foldLineNodeIndexes(const QVector<VPieceNode> &nodes)
+/// @brief Finds the fold line of a main path.
+/// @param nodes main path nodes.
+/// @param data pattern data with the node points.
+/// @return main path indexes in path direction: start node, nodes between, end node. Empty without a valid fold line.
+///
+/// Two point nodes mark the fold line ends. The nodes between them must be points on the line from end to end, so a
+/// curve or an arc can't lie on the fold line. Excluded nodes don't count. Of two valid ways around the path, the one
+/// with fewer nodes wins.
+QVector<int> VPiece::foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data)
 {
-    // Indexes of the nodes the path uses; excluded nodes are not part of the outline.
+    SCASSERT(data != nullptr);
+
+    // Main path indexes of the nodes in the outline, and the positions of the fold line ends among them.
     QVector<int> active;
+    QVector<int> ends;
     for (int i = 0; i < nodes.size(); ++i)
     {
         if (!nodes.at(i).isExcluded())
         {
+            if (nodes.at(i).isFoldLine())
+            {
+                ends.append(active.size());
+            }
             active.append(i);
         }
     }
 
-    // Positions in "active" of the fold line nodes.
-    QVector<int> fold;
-    for (int k = 0; k < active.size(); ++k)
+    QVector<int> best;
+    if (ends.size() != 2)
     {
-        if (nodes.at(active.at(k)).isFoldLine())
+        return best;
+    }
+
+    // Try both ways around the path: first end to second end, and second end to first end.
+    for (int k = 0; k < 2; ++k)
+    {
+        QVector<int> chain;
+        for (int position = ends.at(k); ; position = (position + 1) % active.size())
         {
-            fold.append(k);
+            chain.append(active.at(position));
+            if (position == ends.at(1 - k))
+            {
+                break;
+            }
+        }
+
+        if ((best.isEmpty() || chain.size() < best.size()) && isStraightPointChain(nodes, chain, data))
+        {
+            best = chain;
         }
     }
-
-    if (fold.size() != 2)
-    {
-        return QVector<int>();
-    }
-
-    for (int k : fold)
-    {
-        if (nodes.at(active.at(k)).GetTypeTool() != Tool::NodePoint)
-        {
-            return QVector<int>();
-        }
-    }
-
-    const int first  = fold.at(0);
-    const int second = fold.at(1);
-    if (second == first + 1)
-    {
-        return QVector<int>{active.at(first), active.at(second)};
-    }
-    if (first == 0 && second == active.size() - 1)
-    {
-        return QVector<int>{active.at(second), active.at(first)}; // closing segment runs from the last node
-    }
-    return QVector<int>();
+    return best;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-bool VPiece::hasFoldLine() const
+/// @brief Returns true when the main path has a valid fold line.
+bool VPiece::hasFoldLine(const VContainer* data) const
 {
-    return !foldLineNodeIndexes(GetPath().getNodes()).isEmpty();
+    return !foldLineNodeIndexes(GetPath().getNodes(), data).isEmpty();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief foldLine returns the fold line from its start node to its end node, in path direction.
- * @return a null line when the piece has no valid fold line.
- */
-QLineF VPiece::foldLine(const VContainer *data) const
+/// @brief Returns the fold line from its start node to its end node, in path direction.
+/// @return a null line when the piece has no valid fold line.
+QLineF VPiece::foldLine(const VContainer* data) const
 {
     SCASSERT(data != nullptr);
 
     const QVector<VPieceNode> nodes = GetPath().getNodes();
-    const QVector<int> indexes = foldLineNodeIndexes(nodes);
+    const QVector<int> indexes = foldLineNodeIndexes(nodes, data);
     if (indexes.isEmpty())
     {
         return QLineF();
     }
 
-    const QPointF start = static_cast<QPointF>(*data->GeometricObject<VPointF>(nodes.at(indexes.at(0)).GetId()));
-    const QPointF end   = static_cast<QPointF>(*data->GeometricObject<VPointF>(nodes.at(indexes.at(1)).GetId()));
-    return QLineF(start, end);
+    return QLineF(nodePoint(nodes.at(indexes.first()), data), nodePoint(nodes.at(indexes.last()), data));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -458,11 +494,17 @@ QVector<QPointF> VPiece::seamAllowancePoints(const VContainer *data) const
     const qreal width = ToPixel(GetSAWidth(), *data->GetPatternUnit());
     const QVector<VPieceNode> unitedPath = GetUnitedPath(data);
 
-    // The fold line gets no seam allowance: its start node has none after it, its end node none before it.
-    const QVector<VPieceNode> mainNodes = GetPath().getNodes();
-    const QVector<int> foldIndexes = foldLineNodeIndexes(mainNodes);
-    const quint32 foldStartId = foldIndexes.isEmpty() ? NULL_ID : mainNodes.at(foldIndexes.at(0)).GetId();
-    const quint32 foldEndId   = foldIndexes.isEmpty() ? NULL_ID : mainNodes.at(foldIndexes.at(1)).GetId();
+    // The fold line gets no seam allowance: none after its start node, none before its end node, none at the nodes
+    // between them.
+    const QVector<VPieceNode> main_nodes = GetPath().getNodes();
+    const QVector<int> fold_indexes = foldLineNodeIndexes(main_nodes, data);
+    const quint32 fold_start_id = fold_indexes.isEmpty() ? NULL_ID : main_nodes.at(fold_indexes.first()).GetId();
+    const quint32 fold_end_id = fold_indexes.isEmpty() ? NULL_ID : main_nodes.at(fold_indexes.last()).GetId();
+    QSet<quint32> fold_middle_ids;
+    for (int i = 1; i < fold_indexes.size() - 1; ++i)
+    {
+        fold_middle_ids.insert(main_nodes.at(fold_indexes.at(i)).GetId());
+    }
 
     QVector<VSAPoint> pointsEkv;
     for (int i = 0; i< unitedPath.size(); ++i)
@@ -480,11 +522,12 @@ QVector<QPointF> VPiece::seamAllowancePoints(const VContainer *data) const
                 if (!insertingCSA)
                 {
                     pointsEkv.append(VPiecePath::PreparePointEkv(node, data));
-                    if (node.isFoldLine() && node.GetId() == foldStartId)
+                    const bool fold_middle = fold_middle_ids.contains(node.GetId());
+                    if (fold_middle || (node.isFoldLine() && node.GetId() == fold_start_id))
                     {
                         pointsEkv.last().SetSAAfter(0);
                     }
-                    if (node.isFoldLine() && node.GetId() == foldEndId)
+                    if (fold_middle || (node.isFoldLine() && node.GetId() == fold_end_id))
                     {
                         pointsEkv.last().SetSABefore(0);
                     }
