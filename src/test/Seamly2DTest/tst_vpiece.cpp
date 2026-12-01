@@ -289,15 +289,11 @@ void TST_VPiece::Issue620()
 //---------------------------------------------------------------------------------------------------------------------
 namespace
 {
-/// Seam allowance width of the notch test square, in millimeters.
-const qreal notchTestSAWidth = 10;
+/// Seam allowance width of the test square, in millimeters.
+const qreal square_sa_width = 10;
 
-/**
- * @brief Square piece with one slit notch on its top edge.
- * @param builtIn the seam allowance is built into the main path.
- * @param afterWidth seam allowance formula after the notch node; empty keeps the piece width.
- */
-VPiece squareSlitPiece(VContainer *data, bool builtIn, const QString &afterWidth)
+/// @brief Returns a square piece with seam allowance: A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400).
+VPiece squarePiece(VContainer* data)
 {
     data->UpdateGObject(1, new VPointF(0, 0, "A1", 0, 0));
     data->UpdateGObject(2, new VPointF(200, 0, "A2", 0, 0));
@@ -305,31 +301,15 @@ VPiece squareSlitPiece(VContainer *data, bool builtIn, const QString &afterWidth
     data->UpdateGObject(4, new VPointF(400, 400, "A4", 0, 0));
     data->UpdateGObject(5, new VPointF(0, 400, "A5", 0, 0));
 
-    VPieceNode notchNode(2, Tool::NodePoint);
-    notchNode.setNotch(true);
-    notchNode.setNotchType(NotchType::Slit);
-    notchNode.setNotchSubType(NotchSubType::Straightforward);
-    notchNode.setNotchLength(5);
-    notchNode.setNotchWidth(5);
-    notchNode.setNotchCount(1);
-    notchNode.setShowNotch(true);
-    notchNode.setShowSeamlineNotch(false);
-    if (!afterWidth.isEmpty())
-    {
-        notchNode.setAfterSAFormula(afterWidth);
-    }
-
     VPiece piece;
     piece.SetSeamAllowance(true);
-    piece.SetSeamAllowanceBuiltIn(builtIn);
-    piece.SetSAWidth(notchTestSAWidth);
-    piece.GetPath().Append(VPieceNode(1, Tool::NodePoint));
-    piece.GetPath().Append(notchNode);
-    piece.GetPath().Append(VPieceNode(3, Tool::NodePoint));
-    piece.GetPath().Append(VPieceNode(4, Tool::NodePoint));
-    piece.GetPath().Append(VPieceNode(5, Tool::NodePoint));
+    piece.SetSAWidth(square_sa_width);
+    for (quint32 id = 1; id <= 5; ++id)
+    {
+        piece.GetPath().Append(VPieceNode(id, Tool::NodePoint));
+    }
 
-    // Labels and grainline are not under test; hidden, they need no pattern document.
+    // Labels and grainline are hidden; they need no pattern document.
     piece.GetPatternPieceData().SetVisible(false);
     piece.GetPatternInfo().SetVisible(false);
     piece.GetGrainlineGeometry().SetVisible(false);
@@ -337,9 +317,7 @@ VPiece squareSlitPiece(VContainer *data, bool builtIn, const QString &afterWidth
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief samePoints tells whether two point lists match point by point within 0.01.
- */
+/// @brief Returns true when two point lists match point by point within 0.01.
 bool samePoints(const QVector<QPointF>& actual, const QVector<QPointF>& expected)
 {
     bool same = actual.size() == expected.size();
@@ -351,9 +329,7 @@ bool samePoints(const QVector<QPointF>& actual, const QVector<QPointF>& expected
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief pointsText writes a point list for a failure message.
- */
+/// @brief Returns a point list as text for a failure message.
 QString pointsText(const QVector<QPointF>& points)
 {
     QStringList parts;
@@ -365,13 +341,11 @@ QString pointsText(const QVector<QPointF>& points)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief squareFoldPiece is the square piece of squareSlitPiece() with a fold line on two of its main path nodes.
- * @param fold_nodes main path indexes of the two fold line nodes.
- */
+/// @brief Returns the squarePiece() square with fold line end marks.
+/// @param fold_nodes main path indexes of the fold line ends.
 VPiece squareFoldPiece(VContainer* data, const QVector<int>& fold_nodes)
 {
-    VPiece piece = squareSlitPiece(data, false, QString());
+    VPiece piece = squarePiece(data);
     QVector<VPieceNode> nodes = piece.GetPath().getNodes();
     for (int index : fold_nodes)
     {
@@ -414,7 +388,7 @@ void TST_VPiece::FoldLineNodeIndexes() const
 
     const Unit unit = Unit::Mm;
     QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
-    squareSlitPiece(data.data(), false, QString());
+    squarePiece(data.data());
 
     QVector<VPieceNode> nodes;
     for (int i = 0; i < 5; ++i)
@@ -429,9 +403,7 @@ void TST_VPiece::FoldLineNodeIndexes() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineHasNoSeamAllowance checks that the cut line runs on the fold line and keeps its width elsewhere.
- */
+/// @brief Checks that the cut line runs on the fold line and keeps its width elsewhere.
 void TST_VPiece::FoldLineHasNoSeamAllowance() const
 {
     const Unit unit = Unit::Mm;
@@ -439,24 +411,24 @@ void TST_VPiece::FoldLineHasNoSeamAllowance() const
     qApp->setPatternUnit(unit);
 
     // Fold line on the left edge, from A5 (0, 400) to A1 (0, 0): the closing segment.
-    VPiece piece = squareSlitPiece(data.data(), false, QString());
+    VPiece piece = squarePiece(data.data());
     QVector<VPieceNode> nodes = piece.GetPath().getNodes();
     nodes[0].setFoldLine(true);
     nodes[4].setFoldLine(true);
     piece.GetPath().setNodes(nodes);
 
-    const QVector<QPointF> cutline = piece.seamAllowancePoints(data.data());
-    QVERIFY(!cutline.isEmpty());
+    const QVector<QPointF> cut_line = piece.seamAllowancePoints(data.data());
+    QVERIFY(!cut_line.isEmpty());
 
-    qreal left = cutline.first().x();
-    qreal top  = cutline.first().y();
-    for (const QPointF &point : cutline)
+    qreal left = cut_line.first().x();
+    qreal top = cut_line.first().y();
+    for (const QPointF& point : cut_line)
     {
         left = qMin(left, point.x());
         top  = qMin(top, point.y());
     }
     QVERIFY2(qAbs(left) < 0.01, qPrintable(QString::number(left)));
-    QVERIFY2(qAbs(top + ToPixel(notchTestSAWidth, unit)) < 0.01, qPrintable(QString::number(top)));
+    QVERIFY2(qAbs(top + ToPixel(square_sa_width, unit)) < 0.01, qPrintable(QString::number(top)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -482,13 +454,11 @@ void TST_VPiece::FoldLineThroughPointHasNoSeamAllowance() const
         top = qMin(top, point.y());
     }
     QVERIFY2(qAbs(top) < 0.01, qPrintable(QString::number(top)));
-    QVERIFY2(qAbs(left + ToPixel(notchTestSAWidth, unit)) < 0.01, qPrintable(QString::number(left)));
+    QVERIFY2(qAbs(left + ToPixel(square_sa_width, unit)) < 0.01, qPrintable(QString::number(left)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineNodeAttributeIsRead checks the pattern file attribute foldLine on a main path node.
- */
+/// @brief Checks the pattern file attribute foldLine on a main path node.
 void TST_VPiece::FoldLineNodeAttributeIsRead() const
 {
     QDomDocument doc;
@@ -513,12 +483,12 @@ void TST_VPiece::FoldLineNodeAttributeIsRead() const
 //---------------------------------------------------------------------------------------------------------------------
 void TST_VPiece::FoldLineOnCutLine_data() const
 {
-    QTest::addColumn<QVector<int>>("foldNodes");
+    QTest::addColumn<QVector<int>>("fold_nodes");
     QTest::addColumn<QLineF>("expected");
 
     // Square A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400); seam allowance width w. The cut
     // line runs along the fold line and w past each fold line node.
-    const qreal w = ToPixel(notchTestSAWidth, Unit::Mm);
+    const qreal w = ToPixel(square_sa_width, Unit::Mm);
     QTest::newRow("left edge, closing segment") << QVector<int>{0, 4}
                                                 << QLineF(QPointF(0, 400 + w), QPointF(0, -w));
     QTest::newRow("bottom edge")                << QVector<int>{3, 4}
@@ -528,19 +498,17 @@ void TST_VPiece::FoldLineOnCutLine_data() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineOnCutLine checks that the fold line extends, in its own direction, to where the cut line meets it.
- */
+/// @brief Checks that the fold line extends, in its own direction, to where the cut line meets it.
 void TST_VPiece::FoldLineOnCutLine() const
 {
-    QFETCH(QVector<int>, foldNodes);
+    QFETCH(QVector<int>, fold_nodes);
     QFETCH(QLineF, expected);
 
     const Unit unit = Unit::Mm;
     QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
     qApp->setPatternUnit(unit);
 
-    const VPiece piece = squareFoldPiece(data.data(), foldNodes);
+    const VPiece piece = squareFoldPiece(data.data(), fold_nodes);
     const QLineF fold = piece.foldLine(data.data());
     const QLineF extended = VPiece::foldLineOnCutLine(piece.seamAllowancePoints(data.data()), fold);
 
@@ -551,10 +519,7 @@ void TST_VPiece::FoldLineOnCutLine() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineOnCutLineKeepsFoldLineWithoutRun checks that the fold line stays as it is without a cut line, or
- * when no cut line edge lies on it.
- */
+/// @brief Checks that the fold line stays as it is without a cut line edge on it.
 void TST_VPiece::FoldLineOnCutLineKeepsFoldLineWithoutRun() const
 {
     const QLineF fold(QPointF(0, 400), QPointF(0, 0));
@@ -567,7 +532,7 @@ void TST_VPiece::FoldLineOnCutLineKeepsFoldLineWithoutRun() const
 //---------------------------------------------------------------------------------------------------------------------
 void TST_VPiece::CutLineOpensAtFoldLine_data() const
 {
-    QTest::addColumn<QVector<int>>("foldNodes");
+    QTest::addColumn<QVector<int>>("fold_nodes");
 
     QTest::newRow("left edge, closing segment") << QVector<int>{0, 4};
     QTest::newRow("bottom edge")                << QVector<int>{3, 4};
@@ -575,19 +540,16 @@ void TST_VPiece::CutLineOpensAtFoldLine_data() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief CutLineOpensAtFoldLine checks that the open cut line begins where the extended fold line ends and ends where
- * it begins, and that no cut line edge stays on the fold line.
- */
+/// @brief Checks that the open cut line runs from the extended fold line end to its start, with no edge on it.
 void TST_VPiece::CutLineOpensAtFoldLine() const
 {
-    QFETCH(QVector<int>, foldNodes);
+    QFETCH(QVector<int>, fold_nodes);
 
     const Unit unit = Unit::Mm;
     QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
     qApp->setPatternUnit(unit);
 
-    const VPiece piece = squareFoldPiece(data.data(), foldNodes);
+    const VPiece piece = squareFoldPiece(data.data(), fold_nodes);
     const QLineF fold = piece.foldLine(data.data());
     const QVector<QPointF> cut_line = piece.seamAllowancePoints(data.data());
     const QLineF extended = VPiece::foldLineOnCutLine(cut_line, fold);
@@ -606,10 +568,7 @@ void TST_VPiece::CutLineOpensAtFoldLine() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief OpenAtFoldLineKeepsLineWithoutRun checks that a line with no edge on the fold line stays closed and repeats
- * its first point at the end.
- */
+/// @brief Checks that a line with no edge on the fold line stays closed, first point repeated at the end.
 void TST_VPiece::OpenAtFoldLineKeepsLineWithoutRun() const
 {
     const QLineF fold(QPointF(0, 400), QPointF(0, 0));
@@ -623,9 +582,7 @@ void TST_VPiece::OpenAtFoldLineKeepsLineWithoutRun() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief OpenAtFoldLineRemovesLongestRun checks that of two runs on the fold line only the longer one goes.
- */
+/// @brief Checks that of two runs on the fold line only the longer one goes.
 void TST_VPiece::OpenAtFoldLineRemovesLongestRun() const
 {
     // Runs on the line x = 0: (0, 0) to (0, 100), and the longer (0, 200) to (0, 400).
@@ -642,9 +599,9 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel_data() const
 {
     QTest::addColumn<QLineF>("fold");
     QTest::addColumn<QVector<QPointF>>("outline");
-    QTest::addColumn<QVector<QPointF>>("arrowLine");
-    QTest::addColumn<QPointF>("labelCenter");
-    QTest::addColumn<qreal>("labelAngle");
+    QTest::addColumn<QVector<QPointF>>("arrow_line");
+    QTest::addColumn<QPointF>("label_center");
+    QTest::addColumn<qreal>("label_angle");
 
     // Fold line 400 long; arrow length 160 and width 20 give arrow heads 5 long.
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
@@ -668,23 +625,20 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel_data() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineGraphicPlacesArrowAndLabel checks the arrow line inside the piece, its heads on the fold line, and
- * the label between the fold line and the arrow line.
- */
+/// @brief Checks the arrow line inside the piece, its heads on the fold line, and the label between them.
 void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel() const
 {
     QFETCH(QLineF, fold);
     QFETCH(QVector<QPointF>, outline);
-    QFETCH(QVector<QPointF>, arrowLine);
-    QFETCH(QPointF, labelCenter);
-    QFETCH(qreal, labelAngle);
+    QFETCH(QVector<QPointF>, arrow_line);
+    QFETCH(QPointF, label_center);
+    QFETCH(qreal, label_angle);
 
     const pattern_piece::FoldLineGraphic graphic(fold, outline, 160, 20);
     QVERIFY(!graphic.isNull());
-    QVERIFY2(samePoints(graphic.arrowLine(), arrowLine), qPrintable(pointsText(graphic.arrowLine())));
-    QVERIFY(QLineF(graphic.labelCenter(), labelCenter).length() < 0.01);
-    QCOMPARE(graphic.labelAngle(), labelAngle);
+    QVERIFY2(samePoints(graphic.arrowLine(), arrow_line), qPrintable(pointsText(graphic.arrowLine())));
+    QVERIFY(QLineF(graphic.labelCenter(), label_center).length() < 0.01);
+    QCOMPARE(graphic.labelAngle(), label_angle);
     QCOMPARE(graphic.labelRoom(), qreal(20));
     QCOMPARE(graphic.labelLength(), qreal(160));
 
@@ -695,15 +649,12 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel() const
     QCOMPARE(end_head.size(), 3);
     QVERIFY(VGObject::IsPointOnLineviaPDP(start_head.first(), fold.p1(), fold.p2()));
     QVERIFY(VGObject::IsPointOnLineviaPDP(end_head.first(), fold.p1(), fold.p2()));
-    QVERIFY(QLineF(start_head.first(), arrowLine.first()).length() < 5.01);
-    QVERIFY(QLineF(end_head.first(), arrowLine.last()).length() < 5.01);
+    QVERIFY(QLineF(start_head.first(), arrow_line.first()).length() < 5.01);
+    QVERIFY(QLineF(end_head.first(), arrow_line.last()).length() < 5.01);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineGraphicNeedsFoldLineAndOutline checks that a null fold line or an outline without area gives a
- * null graphic.
- */
+/// @brief Checks that a null fold line, an outline without area, or a size that is not positive gives a null graphic.
 void TST_VPiece::FoldLineGraphicNeedsFoldLineAndOutline() const
 {
     const QVector<QPointF> square{QPointF(0, 0), QPointF(400, 0), QPointF(400, 400), QPointF(0, 400)};
@@ -720,9 +671,7 @@ void TST_VPiece::FoldLineGraphicNeedsFoldLineAndOutline() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineGraphicMapsUpright checks that a moved, turned or mirrored graphic keeps its label reading upright.
- */
+/// @brief Checks that a moved, turned or mirrored graphic keeps its label reading upright.
 void TST_VPiece::FoldLineGraphicMapsUpright() const
 {
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
@@ -821,9 +770,7 @@ void TST_VPiece::FlippedFoldLineLabelMovesOnly() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineLabelFitsRoom checks the label font size and that the text box is centered on the label center.
- */
+/// @brief Checks the label font size and that the text box is centered on the label center.
 void TST_VPiece::FoldLineLabelFitsRoom() const
 {
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),

@@ -201,10 +201,10 @@ private:
     VTextGraphicsItem      *m_patternInfo;
     VGrainlineItem         *m_grainLine;
     QGraphicsPathItem      *m_notches;
-    QGraphicsPathItem      *m_foldLine;
+    QGraphicsPathItem*       m_fold_line;             ///< Fold line.
     QGraphicsPathItem*       m_fold_line_arrow;       ///< Arrow line that points at the fold line.
-    QGraphicsPathItem*       m_fold_line_arrow_heads; ///< Filled arrow heads of m_fold_line_arrow.
-    QGraphicsSimpleTextItem* m_fold_line_label;       ///< "On Fold" text between the fold line and its arrow line.
+    QGraphicsPathItem*       m_fold_line_arrow_heads; ///< Filled arrow heads.
+    QGraphicsSimpleTextItem* m_fold_line_label;       ///< "On Fold" label.
 
                            PatternPieceTool(VAbstractPattern *doc, VContainer *data, const quint32 &id,
                                               const Source &typeCreation, VMainGraphicsScene *scene,

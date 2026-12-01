@@ -1191,8 +1191,7 @@ void MainWindowsNoGUI::convertPdfToPs(const QStringList &params) const
 //---------------------------------------------------------------------------------------------------------------------
 void MainWindowsNoGUI::ObjFile(const QString &name, QGraphicsRectItem *paper, QGraphicsScene *scene) const
 {
-    // OBJ holds piece faces. The open fold line arrow would close into a face that is not part of the piece, so the
-    // fold line arrow and label stay out. The seam line and cut line still close over the fold line.
+    // OBJ holds piece faces. The open fold line arrow would close into a false face, so the arrow and label stay out.
     QList<QGraphicsItem*> hidden_items;
     for (QGraphicsItem* item : scene->items())
     {

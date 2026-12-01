@@ -663,7 +663,7 @@ QDomElement VAbstractTool::AddSANode(VAbstractPattern *doc, const QString &tagNa
         }
     }
 
-    // Only a fold line end node carries the attribute, so older readers see an unchanged node.
+    // Only fold line end nodes carry the attribute.
     if (node.isFoldLine())
     {
         doc->SetAttribute(nod, VAbstractPattern::AttrNodeFoldLine, true);

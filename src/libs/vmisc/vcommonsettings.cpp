@@ -205,9 +205,9 @@ const QString settingDefaultInternalLineweight           = QStringLiteral("patte
 const QString settingDefaultCutoutColor                  = QStringLiteral("pattern/defaultCutoutColor");
 const QString settingDefaultCutoutLinetype               = QStringLiteral("pattern/defaultCutoutLinetype");
 const QString settingDefaultCutoutLineweight             = QStringLiteral("pattern/defaultCutoutLineweight");
-const QString settingDefaultFoldLineColor                = QStringLiteral("pattern/defaultFoldLineColor");
-const QString settingDefaultFoldLineLinetype             = QStringLiteral("pattern/defaultFoldLineLinetype");
-const QString settingDefaultFoldLineLineweight           = QStringLiteral("pattern/defaultFoldLineLineweight");
+const QString setting_default_fold_line_color            = QStringLiteral("pattern/defaultFoldLineColor");
+const QString setting_default_fold_line_linetype         = QStringLiteral("pattern/defaultFoldLineLinetype");
+const QString setting_default_fold_line_lineweight       = QStringLiteral("pattern/defaultFoldLineLineweight");
 
 const QString settingShowSeamAllowances                  = QStringLiteral("pattern/showShowSeamAllowances");
 const QString settingDefaultSeamAllowanceVisibilty       = QStringLiteral("pattern/defaultSeamAllowanceVisibilty");
@@ -2188,37 +2188,37 @@ void VCommonSettings::setDefaultCutoutLineweight(const qreal &value)
 //---------------------------------------------------------------------------------------------------------------------
 QString VCommonSettings::getDefaultFoldLineColor() const
 {
-   return getStr(settingDefaultFoldLineColor, "black");
+    return getStr(setting_default_fold_line_color, "black");
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void VCommonSettings::setDefaultFoldLineColor(const QString &value)
+void VCommonSettings::setDefaultFoldLineColor(const QString& value)
 {
-    setValue(settingDefaultFoldLineColor, value);
+    setValue(setting_default_fold_line_color, value);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 QString VCommonSettings::getDefaultFoldLineLinetype() const
 {
-   return value(settingDefaultFoldLineLinetype, "solidLine").toString();
+    return value(setting_default_fold_line_linetype, "solidLine").toString();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void VCommonSettings::setDefaultFoldLineLinetype(const QString &value)
+void VCommonSettings::setDefaultFoldLineLinetype(const QString& value)
 {
-    setValue(settingDefaultFoldLineLinetype, value);
+    setValue(setting_default_fold_line_linetype, value);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 qreal VCommonSettings::getDefaultFoldLineLineweight() const
 {
-   return value(settingDefaultFoldLineLineweight, 0.35).toReal();
+    return value(setting_default_fold_line_lineweight, 0.35).toReal();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void VCommonSettings::setDefaultFoldLineLineweight(const qreal &value)
+void VCommonSettings::setDefaultFoldLineLineweight(const qreal& value)
 {
-    setValue(settingDefaultFoldLineLineweight, value);
+    setValue(setting_default_fold_line_lineweight, value);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

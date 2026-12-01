@@ -785,7 +785,7 @@ VPieceNode VAbstractPattern::ParseSANode(const QDomElement &domElement)
     const quint32 id = VDomDocument::GetParametrUInt(domElement, AttrIdObject, NULL_ID_STR);
     const bool reverse = VDomDocument::GetParametrUInt(domElement, VAbstractPattern::AttrNodeReverse, "0");
     const bool excluded = VDomDocument::getParameterBool(domElement, VAbstractPattern::AttrNodeExcluded, falseStr);
-    const bool foldLine = VDomDocument::getParameterBool(domElement, VAbstractPattern::AttrNodeFoldLine, falseStr);
+    const bool fold_line = VDomDocument::getParameterBool(domElement, VAbstractPattern::AttrNodeFoldLine, falseStr);
     const QString saBefore = VDomDocument::GetParametrString(domElement, VAbstractPattern::AttrSABefore,
                                                              currentSeamAllowance);
     const QString saAfter = VDomDocument::GetParametrString(domElement, VAbstractPattern::AttrSAAfter,
@@ -845,7 +845,7 @@ VPieceNode VAbstractPattern::ParseSANode(const QDomElement &domElement)
     node.setAfterSAFormula(saAfter);
     node.SetAngleType(angle);
     node.SetExcluded(excluded);
-    node.setFoldLine(foldLine);
+    node.setFoldLine(fold_line);
     node.setNotch(notch);
     node.setNotchType(notchType);
     node.setNotchSubType(notchSubType);

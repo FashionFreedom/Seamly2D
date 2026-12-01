@@ -1,33 +1,30 @@
-/******************************************************************************
- **  @file   fold_line_graphic.cpp
- **  @author slspencer
- **
- **  @brief
- **  Arrow line and "On Fold" label that mark the fold line of a piece.
- **
- **  @copyright
- **  This source code is part of the Seamly2D project, a pattern making
- **  program, whose allow create and modeling patterns of clothing.
- **  Copyright (C) 2026 Seamly2D Project
- **  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
- **
- **  SPDX-License-Identifier: GPL-3.0-or-later
- **  License text: https://www.gnu.org/licenses/gpl-3.0.html
- **
- **  Seamly2D is free software: you can redistribute it and/or modify
- **  it under the terms of the GNU General Public License as published by
- **  the Free Software Foundation, either version 3 of the License, or
- **  (at your option) any later version.
- **
- **  Seamly2D is distributed in the hope that it will be useful,
- **  but WITHOUT ANY WARRANTY; without even the implied warranty of
- **  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- **  GNU General Public License for more details.
- **
- **  You should have received a copy of the GNU General Public License
- **  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
- **
- *****************************************************************************/
+//-----------------------------------------------------------------------------
+//  @file   fold_line_graphic.cpp
+//  @author slspencer
+//
+//  @brief  Arrow line and "On Fold" label that mark the fold line of a piece.
+//  @copyright
+//  This source code is part of the Seamly2D project, a pattern making
+//  CAD program for parametric apparel design.
+//  Copyright (C) Seamly2D Project
+//  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
+//
+//  SPDX-License-Identifier: GPL-3.0-or-later
+//  License text: https://www.gnu.org/licenses/gpl-3.0.html
+//
+//  Seamly2D is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Seamly2D is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
+//  You should have received a copy of the GNU General Public License
+//  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+//-----------------------------------------------------------------------------
 
 #include "fold_line_graphic.h"
 
@@ -48,17 +45,15 @@ constexpr qreal head_half_width_ratio = 0.58;
 /// @brief Label text height, as a part of the arrow width.
 constexpr qreal label_height_ratio = 0.5;
 
-/// @brief Largest label text width, as a part of the arrow line part parallel to the fold line.
+/// @brief Largest label text width, as a part of the arrow length.
 constexpr qreal label_width_ratio = 0.8;
 
-/// @brief Largest angle in degrees between a line and the vertical that still counts as vertical.
+/// @brief Largest angle in degrees from the vertical that still counts as vertical.
 constexpr qreal vertical_tolerance = 1.0;
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief signedArea returns twice the signed area of a closed polygon (shoelace formula).
- * @return positive when the polygon turns from the x axis toward the y axis; 0 for fewer than 3 points.
- */
+/// @brief Returns twice the signed area of a closed polygon.
+/// @return positive when the polygon turns from the x axis to the y axis; 0 for fewer than 3 points.
 qreal signedArea(const QVector<QPointF>& points)
 {
     qreal area = 0;
@@ -72,9 +67,7 @@ qreal signedArea(const QVector<QPointF>& points)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief mapPoints maps every point through a transform.
- */
+/// @brief Returns the points mapped by @p transform.
 QVector<QPointF> mapPoints(const QTransform& transform, const QVector<QPointF>& points)
 {
     QVector<QPointF> mapped;
@@ -88,9 +81,7 @@ QVector<QPointF> mapPoints(const QTransform& transform, const QVector<QPointF>& 
 } // namespace
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineGraphic makes a null graphic.
- */
+/// @brief Makes a null graphic.
 FoldLineGraphic::FoldLineGraphic()
     : m_fold_line()
     , m_arrow_line()
@@ -104,19 +95,16 @@ FoldLineGraphic::FoldLineGraphic()
 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Places the arrow line and the label of a fold line.
-/// @param fold_line fold line, from its start node to its end node in path direction.
-/// @param outline main path points in path direction. The graphic goes on the side of the fold line where the
-///                outline is.
-/// @param length distance between the arrow tips along the fold line. A length longer than the fold line gets the
-///               fold line length.
-/// @param width distance between the fold line and the arrow line. It also sizes the arrow heads and the label.
+/// @param fold_line start node to end node, in path direction.
+/// @param outline main path points in path direction. The graphic goes on the inside of the piece.
+/// @param length arrow tip to arrow tip distance. The fold line length limits it.
+/// @param width fold line to arrow line distance. It also sizes the arrow heads and the label.
 ///
-/// The graphic is null for a null fold line, fewer than 3 outline points, or a length or width that is not a positive
-/// number.
+/// The graphic is null for a null fold line, fewer than 3 outline points, or a size that is not a positive number.
 FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline, qreal length, qreal width)
     : FoldLineGraphic()
 {
-    // The outline runs along the fold line in path direction, so its turn direction gives the inside of the piece.
+    // The outline turn direction gives the inside of the piece.
     const qreal area = signedArea(outline);
     const qreal fold_length = fold_line.length();
     if (outline.size() < 3 || qFuzzyIsNull(area) || fold_length <= 0 || !(length > 0) || !(width > 0)
@@ -132,7 +120,7 @@ FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>
     const qreal head = width * head_length_ratio;
     const qreal half_width = head * head_half_width_ratio;
 
-    // The arrow tips lie on the fold line, centered between its ends.
+    // Arrow tips on the fold line, centered between its ends.
     const QPointF middle = (fold_line.p1() + fold_line.p2()) / 2;
     const QPointF start_tip = middle - along * (straight / 2);
     const QPointF end_tip = middle + along * (straight / 2);
@@ -149,82 +137,63 @@ FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief isNull returns true when the graphic has nothing to draw.
- */
+/// @brief Returns true when the graphic has nothing to draw.
 bool FoldLineGraphic::isNull() const
 {
     return m_arrow_line.isEmpty();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief foldLine returns the fold line the graphic was made from; a null line for a null graphic.
- */
+/// @brief Returns the fold line; a null line for a null graphic.
 QLineF FoldLineGraphic::foldLine() const
 {
     return m_fold_line;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief arrowLine returns the arrow line: start bend, straight part, end bend.
- * @return four points, from the start arrow head base to the end arrow head base; empty for a null graphic.
- */
+/// @brief Returns the arrow line: 4 points, start head base to end head base. Empty for a null graphic.
 QVector<QPointF> FoldLineGraphic::arrowLine() const
 {
     return m_arrow_line;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief startArrowHead returns the arrow head on the fold line start side: tip, then the two base corners.
- */
+/// @brief Returns the start side arrow head: tip, then the two base corners.
 QVector<QPointF> FoldLineGraphic::startArrowHead() const
 {
     return m_start_arrow_head;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief endArrowHead returns the arrow head on the fold line end side: tip, then the two base corners.
- */
+/// @brief Returns the end side arrow head: tip, then the two base corners.
 QVector<QPointF> FoldLineGraphic::endArrowHead() const
 {
     return m_end_arrow_head;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelCenter returns the center of the label text, halfway between the fold line and the arrow line.
- */
+/// @brief Returns the label center, halfway between the fold line and the arrow line.
 QPointF FoldLineGraphic::labelCenter() const
 {
     return m_label_center;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelAngle returns the label rotation in degrees, as QTransform::rotate() takes it; see uprightAngle().
- */
+/// @brief Returns the label rotation in degrees. See uprightAngle().
 qreal FoldLineGraphic::labelAngle() const
 {
     return uprightAngle(m_fold_line);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelRoom returns the distance between the fold line and the arrow line, across the label.
- */
+/// @brief Returns the fold line to arrow line distance.
 qreal FoldLineGraphic::labelRoom() const
 {
     return m_label_room;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelLength returns the length of the arrow line part parallel to the fold line, along the label.
- */
+/// @brief Returns the arrow tip to arrow tip distance.
 qreal FoldLineGraphic::labelLength() const
 {
     return m_label_length;
@@ -233,8 +202,8 @@ qreal FoldLineGraphic::labelLength() const
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Returns the graphic moved by @p transform.
 ///
-/// The label moves with the transform but does not turn with it: its angle follows the mapped fold line. A mirror
-/// moves the label to the mirrored place, and its text still reads upright, bottom to top on a vertical fold line.
+/// The label moves but does not turn with the transform; its angle follows the mapped fold line. After a mirror the
+/// text still reads upright.
 FoldLineGraphic FoldLineGraphic::mapped(const QTransform& transform) const
 {
     FoldLineGraphic result;
@@ -253,16 +222,15 @@ FoldLineGraphic FoldLineGraphic::mapped(const QTransform& transform) const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns @p base with a pixel size that fits the label between the fold line and the arrow line.
+/// @brief Returns @p base sized for the label.
 ///
-/// The text is half as high as the arrow width. A text wider than 80% of the arrow length gets smaller.
+/// The text is half the arrow width high. A text wider than 80% of the arrow length gets smaller.
 QFont FoldLineGraphic::labelFont(const QFont& base) const
 {
     QFont font = base;
     int pixel_size = qMax(1, qFloor(m_label_room * label_height_ratio));
     font.setPixelSize(pixel_size);
 
-    // Shrink a text that is too wide for the straight part.
     const qreal width = QFontMetricsF(font).horizontalAdvance(labelText());
     const qreal widest = m_label_length * label_width_ratio;
     if (width > widest && width > 0)
@@ -274,13 +242,11 @@ QFont FoldLineGraphic::labelFont(const QFont& base) const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelTransform places a text box with its top left corner at (0, 0) on the label center, rotated.
- * @param text_size size of the text box.
- */
+/// @brief Returns the transform that centers a text box on the label center and turns it.
+/// @param text_size text box size; the box top left corner is at (0, 0).
 QTransform FoldLineGraphic::labelTransform(const QSizeF& text_size) const
 {
-    // Applied to a point last to first: center the box on (0, 0), rotate it, move it to the label center.
+    // Applied last to first: center the box on (0, 0), turn it, move it to the label center.
     QTransform transform;
     transform.translate(m_label_center.x(), m_label_center.y());
     transform.rotate(labelAngle());
@@ -307,9 +273,7 @@ QPainterPath FoldLineGraphic::labelPath(const QFont& base) const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelText returns the label text, translated.
- */
+/// @brief Returns the translated label text.
 QString FoldLineGraphic::labelText()
 {
     return QCoreApplication::translate("FoldLineGraphic", "On Fold");
@@ -317,8 +281,8 @@ QString FoldLineGraphic::labelText()
 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Returns the rotation that lays a text along @p line, never upside down.
-/// @return degrees in [-91, 89), as QTransform::rotate() takes them: clockwise on screen. A line within 1 degree of
-///         vertical gives about -90, so its text reads bottom to top in both directions and after a mirror.
+/// @return degrees in [-91, 89), clockwise on screen, as QTransform::rotate() takes them. A line within 1 degree of
+///         vertical gives about -90: the text reads bottom to top in both directions and after a mirror.
 qreal FoldLineGraphic::uprightAngle(const QLineF& line)
 {
     qreal angle = qRadiansToDegrees(qAtan2(line.dy(), line.dx()));

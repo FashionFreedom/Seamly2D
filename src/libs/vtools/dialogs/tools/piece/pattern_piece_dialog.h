@@ -200,8 +200,8 @@ private:
     qreal                       m_my;
     bool                        m_inLayout;
     bool                        m_isLocked;
-    bool                        m_user_on_fold; ///< "On fold" box state the user chose; a fold line overrides it.
-    bool                        m_fold_line_formula_ok; ///< Fold line arrow length and width give positive values.
+    bool                        m_user_on_fold; ///< User choice for the "On fold" box.
+    bool                        m_fold_line_formula_ok; ///< Fold line arrow formulas give positive values.
 
     QPointer<DialogTool>             m_dialog;
     QPointer<PieceAnchorPointVisual> m_anchorPoints;
@@ -298,7 +298,7 @@ private:
     void                        reverseNode(QListWidgetItem *rowItem, bool reverse);
     void                        duplicateNode(QListWidgetItem *rowItem);
     void                        excludeNode(QListWidgetItem *rowItem, bool exclude);
-    void                        setFoldLineNode(QListWidgetItem *rowItem, bool foldLine);
+    void                        setFoldLineNode(QListWidgetItem* row_item, bool fold_line);
     void                        updateFoldCheckBox();
     void                        setNotch(QListWidgetItem *rowItem, bool isNotch, bool showCutline, bool showSeamline,
                                          NotchType notchType, NotchSubType notchSubType, qreal notchLength,

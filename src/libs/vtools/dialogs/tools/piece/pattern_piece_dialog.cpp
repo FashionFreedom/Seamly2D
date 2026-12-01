@@ -327,7 +327,7 @@ void PatternPieceDialog::SetPiece(const VPiece &piece)
     setCurrentText(ui->foldPosition_ComboBox, m_oldData.GetFoldPosition());
 
     ui->quantity_SpinBox->setValue(m_oldData.GetQuantity());
-    // A saved piece with a fold line is on the fold because of the fold line, not because of a user choice.
+    // A valid fold line sets "on fold"; the user choice stays apart.
     m_user_on_fold = m_oldData.IsOnFold() && !piece.hasFoldLine(data);
     updateFoldCheckBox();
 
@@ -900,7 +900,7 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
 
     QAction *actionReverse   = nullptr;
     QAction *actionDuplicate = nullptr;
-    QAction *actionFoldLine  = nullptr;
+    QAction* action_fold_line = nullptr;
 
     if (rowNode.GetTypeTool() != Tool::NodePoint)
     {
@@ -949,10 +949,10 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
 
         actionRemoveNotch = menu->addAction(tr("Remove Notch"));
 
-        // isMainPathValid() reports a fold line that is not two point ends with points on the line between them.
-        actionFoldLine = menu->addAction(tr("Place On Fold"));
-        actionFoldLine->setCheckable(true);
-        actionFoldLine->setChecked(rowNode.isFoldLine());
+        // isMainPathValid() reports an invalid fold line.
+        action_fold_line = menu->addAction(tr("Place On Fold"));
+        action_fold_line->setCheckable(true);
+        action_fold_line->setChecked(rowNode.isFoldLine());
 
         QAction *separator = new QAction(this);
         separator->setSeparator(true);
@@ -1003,12 +1003,12 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
             excludeNode(item, exclude);
         }
     }
-    else if (selectedAction == actionFoldLine)
+    else if (selectedAction == action_fold_line)
     {
-        const bool foldLine = !rowNode.isFoldLine();
-        for (QListWidgetItem *item : items)
+        const bool fold_line = !rowNode.isFoldLine();
+        for (QListWidgetItem* item : items)
         {
-            setFoldLineNode(item, foldLine); // skips curve nodes
+            setFoldLineNode(item, fold_line); // skips curve nodes
         }
         updateFoldCheckBox();
     }
@@ -2903,14 +2903,15 @@ bool PatternPieceDialog::isMainPathValid() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns true when the main path has no fold line nodes, or two that make one fold line.
-//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when the main path has no fold line nodes, or a valid fold line.
 bool PatternPieceDialog::isFoldLineValid() const
 {
     const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
-    const bool hasFoldNode = std::any_of(nodes.cbegin(), nodes.cend(),
-                                         [](const VPieceNode &node) { return node.isFoldLine(); });
-    return !hasFoldNode || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty();
+    const bool has_fold_node = std::any_of(nodes.cbegin(), nodes.cend(), [](const VPieceNode& node)
+    {
+        return node.isFoldLine();
+    });
+    return !has_fold_node || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -3301,8 +3302,11 @@ void PatternPieceDialog::initializePropertiesTab()
     connect(ui->pieceName_LineEdit, &QLineEdit::textChanged, this, &PatternPieceDialog::pieceNameChanged);
     connect(ui->colorPicker_ToolButton, &QToolButton::clicked, this, &PatternPieceDialog::pieceColorChanged);
 
-    // Only a click records the user choice; updateFoldCheckBox() sets the box without one.
-    connect(ui->fold_CheckBox, &QCheckBox::clicked, this, [this](bool checked) { m_user_on_fold = checked; });
+    // Only a click records the user choice.
+    connect(ui->fold_CheckBox, &QCheckBox::clicked, this, [this](bool checked)
+    {
+        m_user_on_fold = checked;
+    });
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -3512,7 +3516,7 @@ void PatternPieceDialog::initializeFoldLineTab()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Shows the values of the fold line arrow formulas, and marks the tab when one fails or is not positive.
+/// @brief Shows the fold line arrow formula values. Marks the tab for a failed or not positive formula.
 void PatternPieceDialog::evaluateFoldLine()
 {
     QPlainTextEdit* edits[2] = {ui->foldLineLengthFormula_PlainTextEdit, ui->foldLineWidthFormula_PlainTextEdit};
@@ -3973,29 +3977,26 @@ QString PatternPieceDialog::createPieceName() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Sets the fold line state of a point node.
-/// @param rowItem list widget item of the selected row.
-/// @param foldLine true when the node is one end of the fold line.
-//---------------------------------------------------------------------------------------------------------------------
-void PatternPieceDialog::setFoldLineNode(QListWidgetItem *rowItem, bool foldLine)
+/// @brief Marks a point node as a fold line end, or clears the mark. Skips curve nodes.
+/// @param row_item list widget item of the row.
+/// @param fold_line true for a fold line end.
+void PatternPieceDialog::setFoldLineNode(QListWidgetItem* row_item, bool fold_line)
 {
-    VPieceNode rowNode = qvariant_cast<VPieceNode>(rowItem->data(Qt::UserRole));
-    if (rowNode.GetTypeTool() != Tool::NodePoint)
+    VPieceNode row_node = qvariant_cast<VPieceNode>(row_item->data(Qt::UserRole));
+    if (row_node.GetTypeTool() != Tool::NodePoint)
     {
         return;
     }
-    rowNode.setFoldLine(foldLine);
-    const NodeInfo info = getNodeInfo(rowNode, true);
-    rowItem->setData(Qt::UserRole, QVariant::fromValue(rowNode));
-    rowItem->setText(info.name);
+    row_node.setFoldLine(fold_line);
+    const NodeInfo info = getNodeInfo(row_node, true);
+    row_item->setData(Qt::UserRole, QVariant::fromValue(row_node));
+    row_item->setText(info.name);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Checks and locks the "on fold" box while the main path has a valid fold line.
 ///
-/// Without a fold line, the box shows the user choice again, so a removed fold line does not leave the piece on
-/// the fold.
-//---------------------------------------------------------------------------------------------------------------------
+/// Without a fold line, the box shows the user choice again.
 void PatternPieceDialog::updateFoldCheckBox()
 {
     const bool has_fold_line =

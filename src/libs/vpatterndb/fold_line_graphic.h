@@ -1,33 +1,30 @@
-/******************************************************************************
- **  @file   fold_line_graphic.h
- **  @author slspencer
- **
- **  @brief
- **  Arrow line and "On Fold" label that mark the fold line of a piece.
- **
- **  @copyright
- **  This source code is part of the Seamly2D project, a pattern making
- **  program, whose allow create and modeling patterns of clothing.
- **  Copyright (C) 2026 Seamly2D Project
- **  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
- **
- **  SPDX-License-Identifier: GPL-3.0-or-later
- **  License text: https://www.gnu.org/licenses/gpl-3.0.html
- **
- **  Seamly2D is free software: you can redistribute it and/or modify
- **  it under the terms of the GNU General Public License as published by
- **  the Free Software Foundation, either version 3 of the License, or
- **  (at your option) any later version.
- **
- **  Seamly2D is distributed in the hope that it will be useful,
- **  but WITHOUT ANY WARRANTY; without even the implied warranty of
- **  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- **  GNU General Public License for more details.
- **
- **  You should have received a copy of the GNU General Public License
- **  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
- **
- *****************************************************************************/
+//-----------------------------------------------------------------------------
+//  @file   fold_line_graphic.h
+//  @author slspencer
+//
+//  @brief  Arrow line and "On Fold" label that mark the fold line of a piece.
+//  @copyright
+//  This source code is part of the Seamly2D project, a pattern making
+//  CAD program for parametric apparel design.
+//  Copyright (C) Seamly2D Project
+//  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
+//
+//  SPDX-License-Identifier: GPL-3.0-or-later
+//  License text: https://www.gnu.org/licenses/gpl-3.0.html
+//
+//  Seamly2D is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Seamly2D is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
+//  You should have received a copy of the GNU General Public License
+//  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+//-----------------------------------------------------------------------------
 
 #ifndef FOLD_LINE_GRAPHIC_H
 #define FOLD_LINE_GRAPHIC_H
@@ -41,15 +38,14 @@
 #include <QTransform>
 #include <QVector>
 
-/// @brief Drawings that mark a pattern piece and are computed from its data.
+/// @brief Piece marks computed from the piece data.
 namespace pattern_piece
 {
-/// @brief Places the arrow line and the "On Fold" label of a fold line.
+/// @brief Arrow line and "On Fold" label of a fold line.
 ///
-/// The arrow line lies inside the piece, parallel to the fold line and centered on it. Its ends bend 90 degrees
-/// toward the fold line, and an arrow head on each bend touches the fold line. The length and width formulas of the
-/// piece size it, so it stays readable on a small piece. The label reads along the fold line, between the fold line
-/// and the arrow line. All geometry is in the coordinates of the fold line it was made from.
+/// The arrow line lies inside the piece, parallel to the fold line and centered on it. Its ends bend toward the fold
+/// line, and their arrow heads touch it. The label lies between the fold line and the arrow line. Piece formulas set
+/// the arrow length and width. All points use the coordinates of the fold line.
 class FoldLineGraphic
 {
 public:
@@ -76,13 +72,13 @@ public:
     static qreal     uprightAngle(const QLineF& line);
 
 private:
-    QLineF           m_fold_line;        ///< Fold line, start node to end node.
-    QVector<QPointF> m_arrow_line;       ///< Arrow line from the start arrow head base to the end arrow head base.
-    QVector<QPointF> m_start_arrow_head; ///< Arrow head triangle at the fold line start side, tip first.
-    QVector<QPointF> m_end_arrow_head;   ///< Arrow head triangle at the fold line end side, tip first.
-    QPointF          m_label_center;     ///< Center of the label text.
-    qreal            m_label_room;       ///< Distance between the fold line and the arrow line.
-    qreal            m_label_length;     ///< Length of the arrow line part parallel to the fold line.
+    QLineF           m_fold_line;        ///< Start node to end node.
+    QVector<QPointF> m_arrow_line;       ///< Start head base to end head base.
+    QVector<QPointF> m_start_arrow_head; ///< Head at the start side, tip first.
+    QVector<QPointF> m_end_arrow_head;   ///< Head at the end side, tip first.
+    QPointF          m_label_center;     ///< Label text center.
+    qreal            m_label_room;       ///< Fold line to arrow line distance.
+    qreal            m_label_length;     ///< Arrow tip to arrow tip distance.
 };
 } // namespace pattern_piece
 

@@ -420,14 +420,14 @@ void VPieceNode::SetExcluded(bool exclude)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief isFoldLine returns true when the node is one of the two end nodes of the piece fold line.
+/// @brief Returns true for a fold line end node.
 bool VPieceNode::isFoldLine() const
 {
-    return d->m_isFoldLine;
+    return d->m_is_fold_line;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 void VPieceNode::setFoldLine(bool value)
 {
-    d->m_isFoldLine = value;
+    d->m_is_fold_line = value;
 }
