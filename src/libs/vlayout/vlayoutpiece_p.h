@@ -59,7 +59,7 @@
 #include "../vpatterndb/floatItemData/vpiecelabeldata.h"
 #include "../vpatterndb/floatItemData/vpatternlabeldata.h"
 #include "../vpatterndb/floatItemData/vgrainlinedata.h"
-#include "../vpatterndb/FoldLineGraphic.h"
+#include "../vpatterndb/fold_line_graphic.h"
 #include "../vmisc/diagnostic.h"
 #include "vlayoutpiecepath.h"
 

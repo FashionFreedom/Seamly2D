@@ -18,7 +18,7 @@ SOURCES += \
     $$PWD/variables/vvariable.cpp \
     $$PWD/vformula.cpp \
     $$PWD/variables/vcurveclength.cpp \
-    $$PWD/FoldLineGraphic.cpp \
+    $$PWD/fold_line_graphic.cpp \
     $$PWD/vpiece.cpp \
     $$PWD/vpiecenode.cpp \
     $$PWD/vpiecepath.cpp \
@@ -59,7 +59,7 @@ HEADERS += \
     $$PWD/variables/vvariable_p.h \
     $$PWD/vformula.h \
     $$PWD/variables/vcurveclength.h \
-    $$PWD/FoldLineGraphic.h \
+    $$PWD/fold_line_graphic.h \
     $$PWD/vpiece.h \
     $$PWD/vpiece_p.h \
     $$PWD/vpiecenode.h \

@@ -1,5 +1,5 @@
 /******************************************************************************
- **  @file   FoldLineGraphic.h
+ **  @file   fold_line_graphic.h
  **  @author slspencer
  **
  **  @brief
@@ -29,8 +29,8 @@
  **
  *****************************************************************************/
 
-#ifndef FOLDLINEGRAPHIC_H
-#define FOLDLINEGRAPHIC_H
+#ifndef FOLD_LINE_GRAPHIC_H
+#define FOLD_LINE_GRAPHIC_H
 
 #include <QFont>
 #include <QLineF>
@@ -86,4 +86,4 @@ private:
 };
 } // namespace pattern_piece
 
-#endif // FOLDLINEGRAPHIC_H
+#endif // FOLD_LINE_GRAPHIC_H

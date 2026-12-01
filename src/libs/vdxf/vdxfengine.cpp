@@ -78,7 +78,7 @@
 #include "../vmisc/vmath.h"
 #include "dxiface.h"
 #include "../vlayout/vlayoutpiece.h"
-#include "../vpatterndb/FoldLineGraphic.h"
+#include "../vpatterndb/fold_line_graphic.h"
 
 static const qreal AAMATextHeight = 2.5;
 

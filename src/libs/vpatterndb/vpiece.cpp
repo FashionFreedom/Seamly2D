@@ -52,7 +52,7 @@
 #include "vpiece_p.h"
 #include "vcontainer.h"
 #include "calculator.h"
-#include "FoldLineGraphic.h"
+#include "fold_line_graphic.h"
 #include "../qmuparser/qmuparsererror.h"
 #include "../vgeometry/vpointf.h"
 #include "../vgeometry/vabstractcurve.h"

@@ -1,5 +1,5 @@
 /******************************************************************************
- **  @file   FoldLineGraphic.cpp
+ **  @file   fold_line_graphic.cpp
  **  @author slspencer
  **
  **  @brief
@@ -29,7 +29,7 @@
  **
  *****************************************************************************/
 
-#include "FoldLineGraphic.h"
+#include "fold_line_graphic.h"
 
 #include <QCoreApplication>
 #include <QFontMetricsF>
