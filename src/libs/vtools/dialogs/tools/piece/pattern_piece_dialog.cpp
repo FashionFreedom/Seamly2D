@@ -939,7 +939,7 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
         actionRemoveNotch = menu->addAction(tr("Remove Notch"));
 
         // isMainPathValid() reports a fold line that is not two point ends with points on the line between them.
-        actionFoldLine = menu->addAction(tr("Fold Line"));
+        actionFoldLine = menu->addAction(tr("Place On Fold"));
         actionFoldLine->setCheckable(true);
         actionFoldLine->setChecked(rowNode.isFoldLine());
 
@@ -2880,7 +2880,7 @@ bool PatternPieceDialog::isMainPathValid() const
         }
         else if (!isFoldLineValid())
         {
-            warning += tr("A fold line needs two points, with only points on the line between them!");
+            warning += tr("Place On Fold needs two points, with only points on the line between them!");
             ui->status_Label->setText(warning);
             return  false;
         }

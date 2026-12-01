@@ -3,7 +3,7 @@
  **  @author slspencer
  **
  **  @brief
- **  Arrow line and "Foldline" label that mark the fold line of a piece.
+ **  Arrow line and "On Fold" label that mark the fold line of a piece.
  **
  **  @copyright
  **  This source code is part of the Seamly2D project, a pattern making
@@ -44,7 +44,7 @@
 namespace pattern_piece
 {
 /**
- * @brief FoldLineGraphic places the arrow line and the "Foldline" label of a fold line.
+ * @brief FoldLineGraphic places the arrow line and the "On Fold" label of a fold line.
  *
  * The arrow line lies inside the piece, parallel to the fold line and centered on it. It is half as long as the
  * fold line. Its first and last tenth bend 90 degrees toward the fold line, and an arrow head on each bend touches

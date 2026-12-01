@@ -3,7 +3,7 @@
  **  @author slspencer
  **
  **  @brief
- **  Arrow line and "Foldline" label that mark the fold line of a piece.
+ **  Arrow line and "On Fold" label that mark the fold line of a piece.
  **
  **  @copyright
  **  This source code is part of the Seamly2D project, a pattern making
@@ -297,7 +297,7 @@ QTransform FoldLineGraphic::labelTransform(const QSizeF& text_size) const
  */
 QString FoldLineGraphic::labelText()
 {
-    return QCoreApplication::translate("FoldLineGraphic", "Foldline");
+    return QCoreApplication::translate("FoldLineGraphic", "On Fold");
 }
 
 //---------------------------------------------------------------------------------------------------------------------
