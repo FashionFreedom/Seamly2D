@@ -78,6 +78,7 @@
 #include "../vmisc/vmath.h"
 #include "dxiface.h"
 #include "../vlayout/vlayoutpiece.h"
+#include "../vpatterndb/FoldLineGraphic.h"
 
 static const qreal AAMATextHeight = 2.5;
 
@@ -769,6 +770,7 @@ bool VDxfEngine::exportToAAMA(const QVector<VLayoutPiece> &pieces)
         exportAAMAInternals(piece_block, piece);
         exportAAMANotches(piece_block, piece);
         exportAAMAGrainline(piece_block, piece);
+        exportAAMAFoldLine(piece_block, piece);
         exportAAMAText(piece_block, piece);
 
         m_input->addBlock(piece_block);
@@ -885,6 +887,56 @@ void VDxfEngine::exportAAMAGrainline(dx_ifaceBlock *piece_block, const VLayoutPi
             piece_block->ent.push_back(entity);
         }
     }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Exports the fold line to the AAMA mirror line layer, and its arrow and label to the draw layer.
+/// @param piece_block Target DXF block for the pattern piece.
+/// @param piece Pattern piece with the fold line.
+void VDxfEngine::exportAAMAFoldLine(dx_ifaceBlock* piece_block, const VLayoutPiece& piece)
+{
+    // The cut line meets the fold line past both nodes.
+    const QLineF fold = piece.getFoldLineOnCutLine();
+    if (fold.isNull())
+    {
+        return;
+    }
+
+    if (DRW_Entity* entity = getAAMALine(fold, aama_layer_mirror))
+    {
+        piece_block->ent.push_back(entity);
+    }
+
+    const pattern_piece::FoldLineGraphic graphic = piece.getFoldLineGraphic();
+    if (graphic.isNull())
+    {
+        return;
+    }
+
+    const QVector<QVector<QPointF>> parts{graphic.arrowLine(), graphic.startArrowHead(), graphic.endArrowHead()};
+    for (int i = 0; i < parts.size(); ++i)
+    {
+        // The arrow line is open; the arrow heads are closed.
+        if (DRW_Entity* entity = getAAMAPolygon(parts.at(i), aama_layer_internal, i > 0))
+        {
+            piece_block->ent.push_back(entity);
+        }
+    }
+
+    // Label centered on its place; DXF angles turn counterclockwise, screen angles clockwise.
+    const QFont font = graphic.labelFont(QFont());
+    const QPointF center = graphic.labelCenter();
+    DRW_Text* label = new DRW_Text();
+    label->basePoint = DRW_Coord(FromPixel(center.x(), m_insunits),
+                                 FromPixel(getSize().height() - center.y(), m_insunits), 0);
+    label->secPoint = label->basePoint;
+    label->height = FromPixel(font.pixelSize(), m_insunits);
+    label->angle = -graphic.labelAngle();
+    label->alignH = DRW_Text::HCenter;
+    label->alignV = DRW_Text::VMiddle;
+    label->layer = aama_layer_internal.toStdString();
+    label->text = pattern_piece::FoldLineGraphic::labelText().toStdString();
+    piece_block->ent.push_back(label);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
