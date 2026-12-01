@@ -5,6 +5,8 @@ var dir_fa16871e366acf28eec42e1eb99c66a0 =
     [ "clearable_plain_textedit.h", "dd/de4/clearable__plain__textedit_8h.html", "dd/de4/clearable__plain__textedit_8h" ],
     [ "color_combobox.cpp", "d5/d73/color__combobox_8cpp.html", null ],
     [ "color_combobox.h", "df/dce/color__combobox_8h.html", "df/dce/color__combobox_8h" ],
+    [ "error_message_dialog.cpp", "df/dbd/error__message__dialog_8cpp.html", "df/dbd/error__message__dialog_8cpp" ],
+    [ "error_message_dialog.h", "d5/d20/error__message__dialog_8h.html", "d5/d20/error__message__dialog_8h" ],
     [ "expandingtextedit.cpp", "dc/ddf/expandingtextedit_8cpp.html", null ],
     [ "expandingtextedit.h", "d5/d39/expandingtextedit_8h.html", "d5/d39/expandingtextedit_8h" ],
     [ "export_format_combobox.cpp", "df/d40/export__format__combobox_8cpp.html", "df/d40/export__format__combobox_8cpp" ],

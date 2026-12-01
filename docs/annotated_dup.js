@@ -333,6 +333,7 @@ var annotated_dup =
     [ "ENTITYDatatypeValidator", "df/d53/classENTITYDatatypeValidator.html", "df/d53/classENTITYDatatypeValidator" ],
     [ "EntityResolver", "dc/db4/classEntityResolver.html", "dc/db4/classEntityResolver" ],
     [ "ErrorHandler", "d8/d53/classErrorHandler.html", "d8/d53/classErrorHandler" ],
+    [ "ErrorMessageDialog", "d2/d95/classErrorMessageDialog.html", "d2/d95/classErrorMessageDialog" ],
     [ "ExpandingTextEdit", "db/dac/classExpandingTextEdit.html", "db/dac/classExpandingTextEdit" ],
     [ "ExportFormat", "d4/d95/structExportFormat.html", "d4/d95/structExportFormat" ],
     [ "ExportFormatCombobox", "d4/d06/classExportFormatCombobox.html", "d4/d06/classExportFormatCombobox" ],

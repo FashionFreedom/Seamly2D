@@ -6,6 +6,9 @@ var namespaces_dup =
     [ "anonymous_namespace{dialogtool.cpp}", "d3/d7d/namespaceanonymous__namespace_02dialogtool_8cpp_03.html", [
       [ "RowId", "d3/d7d/namespaceanonymous__namespace_02dialogtool_8cpp_03.html#ac2e003f541cb5afc14468f3b6945ef46", null ]
     ] ],
+    [ "anonymous_namespace{error_message_dialog.cpp}", "dc/d05/namespaceanonymous__namespace_02error__message__dialog_8cpp_03.html", [
+      [ "standardPixmap", "dc/d05/namespaceanonymous__namespace_02error__message__dialog_8cpp_03.html#acbf2522dbc2a8b9d0e84cef7fef5f0ea", null ]
+    ] ],
     [ "anonymous_namespace{final_measurements_dialog.cpp}", "d2/d05/namespaceanonymous__namespace_02final__measurements__dialog_8cpp_03.html", [
       [ "FinalMeasurementsColumn", "d2/d05/namespaceanonymous__namespace_02final__measurements__dialog_8cpp_03.html#abffc2170fe4c141929d35bc6fb77cacf", [
         [ "ColumnName", "d2/d05/namespaceanonymous__namespace_02final__measurements__dialog_8cpp_03.html#abffc2170fe4c141929d35bc6fb77cacfaff45a60f56b4804411ebb0d1282e28a3", null ],

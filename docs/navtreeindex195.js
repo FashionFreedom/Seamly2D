@@ -1,5 +1,13 @@
 var NAVTREEINDEX195 =
 {
+"da/d5a/classDOMXPathResult.html#a229a90c6e18352c86b58e4889b559ec4":[3,0,237,40],
+"da/d5a/classDOMXPathResult.html#a420fd98b8c2c4993b22ae400a468e264":[3,0,237,45],
+"da/d5a/classDOMXPathResult.html#a420fd98b8c2c4993b22ae400a468e264":[3,0,237,44],
+"da/d5a/classDOMXPathResult.html#a420fd98b8c2c4993b22ae400a468e264":[3,0,237,46],
+"da/d5a/classDOMXPathResult.html#a420fd98b8c2c4993b22ae400a468e264":[3,0,237,47],
+"da/d5a/classDOMXPathResult.html#a42d33fccfa62eb579c2c86a42c0be310":[3,0,237,66],
+"da/d5a/classDOMXPathResult.html#a42d33fccfa62eb579c2c86a42c0be310":[3,0,237,65],
+"da/d5a/classDOMXPathResult.html#a42d33fccfa62eb579c2c86a42c0be310":[3,0,237,64],
 "da/d5a/classDOMXPathResult.html#a42d33fccfa62eb579c2c86a42c0be310":[3,0,237,67],
 "da/d5a/classDOMXPathResult.html#a6203550451cb9d2535e08e5f6c17a50a":[3,0,237,27],
 "da/d5a/classDOMXPathResult.html#a6203550451cb9d2535e08e5f6c17a50a":[3,0,237,26],
@@ -241,13 +249,5 @@ var NAVTREEINDEX195 =
 "da/d5a/classDOMXPathResult.html#ac5179ace7876a255efcff3b3c9db3d98":[3,0,237,53],
 "da/d5a/classDOMXPathResult.html#ac5179ace7876a255efcff3b3c9db3d98":[3,0,237,54],
 "da/d5a/classDOMXPathResult.html#ac5179ace7876a255efcff3b3c9db3d98":[3,0,237,55],
-"da/d5a/classDOMXPathResult.html#acab3ba41dfaec6c38e4c0c485bdc204b":[3,0,237,19],
-"da/d5a/classDOMXPathResult.html#acab3ba41dfaec6c38e4c0c485bdc204b":[3,0,237,17],
-"da/d5a/classDOMXPathResult.html#acab3ba41dfaec6c38e4c0c485bdc204b":[3,0,237,16],
-"da/d5a/classDOMXPathResult.html#acab3ba41dfaec6c38e4c0c485bdc204b":[3,0,237,18],
-"da/d5a/classDOMXPathResult.html#add8c43fb5932fac622ad535c83080582":[3,0,237,62],
-"da/d5a/classDOMXPathResult.html#add8c43fb5932fac622ad535c83080582":[3,0,237,63],
-"da/d5a/classDOMXPathResult.html#add8c43fb5932fac622ad535c83080582":[3,0,237,61],
-"da/d5a/classDOMXPathResult.html#add8c43fb5932fac622ad535c83080582":[3,0,237,60],
-"da/d5a/classDOMXPathResult.html#ae6d02311052ec70a50347e101f7f2d56":[3,0,237,12]
+"da/d5a/classDOMXPathResult.html#acab3ba41dfaec6c38e4c0c485bdc204b":[3,0,237,19]
 };
