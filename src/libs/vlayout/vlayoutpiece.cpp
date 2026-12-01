@@ -1290,11 +1290,10 @@ void VLayoutPiece::createGrainlineItem(QGraphicsItem *parent, bool textAsPaths) 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Draws the fold line, its arrow and its label in the Preferences fold line style.
 /// @param parent piece item.
-/// @param text_as_paths true draws the label as outlines.
+/// @param text_as_paths true draws the label and the arrow heads as outlines, as the labels and the grainline.
 void VLayoutPiece::createFoldLineItem(QGraphicsItem* parent, bool text_as_paths) const
 {
     SCASSERT(parent != nullptr)
-    Q_UNUSED(text_as_paths)
     if (d->m_fold_line.isNull())
     {
         return;
@@ -1332,16 +1331,25 @@ void VLayoutPiece::createFoldLineItem(QGraphicsItem* parent, bool text_as_paths)
     heads_path.closeSubpath();
     heads_path.addPolygon(QPolygonF(graphic.endArrowHead()));
     heads_path.closeSubpath();
-    QGraphicsPathItem* heads_item = new QGraphicsPathItem(parent);
+    VGraphicsFillItem* heads_item = new VGraphicsFillItem(color, text_as_paths, parent);
     heads_item->setData(ObjectName, QStringLiteral("foldLineArrow"));
     heads_item->setPath(heads_path);
-    heads_item->setPen(Qt::NoPen);
-    heads_item->setBrush(QBrush(color));
+
+    const QFont font = qApp->Settings()->getLabelFont();
+    if (text_as_paths)
+    {
+        QGraphicsPathItem* label_item = new QGraphicsPathItem(parent);
+        label_item->setData(ObjectName, QStringLiteral("foldLineLabel"));
+        label_item->setPath(graphic.labelPath(font));
+        label_item->setPen(QPen(color, widthHairLine));
+        label_item->setBrush(QBrush(Qt::NoBrush));
+        return;
+    }
 
     // Pen and brush as the piece labels have them.
     QGraphicsSimpleTextItem* label_item = new QGraphicsSimpleTextItem(parent);
     label_item->setData(ObjectName, QStringLiteral("foldLineLabel"));
-    label_item->setFont(graphic.labelFont(qApp->Settings()->getLabelFont()));
+    label_item->setFont(graphic.labelFont(font));
     label_item->setText(pattern_piece::FoldLineGraphic::labelText());
     label_item->setPen(QPen(color));
     label_item->setBrush(QBrush(color));

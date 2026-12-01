@@ -838,4 +838,11 @@ void TST_VPiece::FoldLineLabelFitsRoom() const
     const QSizeF text_size(40, 12);
     const QPointF box_center = graphic.labelTransform(text_size).map(QPointF(20, 6));
     QVERIFY(QLineF(box_center, graphic.labelCenter()).length() < 0.01);
+
+    // The outlined text lies across the label center, inside the room between the fold line and the arrow line.
+    const QRectF outline = graphic.labelPath(QFont()).boundingRect();
+    QVERIFY(!outline.isEmpty());
+    QVERIFY2(qAbs(outline.center().y() - graphic.labelCenter().y()) < 40,
+             qPrintable(QString::number(outline.center().y())));
+    QVERIFY2(outline.left() > 0 && outline.right() < 20, qPrintable(QString::number(outline.right())));
 }

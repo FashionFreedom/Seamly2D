@@ -34,6 +34,7 @@
 
 #include <QFont>
 #include <QLineF>
+#include <QPainterPath>
 #include <QPointF>
 #include <QSizeF>
 #include <QString>
@@ -69,6 +70,7 @@ public:
     FoldLineGraphic  mapped(const QTransform& transform) const;
     QFont            labelFont(const QFont& base) const;
     QTransform       labelTransform(const QSizeF& text_size) const;
+    QPainterPath     labelPath(const QFont& base) const;
 
     static QString   labelText();
     static qreal     uprightAngle(const QLineF& line);

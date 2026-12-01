@@ -289,6 +289,24 @@ QTransform FoldLineGraphic::labelTransform(const QSizeF& text_size) const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the label text as outlines, in place; empty for a null graphic.
+/// @param base font family and style; labelFont() sets the size.
+QPainterPath FoldLineGraphic::labelPath(const QFont& base) const
+{
+    QPainterPath path;
+    if (isNull())
+    {
+        return path;
+    }
+
+    const QFont font = labelFont(base);
+    const QFontMetricsF metrics(font);
+    const QString text = labelText();
+    path.addText(0, metrics.ascent(), font, text); // text box top left at (0, 0)
+    return labelTransform(QSizeF(metrics.horizontalAdvance(text), metrics.height())).map(path);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /**
  * @brief labelText returns the label text, translated.
  */
