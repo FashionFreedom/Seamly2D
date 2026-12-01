@@ -2902,6 +2902,10 @@ p, li { white-space: pre-wrap; }
         <translation>Uiterst rechterpunt</translation>
     </message>
     <message>
+        <source>(Place On Fold)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>op lengte</translation>
     </message>
@@ -3508,6 +3512,26 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t save the file %1.
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3753,6 +3777,13 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     <message>
         <source>Description:</source>
         <translation>Beschrijving:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7698,6 +7729,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Pasmarkeringen </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Naam patroonlabel:</translation>
     </message>
@@ -8038,6 +8073,18 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
         <translation>Kruispunt van lijnen</translation>
     </message>
     <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the arrow heads and the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometrie</translation>
     </message>
@@ -8088,6 +8135,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>VExternal</source>
         <translation>Externe V</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8176,6 +8227,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Elk punt in het pad moet uniek zijn!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9567,6 +9622,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Uitsnijdingen</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>

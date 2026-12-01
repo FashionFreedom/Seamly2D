@@ -2902,6 +2902,10 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Rightmost point</translation>
     </message>
     <message>
+        <source>(Place On Fold)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3507,6 +3511,26 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t save the file %1.
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3752,6 +3776,13 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <message>
         <source>Description:</source>
         <translation type="unfinished">Description:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7683,6 +7714,10 @@ Press enter to temporarily add it to the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8023,6 +8058,18 @@ Press enter to temporarily add it to the list.</source>
         <translation type="unfinished">Intersection</translation>
     </message>
     <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the arrow heads and the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8072,6 +8119,10 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>VExternal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8161,6 +8212,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation type="unfinished">Each point in the path must be unique!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9551,6 +9606,10 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Cutouts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

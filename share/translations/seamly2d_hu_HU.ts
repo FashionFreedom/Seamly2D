@@ -2901,6 +2901,10 @@ p, li { white-space: pre-wrap; }
         <translation>Jobboldali legszélső pont</translation>
     </message>
     <message>
+        <source>(Place On Fold)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>hossz szerint</translation>
     </message>
@@ -3523,6 +3527,26 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t save the file %1.
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3768,6 +3792,13 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
     <message>
         <source>Description:</source>
         <translation>Leírás:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7714,6 +7745,10 @@ Menti a módosításokat?</translation>
         <translation>Bevágások </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Properties</source>
         <translation>Tulajdonságok</translation>
     </message>
@@ -8134,6 +8169,18 @@ Menti a módosításokat?</translation>
         <translation>Db:</translation>
     </message>
     <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the arrow heads and the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Select main path objects clockwise, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, or &lt;b&gt;CTRL&lt;/b&gt; to keep curve direction.</source>
         <translation>A fő útvonal objektumait az óramutató járásával megegyező irányban jelölje ki. A &lt;b&gt;SHIFT&lt;/b&gt; billentyűkombinációval megfordíthatja a görbe irányát, a &lt;b&gt;CTRL&lt;/b&gt; billentyűkombinációval pedig megtarthatja az irányát.</translation>
     </message>
@@ -8184,6 +8231,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Count</source>
         <translation>Gróf</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8280,6 +8331,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Az útvonal minden pontjának egyedinek kell lennie!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9603,6 +9658,10 @@ Menti a módosításokat?</translation>
     <message>
         <source>Cutouts</source>
         <translation>Kivágások</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>

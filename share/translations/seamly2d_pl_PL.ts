@@ -2901,6 +2901,10 @@ p, li { white-space: pre-wrap; }
         <translation>Punkt najbardziej wysunięty na prawo</translation>
     </message>
     <message>
+        <source>(Place On Fold)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>według długości</translation>
     </message>
@@ -3523,6 +3527,26 @@ Spróbuj cofnąć ostatnią operację lub naprawić uszkodzoną formułę.</tran
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t save the file %1.
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3768,6 +3792,13 @@ Spróbuj cofnąć ostatnią operację lub naprawić uszkodzoną formułę.</tran
     <message>
         <source>Description:</source>
         <translation>Opis:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7715,6 +7746,10 @@ Czy chcesz zapisać zmiany?</translation>
         <translation>Nacięcia </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Properties</source>
         <translation>Właściwości</translation>
     </message>
@@ -8135,6 +8170,18 @@ Czy chcesz zapisać zmiany?</translation>
         <translation>Liczba:</translation>
     </message>
     <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the arrow heads and the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Select main path objects clockwise, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, or &lt;b&gt;CTRL&lt;/b&gt; to keep curve direction.</source>
         <translation>Wybierz główne obiekty ścieżki zgodnie z ruchem wskazówek zegara. Użyj &lt;b&gt;SHIFT&lt;/b&gt;, aby odwrócić kierunek krzywej lub &lt;b&gt;CTRL&lt;/b&gt;, aby zachować kierunek krzywej.</translation>
     </message>
@@ -8185,6 +8232,10 @@ Czy chcesz zapisać zmiany?</translation>
     <message>
         <source>Count</source>
         <translation>Liczba</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8281,6 +8332,10 @@ Czy chcesz zapisać zmiany?</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Każdy punkt na ścieżce musi być unikalny!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9604,6 +9659,10 @@ Czy chcesz zapisać zmiany?</translation>
     <message>
         <source>Cutouts</source>
         <translation>Wycięcia</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>

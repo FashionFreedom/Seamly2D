@@ -2935,6 +2935,10 @@ p, li { white-space: pre-wrap; }
         <translation>Punto más a la derecha</translation>
     </message>
     <message>
+        <source>(Place On Fold)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>Por longitud</translation>
     </message>
@@ -3543,6 +3547,26 @@ Intente deshacer la última operación o corregir la fórmula defectuosa.</trans
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Can&apos;t save the file %1.
+%2</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -3788,6 +3812,13 @@ Intente deshacer la última operación o corregir la fórmula defectuosa.</trans
     <message>
         <source>Description:</source>
         <translation>Descripción:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7751,6 +7782,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Piquetes </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Nombre de la pieza:</translation>
     </message>
@@ -8091,6 +8126,18 @@ Press enter to temporarily add it to the list.</source>
         <translation>Intersección</translation>
     </message>
     <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the arrow heads and the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometría</translation>
     </message>
@@ -8145,6 +8192,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>VExternal</source>
         <translation>VExterno</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8233,6 +8284,10 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>¡Cada punto de la ruta debe ser único!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9622,6 +9677,10 @@ actualización:</translation>
     <message>
         <source>Cutouts</source>
         <translation>Recortes</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>
