@@ -67,12 +67,9 @@ private slots:
     void FoldLineNodeIndexes() const;
     void FoldLineHasNoSeamAllowance() const;
     void FoldLineNodeAttributeIsRead() const;
-    void EndPathAtFoldLine_data() const;
-    void EndPathAtFoldLine() const;
     void FoldLineOnCutLine_data() const;
     void FoldLineOnCutLine() const;
     void FoldLineOnCutLineKeepsFoldLineWithoutRun() const;
-    void CutLineEndsWithFoldLine() const;
     void CutLineOpensAtFoldLine_data() const;
     void CutLineOpensAtFoldLine() const;
     void OpenAtFoldLineKeepsLineWithoutRun() const;

@@ -479,71 +479,6 @@ void TST_VPiece::FoldLineNodeAttributeIsRead() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void TST_VPiece::EndPathAtFoldLine_data() const
-{
-    QTest::addColumn<QVector<int>>("foldNodes");
-    QTest::addColumn<QVector<int>>("excludedNodes");
-    QTest::addColumn<int>("curveNode");
-    QTest::addColumn<QVector<quint32>>("expected");
-
-    QTest::newRow("no fold line")       << QVector<int>() << QVector<int>() << -1
-                                        << QVector<quint32>{1, 2, 3, 4, 5};
-    QTest::newRow("middle")             << QVector<int>{1, 2} << QVector<int>() << -1
-                                        << QVector<quint32>{4, 5, 1, 2, 3};
-    QTest::newRow("closing segment")    << QVector<int>{0, 4} << QVector<int>() << -1
-                                        << QVector<quint32>{2, 3, 4, 5, 1};
-    QTest::newRow("at the end")         << QVector<int>{3, 4} << QVector<int>() << -1
-                                        << QVector<quint32>{1, 2, 3, 4, 5};
-    QTest::newRow("across excluded")    << QVector<int>{1, 3} << QVector<int>{2} << -1
-                                        << QVector<quint32>{5, 1, 2, 3, 4};
-    QTest::newRow("excluded after end") << QVector<int>{1, 2} << QVector<int>{3} << -1
-                                        << QVector<quint32>{4, 5, 1, 2, 3};
-    QTest::newRow("curve node")         << QVector<int>{1, 2} << QVector<int>() << 2
-                                        << QVector<quint32>{1, 2, 3, 4, 5};
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief EndPathAtFoldLine checks that a main path with a fold line is rotated to end with it, node order kept,
- * and that a path without a valid fold line stays as it is.
- */
-void TST_VPiece::EndPathAtFoldLine() const
-{
-    QFETCH(QVector<int>, foldNodes);
-    QFETCH(QVector<int>, excludedNodes);
-    QFETCH(int, curveNode);
-    QFETCH(QVector<quint32>, expected);
-
-    QVector<VPieceNode> nodes;
-    for (int i = 0; i < 5; ++i)
-    {
-        VPieceNode node(static_cast<quint32>(i + 1), i == curveNode ? Tool::NodeSpline : Tool::NodePoint);
-        node.setFoldLine(foldNodes.contains(i));
-        node.SetExcluded(excludedNodes.contains(i));
-        nodes.append(node);
-    }
-
-    const QVector<VPieceNode> rotated = VPiece::endPathAtFoldLine(nodes);
-    QVector<quint32> ids;
-    for (const VPieceNode& node : rotated)
-    {
-        ids.append(node.GetId());
-    }
-    QCOMPARE(ids, expected);
-
-    // A valid fold line keeps its direction and ends the path.
-    const QVector<int> before = VPiece::foldLineNodeIndexes(nodes);
-    const QVector<int> after = VPiece::foldLineNodeIndexes(rotated);
-    QCOMPARE(after.isEmpty(), before.isEmpty());
-    if (!after.isEmpty())
-    {
-        QCOMPARE(after.at(1), rotated.size() - 1);
-        QCOMPARE(rotated.at(after.at(0)).GetId(), nodes.at(before.at(0)).GetId());
-        QCOMPARE(rotated.at(after.at(1)).GetId(), nodes.at(before.at(1)).GetId());
-    }
-}
-
-//---------------------------------------------------------------------------------------------------------------------
 void TST_VPiece::FoldLineOnCutLine_data() const
 {
     QTest::addColumn<QVector<int>>("foldNodes");
@@ -595,34 +530,6 @@ void TST_VPiece::FoldLineOnCutLineKeepsFoldLineWithoutRun() const
 
     const QVector<QPointF> offset{QPointF(-10, -10), QPointF(410, -10), QPointF(410, 410), QPointF(-10, 410)};
     QCOMPARE(VPiece::foldLineOnCutLine(offset, fold), fold);
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief CutLineEndsWithFoldLine checks that a main path that ends with its fold line gives a cut line that ends
- * with the extended fold line.
- */
-void TST_VPiece::CutLineEndsWithFoldLine() const
-{
-    const Unit unit = Unit::Mm;
-    QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
-    qApp->setPatternUnit(unit);
-
-    // Fold line on the right edge, A3 to A4; the rotated path is A5, A1, A2, A3, A4.
-    VPiece piece = squareFoldPiece(data.data(), QVector<int>{2, 3});
-    piece.GetPath().setNodes(VPiece::endPathAtFoldLine(piece.GetPath().getNodes()));
-    QCOMPARE(piece.GetPath().getNodes().last().GetId(), quint32(4));
-
-    QVector<QPointF> cut_line = piece.seamAllowancePoints(data.data());
-    if (cut_line.size() > 1 && cut_line.first() == cut_line.last())
-    {
-        cut_line.removeLast();
-    }
-    QVERIFY(cut_line.size() >= 4);
-
-    const QLineF extended = VPiece::foldLineOnCutLine(cut_line, piece.foldLine(data.data()));
-    const QVector<QPointF> last_two{cut_line.at(cut_line.size() - 2), cut_line.last()};
-    QVERIFY2(samePoints(last_two, QVector<QPointF>{extended.p1(), extended.p2()}), qPrintable(pointsText(cut_line)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

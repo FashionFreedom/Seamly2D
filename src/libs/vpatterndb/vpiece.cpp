@@ -277,29 +277,6 @@ QLineF VPiece::foldLine(const VContainer *data) const
 
 //---------------------------------------------------------------------------------------------------------------------
 /**
- * @brief endPathAtFoldLine rotates a main path so that it ends with its fold line.
- * @param nodes main path nodes.
- * @return the nodes after the fold line end node moved to the top, in their order; @p nodes when the path has no
- *         valid fold line.
- *
- * The path stays the same closed outline. Its last edge is then the fold line, so the cut line ends with the fold
- * line too.
- */
-QVector<VPieceNode> VPiece::endPathAtFoldLine(const QVector<VPieceNode>& nodes)
-{
-    QVector<VPieceNode> rotated = nodes;
-    const QVector<int> fold_indexes = foldLineNodeIndexes(nodes);
-    if (!fold_indexes.isEmpty())
-    {
-        // Nodes after the fold line end node go first; the fold line end node goes last.
-        const int end_index = fold_indexes.at(1);
-        rotated = nodes.mid(end_index + 1) + nodes.mid(0, end_index + 1);
-    }
-    return rotated;
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-/**
  * @brief foldLineOnCutLine extends the fold line to the cut line.
  * @param cut_line closed seam allowance polyline; the first point may repeat at the end.
  * @param fold fold line from its start node to its end node.

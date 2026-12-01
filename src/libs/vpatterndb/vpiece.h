@@ -108,7 +108,6 @@ public:
     QVector<QPointF>         mainPathPoints(const VContainer *data) const;
     QVector<VPointF>         mainPathNodePoints(const VContainer *data, bool showExcluded = false) const;
     static QVector<int>      foldLineNodeIndexes(const QVector<VPieceNode> &nodes);
-    static QVector<VPieceNode> endPathAtFoldLine(const QVector<VPieceNode>& nodes);
     bool                     hasFoldLine() const;
     QLineF                   foldLine(const VContainer *data) const;
     static QLineF            foldLineOnCutLine(const QVector<QPointF>& cut_line, const QLineF& fold);
