@@ -3781,7 +3781,7 @@ Please try to undo the latest operation or fix the broken formula.</source>
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -3817,7 +3817,7 @@ Intente deshacer la última operación o corregir la fórmula defectuosa.</trans
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

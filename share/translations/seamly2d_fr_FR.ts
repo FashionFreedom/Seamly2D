@@ -3820,7 +3820,7 @@ points de contrôle</translation>
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

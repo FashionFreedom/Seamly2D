@@ -3782,7 +3782,7 @@ Tente desfazer a última operação ou corrigir a fórmula quebrada.</translatio
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

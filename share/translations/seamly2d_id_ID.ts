@@ -3797,7 +3797,7 @@ Silakan coba batalkan operasi terakhir atau perbaiki rumus yang rusak.</translat
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

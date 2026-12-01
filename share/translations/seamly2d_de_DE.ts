@@ -3782,7 +3782,7 @@ Bitte versuchen Sie, den letzten Vorgang rückgängig zu machen oder die fehlerh
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

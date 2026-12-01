@@ -3797,7 +3797,7 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

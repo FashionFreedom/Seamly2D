@@ -3797,7 +3797,7 @@ Spróbuj cofnąć ostatnią operację lub naprawić uszkodzoną formułę.</tran
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

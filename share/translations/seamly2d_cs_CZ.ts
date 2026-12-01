@@ -3797,7 +3797,7 @@ Zkuste prosím vrátit zpět poslední operaci nebo opravit poškozený vzorec.<
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

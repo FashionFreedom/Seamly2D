@@ -3798,7 +3798,7 @@ Vă rugăm să încercați să anulați ultima operațiune sau să remediați fo
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

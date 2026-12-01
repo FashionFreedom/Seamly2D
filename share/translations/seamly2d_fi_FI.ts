@@ -3797,7 +3797,7 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>On Fold</source>
+        <source>Place along Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
