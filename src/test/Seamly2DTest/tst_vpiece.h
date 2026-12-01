@@ -79,6 +79,7 @@ private slots:
     void FoldLineGraphicPlacesArrowAndLabel() const;
     void FoldLineGraphicNeedsFoldLineAndOutline() const;
     void FoldLineGraphicMapsUpright() const;
+    void FoldLineGraphicUsesFormulas() const;
     void FoldLineLabelReadsBottomToTop_data() const;
     void FoldLineLabelReadsBottomToTop() const;
     void FlippedFoldLineLabelMovesOnly() const;

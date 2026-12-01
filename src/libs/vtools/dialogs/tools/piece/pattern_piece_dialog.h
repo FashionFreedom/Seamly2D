@@ -59,7 +59,8 @@
 
 #include <QSoundEffect>
 
-enum TabOrder {Properties=0, Paths=1, SeamAllowance= 2, Labels=3, AnchorPoints=4, Grainline=5, Notches=6, Count=7};
+enum TabOrder {Properties=0, Paths=1, SeamAllowance= 2, Labels=3, AnchorPoints=4, Grainline=5, Notches=6, FoldLine=7,
+               Count=8};
 
 namespace Ui
 {
@@ -200,6 +201,7 @@ private:
     bool                        m_inLayout;
     bool                        m_isLocked;
     bool                        m_user_on_fold; ///< "On fold" box state the user chose; a fold line overrides it.
+    bool                        m_fold_line_formula_ok; ///< Fold line arrow length and width give positive values.
 
     QPointer<DialogTool>             m_dialog;
     QPointer<PieceAnchorPointVisual> m_anchorPoints;
@@ -266,6 +268,10 @@ private:
     void                        initializePropertiesTab();
     void                        initializeLabelsTab();
     void                        initializeGrainlineTab();
+    void                        initializeFoldLineTab();
+    void                        evaluateFoldLine();
+    void                        editFoldLineFormula(QPlainTextEdit* edit, const QString& title);
+    void                        setFoldLineFormula(QPlainTextEdit* edit, const QString& formula);
     void                        initializeAnchorsTab();
     void                        initializeNotchesTab();
     void                        initAnchorPointComboboxes();

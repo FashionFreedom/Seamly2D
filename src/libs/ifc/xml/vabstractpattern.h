@@ -331,6 +331,7 @@ public:
     static const QString TagCustomerName;
     static const QString TagPatternLabel;
     static const QString TagGrainline;
+    static const QString TagFoldLine;
     static const QString TagPath;
     static const QString TagNodes;
     static const QString TagNode;

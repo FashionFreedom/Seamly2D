@@ -81,6 +81,8 @@ public:
         , m_ppData()
         , m_piPatternInfo()
         , m_glGrainline()
+        , m_fold_line_length()
+        , m_fold_line_width()
         , m_formulaWidth('0')
     {}
 
@@ -96,6 +98,8 @@ public:
         , m_ppData(piece.m_ppData)
         , m_piPatternInfo(piece.m_piPatternInfo)
         , m_glGrainline(piece.m_glGrainline)
+        , m_fold_line_length(piece.m_fold_line_length)
+        , m_fold_line_width(piece.m_fold_line_width)
         , m_formulaWidth(piece.m_formulaWidth)
     {}
 
@@ -111,6 +115,8 @@ public:
     VPieceLabelData         m_ppData;        //! @brief Pattern piece data
     VPatternLabelData       m_piPatternInfo; //! @brief Pattern info coordinates
     VGrainlineData          m_glGrainline;   //! @brief m_glGrainline grainline geometry object
+    QString                 m_fold_line_length; ///< Formula: fold line arrow length; empty for the default.
+    QString                 m_fold_line_width;  ///< Formula: fold line arrow width; empty for the default.
     QString                 m_formulaWidth;
 
 private:

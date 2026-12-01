@@ -51,6 +51,9 @@
 #include "vpiece.h"
 #include "vpiece_p.h"
 #include "vcontainer.h"
+#include "calculator.h"
+#include "FoldLineGraphic.h"
+#include "../qmuparser/qmuparsererror.h"
 #include "../vgeometry/vpointf.h"
 #include "../vgeometry/vabstractcurve.h"
 #include "../vgeometry/varc.h"
@@ -309,6 +312,77 @@ QLineF VPiece::foldLine(const VContainer* data) const
     }
 
     return QLineF(nodePoint(nodes.at(indexes.first()), data), nodePoint(nodes.at(indexes.last()), data));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line arrow length formula; empty for the default.
+QString VPiece::foldLineLength() const
+{
+    return d->m_fold_line_length;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineLength(const QString& formula)
+{
+    d->m_fold_line_length = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line arrow width formula; empty for the default.
+QString VPiece::foldLineWidth() const
+{
+    return d->m_fold_line_width;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineWidth(const QString& formula)
+{
+    d->m_fold_line_width = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default fold line arrow length, 15 cm, in @p unit.
+QString VPiece::defaultFoldLineLength(Unit unit)
+{
+    return QString::number(UnitConvertor(15, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default fold line arrow width, 1.5 cm, in @p unit.
+QString VPiece::defaultFoldLineWidth(Unit unit)
+{
+    return QString::number(UnitConvertor(1.5, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line arrow and label, sized by the length and width formulas.
+/// @return a null graphic without a valid fold line, or when a formula fails or is not positive.
+pattern_piece::FoldLineGraphic VPiece::foldLineGraphic(const VContainer* data) const
+{
+    SCASSERT(data != nullptr);
+
+    const QLineF fold = foldLine(data);
+    if (fold.isNull())
+    {
+        return pattern_piece::FoldLineGraphic();
+    }
+
+    const Unit unit = *data->GetPatternUnit();
+    const QString length_formula = d->m_fold_line_length.isEmpty() ? defaultFoldLineLength(unit)
+                                                                   : d->m_fold_line_length;
+    const QString width_formula = d->m_fold_line_width.isEmpty() ? defaultFoldLineWidth(unit) : d->m_fold_line_width;
+    try
+    {
+        Calculator length_calculator;
+        const qreal length = ToPixel(length_calculator.EvalFormula(data->DataVariables(), length_formula), unit);
+        Calculator width_calculator;
+        const qreal width = ToPixel(width_calculator.EvalFormula(data->DataVariables(), width_formula), unit);
+        return pattern_piece::FoldLineGraphic(fold, mainPathPoints(data), length, width);
+    }
+    catch (const qmu::QmuParserError&)
+    {
+        return pattern_piece::FoldLineGraphic();
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------

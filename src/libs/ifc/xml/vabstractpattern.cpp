@@ -119,6 +119,7 @@ const QString VAbstractPattern::TagCustomerName         = QStringLiteral("custom
 const QString VAbstractPattern::TagCompanyName          = QStringLiteral("company");
 const QString VAbstractPattern::TagPatternLabel         = QStringLiteral("patternLabel");
 const QString VAbstractPattern::TagGrainline            = QStringLiteral("grainline");
+const QString VAbstractPattern::TagFoldLine             = QStringLiteral("foldLine");
 const QString VAbstractPattern::TagPath                 = QStringLiteral("path");
 const QString VAbstractPattern::TagNodes                = QStringLiteral("nodes");
 const QString VAbstractPattern::TagNode                 = QStringLiteral("node");
@@ -2268,6 +2269,14 @@ QVector<VFormulaField> VAbstractPattern::ListPieceExpressions() const
 
         expressions << ListNodesExpressions(dom.firstChildElement(TagNodes));
         expressions << ListGrainlineExpressions(dom.firstChildElement(TagGrainline));
+
+        // Fold line arrow length and width.
+        const QDomElement fold_line = dom.firstChildElement(TagFoldLine);
+        if (!fold_line.isNull())
+        {
+            ReadExpressionAttribute(expressions, fold_line, AttrLength);
+            ReadExpressionAttribute(expressions, fold_line, AttrWidth);
+        }
     }
 
     return expressions;

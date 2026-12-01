@@ -1552,7 +1552,7 @@ void VPatternConverter::toVersion0_7_6()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Version 0.7.7 adds the optional main path node attribute "foldLine"; a node without it is not on the fold.
+/// @brief Version 0.7.7 adds the main path node attribute "foldLine" and the piece element "foldLine".
 void VPatternConverter::toVersion0_7_7()
 {
     // TODO. Delete if minimal supported version is 0.7.7

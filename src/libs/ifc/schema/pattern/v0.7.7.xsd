@@ -613,6 +613,12 @@
                               <xs:attribute name="bottomAnchor" type="xs:unsignedInt"/>
                             </xs:complexType>
                           </xs:element>
+                          <xs:element name="foldLine" minOccurs="0" maxOccurs="1">
+                            <xs:complexType>
+                              <xs:attribute name="length" type="xs:string"/>
+                              <xs:attribute name="width" type="xs:string"/>
+                            </xs:complexType>
+                          </xs:element>
                           <xs:element name="nodes" minOccurs="1" maxOccurs="1">
                             <xs:complexType>
                               <xs:sequence>

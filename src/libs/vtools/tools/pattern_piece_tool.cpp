@@ -87,6 +87,8 @@
 #include "../vwidgets/nonscalingfill_pathitem.h"
 #include "../vwidgets/global.h"
 
+#include <algorithm>
+
 #include <QGraphicsScene>
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
@@ -685,6 +687,30 @@ void PatternPieceTool::addPatternLabel(VAbstractPattern *doc, QDomElement &domEl
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Writes the fold line arrow formulas of a piece with fold line nodes.
+void PatternPieceTool::addFoldLine(VAbstractPattern* doc, QDomElement& dom_element, const VPiece& piece)
+{
+    const QVector<VPieceNode> nodes = piece.GetPath().getNodes();
+    const bool has_fold_node = std::any_of(nodes.cbegin(), nodes.cend(),
+                                           [](const VPieceNode& node) { return node.isFoldLine(); });
+    if (!has_fold_node)
+    {
+        return;
+    }
+
+    QDomElement dom_data = doc->createElement(VAbstractPattern::TagFoldLine);
+    if (!piece.foldLineLength().isEmpty())
+    {
+        doc->SetAttribute(dom_data, AttrLength, piece.foldLineLength());
+    }
+    if (!piece.foldLineWidth().isEmpty())
+    {
+        doc->SetAttribute(dom_data, VAbstractPattern::AttrWidth, piece.foldLineWidth());
+    }
+    dom_element.appendChild(dom_data);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void PatternPieceTool::addGrainline(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece)
 {
     // grainline
@@ -1227,6 +1253,7 @@ void PatternPieceTool::AddToFile()
     addPieceLabel(doc, domElement, piece);
     addPatternLabel(doc, domElement, piece);
     addGrainline(doc, domElement, piece);
+    addFoldLine(doc, domElement, piece);
 
     // nodes
     addNodes(doc, domElement, piece);
@@ -1263,6 +1290,7 @@ void PatternPieceTool::RefreshDataInFile()
                 addPieceLabel(doc, domElement, piece);
                 addPatternLabel(doc, domElement, piece);
                 addGrainline(doc, domElement, piece);
+                addFoldLine(doc, domElement, piece);
                 addNodes(doc, domElement, piece);
                 addCSARecords(doc, domElement, piece.getCustomSARecords());
                 addInternalPaths(doc, domElement, piece.getInternalPaths());
@@ -1937,7 +1965,7 @@ void PatternPieceTool::refreshFoldLine(const VPiece& piece, const QVector<QPoint
     QPainterPath arrow_path;
     QPainterPath arrow_heads_path;
     const QLineF fold = piece.foldLine(this->getData());
-    const pattern_piece::FoldLineGraphic graphic(fold, piece.mainPathPoints(this->getData()));
+    const pattern_piece::FoldLineGraphic graphic = piece.foldLineGraphic(this->getData());
 
     // The fold line, out to the cut line when the cut line is shown.
     if (!fold.isNull())

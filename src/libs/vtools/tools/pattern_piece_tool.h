@@ -119,6 +119,7 @@ public:
     static void addPieceLabel(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
     static void addPatternLabel(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
     static void addGrainline(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
+    static void addFoldLine(VAbstractPattern* doc, QDomElement& dom_element, const VPiece& piece);
 
     void                 updatePiece(const VPiece &piece);
     void                 RefreshGeometry();

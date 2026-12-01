@@ -43,19 +43,18 @@
 /// @brief Drawings that mark a pattern piece and are computed from its data.
 namespace pattern_piece
 {
-/**
- * @brief FoldLineGraphic places the arrow line and the "On Fold" label of a fold line.
- *
- * The arrow line lies inside the piece, parallel to the fold line and centered on it. It is half as long as the
- * fold line. Its first and last tenth bend 90 degrees toward the fold line, and an arrow head on each bend touches
- * the fold line. The label reads along the fold line, centered between the fold line and the arrow line.
- * All geometry is in the coordinates of the fold line it was made from.
- */
+/// @brief Places the arrow line and the "On Fold" label of a fold line.
+///
+/// The arrow line lies inside the piece, parallel to the fold line and centered on it. Its ends bend 90 degrees
+/// toward the fold line, and an arrow head on each bend touches the fold line. The length and width formulas of the
+/// piece size it, so it stays readable on a small piece. The label reads along the fold line, between the fold line
+/// and the arrow line. All geometry is in the coordinates of the fold line it was made from.
 class FoldLineGraphic
 {
 public:
                      FoldLineGraphic();
-                     FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline);
+                     FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline, qreal length,
+                                     qreal width);
 
     bool             isNull() const;
     QLineF           foldLine() const;

@@ -85,6 +85,11 @@ class VContainer;
 class QPainterPath;
 class VPointF;
 
+namespace pattern_piece
+{
+class FoldLineGraphic;
+}
+
 class VPiece : public VAbstractPiece
 {
 public:
@@ -110,6 +115,13 @@ public:
     static QVector<int>      foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data);
     bool                     hasFoldLine(const VContainer* data) const;
     QLineF                   foldLine(const VContainer* data) const;
+    QString                  foldLineLength() const;
+    void                     setFoldLineLength(const QString& formula);
+    QString                  foldLineWidth() const;
+    void                     setFoldLineWidth(const QString& formula);
+    static QString           defaultFoldLineLength(Unit unit);
+    static QString           defaultFoldLineWidth(Unit unit);
+    pattern_piece::FoldLineGraphic foldLineGraphic(const VContainer* data) const;
     static QLineF            foldLineOnCutLine(const QVector<QPointF>& cut_line, const QLineF& fold);
     static QVector<QPointF>  openAtFoldLine(const QVector<QPointF>& points, const QLineF& fold);
     QVector<QPointF>         seamAllowancePoints(const VContainer *data) const;

@@ -39,19 +39,13 @@ namespace pattern_piece
 {
 namespace
 {
-/// @brief Arrow line length, as a part of the fold line length.
-constexpr qreal arrow_length_ratio = 0.5;
-
-/// @brief Length of each bend toward the fold line, as a part of the arrow line length.
-constexpr qreal bend_ratio = 0.1;
-
-/// @brief Arrow head length, as a part of the bend length.
+/// @brief Arrow head length, as a part of the arrow width.
 constexpr qreal head_length_ratio = 0.25;
 
 /// @brief Half the arrow head width, as a part of the arrow head length.
 constexpr qreal head_half_width_ratio = 0.58;
 
-/// @brief Label text height, as a part of the room between the fold line and the arrow line.
+/// @brief Label text height, as a part of the arrow width.
 constexpr qreal label_height_ratio = 0.5;
 
 /// @brief Largest label text width, as a part of the arrow line part parallel to the fold line.
@@ -109,45 +103,49 @@ FoldLineGraphic::FoldLineGraphic()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief FoldLineGraphic places the arrow line and the label of a fold line.
- * @param fold_line fold line, from its start node to its end node in path direction.
- * @param outline   main path points in path direction; the graphic lies on the side of the fold line where the
- *                  outline is. With fewer than 3 points, or a null fold line, the graphic is null.
- */
-FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline)
+/// @brief Places the arrow line and the label of a fold line.
+/// @param fold_line fold line, from its start node to its end node in path direction.
+/// @param outline main path points in path direction. The graphic goes on the side of the fold line where the
+///                outline is.
+/// @param length distance between the arrow tips along the fold line. A length longer than the fold line gets the
+///               fold line length.
+/// @param width distance between the fold line and the arrow line. It also sizes the arrow heads and the label.
+///
+/// The graphic is null for a null fold line, fewer than 3 outline points, or a length or width that is not a positive
+/// number.
+FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline, qreal length, qreal width)
     : FoldLineGraphic()
 {
     // The outline runs along the fold line in path direction, so its turn direction gives the inside of the piece.
     const qreal area = signedArea(outline);
-    const qreal length = fold_line.length();
-    if (outline.size() >= 3 && !qFuzzyIsNull(area) && length > 0)
+    const qreal fold_length = fold_line.length();
+    if (outline.size() < 3 || qFuzzyIsNull(area) || fold_length <= 0 || !(length > 0) || !(width > 0)
+        || qIsInf(length) || qIsInf(width))
     {
-        const QPointF along = (fold_line.p2() - fold_line.p1()) / length;
-        const QPointF inside = area > 0 ? QPointF(-along.y(), along.x()) : QPointF(along.y(), -along.x());
-
-        // Arrow line parts: one bend at each end, the straight part between them.
-        const qreal total      = length * arrow_length_ratio;
-        const qreal bend       = total * bend_ratio;
-        const qreal straight   = total - 2 * bend;
-        const qreal head       = bend * head_length_ratio;
-        const qreal half_width = head * head_half_width_ratio;
-
-        // The arrow tips lie on the fold line, centered between its nodes.
-        const QPointF middle     = (fold_line.p1() + fold_line.p2()) / 2;
-        const QPointF start_tip  = middle - along * (straight / 2);
-        const QPointF end_tip    = middle + along * (straight / 2);
-        const QPointF start_base = start_tip + inside * head;
-        const QPointF end_base   = end_tip + inside * head;
-
-        m_fold_line = fold_line;
-        m_arrow_line = {start_base, start_tip + inside * bend, end_tip + inside * bend, end_base};
-        m_start_arrow_head = {start_tip, start_base + along * half_width, start_base - along * half_width};
-        m_end_arrow_head = {end_tip, end_base + along * half_width, end_base - along * half_width};
-        m_label_center = middle + inside * (bend / 2);
-        m_label_room = bend;
-        m_label_length = straight;
+        return;
     }
+
+    const QPointF along = (fold_line.p2() - fold_line.p1()) / fold_length;
+    const QPointF inside = area > 0 ? QPointF(-along.y(), along.x()) : QPointF(along.y(), -along.x());
+
+    const qreal straight = qMin(length, fold_length);
+    const qreal head = width * head_length_ratio;
+    const qreal half_width = head * head_half_width_ratio;
+
+    // The arrow tips lie on the fold line, centered between its ends.
+    const QPointF middle = (fold_line.p1() + fold_line.p2()) / 2;
+    const QPointF start_tip = middle - along * (straight / 2);
+    const QPointF end_tip = middle + along * (straight / 2);
+    const QPointF start_base = start_tip + inside * head;
+    const QPointF end_base = end_tip + inside * head;
+
+    m_fold_line = fold_line;
+    m_arrow_line = {start_base, start_tip + inside * width, end_tip + inside * width, end_base};
+    m_start_arrow_head = {start_tip, start_base + along * half_width, start_base - along * half_width};
+    m_end_arrow_head = {end_tip, end_base + along * half_width, end_base - along * half_width};
+    m_label_center = middle + inside * (width / 2);
+    m_label_room = width;
+    m_label_length = straight;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -255,11 +253,9 @@ FoldLineGraphic FoldLineGraphic::mapped(const QTransform& transform) const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/**
- * @brief labelFont returns @p base with a pixel size that fits the label between the fold line and the arrow line.
- *
- * The text is half as high as the room. A text wider than 80% of the straight arrow line part gets smaller.
- */
+/// @brief Returns @p base with a pixel size that fits the label between the fold line and the arrow line.
+///
+/// The text is half as high as the arrow width. A text wider than 80% of the arrow length gets smaller.
 QFont FoldLineGraphic::labelFont(const QFont& base) const
 {
     QFont font = base;
