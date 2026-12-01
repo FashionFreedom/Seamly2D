@@ -7180,6 +7180,10 @@ Press enter to temporarily add it to the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8483,6 +8487,7 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Duplicate Pattern Piece</source>
+        <translation></translation>
     </message>
     <message>
         <source>(SA built in)</source>

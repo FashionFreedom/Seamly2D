@@ -1,31 +1,58 @@
-/******************************************************************************
-**  libDXFrw - Library to read/write DXF files (ascii & binary)              **
-**                                                                           **
-**  Copyright (C) 2011-2015 José F. Soriano, rallazz@gmail.com               **
-**                                                                           **
-**  This library is free software, licensed under the terms of the GNU       **
-**  General Public License as published by the Free Software Foundation,     **
-**  either version 2 of the License, or (at your option) any later version.  **
-**  You should have received a copy of the GNU General Public License        **
-**  along with this program.  If not, see <http://www.gnu.org/licenses/>.    **
-******************************************************************************/
+//---------------------------------------------------------------------------------------------------------------------
+//  @file   libdxfrw.cpp
+//  @author Douglas S Caskey
+//  @date   26 Nov, 2026
+//
+//  @brief
+//  @copyright
+//  This source code is part of the Seamly2D project, a pattern making
+//  program to create and model patterns of clothing.
+//  Copyright (C) 2017-2026 Seamly2D project
+//  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
+//
+//  Seamly2D is free software: you can redistribute it and/or modify
+//  it under the terms of the GNU General Public License as published by
+//  the Free Software Foundation, either version 3 of the License, or
+//  (at your option) any later version.
+//
+//  Seamly2D is distributed in the hope that it will be useful,
+//  but WITHOUT ANY WARRANTY; without even the implied warranty of
+//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//  GNU General Public License for more details.
+//
+//  You should have received a copy of the GNU General Public License
+//  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------------------------------------------------
+//  libDXFrw - Library to read/write DXF files (ascii & binary)
+//
+//  Copyright (C) 2011-2015 José F. Soriano, rallazz@gmail.com
+//
+//  This library is free software, licensed under the terms of the GNU
+//  General Public License as published by the Free Software Foundation,
+//  either version 2 of the License, or (at your option) any later version.
+//  You should have received a copy of the GNU General Public License
+//  along with this program.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
 
 
 #include "libdxfrw.h"
-#include <fstream>
-#include <algorithm>
-#include <sstream>
-#include <cassert>
-#include <QScopedPointer>
+#include "../vmisc/diagnostic.h"
+#include "intern/drw_dbg.h"
 #include "intern/drw_textcodec.h"
 #include "intern/dxfreader.h"
 #include "intern/dxfwriter.h"
-#include "intern/drw_dbg.h"
-#include "../vmisc/diagnostic.h"
+#include <QScopedPointer>
+#include <algorithm>
+#include <cassert>
+#include <fstream>
+#include <sstream>
 
 #define FIRSTHANDLE 48
 
-/*enum sections {
+/*enum sections
+{
     secUnknown,
     secHeader,
     secTables,
@@ -34,42 +61,51 @@
     secObjects
 };*/
 
-dxfRW::dxfRW(const char* name)
-    : version(),
-      fileName(name),
-      codePage(),
-      binFile(),
-      reader(nullptr),
-      writer(nullptr),
-      iface(),
-      header(),
-      nextentity(),
-      entCount(),
-      wlayer0(),
-      dimstyleStd(),
-      applyExt(false),
-      writingBlock(),
-      elParts(128), //parts munber when convert ellipse to polyline
-      blockMap(),
-      imageDef(),
-      currHandle()
+dxfRW::dxfRW(const char *name)
+    : version()
+    , fileName(name)
+    , codePage()
+    , m_is_binary_file()
+    , reader(nullptr)
+    , writer(nullptr)
+    , iface()
+    , header()
+    , nextentity()
+    , m_entity_count()
+    , wlayer0()
+    , dimstyleStd()
+    , applyExt(false)
+    , writingBlock()
+    , elParts(128) //parts munber when convert ellipse to polyline
+    , blockMap()
+    , imageDef()
+    , currHandle()
 {
     DRW_DBGSL(DRW_dbg::NONE);
 }
 
-dxfRW::~dxfRW(){
+dxfRW::~dxfRW()
+{
     if (reader != nullptr)
+    {
         delete reader;
+    }
     if (writer != nullptr)
+    {
         delete writer;
-    for (std::vector<DRW_ImageDef*>::iterator it=imageDef.begin(); it!=imageDef.end(); ++it)
+    }
+    for (std::vector<DRW_ImageDef *>::iterator it = imageDef.begin(); it != imageDef.end(); ++it)
+    {
         delete *it;
+    }
 
     imageDef.clear();
 }
 
-void dxfRW::setDebug(DRW::DBG_LEVEL lvl){
-    switch (lvl){
+void dxfRW::setDebug(DRW::DBG_LEVEL lvl)
+{
+    switch (lvl)
+    {
     case DRW::DEBUG:
         DRW_DBGSL(DRW_dbg::DEBUG);
         break;
@@ -78,73 +114,102 @@ void dxfRW::setDebug(DRW::DBG_LEVEL lvl){
     }
 }
 
-bool dxfRW::read(DRW_Interface *interface_, bool ext){
+//---------------------------------------------------------------------------------------------------------------------
+/// read reads the file specified in constructor
+/// An interface must be provided. It is used by the class to signal various
+/// components being added.
+/// @param interface_ the interface to use
+/// @param ext should the extrusion be applied to convert in 2D?
+/// @return true for success
+//---------------------------------------------------------------------------------------------------------------------
+bool dxfRW::read(DRW_Interface *interface_, bool ext)
+{
     drw_assert(fileName.empty() == false);
-    bool isOk = false;
+    bool is_ok = false;
     applyExt = ext;
-    std::ifstream filestr;
-    if ( interface_ == nullptr )
-                return isOk;
+    std::ifstream file_stream;
+    if (interface_ == nullptr)
+    {
+        return is_ok;
+    }
     DRW_DBG("dxfRW::read 1def\n");
-    filestr.open (fileName.c_str(), std::ios_base::in | std::ios::binary);
-    if (!filestr.is_open())
-        return isOk;
-    if (!filestr.good())
-        return isOk;
+    file_stream.open(fileName.c_str(), std::ios_base::in | std::ios::binary);
+    if (!file_stream.is_open())
+    {
+        return is_ok;
+    }
+    if (!file_stream.good())
+    {
+        return is_ok;
+    }
 
     char line[22];
     char line2[22] = "AutoCAD Binary DXF\r\n";
     line2[20] = static_cast<char>(26);
     line2[21] = '\0';
-    filestr.read (line, 22);
-    filestr.close();
+    file_stream.read(line, 22);
+    file_stream.close();
     iface = interface_;
     DRW_DBG("dxfRW::read 2\n");
-    if (strcmp(line, line2) == 0) {
-        filestr.open (fileName.c_str(), std::ios_base::in | std::ios::binary);
-        binFile = true;
+    if (strcmp(line, line2) == 0)
+    {
+        file_stream.open(fileName.c_str(), std::ios_base::in | std::ios::binary);
+        m_is_binary_file = true;
         //skip sentinel
-        filestr.seekg (22, std::ios::beg);
-        reader = new dxfReaderBinary(&filestr);
+        file_stream.seekg(22, std::ios::beg);
+        reader = new dxfReaderBinary(&file_stream);
         DRW_DBG("dxfRW::read binary file\n");
-    } else {
-        binFile = false;
-        filestr.open (fileName.c_str(), std::ios_base::in);
-        reader = new dxfReaderAscii(&filestr);
+    }
+    else
+    {
+        m_is_binary_file = false;
+        file_stream.open(fileName.c_str(), std::ios_base::in);
+        reader = new dxfReaderAscii(&file_stream);
     }
 
-    isOk = processDxf();
-    filestr.close();
+    is_ok = processDxf();
+    file_stream.close();
     delete reader;
     reader = nullptr;
-    return isOk;
+    return is_ok;
 }
 
-bool dxfRW::write(DRW_Interface *interface_, DRW::Version ver, bool bin){
-    bool isOk = false;
-    std::ofstream filestr;
+bool dxfRW::write(DRW_Interface *interface_, DRW::Version ver, bool bin)
+{
+    bool is_ok = false;
+    std::ofstream file_stream;
     version = ver;
-    binFile = bin;
+    m_is_binary_file = bin;
     iface = interface_;
-    if (binFile) {
-        filestr.open (fileName.c_str(), std::ios_base::out | std::ios::binary | std::ios::trunc);
+    if (m_is_binary_file)
+    {
+        file_stream.open(fileName.c_str(), std::ios_base::out | std::ios::binary | std::ios::trunc);
         //write sentinel
-        filestr << "AutoCAD Binary DXF\r\n" << static_cast<char>(26) << '\0';
-        writer = new dxfWriterBinary(&filestr);
+        file_stream << "AutoCAD Binary DXF\r\n" << static_cast<char>(26) << '\0';
+        writer = new dxfWriterBinary(&file_stream);
         DRW_DBG("dxfRW::read binary file\n");
-    } else {
-        filestr.open (fileName.c_str(), std::ios_base::out | std::ios::trunc);
-        writer = new dxfWriterAscii(&filestr);
+    }
+    else
+    {
+        file_stream.open(fileName.c_str(), std::ios_base::out | std::ios::trunc);
+        writer = new dxfWriterAscii(&file_stream);
         std::string comm = std::string("dxfrw ") + std::string(DRW_VERSION);
         writer->writeString(999, comm);
     }
     DRW_Header header;
+    if (!file_stream.is_open())
+    {
+        delete writer;
+        writer = nullptr;
+        return false;
+    }
     iface->writeHeader(header);
     writer->writeString(0, "SECTION");
-    entCount =FIRSTHANDLE;
+    m_entity_count = FIRSTHANDLE;
     header.write(writer, version);
     writer->writeString(0, "ENDSEC");
-    if (ver > DRW::AC1009) {
+    if (ver > DRW::AC1009)
+    {
         writer->writeString(0, "SECTION");
         writer->writeString(2, "CLASSES");
         writer->writeString(0, "ENDSEC");
@@ -163,64 +228,77 @@ bool dxfRW::write(DRW_Interface *interface_, DRW::Version ver, bool bin){
     iface->writeEntities();
     writer->writeString(0, "ENDSEC");
 
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "SECTION");
         writer->writeString(2, "OBJECTS");
         writeObjects();
         writer->writeString(0, "ENDSEC");
     }
     writer->writeString(0, "EOF");
-    filestr.flush();
-    filestr.close();
-    isOk = true;
+    file_stream.flush();
+    file_stream.close();
+    is_ok = !file_stream.fail();
     delete writer;
     writer = nullptr;
-    return isOk;
+    return is_ok;
 }
 
-bool dxfRW::writeEntity(DRW_Entity *ent) {
-    ent->handle = static_cast<duint32>(++entCount);
+bool dxfRW::writeEntity(DRW_Entity *ent)
+{
+    ent->handle = static_cast<duint32>(++m_entity_count);
     writer->writeString(5, toHexStr(static_cast<int>(ent->handle)));
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbEntity");
     }
     if (ent->space == 1)
         writer->writeInt16(67, 1);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeUtf8String(8, ent->layer);
-        writer->writeUtf8String(6, ent->lineType);
-    } else {
+        writer->writeUtf8String(6, ent->line_type);
+    }
+    else
+    {
         writer->writeUtf8Caps(8, ent->layer);
-        writer->writeUtf8Caps(6, ent->lineType);
+        writer->writeUtf8Caps(6, ent->line_type);
     }
     writer->writeInt16(62, ent->color);
-    if (version > DRW::AC1015 && ent->color24 >= 0) {
+    if (version > DRW::AC1015 && ent->color24 >= 0)
+    {
         writer->writeInt32(420, ent->color24);
     }
-    if (version > DRW::AC1014) {
-        writer->writeInt16(370, DRW_LW_Conv::lineWidth2dxfInt(ent->lWeight));
+    if (version > DRW::AC1014)
+    {
+        writer->writeInt16(370, DRW_LW_Conv::lineWidth2dxfInt(ent->line_weight));
     }
     return true;
 }
 
-bool dxfRW::writeLineType(DRW_LType *ent){
+bool dxfRW::writeLineType(DRW_LType *ent)
+{
     std::string strname = ent->name;
 
-    transform(strname.begin(), strname.end(), strname.begin(),::toupper);
-//do not write linetypes handled by library
-    if (strname == "BYLAYER" || strname == "BYBLOCK" || strname == "CONTINUOUS") {
+    transform(strname.begin(), strname.end(), strname.begin(), ::toupper);
+    //do not write linetypes handled by library
+    if (strname == "BYLAYER" || strname == "BYBLOCK" || strname == "CONTINUOUS")
+    {
         return true;
     }
     writer->writeString(0, "LTYPE");
-    if (version > DRW::AC1009) {
-        writer->writeString(5, toHexStr(++entCount));
-        if (version > DRW::AC1012) {
+    if (version > DRW::AC1009)
+    {
+        writer->writeString(5, toHexStr(++m_entity_count));
+        if (version > DRW::AC1012)
+        {
             writer->writeString(330, "5");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbLinetypeTableRecord");
         writer->writeUtf8String(2, ent->name);
-    } else
+    }
+    else
         writer->writeUtf8Caps(2, ent->name);
     writer->writeInt16(70, ent->flags);
     writer->writeUtf8String(3, ent->desc);
@@ -229,78 +307,101 @@ bool dxfRW::writeLineType(DRW_LType *ent){
     writer->writeInt16(73, ent->size);
     writer->writeDouble(40, ent->length);
 
-    for (unsigned int i = 0;  i< ent->path.size(); i++){
+    for (unsigned int i = 0; i < ent->path.size(); i++)
+    {
         writer->writeDouble(49, ent->path.at(i));
-        if (version > DRW::AC1009) {
+        if (version > DRW::AC1009)
+        {
             writer->writeInt16(74, 0);
         }
     }
     return true;
 }
 
-bool dxfRW::writeLayer(DRW_Layer *ent){
+bool dxfRW::writeLayer(DRW_Layer *ent)
+{
     writer->writeString(0, "LAYER");
-    if (!wlayer0 && ent->name == "0") {
+    if (!wlayer0 && ent->name == "0")
+    {
         wlayer0 = true;
-        if (version > DRW::AC1009) {
+        if (version > DRW::AC1009)
+        {
             writer->writeString(5, "10");
         }
-    } else {
-        if (version > DRW::AC1009) {
-            writer->writeString(5, toHexStr(++entCount));
+    }
+    else
+    {
+        if (version > DRW::AC1009)
+        {
+            writer->writeString(5, toHexStr(++m_entity_count));
         }
     }
-    if (version > DRW::AC1012) {
+    if (version > DRW::AC1012)
+    {
         writer->writeString(330, "2");
     }
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbLayerTableRecord");
         writer->writeUtf8String(2, ent->name);
-    } else {
+    }
+    else
+    {
         writer->writeUtf8Caps(2, ent->name);
     }
     writer->writeInt16(70, ent->flags);
     writer->writeInt16(62, ent->color);
-    if (version > DRW::AC1015 && ent->color24 >= 0) {
+    if (version > DRW::AC1015 && ent->color24 >= 0)
+    {
         writer->writeInt32(420, ent->color24);
     }
-    if (version > DRW::AC1009) {
-        writer->writeUtf8String(6, ent->lineType);
-        if (! ent->plotF)
+    if (version > DRW::AC1009)
+    {
+        writer->writeUtf8String(6, ent->line_type);
+        if (!ent->plotF)
             writer->writeBool(290, ent->plotF);
-        writer->writeInt16(370, DRW_LW_Conv::lineWidth2dxfInt(ent->lWeight));
+        writer->writeInt16(370, DRW_LW_Conv::lineWidth2dxfInt(ent->line_weight));
         writer->writeString(390, "F");
-    } else
-        writer->writeUtf8Caps(6, ent->lineType);
-    if (!ent->extData.empty()){
+    }
+    else
+        writer->writeUtf8Caps(6, ent->line_type);
+    if (!ent->extData.empty())
+    {
         writeExtData(ent->extData);
     }
-//    writer->writeString(347, "10012");
+    //    writer->writeString(347, "10012");
     return true;
 }
 
-bool dxfRW::writeTextstyle(DRW_Textstyle *ent){
+bool dxfRW::writeTextstyle(DRW_Textstyle *ent)
+{
     writer->writeString(0, "STYLE");
-    if (!dimstyleStd) {
+    if (!dimstyleStd)
+    {
         //stringstream cause crash in OS/X, bug#3597944
-        std::string name=ent->name;
+        std::string name = ent->name;
         transform(name.begin(), name.end(), name.begin(), toupper);
         if (name == "STANDARD")
             dimstyleStd = true;
     }
-    if (version > DRW::AC1009) {
-        writer->writeString(5, toHexStr(++entCount));
+    if (version > DRW::AC1009)
+    {
+        writer->writeString(5, toHexStr(++m_entity_count));
     }
 
-    if (version > DRW::AC1012) {
+    if (version > DRW::AC1012)
+    {
         writer->writeString(330, "2");
     }
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbTextStyleTableRecord");
         writer->writeUtf8String(2, ent->name);
-    } else {
+    }
+    else
+    {
         writer->writeUtf8Caps(2, ent->name);
     }
     writer->writeInt16(70, ent->flags);
@@ -309,34 +410,41 @@ bool dxfRW::writeTextstyle(DRW_Textstyle *ent){
     writer->writeDouble(50, ent->oblique);
     writer->writeInt16(71, ent->genFlag);
     writer->writeDouble(42, ent->lastHeight);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeUtf8String(3, ent->font);
         writer->writeUtf8String(4, ent->bigFont);
         writer->writeUtf8String(1001, "ACAD");
         writer->writeUtf8String(1000, ent->font);
         if (ent->fontFamily != 0)
             writer->writeInt32(1071, ent->fontFamily);
-    } else {
+    }
+    else
+    {
         writer->writeUtf8Caps(3, ent->font);
         writer->writeUtf8Caps(4, ent->bigFont);
     }
     return true;
 }
 
-bool dxfRW::writeVport(DRW_Vport *ent){
-    if (!dimstyleStd) {
+bool dxfRW::writeVport(DRW_Vport *ent)
+{
+    if (!dimstyleStd)
+    {
         ent->name = "*ACTIVE";
         dimstyleStd = true;
     }
     writer->writeString(0, "VPORT");
-    if (version > DRW::AC1009) {
-        writer->writeString(5, toHexStr(++entCount));
+    if (version > DRW::AC1009)
+    {
+        writer->writeString(5, toHexStr(++m_entity_count));
         if (version > DRW::AC1012)
             writer->writeString(330, "2");
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbViewportTableRecord");
         writer->writeUtf8String(2, ent->name);
-    } else
+    }
+    else
         writer->writeUtf8Caps(2, ent->name);
     writer->writeInt16(70, ent->flags);
     writer->writeDouble(10, ent->lowerLeft.x);
@@ -372,7 +480,8 @@ bool dxfRW::writeVport(DRW_Vport *ent){
     writer->writeInt16(76, ent->grid);
     writer->writeInt16(77, ent->snapStyle);
     writer->writeInt16(78, ent->snapIsopair);
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeInt16(281, 0);
         writer->writeInt16(65, 1);
         writer->writeDouble(110, 0.0);
@@ -386,9 +495,10 @@ bool dxfRW::writeVport(DRW_Vport *ent){
         writer->writeDouble(132, 0.0);
         writer->writeInt16(79, 0);
         writer->writeDouble(146, 0.0);
-        if (version > DRW::AC1018) {
+        if (version > DRW::AC1018)
+        {
             writer->writeString(348, "10020");
-            writer->writeInt16(60, ent->gridBehavior);//v2007 undocummented see DRW_Vport class
+            writer->writeInt16(60, ent->gridBehavior); //v2007 undocummented see DRW_Vport class
             writer->writeInt16(61, 5);
             writer->writeBool(292, 1);
             writer->writeInt16(282, 1);
@@ -401,37 +511,43 @@ bool dxfRW::writeVport(DRW_Vport *ent){
     return true;
 }
 
-bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
+bool dxfRW::writeDimstyle(DRW_Dimstyle *ent)
+{
     writer->writeString(0, "DIMSTYLE");
-    if (!dimstyleStd) {
+    if (!dimstyleStd)
+    {
         std::string name = ent->name;
-        std::transform(name.begin(), name.end(), name.begin(),::toupper);
+        std::transform(name.begin(), name.end(), name.begin(), ::toupper);
         if (name == "STANDARD")
             dimstyleStd = true;
     }
-    if (version > DRW::AC1009) {
-        writer->writeString(105, toHexStr(++entCount));
+    if (version > DRW::AC1009)
+    {
+        writer->writeString(105, toHexStr(++m_entity_count));
     }
 
-    if (version > DRW::AC1012) {
+    if (version > DRW::AC1012)
+    {
         writer->writeString(330, "A");
     }
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbDimStyleTableRecord");
         writer->writeUtf8String(2, ent->name);
-    } else
+    }
+    else
         writer->writeUtf8Caps(2, ent->name);
     writer->writeInt16(70, ent->flags);
-    if ( version <= DRW::AC1009 || !(ent->dimpost.empty()) )
+    if (version <= DRW::AC1009 || !(ent->dimpost.empty()))
         writer->writeUtf8String(3, ent->dimpost);
-    if ( version <= DRW::AC1009 || !(ent->dimapost.empty()) )
+    if (version <= DRW::AC1009 || !(ent->dimapost.empty()))
         writer->writeUtf8String(4, ent->dimapost);
-    if ( version <= DRW::AC1009 || !(ent->dimblk.empty()) )
+    if (version <= DRW::AC1009 || !(ent->dimblk.empty()))
         writer->writeUtf8String(5, ent->dimblk);
-    if ( version <= DRW::AC1009 || !(ent->dimblk1.empty()) )
+    if (version <= DRW::AC1009 || !(ent->dimblk1.empty()))
         writer->writeUtf8String(6, ent->dimblk1);
-    if ( version <= DRW::AC1009 || !(ent->dimblk2.empty()) )
+    if (version <= DRW::AC1009 || !(ent->dimblk2.empty()))
         writer->writeUtf8String(7, ent->dimblk2);
     writer->writeDouble(40, ent->dimscale);
     writer->writeDouble(41, ent->dimasz);
@@ -450,7 +566,8 @@ bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
     writer->writeDouble(145, ent->dimtvp);
     writer->writeDouble(146, ent->dimtfac);
     writer->writeDouble(147, ent->dimgap);
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeDouble(148, ent->dimaltrnd);
     }
     writer->writeInt16(71, ent->dimtol);
@@ -461,7 +578,8 @@ bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
     writer->writeInt16(76, ent->dimse2);
     writer->writeInt16(77, ent->dimtad);
     writer->writeInt16(78, ent->dimzin);
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeInt16(79, ent->dimazin);
     }
     writer->writeInt16(170, ent->dimalt);
@@ -473,10 +591,12 @@ bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
     writer->writeInt16(176, ent->dimclrd);
     writer->writeInt16(177, ent->dimclre);
     writer->writeInt16(178, ent->dimclrt);
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeInt16(179, ent->dimadec);
     }
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         if (version < DRW::AC1015)
             writer->writeInt16(270, ent->dimunit);
         writer->writeInt16(271, ent->dimdec);
@@ -485,13 +605,15 @@ bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
         writer->writeInt16(274, ent->dimalttd);
         writer->writeInt16(275, ent->dimaunit);
     }
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeInt16(276, ent->dimfrac);
         writer->writeInt16(277, ent->dimlunit);
         writer->writeInt16(278, ent->dimdsep);
         writer->writeInt16(279, ent->dimtmove);
     }
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeInt16(280, ent->dimjust);
         writer->writeInt16(281, ent->dimsd1);
         writer->writeInt16(282, ent->dimsd2);
@@ -503,13 +625,16 @@ bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
             writer->writeInt16(287, ent->dimfit);
         writer->writeInt16(288, ent->dimupt);
     }
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeInt16(289, ent->dimatfit);
     }
-    if (version > DRW::AC1009 && !ent->dimtxsty.empty()) {
+    if (version > DRW::AC1009 && !ent->dimtxsty.empty())
+    {
         writer->writeUtf8String(340, ent->dimtxsty);
     }
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeUtf8String(341, ent->dimldrblk);
         writer->writeInt16(371, ent->dimlwd);
         writer->writeInt16(372, ent->dimlwe);
@@ -517,148 +642,181 @@ bool dxfRW::writeDimstyle(DRW_Dimstyle *ent){
     return true;
 }
 
-bool dxfRW::writeAppId(DRW_AppId *ent){
+bool dxfRW::writeAppId(DRW_AppId *ent)
+{
     std::string strname = ent->name;
-    transform(strname.begin(), strname.end(), strname.begin(),::toupper);
-//do not write mandatory ACAD appId, handled by library
+    transform(strname.begin(), strname.end(), strname.begin(), ::toupper);
+    //do not write mandatory ACAD appId, handled by library
     if (strname == "ACAD")
         return true;
     writer->writeString(0, "APPID");
-    if (version > DRW::AC1009) {
-        writer->writeString(5, toHexStr(++entCount));
-        if (version > DRW::AC1014) {
+    if (version > DRW::AC1009)
+    {
+        writer->writeString(5, toHexStr(++m_entity_count));
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "9");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbRegAppTableRecord");
         writer->writeUtf8String(2, ent->name);
-    } else {
+    }
+    else
+    {
         writer->writeUtf8Caps(2, ent->name);
     }
     writer->writeInt16(70, ent->flags);
     return true;
 }
 
-bool dxfRW::writePoint(DRW_Point *ent) {
+bool dxfRW::writePoint(DRW_Point *ent)
+{
     writer->writeString(0, "POINT");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbPoint");
     }
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
-    if (not qFuzzyIsNull(ent->basePoint.z)) {
+    if (not qFuzzyIsNull(ent->basePoint.z))
+    {
         writer->writeDouble(30, ent->basePoint.z);
     }
     return true;
 }
 
-bool dxfRW::writeLine(DRW_Line *ent) {
+bool dxfRW::writeLine(DRW_Line *ent)
+{
     writer->writeString(0, "LINE");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbLine");
     }
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
-    if (not qFuzzyIsNull(ent->basePoint.z) || not qFuzzyIsNull(ent->secPoint.z)) {
+    if (not qFuzzyIsNull(ent->basePoint.z) || not qFuzzyIsNull(ent->secPoint.z))
+    {
         writer->writeDouble(30, ent->basePoint.z);
         writer->writeDouble(11, ent->secPoint.x);
         writer->writeDouble(21, ent->secPoint.y);
         writer->writeDouble(31, ent->secPoint.z);
-    } else {
+    }
+    else
+    {
         writer->writeDouble(11, ent->secPoint.x);
         writer->writeDouble(21, ent->secPoint.y);
     }
     return true;
 }
 
-bool dxfRW::writeRay(DRW_Ray *ent) {
+bool dxfRW::writeRay(DRW_Ray *ent)
+{
     writer->writeString(0, "RAY");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbRay");
     }
     DRW_Coord crd = ent->secPoint;
     crd.unitize();
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
-    if (not qFuzzyIsNull(ent->basePoint.z) || not qFuzzyIsNull(ent->secPoint.z)) {
+    if (not qFuzzyIsNull(ent->basePoint.z) || not qFuzzyIsNull(ent->secPoint.z))
+    {
         writer->writeDouble(30, ent->basePoint.z);
         writer->writeDouble(11, crd.x);
         writer->writeDouble(21, crd.y);
         writer->writeDouble(31, crd.z);
-    } else {
+    }
+    else
+    {
         writer->writeDouble(11, crd.x);
         writer->writeDouble(21, crd.y);
     }
     return true;
 }
 
-bool dxfRW::writeXline(DRW_Xline *ent) {
+bool dxfRW::writeXline(DRW_Xline *ent)
+{
     writer->writeString(0, "XLINE");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbXline");
     }
     DRW_Coord crd = ent->secPoint;
     crd.unitize();
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
-    if (not qFuzzyIsNull(ent->basePoint.z) || not qFuzzyIsNull(ent->secPoint.z)) {
+    if (not qFuzzyIsNull(ent->basePoint.z) || not qFuzzyIsNull(ent->secPoint.z))
+    {
         writer->writeDouble(30, ent->basePoint.z);
         writer->writeDouble(11, crd.x);
         writer->writeDouble(21, crd.y);
         writer->writeDouble(31, crd.z);
-    } else {
+    }
+    else
+    {
         writer->writeDouble(11, crd.x);
         writer->writeDouble(21, crd.y);
     }
     return true;
 }
 
-bool dxfRW::writeCircle(DRW_Circle *ent) {
+bool dxfRW::writeCircle(DRW_Circle *ent)
+{
     writer->writeString(0, "CIRCLE");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbCircle");
     }
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
-    if (not qFuzzyIsNull(ent->basePoint.z)) {
+    if (not qFuzzyIsNull(ent->basePoint.z))
+    {
         writer->writeDouble(30, ent->basePoint.z);
     }
     writer->writeDouble(40, ent->radious);
     return true;
 }
 
-bool dxfRW::writeArc(DRW_Arc *ent) {
+bool dxfRW::writeArc(DRW_Arc *ent)
+{
     writer->writeString(0, "ARC");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbCircle");
     }
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
-    if (not qFuzzyIsNull(ent->basePoint.z)) {
+    if (not qFuzzyIsNull(ent->basePoint.z))
+    {
         writer->writeDouble(30, ent->basePoint.z);
     }
     writer->writeDouble(40, ent->radious);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbArc");
     }
-    writer->writeDouble(50, ent->staangle*ARAD);
-    writer->writeDouble(51, ent->endangle*ARAD);
+    writer->writeDouble(50, ent->staangle * ARAD);
+    writer->writeDouble(51, ent->endangle * ARAD);
     return true;
 }
 
-bool dxfRW::writeEllipse(DRW_Ellipse *ent){
+bool dxfRW::writeEllipse(DRW_Ellipse *ent)
+{
     //verify axis/ratio and params for full ellipse
     ent->correctAxis();
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "ELLIPSE");
         writeEntity(ent);
-        if (version > DRW::AC1009) {
+        if (version > DRW::AC1009)
+        {
             writer->writeString(100, "AcDbEllipse");
         }
         writer->writeDouble(10, ent->basePoint.x);
@@ -670,7 +828,9 @@ bool dxfRW::writeEllipse(DRW_Ellipse *ent){
         writer->writeDouble(40, ent->ratio);
         writer->writeDouble(41, ent->staparam);
         writer->writeDouble(42, ent->endparam);
-    } else {
+    }
+    else
+    {
         DRW_Polyline pol;
         //RLZ: copy properties
         ent->toPolyline(&pol, elParts);
@@ -679,10 +839,12 @@ bool dxfRW::writeEllipse(DRW_Ellipse *ent){
     return true;
 }
 
-bool dxfRW::writeTrace(DRW_Trace *ent){
+bool dxfRW::writeTrace(DRW_Trace *ent)
+{
     writer->writeString(0, "TRACE");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbTrace");
     }
     writer->writeDouble(10, ent->basePoint.x);
@@ -700,10 +862,12 @@ bool dxfRW::writeTrace(DRW_Trace *ent){
     return true;
 }
 
-bool dxfRW::writeSolid(DRW_Solid *ent){
+bool dxfRW::writeSolid(DRW_Solid *ent)
+{
     writer->writeString(0, "SOLID");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbTrace");
     }
     writer->writeDouble(10, ent->basePoint.x);
@@ -721,10 +885,12 @@ bool dxfRW::writeSolid(DRW_Solid *ent){
     return true;
 }
 
-bool dxfRW::write3dface(DRW_3Dface *ent){
+bool dxfRW::write3dface(DRW_3Dface *ent)
+{
     writer->writeString(0, "3DFACE");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbFace");
     }
     writer->writeDouble(10, ent->basePoint.x);
@@ -743,11 +909,14 @@ bool dxfRW::write3dface(DRW_3Dface *ent){
     return true;
 }
 
-bool dxfRW::writeLWPolyline(DRW_LWPolyline *ent){
-    if (version > DRW::AC1009) {
+bool dxfRW::writeLWPolyline(DRW_LWPolyline *ent)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "LWPOLYLINE");
         writeEntity(ent);
-        if (version > DRW::AC1009) {
+        if (version > DRW::AC1009)
+        {
             writer->writeString(100, "AcDbPolyline");
         }
         ent->vertexnum = static_cast<int>(ent->vertlist.size());
@@ -758,7 +927,8 @@ bool dxfRW::writeLWPolyline(DRW_LWPolyline *ent){
             writer->writeDouble(38, ent->elevation);
         if (not qFuzzyIsNull(ent->thickness))
             writer->writeDouble(39, ent->thickness);
-        for (int i = 0;  i< ent->vertexnum; i++){
+        for (int i = 0; i < ent->vertexnum; i++)
+        {
             DRW_Vertex2D *v = ent->vertlist.at(static_cast<size_t>(i));
             writer->writeDouble(10, v->x);
             writer->writeDouble(20, v->y);
@@ -769,77 +939,101 @@ bool dxfRW::writeLWPolyline(DRW_LWPolyline *ent){
             if (not qFuzzyIsNull(v->bulge))
                 writer->writeDouble(42, v->bulge);
         }
-    } else {
+    }
+    else
+    {
         //RLZ: TODO convert lwpolyline in polyline (not exist in acad 12)
     }
     return true;
 }
 
-bool dxfRW::writePolyline(DRW_Polyline *ent) {
+bool dxfRW::writePolyline(DRW_Polyline *ent)
+{
     writer->writeString(0, "POLYLINE");
     writeEntity(ent);
     bool is3d = false;
-    if (version > DRW::AC1009) {
-        if (ent->flags & 8 || ent->flags & 16) {
+    if (version > DRW::AC1009)
+    {
+        if (ent->flags & 8 || ent->flags & 16)
+        {
             writer->writeString(100, "AcDb3dPolyline");
             is3d = true;
-        } else {
+        }
+        else
+        {
             writer->writeString(100, "AcDb2dPolyline");
         }
-    } else
+    }
+    else
         writer->writeInt16(66, 1);
     writer->writeDouble(10, 0.0);
     writer->writeDouble(20, 0.0);
     writer->writeDouble(30, ent->basePoint.z);
-    if (not qFuzzyIsNull(ent->thickness)) {
+    if (not qFuzzyIsNull(ent->thickness))
+    {
         writer->writeDouble(39, ent->thickness);
     }
     writer->writeInt16(70, ent->flags);
-    if (not qFuzzyIsNull(ent->defstawidth)) {
+    if (not qFuzzyIsNull(ent->defstawidth))
+    {
         writer->writeDouble(40, ent->defstawidth);
     }
-    if (not qFuzzyIsNull(ent->defendwidth)) {
+    if (not qFuzzyIsNull(ent->defendwidth))
+    {
         writer->writeDouble(41, ent->defendwidth);
     }
-    if (ent->flags & 16 || ent->flags & 32) {
+    if (ent->flags & 16 || ent->flags & 32)
+    {
         writer->writeInt16(71, ent->vertexcount);
         writer->writeInt16(72, ent->facecount);
     }
-    if (ent->smoothM != 0) {
+    if (ent->smoothM != 0)
+    {
         writer->writeInt16(73, ent->smoothM);
     }
-    if (ent->smoothN != 0) {
+    if (ent->smoothN != 0)
+    {
         writer->writeInt16(74, ent->smoothN);
     }
-    if (ent->curvetype != 0) {
+    if (ent->curvetype != 0)
+    {
         writer->writeInt16(75, ent->curvetype);
     }
-    DRW_Coord crd  = ent->extPoint;
-    if (not qFuzzyIsNull(crd.x) || not qFuzzyIsNull(crd.y) || not DRW_FuzzyComparePossibleNulls(crd.z, 1)) {
+    DRW_Coord crd = ent->extPoint;
+    if (not qFuzzyIsNull(crd.x) || not qFuzzyIsNull(crd.y)
+        || not DRW_FuzzyComparePossibleNulls(crd.z, 1))
+    {
         writer->writeDouble(210, crd.x);
         writer->writeDouble(220, crd.y);
         writer->writeDouble(230, crd.z);
     }
 
     size_t vertexnum = ent->vertlist.size();
-    for (size_t i = 0; i < vertexnum; i++) {
+    for (size_t i = 0; i < vertexnum; i++)
+    {
         DRW_Vertex *v = ent->vertlist.at(i);
         writer->writeString(0, "VERTEX");
         writeEntity(ent);
         if (version > DRW::AC1009)
         {
             writer->writeString(100, "AcDbVertex");
-            if(is3d) {
+            if (is3d)
+            {
                 writer->writeString(100, "AcDb3dPolylineVertex");
-            } else {
+            }
+            else
+            {
                 writer->writeString(100, "AcDb2dVertex");
             }
         }
-        if ( (v->flags & 128) && !(v->flags & 64) ) {
+        if ((v->flags & 128) && !(v->flags & 64))
+        {
             writer->writeDouble(10, 0);
             writer->writeDouble(20, 0);
             writer->writeDouble(30, 0);
-        } else {
+        }
+        else
+        {
             writer->writeDouble(10, v->basePoint.x);
             writer->writeDouble(20, v->basePoint.y);
             writer->writeDouble(30, v->basePoint.z);
@@ -850,26 +1044,34 @@ bool dxfRW::writePolyline(DRW_Polyline *ent) {
             writer->writeDouble(41, v->endwidth);
         if (not qFuzzyIsNull(v->bulge))
             writer->writeDouble(42, v->bulge);
-        if (v->flags != 0) {
+        if (v->flags != 0)
+        {
             writer->writeInt16(70, ent->flags);
         }
-        if (v->flags & 2) {
+        if (v->flags & 2)
+        {
             writer->writeDouble(50, v->tgdir);
         }
-        if ( v->flags & 128 ) {
-            if (v->vindex1 != 0) {
+        if (v->flags & 128)
+        {
+            if (v->vindex1 != 0)
+            {
                 writer->writeInt16(71, v->vindex1);
             }
-            if (v->vindex2 != 0) {
+            if (v->vindex2 != 0)
+            {
                 writer->writeInt16(72, v->vindex2);
             }
-            if (v->vindex3 != 0) {
+            if (v->vindex3 != 0)
+            {
                 writer->writeInt16(73, v->vindex3);
             }
-            if (v->vindex4 != 0) {
+            if (v->vindex4 != 0)
+            {
                 writer->writeInt16(74, v->vindex4);
             }
-            if ( !(v->flags & 64) ) {
+            if (!(v->flags & 64))
+            {
                 writer->writeInt32(91, v->identifier);
             }
         }
@@ -879,11 +1081,14 @@ bool dxfRW::writePolyline(DRW_Polyline *ent) {
     return true;
 }
 
-bool dxfRW::writeSpline(DRW_Spline *ent){
-    if (version > DRW::AC1009) {
+bool dxfRW::writeSpline(DRW_Spline *ent)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "SPLINE");
         writeEntity(ent);
-        if (version > DRW::AC1009) {
+        if (version > DRW::AC1009)
+        {
             writer->writeString(100, "AcDbSpline");
         }
         writer->writeDouble(210, ent->normalVec.x);
@@ -897,26 +1102,33 @@ bool dxfRW::writeSpline(DRW_Spline *ent){
         writer->writeDouble(42, ent->tolknot);
         writer->writeDouble(43, ent->tolcontrol);
         //RLZ: warning check if nknots are correct and ncontrol
-        for (int i = 0;  i< ent->nknots; i++){
+        for (int i = 0; i < ent->nknots; i++)
+        {
             writer->writeDouble(40, ent->knotslist.at(static_cast<size_t>(i)));
         }
-        for (int i = 0; i< static_cast<int>(ent->weightlist.size()); i++) {
+        for (int i = 0; i < static_cast<int>(ent->weightlist.size()); i++)
+        {
             writer->writeDouble(41, ent->weightlist.at(static_cast<size_t>(i)));
         }
-        for (int i = 0;  i< ent->ncontrol; i++){
+        for (int i = 0; i < ent->ncontrol; i++)
+        {
             DRW_Coord *crd = ent->controllist.at(static_cast<size_t>(i));
             writer->writeDouble(10, crd->x);
             writer->writeDouble(20, crd->y);
             writer->writeDouble(30, crd->z);
         }
-    } else {
+    }
+    else
+    {
         //RLZ: TODO convert spline in polyline (not exist in acad 12)
     }
     return true;
 }
 
-bool dxfRW::writeHatch(DRW_Hatch *ent){
-    if (version > DRW::AC1009) {
+bool dxfRW::writeHatch(DRW_Hatch *ent)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "HATCH");
         writeEntity(ent);
         writer->writeString(100, "AcDbHatch");
@@ -932,51 +1144,66 @@ bool dxfRW::writeHatch(DRW_Hatch *ent){
         ent->loopsnum = static_cast<int>(ent->looplist.size());
         writer->writeInt16(91, ent->loopsnum);
         //write paths data
-        for (int i = 0;  i< ent->loopsnum; i++){
+        for (int i = 0; i < ent->loopsnum; i++)
+        {
             DRW_HatchLoop *loop = ent->looplist.at(static_cast<size_t>(i));
             writer->writeInt16(92, loop->type);
-            if ( (loop->type & 2) == 2){
+            if ((loop->type & 2) == 2)
+            {
                 //RLZ: polyline boundary writeme
-            } else {
+            }
+            else
+            {
                 //boundary path
                 loop->update();
                 writer->writeInt16(93, loop->numedges);
-                for (int j = 0; j<loop->numedges; ++j) {
-                    switch ( (loop->objlist.at(static_cast<size_t>(j)))->eType) {
-                    case DRW::LINE: {
+                for (int j = 0; j < loop->numedges; ++j)
+                {
+                    switch ((loop->objlist.at(static_cast<size_t>(j)))->eType)
+                    {
+                    case DRW::LINE:
+                    {
                         writer->writeInt16(72, 1);
-                        DRW_Line* l = static_cast<DRW_Line*>(loop->objlist.at(static_cast<size_t>(j)));
+                        DRW_Line *l = static_cast<DRW_Line *>(
+                            loop->objlist.at(static_cast<size_t>(j)));
                         writer->writeDouble(10, l->basePoint.x);
                         writer->writeDouble(20, l->basePoint.y);
                         writer->writeDouble(11, l->secPoint.x);
                         writer->writeDouble(21, l->secPoint.y);
-                        break; }
-                    case DRW::ARC: {
+                        break;
+                    }
+                    case DRW::ARC:
+                    {
                         writer->writeInt16(72, 2);
-                        DRW_Arc* a = static_cast<DRW_Arc*>(loop->objlist.at(static_cast<size_t>(j)));
+                        DRW_Arc *a = static_cast<DRW_Arc *>(
+                            loop->objlist.at(static_cast<size_t>(j)));
                         writer->writeDouble(10, a->basePoint.x);
                         writer->writeDouble(20, a->basePoint.y);
                         writer->writeDouble(40, a->radious);
-                        writer->writeDouble(50, a->staangle*ARAD);
-                        writer->writeDouble(51, a->endangle*ARAD);
+                        writer->writeDouble(50, a->staangle * ARAD);
+                        writer->writeDouble(51, a->endangle * ARAD);
                         writer->writeInt16(73, a->isccw);
-                        break; }
-                    case DRW::ELLIPSE: {
+                        break;
+                    }
+                    case DRW::ELLIPSE:
+                    {
                         writer->writeInt16(72, 3);
-                        DRW_Ellipse* a = static_cast<DRW_Ellipse*>(loop->objlist.at(static_cast<size_t>(j)));
+                        DRW_Ellipse *a = static_cast<DRW_Ellipse *>(
+                            loop->objlist.at(static_cast<size_t>(j)));
                         a->correctAxis();
                         writer->writeDouble(10, a->basePoint.x);
                         writer->writeDouble(20, a->basePoint.y);
                         writer->writeDouble(11, a->secPoint.x);
                         writer->writeDouble(21, a->secPoint.y);
                         writer->writeDouble(40, a->ratio);
-                        writer->writeDouble(50, a->staparam*ARAD);
-                        writer->writeDouble(51, a->endparam*ARAD);
+                        writer->writeDouble(50, a->staparam * ARAD);
+                        writer->writeDouble(51, a->endparam * ARAD);
                         writer->writeInt16(73, a->isccw);
-                        break; }
+                        break;
+                    }
                     case DRW::SPLINE:
                         //RLZ: spline boundary writeme
-//                        writer->writeInt16(72, 4);
+                        //                        writer->writeInt16(72, 4);
                         break;
                     default:
                         break;
@@ -987,24 +1214,29 @@ bool dxfRW::writeHatch(DRW_Hatch *ent){
         }
         writer->writeInt16(75, ent->hstyle);
         writer->writeInt16(76, ent->hpattern);
-        if (!ent->solid){
+        if (!ent->solid)
+        {
             writer->writeDouble(52, ent->angle);
             writer->writeDouble(41, ent->scale);
             writer->writeInt16(77, ent->doubleflag);
             writer->writeInt16(78, ent->deflines);
         }
-/*        if (ent->deflines > 0){
+        /*        if (ent->deflines > 0){
             writer->writeInt16(78, ent->deflines);
         }*/
         writer->writeInt32(98, 0);
-    } else {
+    }
+    else
+    {
         //RLZ: TODO verify in acad12
     }
     return true;
 }
 
-bool dxfRW::writeLeader(DRW_Leader *ent){
-    if (version > DRW::AC1009) {
+bool dxfRW::writeLeader(DRW_Leader *ent)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "LEADER");
         writeEntity(ent);
         writer->writeString(100, "AcDbLeader");
@@ -1018,23 +1250,29 @@ bool dxfRW::writeLeader(DRW_Leader *ent){
         writer->writeDouble(41, ent->textwidth);
         writer->writeDouble(76, ent->vertnum);
         writer->writeDouble(76, static_cast<double>(ent->vertexlist.size()));
-        for (unsigned int i=0; i<ent->vertexlist.size(); i++) {
+        for (unsigned int i = 0; i < ent->vertexlist.size(); i++)
+        {
             DRW_Coord *vert = ent->vertexlist.at(i);
             writer->writeDouble(10, vert->x);
             writer->writeDouble(20, vert->y);
             writer->writeDouble(30, vert->z);
         }
-    } else  {
+    }
+    else
+    {
         //RLZ: todo not supported by acad 12 saved as unnamed block
     }
     return true;
 }
-bool dxfRW::writeDimension(DRW_Dimension *ent) {
-    if (version > DRW::AC1009) {
+bool dxfRW::writeDimension(DRW_Dimension *ent)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "DIMENSION");
         writeEntity(ent);
         writer->writeString(100, "AcDbDimension");
-        if (!ent->getName().empty()){
+        if (!ent->getName().empty())
+        {
             writer->writeString(2, ent->getName());
         }
         writer->writeDouble(10, ent->getDefPoint().x);
@@ -1043,32 +1281,35 @@ bool dxfRW::writeDimension(DRW_Dimension *ent) {
         writer->writeDouble(11, ent->getTextPoint().x);
         writer->writeDouble(21, ent->getTextPoint().y);
         writer->writeDouble(31, ent->getTextPoint().z);
-        if ( !(ent->type & 32))
-            ent->type = ent->type +32;
+        if (!(ent->type & 32))
+            ent->type = ent->type + 32;
         writer->writeInt16(70, ent->type);
-        if ( !(ent->getText().empty()) )
+        if (!(ent->getText().empty()))
             writer->writeUtf8String(1, ent->getText());
         writer->writeInt16(71, ent->getAlign());
-        if ( ent->getTextLineStyle() != 1)
+        if (ent->getTextLineStyle() != 1)
             writer->writeInt16(72, ent->getTextLineStyle());
-        if ( not DRW_FuzzyComparePossibleNulls(ent->getTextLineFactor(), 1))
+        if (not DRW_FuzzyComparePossibleNulls(ent->getTextLineFactor(), 1))
             writer->writeDouble(41, ent->getTextLineFactor());
         writer->writeUtf8String(3, ent->getStyle());
-        if ( not qFuzzyIsNull(ent->getTextLineFactor()))
+        if (not qFuzzyIsNull(ent->getTextLineFactor()))
             writer->writeDouble(53, ent->getDir());
         writer->writeDouble(210, ent->getExtrusion().x);
         writer->writeDouble(220, ent->getExtrusion().y);
         writer->writeDouble(230, ent->getExtrusion().z);
-        if ( ent->hasActualMeasurement())
+        if (ent->hasActualMeasurement())
             writer->writeDouble(42, ent->getActualMeasurement());
 
-        switch (ent->eType) {
+        switch (ent->eType)
+        {
         case DRW::DIMALIGNED:
-        case DRW::DIMLINEAR: {
-            DRW_DimAligned * dd = static_cast<DRW_DimAligned*>(ent);
+        case DRW::DIMLINEAR:
+        {
+            DRW_DimAligned *dd = static_cast<DRW_DimAligned *>(ent);
             writer->writeString(100, "AcDbAlignedDimension");
             DRW_Coord crd = dd->getClonepoint();
-            if (not qFuzzyIsNull(crd.x) || not qFuzzyIsNull(crd.y) || not qFuzzyIsNull(crd.z)) {
+            if (not qFuzzyIsNull(crd.x) || not qFuzzyIsNull(crd.y) || not qFuzzyIsNull(crd.z))
+            {
                 writer->writeDouble(12, crd.x);
                 writer->writeDouble(22, crd.y);
                 writer->writeDouble(32, crd.z);
@@ -1079,33 +1320,40 @@ bool dxfRW::writeDimension(DRW_Dimension *ent) {
             writer->writeDouble(14, dd->getDef2Point().x);
             writer->writeDouble(24, dd->getDef2Point().y);
             writer->writeDouble(34, dd->getDef2Point().z);
-            if (ent->eType == DRW::DIMLINEAR) {
-                DRW_DimLinear * dl = static_cast<DRW_DimLinear*>(ent);
+            if (ent->eType == DRW::DIMLINEAR)
+            {
+                DRW_DimLinear *dl = static_cast<DRW_DimLinear *>(ent);
                 if (not qFuzzyIsNull(dl->getAngle()))
                     writer->writeDouble(50, dl->getAngle());
                 if (not qFuzzyIsNull(dl->getOblique()))
                     writer->writeDouble(52, dl->getOblique());
                 writer->writeString(100, "AcDbRotatedDimension");
             }
-            break; }
-        case DRW::DIMRADIAL: {
-            DRW_DimRadial * dd = static_cast<DRW_DimRadial*>(ent);
+            break;
+        }
+        case DRW::DIMRADIAL:
+        {
+            DRW_DimRadial *dd = static_cast<DRW_DimRadial *>(ent);
             writer->writeString(100, "AcDbRadialDimension");
             writer->writeDouble(15, dd->getDiameterPoint().x);
             writer->writeDouble(25, dd->getDiameterPoint().y);
             writer->writeDouble(35, dd->getDiameterPoint().z);
             writer->writeDouble(40, dd->getLeaderLength());
-            break; }
-        case DRW::DIMDIAMETRIC: {
-            DRW_DimDiametric * dd = static_cast<DRW_DimDiametric*>(ent);
+            break;
+        }
+        case DRW::DIMDIAMETRIC:
+        {
+            DRW_DimDiametric *dd = static_cast<DRW_DimDiametric *>(ent);
             writer->writeString(100, "AcDbDiametricDimension");
             writer->writeDouble(15, dd->getDiameter1Point().x);
             writer->writeDouble(25, dd->getDiameter1Point().y);
             writer->writeDouble(35, dd->getDiameter1Point().z);
             writer->writeDouble(40, dd->getLeaderLength());
-            break; }
-        case DRW::DIMANGULAR: {
-            DRW_DimAngular * dd = static_cast<DRW_DimAngular*>(ent);
+            break;
+        }
+        case DRW::DIMANGULAR:
+        {
+            DRW_DimAngular *dd = static_cast<DRW_DimAngular *>(ent);
             writer->writeString(100, "AcDb2LineAngularDimension");
             writer->writeDouble(13, dd->getFirstLine1().x);
             writer->writeDouble(23, dd->getFirstLine1().y);
@@ -1119,9 +1367,11 @@ bool dxfRW::writeDimension(DRW_Dimension *ent) {
             writer->writeDouble(16, dd->getDimPoint().x);
             writer->writeDouble(26, dd->getDimPoint().y);
             writer->writeDouble(36, dd->getDimPoint().z);
-            break; }
-        case DRW::DIMANGULAR3P: {
-            DRW_DimAngular3p * dd = static_cast<DRW_DimAngular3p*>(ent);
+            break;
+        }
+        case DRW::DIMANGULAR3P:
+        {
+            DRW_DimAngular3p *dd = static_cast<DRW_DimAngular3p *>(ent);
             writer->writeDouble(13, dd->getFirstLine().x);
             writer->writeDouble(23, dd->getFirstLine().y);
             writer->writeDouble(33, dd->getFirstLine().z);
@@ -1131,9 +1381,11 @@ bool dxfRW::writeDimension(DRW_Dimension *ent) {
             writer->writeDouble(15, dd->getVertexPoint().x);
             writer->writeDouble(25, dd->getVertexPoint().y);
             writer->writeDouble(35, dd->getVertexPoint().z);
-            break; }
-        case DRW::DIMORDINATE: {
-            DRW_DimOrdinate * dd = static_cast<DRW_DimOrdinate*>(ent);
+            break;
+        }
+        case DRW::DIMORDINATE:
+        {
+            DRW_DimOrdinate *dd = static_cast<DRW_DimOrdinate *>(ent);
             writer->writeString(100, "AcDbOrdinateDimension");
             writer->writeDouble(13, dd->getFirstLine().x);
             writer->writeDouble(23, dd->getFirstLine().y);
@@ -1141,23 +1393,29 @@ bool dxfRW::writeDimension(DRW_Dimension *ent) {
             writer->writeDouble(14, dd->getSecondLine().x);
             writer->writeDouble(24, dd->getSecondLine().y);
             writer->writeDouble(34, dd->getSecondLine().z);
-            break; }
+            break;
+        }
         default:
             break;
         }
-    } else  {
+    }
+    else
+    {
         //RLZ: todo not supported by acad 12 saved as unnamed block
     }
     return true;
 }
 
-bool dxfRW::writeInsert(DRW_Insert *ent){
+bool dxfRW::writeInsert(DRW_Insert *ent)
+{
     writer->writeString(0, "INSERT");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbBlockReference");
         writer->writeUtf8String(2, ent->name);
-    } else
+    }
+    else
         writer->writeUtf8Caps(2, ent->name);
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
@@ -1165,7 +1423,7 @@ bool dxfRW::writeInsert(DRW_Insert *ent){
     writer->writeDouble(41, ent->xscale);
     writer->writeDouble(42, ent->yscale);
     writer->writeDouble(43, ent->zscale);
-    writer->writeDouble(50, (ent->angle)*ARAD); //in dxf angle is writed in degrees
+    writer->writeDouble(50, (ent->angle) * ARAD); //in dxf angle is writed in degrees
     writer->writeInt16(70, ent->colcount);
     writer->writeInt16(71, ent->rowcount);
     writer->writeDouble(44, ent->colspace);
@@ -1173,13 +1431,15 @@ bool dxfRW::writeInsert(DRW_Insert *ent){
     return true;
 }
 
-bool dxfRW::writeText(DRW_Text *ent){
+bool dxfRW::writeText(DRW_Text *ent)
+{
     writer->writeString(0, "TEXT");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbText");
     }
-//    writer->writeDouble(39, ent->thickness);
+    //    writer->writeDouble(39, ent->thickness);
     writer->writeDouble(10, ent->basePoint.x);
     writer->writeDouble(20, ent->basePoint.y);
     writer->writeDouble(30, ent->basePoint.z);
@@ -1193,10 +1453,12 @@ bool dxfRW::writeText(DRW_Text *ent){
     else
         writer->writeUtf8Caps(7, ent->style);
     writer->writeInt16(71, ent->textgen);
-    if (ent->alignH != DRW_Text::HLeft) {
+    if (ent->alignH != DRW_Text::HLeft)
+    {
         writer->writeInt16(72, ent->alignH);
     }
-    if (ent->alignH != DRW_Text::HLeft || ent->alignV != DRW_Text::VBaseLine) {
+    if (ent->alignH != DRW_Text::HLeft || ent->alignV != DRW_Text::VBaseLine)
+    {
         writer->writeDouble(11, ent->secPoint.x);
         writer->writeDouble(21, ent->secPoint.y);
         writer->writeDouble(31, ent->secPoint.z);
@@ -1204,17 +1466,21 @@ bool dxfRW::writeText(DRW_Text *ent){
     writer->writeDouble(210, ent->extPoint.x);
     writer->writeDouble(220, ent->extPoint.y);
     writer->writeDouble(230, ent->extPoint.z);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbText");
     }
-    if (ent->alignV != DRW_Text::VBaseLine) {
+    if (ent->alignV != DRW_Text::VBaseLine)
+    {
         writer->writeInt16(73, ent->alignV);
     }
     return true;
 }
 
-bool dxfRW::writeMText(DRW_MText *ent){
-    if (version > DRW::AC1009) {
+bool dxfRW::writeMText(DRW_MText *ent)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "MTEXT");
         writeEntity(ent);
         writer->writeString(100, "AcDbMText");
@@ -1228,9 +1494,10 @@ bool dxfRW::writeMText(DRW_MText *ent){
         std::string text = writer->fromUtf8String(ent->text);
 
         int i;
-        for(i =0; (text.size()-static_cast<size_t>(i)) > 250; ) {
+        for (i = 0; (text.size() - static_cast<size_t>(i)) > 250;)
+        {
             writer->writeString(3, text.substr(static_cast<size_t>(i), 250));
-            i +=250;
+            i += 250;
         }
         writer->writeString(1, text.substr(static_cast<size_t>(i)));
         writer->writeString(7, ent->style);
@@ -1240,17 +1507,21 @@ bool dxfRW::writeMText(DRW_MText *ent){
         writer->writeDouble(50, ent->angle);
         writer->writeInt16(73, ent->alignV);
         writer->writeDouble(44, ent->interlin);
-//RLZ ... 11, 21, 31 needed?
-    } else {
+        //RLZ ... 11, 21, 31 needed?
+    }
+    else
+    {
         //RLZ: TODO convert mtext in text lines (not exist in acad 12)
     }
     return true;
 }
 
-bool dxfRW::writeViewport(DRW_Viewport *ent) {
+bool dxfRW::writeViewport(DRW_Viewport *ent)
+{
     writer->writeString(0, "VIEWPORT");
     writeEntity(ent);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbViewport");
     }
     writer->writeDouble(10, ent->basePoint.x);
@@ -1261,28 +1532,33 @@ bool dxfRW::writeViewport(DRW_Viewport *ent) {
     writer->writeDouble(41, ent->psheight);
     writer->writeInt16(68, ent->vpstatus);
     writer->writeInt16(69, ent->vpID);
-    writer->writeDouble(12, ent->centerPX);//RLZ: verify if exist in V12
-    writer->writeDouble(22, ent->centerPY);//RLZ: verify if exist in V12
+    writer->writeDouble(12, ent->centerPX); //RLZ: verify if exist in V12
+    writer->writeDouble(22, ent->centerPY); //RLZ: verify if exist in V12
     return true;
 }
 
-DRW_ImageDef* dxfRW::writeImage(DRW_Image *ent, const std::string &name){
-    if (version > DRW::AC1009) {
+DRW_ImageDef *dxfRW::writeImage(DRW_Image *ent, const std::string &name)
+{
+    if (version > DRW::AC1009)
+    {
         //search if exist imagedef with this mane (image inserted more than 1 time)
         //RLZ: imagedef_reactor seem needed to read in acad
         DRW_ImageDef *id = NULL;
-        for (unsigned int i=0; i<imageDef.size(); i++) {
-            if (imageDef.at(i)->name == name ) {
+        for (unsigned int i = 0; i < imageDef.size(); i++)
+        {
+            if (imageDef.at(i)->name == name)
+            {
                 id = imageDef.at(i);
             }
         }
-        if (id == NULL) {
+        if (id == NULL)
+        {
             id = new DRW_ImageDef();
             imageDef.push_back(id);
-            id->handle = static_cast<duint32>(++entCount);
+            id->handle = static_cast<duint32>(++m_entity_count);
         }
         id->fileName = name;
-        std::string idReactor = toHexStr(++entCount);
+        std::string idReactor = toHexStr(++m_entity_count);
 
         writer->writeString(0, "IMAGE");
         writeEntity(ent);
@@ -1311,20 +1587,24 @@ DRW_ImageDef* dxfRW::writeImage(DRW_Image *ent, const std::string &name){
     return NULL; //not exist in acad 12
 }
 
-bool dxfRW::writeBlockRecord(std::string name){
-    if (version > DRW::AC1009) {
+bool dxfRW::writeBlockRecord(std::string name)
+{
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "BLOCK_RECORD");
-        writer->writeString(5, toHexStr(++entCount));
+        writer->writeString(5, toHexStr(++m_entity_count));
 
-        blockMap[name] = entCount;
-        entCount = 2+entCount;//reserve 2 for BLOCK & ENDBLOCK
-        if (version > DRW::AC1014) {
+        blockMap[name] = m_entity_count;
+        m_entity_count = 2 + m_entity_count; //reserve 2 for BLOCK & ENDBLOCK
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbBlockTableRecord");
         writer->writeUtf8String(2, name);
-        if (version > DRW::AC1018) {
+        if (version > DRW::AC1018)
+        {
             //    writer->writeInt16(340, 22);
             writer->writeInt16(70, 0);
             writer->writeInt16(280, 1);
@@ -1334,41 +1614,51 @@ bool dxfRW::writeBlockRecord(std::string name){
     return true;
 }
 
-bool dxfRW::writeBlock(DRW_Block *bk){
-    if (writingBlock) {
+bool dxfRW::writeBlock(DRW_Block *bk)
+{
+    if (writingBlock)
+    {
         writer->writeString(0, "ENDBLK");
-        if (version > DRW::AC1009) {
-            writer->writeString(5, toHexStr(currHandle+2));
-            if (version > DRW::AC1014) {
+        if (version > DRW::AC1009)
+        {
+            writer->writeString(5, toHexStr(currHandle + 2));
+            if (version > DRW::AC1014)
+            {
                 writer->writeString(330, toHexStr(currHandle));
             }
             writer->writeString(100, "AcDbEntity");
         }
         writer->writeString(8, bk->layer);
-        if (version > DRW::AC1009) {
+        if (version > DRW::AC1009)
+        {
             writer->writeString(100, "AcDbBlockEnd");
         }
     }
     writingBlock = true;
     writer->writeString(0, "BLOCK");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         currHandle = (*(blockMap.find(bk->name))).second;
-        writer->writeString(5, toHexStr(currHandle+1));
-        if (version > DRW::AC1014) {
+        writer->writeString(5, toHexStr(currHandle + 1));
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, toHexStr(currHandle));
         }
         writer->writeString(100, "AcDbEntity");
     }
     writer->writeString(8, bk->layer);
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbBlockBegin");
         writer->writeUtf8String(2, bk->name);
-    } else
+    }
+    else
         writer->writeUtf8Caps(2, bk->name);
     writer->writeInt16(70, bk->flags);
     writer->writeDouble(10, bk->basePoint.x);
     writer->writeDouble(20, bk->basePoint.y);
-    if (not qFuzzyIsNull(bk->basePoint.z)) {
+    if (not qFuzzyIsNull(bk->basePoint.z))
+    {
         writer->writeDouble(30, bk->basePoint.z);
     }
     if (version > DRW::AC1009)
@@ -1380,48 +1670,59 @@ bool dxfRW::writeBlock(DRW_Block *bk){
     return true;
 }
 
-bool dxfRW::writeTables() {
+bool dxfRW::writeTables()
+{
     writer->writeString(0, "TABLE");
     writer->writeString(2, "VPORT");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "8");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
     }
     writer->writeInt16(70, 1); //end table def
-/*** VPORT ***/
-    dimstyleStd =false;
+
+    // VPORT
+    dimstyleStd = false;
     iface->writeVports();
-    if (!dimstyleStd) {
+    if (!dimstyleStd)
+    {
         DRW_Vport portact;
         portact.name = "*ACTIVE";
         writeVport(&portact);
     }
     writer->writeString(0, "ENDTAB");
-/*** LTYPE ***/
+    // LTYPE
     writer->writeString(0, "TABLE");
     writer->writeString(2, "LTYPE");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "5");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
     }
     writer->writeInt16(70, 4); //end table def
-//Mandatory linetypes
+
+    // Mandatory linetypes
     writer->writeString(0, "LTYPE");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "14");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "5");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbLinetypeTableRecord");
         writer->writeString(2, "ByBlock");
-    } else
+    }
+    else
         writer->writeString(2, "BYBLOCK");
     writer->writeInt16(70, 0);
     writer->writeString(3, "");
@@ -1430,15 +1731,18 @@ bool dxfRW::writeTables() {
     writer->writeDouble(40, 0.0);
 
     writer->writeString(0, "LTYPE");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "15");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "5");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbLinetypeTableRecord");
         writer->writeString(2, "ByLayer");
-    } else
+    }
+    else
         writer->writeString(2, "BYLAYER");
     writer->writeInt16(70, 0);
     writer->writeString(3, "");
@@ -1447,15 +1751,19 @@ bool dxfRW::writeTables() {
     writer->writeDouble(40, 0.0);
 
     writer->writeString(0, "LTYPE");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "16");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "5");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbLinetypeTableRecord");
         writer->writeString(2, "Continuous");
-    } else {
+    }
+    else
+    {
         writer->writeString(2, "CONTINUOUS");
     }
     writer->writeInt16(70, 0);
@@ -1463,42 +1771,51 @@ bool dxfRW::writeTables() {
     writer->writeInt16(72, 65);
     writer->writeInt16(73, 0);
     writer->writeDouble(40, 0.0);
-//Aplication linetypes
+
+    //Aplication linetypes
     iface->writeLTypes();
     writer->writeString(0, "ENDTAB");
-/*** LAYER ***/
+
+    // LAYER
     writer->writeString(0, "TABLE");
     writer->writeString(2, "LAYER");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "2");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
     }
     writer->writeInt16(70, 1); //end table def
-    wlayer0 =false;
+    wlayer0 = false;
     iface->writeLayers();
-    if (!wlayer0 && version > DRW::AC1009) {
+    if (!wlayer0 && version > DRW::AC1009)
+    {
         DRW_Layer lay0;
         lay0.name = "0";
         writeLayer(&lay0);
     }
     writer->writeString(0, "ENDTAB");
-/*** STYLE ***/
+
+    // STYLE
     writer->writeString(0, "TABLE");
     writer->writeString(2, "STYLE");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "3");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
     }
     writer->writeInt16(70, 3); //end table def
-    dimstyleStd =false;
+    dimstyleStd = false;
     iface->writeTextstyles();
-    if (!dimstyleStd) {
+    if (!dimstyleStd)
+    {
         DRW_Textstyle tsty;
         tsty.name = "Standard";
         writeTextstyle(&tsty);
@@ -1507,9 +1824,11 @@ bool dxfRW::writeTables() {
 
     writer->writeString(0, "TABLE");
     writer->writeString(2, "VIEW");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "6");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
@@ -1519,9 +1838,11 @@ bool dxfRW::writeTables() {
 
     writer->writeString(0, "TABLE");
     writer->writeString(2, "UCS");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "7");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
@@ -1531,18 +1852,22 @@ bool dxfRW::writeTables() {
 
     writer->writeString(0, "TABLE");
     writer->writeString(2, "APPID");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "9");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
     }
     writer->writeInt16(70, 1); //end table def
     writer->writeString(0, "APPID");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "12");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "9");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
@@ -1555,45 +1880,53 @@ bool dxfRW::writeTables() {
 
     writer->writeString(0, "TABLE");
     writer->writeString(2, "DIMSTYLE");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "A");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
     }
     writer->writeInt16(70, 1); //end table def
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeString(100, "AcDbDimStyleTable");
         writer->writeInt16(71, 1); //end table def
     }
-    dimstyleStd =false;
+    dimstyleStd = false;
     iface->writeDimstyles();
-    if (!dimstyleStd) {
+    if (!dimstyleStd)
+    {
         DRW_Dimstyle dsty;
         dsty.name = "Standard";
         writeDimstyle(&dsty);
     }
     writer->writeString(0, "ENDTAB");
 
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "TABLE");
         writer->writeString(2, "BLOCK_RECORD");
         writer->writeString(5, "1");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "0");
         }
         writer->writeString(100, "AcDbSymbolTable");
         writer->writeInt16(70, 2); //end table def
         writer->writeString(0, "BLOCK_RECORD");
         writer->writeString(5, "1F");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbBlockTableRecord");
         writer->writeString(2, "*Model_Space");
-        if (version > DRW::AC1018) {
+        if (version > DRW::AC1018)
+        {
             //    writer->writeInt16(340, 22);
             writer->writeInt16(70, 0);
             writer->writeInt16(280, 1);
@@ -1601,13 +1934,15 @@ bool dxfRW::writeTables() {
         }
         writer->writeString(0, "BLOCK_RECORD");
         writer->writeString(5, "1E");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1");
         }
         writer->writeString(100, "AcDbSymbolTableRecord");
         writer->writeString(100, "AcDbBlockTableRecord");
         writer->writeString(2, "*Paper_Space");
-        if (version > DRW::AC1018) {
+        if (version > DRW::AC1018)
+        {
             //    writer->writeInt16(340, 22);
             writer->writeInt16(70, 0);
             writer->writeInt16(280, 1);
@@ -1616,26 +1951,32 @@ bool dxfRW::writeTables() {
     }
     /* allways call writeBlockRecords to iface for prepare unnamed blocks */
     iface->writeBlockRecords();
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(0, "ENDTAB");
     }
-return true;
+    return true;
 }
 
-bool dxfRW::writeBlocks() {
+bool dxfRW::writeBlocks()
+{
     writer->writeString(0, "BLOCK");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "20");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1F");
         }
         writer->writeString(100, "AcDbEntity");
     }
     writer->writeString(8, "0");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbBlockBegin");
         writer->writeString(2, "*Model_Space");
-    } else
+    }
+    else
         writer->writeString(2, "$MODEL_SPACE");
     writer->writeInt16(70, 0);
     writer->writeDouble(10, 0.0);
@@ -1647,9 +1988,11 @@ bool dxfRW::writeBlocks() {
         writer->writeString(3, "$MODEL_SPACE");
     writer->writeString(1, "");
     writer->writeString(0, "ENDBLK");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "21");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1F");
         }
         writer->writeString(100, "AcDbEntity");
@@ -1659,18 +2002,22 @@ bool dxfRW::writeBlocks() {
         writer->writeString(100, "AcDbBlockEnd");
 
     writer->writeString(0, "BLOCK");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "1C");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1B");
         }
         writer->writeString(100, "AcDbEntity");
     }
     writer->writeString(8, "0");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(100, "AcDbBlockBegin");
         writer->writeString(2, "*Paper_Space");
-    } else
+    }
+    else
         writer->writeString(2, "$PAPER_SPACE");
     writer->writeInt16(70, 0);
     writer->writeDouble(10, 0.0);
@@ -1682,9 +2029,11 @@ bool dxfRW::writeBlocks() {
         writer->writeString(3, "$PAPER_SPACE");
     writer->writeString(1, "");
     writer->writeString(0, "ENDBLK");
-    if (version > DRW::AC1009) {
+    if (version > DRW::AC1009)
+    {
         writer->writeString(5, "1D");
-        if (version > DRW::AC1014) {
+        if (version > DRW::AC1014)
+        {
             writer->writeString(330, "1F");
         }
         writer->writeString(100, "AcDbEntity");
@@ -1694,13 +2043,16 @@ bool dxfRW::writeBlocks() {
         writer->writeString(100, "AcDbBlockEnd");
     writingBlock = false;
     iface->writeBlocks();
-    if (writingBlock) {
+    if (writingBlock)
+    {
         writingBlock = false;
         writer->writeString(0, "ENDBLK");
-        if (version > DRW::AC1009) {
-            writer->writeString(5, toHexStr(currHandle+2));
-//            writer->writeString(5, "1D");
-            if (version > DRW::AC1014) {
+        if (version > DRW::AC1009)
+        {
+            writer->writeString(5, toHexStr(currHandle + 2));
+            //            writer->writeString(5, "1D");
+            if (version > DRW::AC1014)
+            {
                 writer->writeString(330, toHexStr(currHandle));
             }
             writer->writeString(100, "AcDbEntity");
@@ -1712,20 +2064,23 @@ bool dxfRW::writeBlocks() {
     return true;
 }
 
-bool dxfRW::writeObjects() {
+bool dxfRW::writeObjects()
+{
     writer->writeString(0, "DICTIONARY");
     std::string imgDictH;
     writer->writeString(5, "C");
-    if (version > DRW::AC1014) {
+    if (version > DRW::AC1014)
+    {
         writer->writeString(330, "0");
     }
     writer->writeString(100, "AcDbDictionary");
     writer->writeInt16(281, 1);
     writer->writeString(3, "ACAD_GROUP");
     writer->writeString(350, "D");
-    if (imageDef.size() != 0) {
+    if (imageDef.size() != 0)
+    {
         writer->writeString(3, "ACAD_IMAGE_DICT");
-        imgDictH = toHexStr(++entCount);
+        imgDictH = toHexStr(++m_entity_count);
         writer->writeString(350, imgDictH);
     }
     writer->writeString(0, "DICTIONARY");
@@ -1733,11 +2088,13 @@ bool dxfRW::writeObjects() {
     writer->writeString(330, "C");
     writer->writeString(100, "AcDbDictionary");
     writer->writeInt16(281, 1);
-//write IMAGEDEF_REACTOR
-    for (unsigned int i=0; i<imageDef.size(); i++) {
+    //write IMAGEDEF_REACTOR
+    for (unsigned int i = 0; i < imageDef.size(); i++)
+    {
         DRW_ImageDef *id = imageDef.at(i);
         std::map<std::string, std::string>::iterator it;
-        for ( it=id->reactors.begin() ; it != id->reactors.end(); ++it ) {
+        for (it = id->reactors.begin(); it != id->reactors.end(); ++it)
+        {
             writer->writeString(0, "IMAGEDEF_REACTOR");
             writer->writeString(5, (*it).first);
             writer->writeString(330, (*it).second);
@@ -1746,31 +2103,36 @@ bool dxfRW::writeObjects() {
             writer->writeString(330, (*it).second);
         }
     }
-    if (imageDef.size() != 0) {
+    if (imageDef.size() != 0)
+    {
         writer->writeString(0, "DICTIONARY");
         writer->writeString(5, imgDictH);
         writer->writeString(330, "C");
         writer->writeString(100, "AcDbDictionary");
         writer->writeInt16(281, 1);
-        for (unsigned int i=0; i<imageDef.size(); i++) {
+        for (unsigned int i = 0; i < imageDef.size(); i++)
+        {
             size_t f1, f2;
             f1 = imageDef.at(i)->name.find_last_of("/\\");
-            f2 =imageDef.at(i)->name.find_last_of('.');
+            f2 = imageDef.at(i)->name.find_last_of('.');
             ++f1;
-            writer->writeString(3, imageDef.at(i)->name.substr(f1,f2-f1));
-            writer->writeString(350, toHexStr(static_cast<int>(imageDef.at(i)->handle)) );
+            writer->writeString(3, imageDef.at(i)->name.substr(f1, f2 - f1));
+            writer->writeString(350, toHexStr(static_cast<int>(imageDef.at(i)->handle)));
         }
     }
-    for (unsigned int i=0; i<imageDef.size(); i++) {
+    for (unsigned int i = 0; i < imageDef.size(); i++)
+    {
         DRW_ImageDef *id = imageDef.at(i);
         writer->writeString(0, "IMAGEDEF");
-        writer->writeString(5, toHexStr(static_cast<int>(id->handle)) );
-        if (version > DRW::AC1014) {
-//            writer->writeString(330, "0"); handle to DICTIONARY
+        writer->writeString(5, toHexStr(static_cast<int>(id->handle)));
+        if (version > DRW::AC1014)
+        {
+            //            writer->writeString(330, "0"); handle to DICTIONARY
         }
         writer->writeString(102, "{ACAD_REACTORS");
         std::map<std::string, std::string>::iterator it;
-        for ( it=id->reactors.begin() ; it != id->reactors.end(); ++it ) {
+        for (it = id->reactors.begin(); it != id->reactors.end(); ++it)
+        {
             writer->writeString(330, (*it).first);
         }
         writer->writeString(102, "}");
@@ -1785,35 +2147,42 @@ bool dxfRW::writeObjects() {
         writer->writeInt16(281, id->resolution);
     }
     //no more needed imageDef, delete it
-    while (!imageDef.empty()) {
-       imageDef.pop_back();
+    while (!imageDef.empty())
+    {
+        imageDef.pop_back();
     }
 
     return true;
 }
 
-bool dxfRW::writeExtData(const std::vector<DRW_Variant*> &ed){
-    for (std::vector<DRW_Variant*>::const_iterator it=ed.begin(); it!=ed.end(); ++it){
-        switch ((*it)->code) {
+bool dxfRW::writeExtData(const std::vector<DRW_Variant *> &ed)
+{
+    for (std::vector<DRW_Variant *>::const_iterator it = ed.begin(); it != ed.end(); ++it)
+    {
+        switch ((*it)->code)
+        {
         case 1000:
         case 1001:
         case 1002:
         case 1003:
         case 1004:
         case 1005:
-        {int cc = (*it)->code;
+        {
+            int cc = (*it)->code;
             if ((*it)->type == DRW_Variant::STRING)
                 writer->writeUtf8String(cc, *(*it)->content.s);
-//            writer->writeUtf8String((*it)->code, (*it)->content.s);
-            break;}
+            //            writer->writeUtf8String((*it)->code, (*it)->content.s);
+            break;
+        }
         case 1010:
         case 1011:
         case 1012:
         case 1013:
-            if ((*it)->type == DRW_Variant::COORD) {
+            if ((*it)->type == DRW_Variant::COORD)
+            {
                 writer->writeDouble((*it)->code, (*it)->content.v->x);
-                writer->writeDouble((*it)->code+10 , (*it)->content.v->y);
-                writer->writeDouble((*it)->code+20 , (*it)->content.v->z);
+                writer->writeDouble((*it)->code + 10, (*it)->content.v->y);
+                writer->writeDouble((*it)->code + 20, (*it)->content.v->z);
             }
             break;
         case 1040:
@@ -1837,315 +2206,442 @@ bool dxfRW::writeExtData(const std::vector<DRW_Variant*> &ed){
     return true;
 }
 
-/********* Reader Process *********/
-
-bool dxfRW::processDxf() {
+// Reader Process
+bool dxfRW::processDxf()
+{
     DRW_DBG("dxfRW::processDxf() start processing dxf\n");
     int code;
     bool more = true;
     std::string sectionstr;
-//    section = secUnknown;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG(" processDxf\n");
-        if (code == 999) {
+    //    section = secUnknown;
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG(" processDxf\n");
+        if (code == 999)
+        {
             header.addComment(reader->getString());
-        } else if (code == 0) {
+        }
+        else if (code == 0)
+        {
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG(" processDxf\n");
-            if (sectionstr == "EOF") {
-                return true;  //found EOF terminate
+            DRW_DBG(sectionstr);
+            DRW_DBG(" processDxf\n");
+            if (sectionstr == "EOF")
+            {
+                return true; //found EOF terminate
             }
-            if (sectionstr == "SECTION") {
+            if (sectionstr == "SECTION")
+            {
                 more = reader->readRec(&code);
-                DRW_DBG(code); DRW_DBG(" processDxf\n");
+                DRW_DBG(code);
+                DRW_DBG(" processDxf\n");
                 if (!more)
                     return false; //wrong dxf file
-                if (code == 2) {
+                if (code == 2)
+                {
                     sectionstr = reader->getString();
-                    DRW_DBG(sectionstr); DRW_DBG("  processDxf\n");
-                //found section, process it
-                    if (sectionstr == "HEADER") {
+                    DRW_DBG(sectionstr);
+                    DRW_DBG("  processDxf\n");
+                    //found section, process it
+                    if (sectionstr == "HEADER")
+                    {
                         processHeader();
-                    } else if (sectionstr == "CLASSES") {
-//                        processClasses();
-                    } else if (sectionstr == "TABLES") {
+                    }
+                    else if (sectionstr == "CLASSES")
+                    {
+                        //                        processClasses();
+                    }
+                    else if (sectionstr == "TABLES")
+                    {
                         processTables();
-                    } else if (sectionstr == "BLOCKS") {
+                    }
+                    else if (sectionstr == "BLOCKS")
+                    {
                         processBlocks();
-                    } else if (sectionstr == "ENTITIES") {
+                    }
+                    else if (sectionstr == "ENTITIES")
+                    {
                         processEntities(false);
-                    } else if (sectionstr == "OBJECTS") {
+                    }
+                    else if (sectionstr == "OBJECTS")
+                    {
                         processObjects();
                     }
                 }
             }
         }
-/*    if (!more)
+        /*    if (!more)
         return true;*/
     }
     return true;
 }
 
-/********* Header Section *********/
-
-bool dxfRW::processHeader() {
+// Header Section
+bool dxfRW::processHeader()
+{
     DRW_DBG("dxfRW::processHeader\n");
     int code;
     std::string sectionstr;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG(" processHeader\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG(" processHeader\n");
+        if (code == 0)
+        {
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG(" processHeader\n\n");
-            if (sectionstr == "ENDSEC") {
+            DRW_DBG(sectionstr);
+            DRW_DBG(" processHeader\n\n");
+            if (sectionstr == "ENDSEC")
+            {
                 iface->addHeader(&header);
-                return true;  //found ENDSEC terminate
+                return true; //found ENDSEC terminate
             }
-        } else header.parseCode(code, reader);
+        }
+        else
+            header.parseCode(code, reader);
     }
     return true;
 }
 
-/********* Tables Section *********/
-
-bool dxfRW::processTables() {
+// Tables Section
+bool dxfRW::processTables()
+{
     DRW_DBG("dxfRW::processTables\n");
     int code;
     std::string sectionstr;
     bool more = true;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG(" processHeader\n\n");
-            if (sectionstr == "TABLE") {
+            DRW_DBG(sectionstr);
+            DRW_DBG(" processHeader\n\n");
+            if (sectionstr == "TABLE")
+            {
                 more = reader->readRec(&code);
-                DRW_DBG(code); DRW_DBG("\n");
+                DRW_DBG(code);
+                DRW_DBG("\n");
                 if (!more)
                     return false; //wrong dxf file
-                if (code == 2) {
+                if (code == 2)
+                {
                     sectionstr = reader->getString();
-                    DRW_DBG(sectionstr); DRW_DBG(" processHeader\n\n");
-                //found section, process it
-                    if (sectionstr == "LTYPE") {
+                    DRW_DBG(sectionstr);
+                    DRW_DBG(" processHeader\n\n");
+                    //found section, process it
+                    if (sectionstr == "LTYPE")
+                    {
                         processLType();
-                    } else if (sectionstr == "LAYER") {
+                    }
+                    else if (sectionstr == "LAYER")
+                    {
                         processLayer();
-                    } else if (sectionstr == "STYLE") {
+                    }
+                    else if (sectionstr == "STYLE")
+                    {
                         processTextStyle();
-                    } else if (sectionstr == "VPORT") {
+                    }
+                    else if (sectionstr == "VPORT")
+                    {
                         processVports();
-                    } else if (sectionstr == "VIEW") {
-//                        processView();
-                    } else if (sectionstr == "UCS") {
-//                        processUCS();
-                    } else if (sectionstr == "APPID") {
+                    }
+                    else if (sectionstr == "VIEW")
+                    {
+                        //                        processView();
+                    }
+                    else if (sectionstr == "UCS")
+                    {
+                        //                        processUCS();
+                    }
+                    else if (sectionstr == "APPID")
+                    {
                         processAppId();
-                    } else if (sectionstr == "DIMSTYLE") {
+                    }
+                    else if (sectionstr == "DIMSTYLE")
+                    {
                         processDimStyle();
-                    } else if (sectionstr == "BLOCK_RECORD") {
-//                        processBlockRecord();
+                    }
+                    else if (sectionstr == "BLOCK_RECORD")
+                    {
+                        //                        processBlockRecord();
                     }
                 }
-            } else if (sectionstr == "ENDSEC") {
-                return true;  //found ENDSEC terminate
+            }
+            else if (sectionstr == "ENDSEC")
+            {
+                return true; //found ENDSEC terminate
             }
         }
     }
     return true;
 }
 
-bool dxfRW::processLType() {
+bool dxfRW::processLType()
+{
     DRW_DBG("dxfRW::processLType\n");
     int code;
     std::string sectionstr;
     bool reading = false;
     DRW_LType ltype;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
-            if (reading) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
+            if (reading)
+            {
                 ltype.update();
                 iface->addLType(ltype);
             }
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "LTYPE") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "LTYPE")
+            {
                 reading = true;
                 ltype.reset();
-            } else if (sectionstr == "ENDTAB") {
-                return true;  //found ENDTAB terminate
             }
-        } else if (reading)
+            else if (sectionstr == "ENDTAB")
+            {
+                return true; //found ENDTAB terminate
+            }
+        }
+        else if (reading)
             ltype.parseCode(code, reader);
     }
     return true;
 }
 
-bool dxfRW::processLayer() {
+bool dxfRW::processLayer()
+{
     DRW_DBG("dxfRW::processLayer\n");
     int code;
     std::string sectionstr;
     bool reading = false;
     DRW_Layer layer;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             if (reading)
                 iface->addLayer(layer);
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "LAYER") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "LAYER")
+            {
                 reading = true;
                 layer.reset();
-            } else if (sectionstr == "ENDTAB") {
-                return true;  //found ENDTAB terminate
             }
-        } else if (reading)
+            else if (sectionstr == "ENDTAB")
+            {
+                return true; //found ENDTAB terminate
+            }
+        }
+        else if (reading)
             layer.parseCode(code, reader);
     }
     return true;
 }
 
-bool dxfRW::processDimStyle() {
+bool dxfRW::processDimStyle()
+{
     DRW_DBG("dxfRW::processDimStyle");
     int code;
     std::string sectionstr;
     bool reading = false;
     DRW_Dimstyle dimSty;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             if (reading)
                 iface->addDimStyle(dimSty);
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "DIMSTYLE") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "DIMSTYLE")
+            {
                 reading = true;
                 dimSty.reset();
-            } else if (sectionstr == "ENDTAB") {
-                return true;  //found ENDTAB terminate
             }
-        } else if (reading)
+            else if (sectionstr == "ENDTAB")
+            {
+                return true; //found ENDTAB terminate
+            }
+        }
+        else if (reading)
             dimSty.parseCode(code, reader);
     }
     return true;
 }
 
-bool dxfRW::processTextStyle(){
+bool dxfRW::processTextStyle()
+{
     DRW_DBG("dxfRW::processTextStyle");
     int code;
     std::string sectionstr;
     bool reading = false;
     DRW_Textstyle TxtSty;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             if (reading)
                 iface->addTextStyle(TxtSty);
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "STYLE") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "STYLE")
+            {
                 reading = true;
                 TxtSty.reset();
-            } else if (sectionstr == "ENDTAB") {
-                return true;  //found ENDTAB terminate
             }
-        } else if (reading)
+            else if (sectionstr == "ENDTAB")
+            {
+                return true; //found ENDTAB terminate
+            }
+        }
+        else if (reading)
             TxtSty.parseCode(code, reader);
     }
     return true;
 }
 
-bool dxfRW::processVports(){
+bool dxfRW::processVports()
+{
     DRW_DBG("dxfRW::processVports");
     int code;
     std::string sectionstr;
     bool reading = false;
     DRW_Vport vp;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             if (reading)
                 iface->addVport(vp);
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "VPORT") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "VPORT")
+            {
                 reading = true;
                 vp.reset();
-            } else if (sectionstr == "ENDTAB") {
-                return true;  //found ENDTAB terminate
             }
-        } else if (reading)
+            else if (sectionstr == "ENDTAB")
+            {
+                return true; //found ENDTAB terminate
+            }
+        }
+        else if (reading)
             vp.parseCode(code, reader);
     }
     return true;
 }
 
-bool dxfRW::processAppId(){
+bool dxfRW::processAppId()
+{
     DRW_DBG("dxfRW::processAppId");
     int code;
     std::string sectionstr;
     bool reading = false;
     DRW_AppId vp;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             if (reading)
                 iface->addAppId(vp);
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "APPID") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "APPID")
+            {
                 reading = true;
                 vp.reset();
-            } else if (sectionstr == "ENDTAB") {
-                return true;  //found ENDTAB terminate
             }
-        } else if (reading)
+            else if (sectionstr == "ENDTAB")
+            {
+                return true; //found ENDTAB terminate
+            }
+        }
+        else if (reading)
             vp.parseCode(code, reader);
     }
     return true;
 }
 
-/********* Block Section *********/
-
-bool dxfRW::processBlocks() {
+// Block Section
+bool dxfRW::processBlocks()
+{
     DRW_DBG("dxfRW::processBlocks\n");
     int code;
     std::string sectionstr;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        if (code == 0) {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        if (code == 0)
+        {
             sectionstr = reader->getString();
-            DRW_DBG(sectionstr); DRW_DBG("\n");
-            if (sectionstr == "BLOCK") {
+            DRW_DBG(sectionstr);
+            DRW_DBG("\n");
+            if (sectionstr == "BLOCK")
+            {
                 processBlock();
-            } else if (sectionstr == "ENDSEC") {
-                return true;  //found ENDSEC terminate
+            }
+            else if (sectionstr == "ENDSEC")
+            {
+                return true; //found ENDSEC terminate
             }
         }
     }
     return true;
 }
 
-bool dxfRW::processBlock() {
+bool dxfRW::processBlock()
+{
     DRW_DBG("dxfRW::processBlock");
     int code;
     DRW_Block block;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addBlock(block);
-            if (nextentity == "ENDBLK") {
+            if (nextentity == "ENDBLK")
+            {
                 iface->endBlock();
-                return true;  //found ENDBLK, terminate
-            } else {
+                return true; //found ENDBLK, terminate
+            }
+            else
+            {
                 processEntities(true);
                 iface->endBlock();
-                return true;  //found ENDBLK, terminate
+                return true; //found ENDBLK, terminate
             }
         }
         default:
@@ -2156,71 +2652,122 @@ bool dxfRW::processBlock() {
     return true;
 }
 
-
-/********* Entities Section *********/
-
-bool dxfRW::processEntities(bool isblock) {
+// Entities Section
+bool dxfRW::processEntities(bool isblock)
+{
     DRW_DBG("dxfRW::processEntities\n");
     int code;
-    if (!reader->readRec(&code)){
+    if (!reader->readRec(&code))
+    {
         return false;
     }
     bool next = true;
-    if (code == 0) {
-            nextentity = reader->getString();
-    } else if (!isblock) {
-            return false;  //first record in entities is 0
-   }
-    do {
-        if (nextentity == "ENDSEC" || nextentity == "ENDBLK") {
-            return true;  //found ENDSEC or ENDBLK terminate
-        } else if (nextentity == "POINT") {
+    if (code == 0)
+    {
+        nextentity = reader->getString();
+    }
+    else if (!isblock)
+    {
+        return false; //first record in entities is 0
+    }
+    do
+    {
+        if (nextentity == "ENDSEC" || nextentity == "ENDBLK")
+        {
+            return true; //found ENDSEC or ENDBLK terminate
+        }
+        else if (nextentity == "POINT")
+        {
             processPoint();
-        } else if (nextentity == "LINE") {
+        }
+        else if (nextentity == "LINE")
+        {
             processLine();
-        } else if (nextentity == "CIRCLE") {
+        }
+        else if (nextentity == "CIRCLE")
+        {
             processCircle();
-        } else if (nextentity == "ARC") {
+        }
+        else if (nextentity == "ARC")
+        {
             processArc();
-        } else if (nextentity == "ELLIPSE") {
+        }
+        else if (nextentity == "ELLIPSE")
+        {
             processEllipse();
-        } else if (nextentity == "TRACE") {
+        }
+        else if (nextentity == "TRACE")
+        {
             processTrace();
-        } else if (nextentity == "SOLID") {
+        }
+        else if (nextentity == "SOLID")
+        {
             processSolid();
-        } else if (nextentity == "INSERT") {
+        }
+        else if (nextentity == "INSERT")
+        {
             processInsert();
-        } else if (nextentity == "LWPOLYLINE") {
+        }
+        else if (nextentity == "LWPOLYLINE")
+        {
             processLWPolyline();
-        } else if (nextentity == "POLYLINE") {
+        }
+        else if (nextentity == "POLYLINE")
+        {
             processPolyline();
-        } else if (nextentity == "TEXT") {
+        }
+        else if (nextentity == "TEXT")
+        {
             processText();
-        } else if (nextentity == "MTEXT") {
+        }
+        else if (nextentity == "MTEXT")
+        {
             processMText();
-        } else if (nextentity == "HATCH") {
+        }
+        else if (nextentity == "HATCH")
+        {
             processHatch();
-        } else if (nextentity == "SPLINE") {
+        }
+        else if (nextentity == "SPLINE")
+        {
             processSpline();
-        } else if (nextentity == "3DFACE") {
+        }
+        else if (nextentity == "3DFACE")
+        {
             process3dface();
-        } else if (nextentity == "VIEWPORT") {
+        }
+        else if (nextentity == "VIEWPORT")
+        {
             processViewport();
-        } else if (nextentity == "IMAGE") {
+        }
+        else if (nextentity == "IMAGE")
+        {
             processImage();
-        } else if (nextentity == "DIMENSION") {
+        }
+        else if (nextentity == "DIMENSION")
+        {
             processDimension();
-        } else if (nextentity == "LEADER") {
+        }
+        else if (nextentity == "LEADER")
+        {
             processLeader();
-        } else if (nextentity == "RAY") {
+        }
+        else if (nextentity == "RAY")
+        {
             processRay();
-        } else if (nextentity == "XLINE") {
+        }
+        else if (nextentity == "XLINE")
+        {
             processXline();
-        } else {
-            if (reader->readRec(&code)){
+        }
+        else
+        {
+            if (reader->readRec(&code))
+            {
                 if (code == 0)
                     nextentity = reader->getString();
-            } else
+            }
+            else
                 return false; //end of file without ENDSEC
         }
 
@@ -2228,20 +2775,26 @@ bool dxfRW::processEntities(bool isblock) {
     return true;
 }
 
-bool dxfRW::processEllipse() {
+bool dxfRW::processEllipse()
+{
     DRW_DBG("dxfRW::processEllipse");
     int code;
     DRW_Ellipse ellipse;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             if (applyExt)
                 ellipse.applyExtrusion();
             iface->addEllipse(ellipse);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             ellipse.parseCode(code, reader);
@@ -2251,20 +2804,26 @@ bool dxfRW::processEllipse() {
     return true;
 }
 
-bool dxfRW::processTrace() {
+bool dxfRW::processTrace()
+{
     DRW_DBG("dxfRW::processTrace");
     int code;
     DRW_Trace trace;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             if (applyExt)
                 trace.applyExtrusion();
             iface->addTrace(trace);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             trace.parseCode(code, reader);
@@ -2274,20 +2833,26 @@ bool dxfRW::processTrace() {
     return true;
 }
 
-bool dxfRW::processSolid() {
+bool dxfRW::processSolid()
+{
     DRW_DBG("dxfRW::processSolid");
     int code;
     DRW_Solid solid;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             if (applyExt)
                 solid.applyExtrusion();
             iface->addSolid(solid);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             solid.parseCode(code, reader);
@@ -2297,18 +2862,24 @@ bool dxfRW::processSolid() {
     return true;
 }
 
-bool dxfRW::process3dface() {
+bool dxfRW::process3dface()
+{
     DRW_DBG("dxfRW::process3dface");
     int code;
     DRW_3Dface face;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->add3dFace(face);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             face.parseCode(code, reader);
@@ -2318,18 +2889,24 @@ bool dxfRW::process3dface() {
     return true;
 }
 
-bool dxfRW::processViewport() {
+bool dxfRW::processViewport()
+{
     DRW_DBG("dxfRW::processViewport");
     int code;
     DRW_Viewport vp;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addViewport(vp);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             vp.parseCode(code, reader);
@@ -2339,18 +2916,24 @@ bool dxfRW::processViewport() {
     return true;
 }
 
-bool dxfRW::processPoint() {
+bool dxfRW::processPoint()
+{
     DRW_DBG("dxfRW::processPoint\n");
     int code;
     DRW_Point point;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addPoint(point);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             point.parseCode(code, reader);
@@ -2360,18 +2943,24 @@ bool dxfRW::processPoint() {
     return true;
 }
 
-bool dxfRW::processLine() {
+bool dxfRW::processLine()
+{
     DRW_DBG("dxfRW::processLine\n");
     int code;
     DRW_Line line;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addLine(line);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             line.parseCode(code, reader);
@@ -2381,18 +2970,24 @@ bool dxfRW::processLine() {
     return true;
 }
 
-bool dxfRW::processRay() {
+bool dxfRW::processRay()
+{
     DRW_DBG("dxfRW::processRay\n");
     int code;
     DRW_Ray line;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addRay(line);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             line.parseCode(code, reader);
@@ -2402,18 +2997,24 @@ bool dxfRW::processRay() {
     return true;
 }
 
-bool dxfRW::processXline() {
+bool dxfRW::processXline()
+{
     DRW_DBG("dxfRW::processXline\n");
     int code;
     DRW_Xline line;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addXline(line);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             line.parseCode(code, reader);
@@ -2423,20 +3024,26 @@ bool dxfRW::processXline() {
     return true;
 }
 
-bool dxfRW::processCircle() {
+bool dxfRW::processCircle()
+{
     DRW_DBG("dxfRW::processPoint\n");
     int code;
     DRW_Circle circle;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             if (applyExt)
                 circle.applyExtrusion();
             iface->addCircle(circle);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             circle.parseCode(code, reader);
@@ -2446,20 +3053,26 @@ bool dxfRW::processCircle() {
     return true;
 }
 
-bool dxfRW::processArc() {
+bool dxfRW::processArc()
+{
     DRW_DBG("dxfRW::processPoint\n");
     int code;
     DRW_Arc arc;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             if (applyExt)
                 arc.applyExtrusion();
             iface->addArc(arc);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             arc.parseCode(code, reader);
@@ -2469,18 +3082,24 @@ bool dxfRW::processArc() {
     return true;
 }
 
-bool dxfRW::processInsert() {
+bool dxfRW::processInsert()
+{
     DRW_DBG("dxfRW::processInsert");
     int code;
     DRW_Insert insert;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addInsert(insert);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             insert.parseCode(code, reader);
@@ -2490,20 +3109,26 @@ bool dxfRW::processInsert() {
     return true;
 }
 
-bool dxfRW::processLWPolyline() {
+bool dxfRW::processLWPolyline()
+{
     DRW_DBG("dxfRW::processLWPolyline");
     int code;
     DRW_LWPolyline pl;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             if (applyExt)
                 pl.applyExtrusion();
             iface->addLWPolyline(pl);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             pl.parseCode(code, reader);
@@ -2513,24 +3138,33 @@ bool dxfRW::processLWPolyline() {
     return true;
 }
 
-bool dxfRW::processPolyline() {
+bool dxfRW::processPolyline()
+{
     DRW_DBG("dxfRW::processPolyline");
     int code;
     DRW_Polyline pl;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
-            if (nextentity != "VERTEX") {
-            iface->addPolyline(pl);
-            return true;  //found new entity or ENDSEC, terminate
-            } else {
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
+            if (nextentity != "VERTEX")
+            {
+                iface->addPolyline(pl);
+                return true; //found new entity or ENDSEC, terminate
+            }
+            else
+            {
                 processVertex(&pl);
             }
         }
-        DRW_FALLTHROUGH
+            DRW_FALLTHROUGH
         default:
             pl.parseCode(code, reader);
             break;
@@ -2539,24 +3173,33 @@ bool dxfRW::processPolyline() {
     return true;
 }
 
-bool dxfRW::processVertex(DRW_Polyline *pl) {
+bool dxfRW::processVertex(DRW_Polyline *pl)
+{
     DRW_DBG("dxfRW::processVertex");
     int code;
     QScopedPointer<DRW_Vertex> v(new DRW_Vertex());
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             pl->appendVertex(v.take());
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
-            if (nextentity == "SEQEND") {
-            return true;  //found SEQEND no more vertex, terminate
-            } else if (nextentity == "VERTEX"){
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
+            if (nextentity == "SEQEND")
+            {
+                return true; //found SEQEND no more vertex, terminate
+            }
+            else if (nextentity == "VERTEX")
+            {
                 v.reset(new DRW_Vertex()); //another vertex
             }
         }
-        DRW_FALLTHROUGH
+            DRW_FALLTHROUGH
         default:
             v->parseCode(code, reader);
             break;
@@ -2565,18 +3208,24 @@ bool dxfRW::processVertex(DRW_Polyline *pl) {
     return true;
 }
 
-bool dxfRW::processText() {
+bool dxfRW::processText()
+{
     DRW_DBG("dxfRW::processText");
     int code;
     DRW_Text txt;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addText(txt);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             txt.parseCode(code, reader);
@@ -2586,19 +3235,25 @@ bool dxfRW::processText() {
     return true;
 }
 
-bool dxfRW::processMText() {
+bool dxfRW::processMText()
+{
     DRW_DBG("dxfRW::processMText");
     int code;
     DRW_MText txt;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             txt.updateAngle();
             iface->addMText(txt);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             txt.parseCode(code, reader);
@@ -2608,18 +3263,24 @@ bool dxfRW::processMText() {
     return true;
 }
 
-bool dxfRW::processHatch() {
+bool dxfRW::processHatch()
+{
     DRW_DBG("dxfRW::processHatch");
     int code;
     DRW_Hatch hatch;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addHatch(&hatch);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             hatch.parseCode(code, reader);
@@ -2629,19 +3290,24 @@ bool dxfRW::processHatch() {
     return true;
 }
 
-
-bool dxfRW::processSpline() {
+bool dxfRW::processSpline()
+{
     DRW_DBG("dxfRW::processSpline");
     int code;
     DRW_Spline sp;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addSpline(&sp);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             sp.parseCode(code, reader);
@@ -2651,19 +3317,24 @@ bool dxfRW::processSpline() {
     return true;
 }
 
-
-bool dxfRW::processImage() {
+bool dxfRW::processImage()
+{
     DRW_DBG("dxfRW::processImage");
     int code;
     DRW_Image img;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addImage(&img);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             img.parseCode(code, reader);
@@ -2673,56 +3344,76 @@ bool dxfRW::processImage() {
     return true;
 }
 
-
-bool dxfRW::processDimension() {
+bool dxfRW::processDimension()
+{
     DRW_DBG("dxfRW::processDimension");
     int code;
     DRW_Dimension dim;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             int type = dim.type & 0x0F;
 
             QT_WARNING_PUSH
             QT_WARNING_DISABLE_GCC("-Wswitch-default")
 
-            switch (type) {
-            case 0: {
+            switch (type)
+            {
+            case 0:
+            {
                 DRW_DimLinear d(dim);
                 iface->addDimLinear(&d);
-                break; }
-            case 1: {
+                break;
+            }
+            case 1:
+            {
                 DRW_DimAligned d(dim);
                 iface->addDimAlign(&d);
-                break; }
-            case 2:  {
+                break;
+            }
+            case 2:
+            {
                 DRW_DimAngular d(dim);
                 iface->addDimAngular(&d);
-                break;}
-            case 3: {
+                break;
+            }
+            case 3:
+            {
                 DRW_DimDiametric d(dim);
                 iface->addDimDiametric(&d);
-                break; }
-            case 4: {
+                break;
+            }
+            case 4:
+            {
                 DRW_DimRadial d(dim);
                 iface->addDimRadial(&d);
-                break; }
-            case 5: {
+                break;
+            }
+            case 5:
+            {
                 DRW_DimAngular3p d(dim);
                 iface->addDimAngular3P(&d);
-                break; }
-            case 6: {
+                break;
+            }
+            case 6:
+            {
                 DRW_DimOrdinate d(dim);
                 iface->addDimOrdinate(&d);
-                break; }
+                break;
+            }
             }
 
             QT_WARNING_POP
 
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             dim.parseCode(code, reader);
@@ -2732,18 +3423,24 @@ bool dxfRW::processDimension() {
     return true;
 }
 
-bool dxfRW::processLeader() {
+bool dxfRW::processLeader()
+{
     DRW_DBG("dxfRW::processLeader");
     int code;
     DRW_Leader leader;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->addLeader(&leader);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             leader.parseCode(code, reader);
@@ -2753,31 +3450,42 @@ bool dxfRW::processLeader() {
     return true;
 }
 
-
-/********* Objects Section *********/
-
-bool dxfRW::processObjects() {
+// Objects Section
+bool dxfRW::processObjects()
+{
     DRW_DBG("dxfRW::processObjects\n");
     int code;
-    if (!reader->readRec(&code)){
+    if (!reader->readRec(&code))
+    {
         return false;
     }
     bool next = true;
-    if (code == 0) {
-            nextentity = reader->getString();
-    } else {
-            return false;  //first record in objects is 0
-   }
-    do {
-        if (nextentity == "ENDSEC") {
-            return true;  //found ENDSEC terminate
-        } else if (nextentity == "IMAGEDEF") {
+    if (code == 0)
+    {
+        nextentity = reader->getString();
+    }
+    else
+    {
+        return false; //first record in objects is 0
+    }
+    do
+    {
+        if (nextentity == "ENDSEC")
+        {
+            return true; //found ENDSEC terminate
+        }
+        else if (nextentity == "IMAGEDEF")
+        {
             processImageDef();
-        } else {
-            if (reader->readRec(&code)){
+        }
+        else
+        {
+            if (reader->readRec(&code))
+            {
                 if (code == 0)
                     nextentity = reader->getString();
-            } else
+            }
+            else
                 return false; //end of file without ENDSEC
         }
 
@@ -2785,18 +3493,24 @@ bool dxfRW::processObjects() {
     return true;
 }
 
-bool dxfRW::processImageDef() {
+bool dxfRW::processImageDef()
+{
     DRW_DBG("dxfRW::processImageDef");
     int code;
     DRW_ImageDef img;
-    while (reader->readRec(&code)) {
-        DRW_DBG(code); DRW_DBG("\n");
-        switch (code) {
-        case 0: {
+    while (reader->readRec(&code))
+    {
+        DRW_DBG(code);
+        DRW_DBG("\n");
+        switch (code)
+        {
+        case 0:
+        {
             nextentity = reader->getString();
-            DRW_DBG(nextentity); DRW_DBG("\n");
+            DRW_DBG(nextentity);
+            DRW_DBG("\n");
             iface->linkImage(&img);
-            return true;  //found new entity or ENDSEC, terminate
+            return true; //found new entity or ENDSEC, terminate
         }
         default:
             img.parseCode(code, reader);
@@ -2806,13 +3520,19 @@ bool dxfRW::processImageDef() {
     return true;
 }
 
-/** utility function
- * convert a int to string in hex
- **/
-std::string dxfRW::toHexStr(int n){
+//---------------------------------------------------------------------------------------------------------------------
+/// toHexStr utility function
+/// convert a int to string in hex
+///
+/// @param n integer value
+///
+/// @return string of iteger value
+//---------------------------------------------------------------------------------------------------------------------
+std::string dxfRW::toHexStr(int n)
+{
 #if defined(__APPLE__)
-    char buffer[9]= {'\0'};
-    snprintf(buffer,9, "%X", n);
+    char buffer[9] = {'\0'};
+    snprintf(buffer, 9, "%X", n);
     return std::string(buffer);
 #else
     std::ostringstream Convert;

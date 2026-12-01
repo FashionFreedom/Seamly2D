@@ -3,35 +3,11 @@
 //  @author Douglas S Caskey
 //  @date   8 Jul, 2026
 //
-//  @copyright
-//  Copyright (C) 2017 - 2026 Seamly, LLC
-//  https://github.com/fashionfreedom/seamly2d
-//
-//  @brief
-//  Seamly2D is free software: you can redistribute it and/or modify
-//  it under the terms of the GNU General Public License as published by
-//  the Free Software Foundation, either version 3 of the License, or
-//  (at your option) any later version.
-//
-//  Seamly2D is distributed in the hope that it will be useful,
-//  but WITHOUT ANY WARRANTY; without even the implied warranty of
-//  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-//  GNU General Public License for more details.
-//
-//  You should have received a copy of the GNU General Public License
-//  along with Seamly2D. If not, see <http://www.gnu.org/licenses/>.
-//---------------------------------------------------------------------------------------------------------------------
-
-//---------------------------------------------------------------------------------------------------------------------
-//  @file   vdxfengine.h
-//  @author Valentina Zhuravska <zhuravska19(at)gmail.com>
-//  @date   12 8, 2015
-//
 //  @brief
 //  @copyright
-//  This source code is part of the Valentine project, a pattern making
-//  program, whose allow create and modeling patterns of clothing.
-//  Copyright (C) 2013-2015 Seamly2D project
+//  This source code is part of the Seamly2D project, a pattern making
+//  program to create and model patterns of clothing.
+//  Copyright (C) 2017-2026 Seamly2D project
 //  <https://github.com/fashionfreedom/seamly2d> All Rights Reserved.
 //
 //  Seamly2D is free software: you can redistribute it and/or modify
@@ -46,6 +22,32 @@
 //
 //  You should have received a copy of the GNU General Public License
 //  along with Seamly2D.  If not, see <http://www.gnu.org/licenses/>.
+// ---------------------------------------------------------------------------------------------------------------------
+
+//---------------------------------------------------------------------------------------------------------------------
+//  @file   vdxfengine.h
+//  @author Valentina Zhuravska <zhuravska19(at)gmail.com>
+//  @date   12 8, 2015
+//
+//   @brief
+//   @copyright
+//   This source code is part of the Valentina project, a pattern making
+//   program, whose allow create and modeling patterns of clothing.
+//   Copyright (C) 2013-2015 Valentina project
+//   <https://bitbucket.org/dismine/valentina> All Rights Reserved.
+//
+//   Valentina is free software: you can redistribute it and/or modify
+//   it under the terms of the GNU General Public License as published by
+//   the Free Software Foundation, either version 3 of the License, or
+//   (at your option) any later version.
+//
+//   Valentina is distributed in the hope that it will be useful,
+//   but WITHOUT ANY WARRANTY; without even the implied warranty of
+//   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//   GNU General Public License for more details.
+//
+//   You should have received a copy of the GNU General Public License
+//   along with Valentina.  If not, see <http://www.gnu.org/licenses/>.
 //---------------------------------------------------------------------------------------------------------------------
 
 #ifndef VDXFENGINE_H
@@ -75,23 +77,24 @@ class dx_ifaceBlock;
 class VDxfEngine : public QPaintEngine
 {
     friend class VDxfPaintDevice;
-public:
-    VDxfEngine();
-    virtual ~VDxfEngine();
 
-    virtual bool begin(QPaintDevice *pdev) override;
+public:
+                 VDxfEngine();
+    virtual     ~VDxfEngine();
+
+    virtual bool begin(QPaintDevice *device) override;
     virtual bool end() override;
     virtual void updateState(const QPaintEngineState &state) override;
     virtual void drawPath(const QPainterPath &path) override;
-    virtual void drawLines(const QLineF * lines, int lineCount) override;
-    virtual void drawLines(const QLine * lines, int lineCount) override;
-    virtual void drawPolygon(const QPointF *points, int pointCount, PolygonDrawMode mode) override;
-    virtual void drawPolygon(const QPoint *points, int pointCount, PolygonDrawMode mode) override;
-    virtual void drawEllipse(const QRectF & rect) override;
-    virtual void drawEllipse(const QRect & rect) override;
-    virtual void drawTextItem(const QPointF & p, const QTextItem & textItem) override;
+    virtual void drawLines(const QLineF * lines, int line_count) override;
+    virtual void drawLines(const QLine * lines, int line_count) override;
+    virtual void drawPolygon(const QPointF *points, int point_count, PolygonDrawMode mode) override;
+    virtual void drawPolygon(const QPoint *points, int point_count, PolygonDrawMode mode) override;
+    virtual void drawEllipse(const QRectF &rect) override;
+    virtual void drawEllipse(const QRect &rect) override;
+    virtual void drawTextItem(const QPointF &point, const QTextItem & textItem) override;
     virtual Type type() const override;
-    virtual void drawPixmap(const QRectF &r, const QPixmap &pm, const QRectF &sr) override;
+    virtual void drawPixmap(const QRectF &rect, const QPixmap &pixmap, const QRectF &s_rect) override;
 
     QSize        getSize() const;
     void         setSize(const QSize &value);
@@ -102,49 +105,51 @@ public:
     QString      getFileName() const;
     void         setFileName(const QString &value);
 
-    DRW::Version GetVersion() const;
+    DRW::Version getVersion() const;
     void         setVersion(DRW::Version version);
 
-    void         SetBinaryFormat(bool binary);
-    bool         IsBinaryFormat() const;
+    void         setBinaryFormat(bool binary);
+    bool         isBinaryFormat() const;
 
-    std::string getPenStyle();
-    int         getPenColor();
+    std::string  getPenStyle();
+    int          getPenColor();
 
-    void        setMeasurement(const VarMeasurement &var);
-    void        setInsunits(const VarInsunits &var);
+    void         setMeasurement(const VarMeasurement &var);
+    void         setInsunits(const VarInsunits &units);
 
 private:
     Q_DISABLE_COPY(VDxfEngine)
-    QSize                     size;
-    double                    resolution;
-    QString                   fileName;
+    QSize                     m_size;
+    double                    m_resolution;
+    QString                   m_fileName;
     DRW::Version              m_version;
     bool                      m_binary;
-    QTransform                transform;
-    QSharedPointer<dx_iface>  input;
-    VarMeasurement            varMeasurement;
-    VarInsunits               varInsunits;
-    DRW_Text                 *textBuffer;
+    QTransform                m_transform;
+    QSharedPointer<dx_iface>  m_input;
+    VarMeasurement            m_measurement;
+    VarInsunits               m_insunits;
+    DRW_Text                 *m_text_buffer;
+    QString                   m_export_error;
 
     Q_REQUIRED_RESULT double FromPixel(double pix, const VarInsunits &unit) const;
     Q_REQUIRED_RESULT double ToPixel(double val, const VarInsunits &unit) const;
 
-    bool ExportToAAMA(const QVector<VLayoutPiece> &details);
-    void ExportAAMAOutline(dx_ifaceBlock *detailBlock, const VLayoutPiece &detail);
-    void ExportAAMADraw(dx_ifaceBlock *detailBlock, const VLayoutPiece &detail);
-    void ExportAAMAIntcut(dx_ifaceBlock *detailBlock, const VLayoutPiece &detail);
-    void ExportAAMANotch(dx_ifaceBlock *detailBlock, const VLayoutPiece &detail);
-    void ExportAAMAGrainline(dx_ifaceBlock *detailBlock, const VLayoutPiece &detail);
-    void ExportAAMAText(dx_ifaceBlock *detailBlock, const VLayoutPiece &detail);
-    void ExportAAMAGlobalText(const QSharedPointer<dx_iface> &input, const QVector<VLayoutPiece> &details);
+    bool exportToAAMA(const QVector<VLayoutPiece> &pieces);
+    void exportAAMACutLine(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMASeamLine(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMACutouts(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMAInternals(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMANotches(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMAGrainline(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMAText(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMAGlobalText(const QSharedPointer<dx_iface> &input, const QVector<VLayoutPiece> &pieces);
 
-    Q_REQUIRED_RESULT DRW_Entity *AAMAPolygon(const QVector<QPointF> &polygon, const QString &layer, bool forceClosed);
-    Q_REQUIRED_RESULT DRW_Entity *AAMALine(const QLineF &line, const QString &layer);
-    Q_REQUIRED_RESULT DRW_Entity *AAMAText(const QPointF &pos, const QString &text, const QString &layer);
+    Q_REQUIRED_RESULT DRW_Entity *getAAMAPolygon(const QVector<QPointF> &polygon, const QString &layer, bool force_closed);
+    Q_REQUIRED_RESULT DRW_Entity *getAAMALine(const QLineF &line, const QString &layer);
+    Q_REQUIRED_RESULT DRW_Entity *getAAMAText(const QPointF &pos, const QString &text, const QString &layer);
 
     template<class P, class V>
-    Q_REQUIRED_RESULT P *CreateAAMAPolygon(const QVector<QPointF> &polygon, const QString &layer, bool forceClosed);
+    Q_REQUIRED_RESULT P *createAAMAPolygon(const QVector<QPointF> &polygon, const QString &layer, bool force_closed);
 };
 
 #endif // VDXFENGINE_H

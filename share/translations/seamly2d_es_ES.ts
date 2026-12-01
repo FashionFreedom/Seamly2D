@@ -7235,6 +7235,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Error crítico!</translation>
     </message>
     <message>
+        <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
+        <translation>No se puede exportar AAMA DXF &apos;%1&apos;: %2</translation>
+    </message>
+    <message>
         <source>Print error</source>
         <translation>Error de impresión</translation>
     </message>
@@ -8557,7 +8561,7 @@ Press enter to temporarily add it to the list.</source>
         <source>Duplicate Pattern Piece</source>
         <translation>Duplicar pieza de patrón</translation>
     </message>
-    <message> 
+    <message>
         <source>(SA built in)</source>
         <translation>(margen de costura incluido)</translation>
     </message>
