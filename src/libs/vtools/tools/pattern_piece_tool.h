@@ -204,7 +204,7 @@ private:
     QGraphicsPathItem*       m_fold_line;             ///< Fold line.
     QGraphicsPathItem*       m_fold_line_arrow;       ///< Arrow line that points at the fold line.
     QGraphicsPathItem*       m_fold_line_arrow_heads; ///< Filled arrow heads.
-    QGraphicsSimpleTextItem* m_fold_line_label;       ///< "On Fold" label.
+    QGraphicsSimpleTextItem* m_fold_line_label;       ///< "Place along Fold" label.
 
                            PatternPieceTool(VAbstractPattern *doc, VContainer *data, const quint32 &id,
                                               const Source &typeCreation, VMainGraphicsScene *scene,

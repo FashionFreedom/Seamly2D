@@ -2,7 +2,7 @@
 //  @file   fold_line_graphic.h
 //  @author slspencer
 //
-//  @brief  Arrow line and "On Fold" label that mark the fold line of a piece.
+//  @brief  Arrow line and "Place along Fold" label that mark the fold line of a piece.
 //  @copyright
 //  This source code is part of the Seamly2D project, a pattern making
 //  CAD program for parametric apparel design.
@@ -41,7 +41,7 @@
 /// @brief Piece marks computed from the piece data.
 namespace pattern_piece
 {
-/// @brief Arrow line and "On Fold" label of a fold line.
+/// @brief Arrow line and "Place along Fold" label of a fold line.
 ///
 /// The arrow line lies inside the piece, parallel to the fold line and centered on it. Its ends bend toward the fold
 /// line, and their arrow heads touch it. The label lies between the fold line and the arrow line. Piece formulas set
