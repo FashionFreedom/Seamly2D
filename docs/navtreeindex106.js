@@ -1,5 +1,9 @@
 var NAVTREEINDEX106 =
 {
+"d6/d0b/def_8cpp.html#a126630e3f437e12f190ea601b046dc3c":[4,0,0,1,8,5,81],
+"d6/d0b/def_8cpp.html#a12779d274def02429c146c527d104027":[4,0,0,1,8,5,26],
+"d6/d0b/def_8cpp.html#a1704d90dd6579db6136cba7a915961af":[4,0,0,1,8,5,120],
+"d6/d0b/def_8cpp.html#a1bf2551180232a51cb3941a5394ed35e":[4,0,0,1,8,5,8],
 "d6/d0b/def_8cpp.html#a22a5db7a0dfa32ad14c6d35651c2c422":[4,0,0,1,8,5,1],
 "d6/d0b/def_8cpp.html#a22f0193379e93ae0b16e61759d4ca1c2":[4,0,0,1,8,5,72],
 "d6/d0b/def_8cpp.html#a233fac81cd5ef9e110485858585f855e":[4,0,0,1,8,5,60],
@@ -122,10 +126,10 @@ var NAVTREEINDEX106 =
 "d6/d13/msvc_2include_2xercesc_2framework_2XMLDTDDescription_8hpp_source.html":[4,0,0,1,15,2,0,0,1,20],
 "d6/d13/vpropertyset_8h.html":[4,0,0,1,11,26],
 "d6/d13/vpropertyset_8h_source.html":[4,0,0,1,11,26],
-"d6/d15/structVFormulaField.html":[3,0,635],
-"d6/d15/structVFormulaField.html#a815fd1833f3496ac20ad69cef5465897":[3,0,635,1],
-"d6/d15/structVFormulaField.html#a956c5c7f4048e2077124af233083845f":[3,0,635,0],
-"d6/d15/structVFormulaField.html#ad91a1bdc8d51df07c2dcff235d2e9edf":[3,0,635,2],
+"d6/d15/structVFormulaField.html":[3,0,636],
+"d6/d15/structVFormulaField.html#a815fd1833f3496ac20ad69cef5465897":[3,0,636,1],
+"d6/d15/structVFormulaField.html#a956c5c7f4048e2077124af233083845f":[3,0,636,0],
+"d6/d15/structVFormulaField.html#ad91a1bdc8d51df07c2dcff235d2e9edf":[3,0,636,2],
 "d6/d16/mingw_2include_2xercesc_2util_2UnsupportedEncodingException_8hpp.html":[4,0,0,1,15,1,0,0,6,72],
 "d6/d16/mingw_2include_2xercesc_2util_2UnsupportedEncodingException_8hpp_source.html":[4,0,0,1,15,1,0,0,6,72],
 "d6/d17/macx_2include_2xercesc_2util_2MsgLoaders_2InMemory_2InMemMsgLoader_8hpp.html":[4,0,0,1,15,0,0,0,6,1,0,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX106 =
 "d6/d1a/classMainWindow.html#a50563c5334624e2c28f6b2f2b20246f6":[3,0,346,49],
 "d6/d1a/classMainWindow.html#a522eb9b1a439ea12c4df35af81712e70":[3,0,346,110],
 "d6/d1a/classMainWindow.html#a523fe1dfd26e06fe0257fafc7c710eed":[3,0,346,128],
-"d6/d1a/classMainWindow.html#a55ae3e0d4303334ccabae0a5050cfd88":[3,0,346,152],
-"d6/d1a/classMainWindow.html#a5601d5e04e8160ceecdf2ec776979849":[3,0,346,27],
-"d6/d1a/classMainWindow.html#a56a5e4d5e0a022e8c1ecf350d2916ade":[3,0,346,237],
-"d6/d1a/classMainWindow.html#a5758a6b8dc2a08a25c98fb7725ecb72a":[3,0,346,11],
-"d6/d1a/classMainWindow.html#a57b11791597bd5231f689c0b3f62b0c4":[3,0,346,195]
+"d6/d1a/classMainWindow.html#a55ae3e0d4303334ccabae0a5050cfd88":[3,0,346,152]
 };

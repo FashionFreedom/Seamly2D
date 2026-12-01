@@ -58,27 +58,27 @@ var sectionId = 'dynsection-1';
 <g id="node1" class="node">
 <title>Node1</title>
 <g id="a_node1"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="535.62,-0.5 535.62,-254 661.12,-254 661.12,-0.5 535.62,-0.5"/>
-<text xml:space="preserve" text-anchor="middle" x="598.38" y="-240.5" font-family="Helvetica,sans-Serif" font-size="10.00">dx_iface</text>
-<polyline fill="none" stroke="#666666" points="535.62,-233.25 661.12,-233.25"/>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-219.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; dxfW</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-207" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; version</text>
-<polyline fill="none" stroke="#666666" points="535.62,-199.75 661.12,-199.75"/>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ dx_iface()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~dx_iface()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ fileExport()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeEntity()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeHeader()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeBlocks()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-109.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeBlockRecords()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-97" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeEntities()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeLTypes()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeLayers()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-58.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 11 more...</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; InitHeader()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; InitTextstyles()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; InitAppId()</text>
-<text xml:space="preserve" text-anchor="start" x="543.62" y="-7.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; LocaleToISO()</text>
+<polygon fill="#999999" stroke="#666666" points="534.62,-0.5 534.62,-254 660.12,-254 660.12,-0.5 534.62,-0.5"/>
+<text xml:space="preserve" text-anchor="middle" x="597.38" y="-240.5" font-family="Helvetica,sans-Serif" font-size="10.00">dx_iface</text>
+<polyline fill="none" stroke="#666666" points="534.62,-233.25 660.12,-233.25"/>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-219.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_dxf_writer</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-207" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_version</text>
+<polyline fill="none" stroke="#666666" points="534.62,-199.75 660.12,-199.75"/>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ dx_iface()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~dx_iface()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ fileExport()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeEntity()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeHeader()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeBlocks()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-109.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeBlockRecords()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-97" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeEntities()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeLTypes()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeLayers()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-58.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 11 more...</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initHeader()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initTextstyles()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initAppId()</text>
+<text xml:space="preserve" text-anchor="start" x="542.62" y="-7.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; localeToISO()</text>
 </a>
 </g>
 </g>
@@ -86,41 +86,41 @@ var sectionId = 'dynsection-1';
 <g id="node2" class="node">
 <title>Node2</title>
 <g id="a_node2"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="538,-310.12 538,-372.38 626.75,-372.38 626.75,-310.12 538,-310.12"/>
-<text xml:space="preserve" text-anchor="middle" x="582.38" y="-358.88" font-family="Helvetica,sans-Serif" font-size="10.00">DRW_Interface</text>
-<polyline fill="none" stroke="#666666" points="538,-351.62 626.75,-351.62"/>
-<text xml:space="preserve" text-anchor="middle" x="582.38" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
-<polyline fill="none" stroke="#666666" points="538,-330.88 626.75,-330.88"/>
-<text xml:space="preserve" text-anchor="middle" x="582.38" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polygon fill="white" stroke="#666666" points="537,-310.12 537,-372.38 625.75,-372.38 625.75,-310.12 537,-310.12"/>
+<text xml:space="preserve" text-anchor="middle" x="581.38" y="-358.88" font-family="Helvetica,sans-Serif" font-size="10.00">DRW_Interface</text>
+<polyline fill="none" stroke="#666666" points="537,-351.62 625.75,-351.62"/>
+<text xml:space="preserve" text-anchor="middle" x="581.38" y="-338.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polyline fill="none" stroke="#666666" points="537,-330.88 625.75,-330.88"/>
+<text xml:space="preserve" text-anchor="middle" x="581.38" y="-317.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 </a>
 </g>
 </g>
 <!-- Node2&#45;&gt;Node1 -->
 <g id="edge1" class="edge">
 <title>Node2&#45;&gt;Node1</title>
-<path fill="none" stroke="#63b8ff" d="M585.53,-298.5C586.51,-285.42 587.66,-270.24 588.85,-254.44"/>
-<polygon fill="none" stroke="#63b8ff" points="582.04,-298.13 584.78,-308.37 589.02,-298.66 582.04,-298.13"/>
+<path fill="none" stroke="#63b8ff" d="M584.53,-298.5C585.51,-285.42 586.66,-270.24 587.85,-254.44"/>
+<polygon fill="none" stroke="#63b8ff" points="581.04,-298.13 583.78,-308.37 588.02,-298.66 581.04,-298.13"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
 <title>Node3</title>
-<g id="a_node3"><a xlink:href="../../d8/db3/classdx__data.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="644.38,-303.75 644.38,-378.75 726.38,-378.75 726.38,-303.75 644.38,-303.75"/>
-<text xml:space="preserve" text-anchor="middle" x="685.38" y="-365.25" font-family="Helvetica,sans-Serif" font-size="10.00">dx_data</text>
-<polyline fill="none" stroke="#666666" points="644.38,-358 726.38,-358"/>
-<text xml:space="preserve" text-anchor="start" x="652.38" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ headerC</text>
-<polyline fill="none" stroke="#666666" points="644.38,-337.25 726.38,-337.25"/>
-<text xml:space="preserve" text-anchor="start" x="652.38" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ dx_data()</text>
-<text xml:space="preserve" text-anchor="start" x="652.38" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~dx_data()</text>
+<g id="a_node3"><a xlink:href="../../d8/db4/classDxfData.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="643.62,-303.75 643.62,-378.75 727.12,-378.75 727.12,-303.75 643.62,-303.75"/>
+<text xml:space="preserve" text-anchor="middle" x="685.38" y="-365.25" font-family="Helvetica,sans-Serif" font-size="10.00">DxfData</text>
+<polyline fill="none" stroke="#666666" points="643.62,-358 727.12,-358"/>
+<text xml:space="preserve" text-anchor="start" x="651.62" y="-344.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ headerC</text>
+<polyline fill="none" stroke="#666666" points="643.62,-337.25 727.12,-337.25"/>
+<text xml:space="preserve" text-anchor="start" x="651.62" y="-323.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ DxfData()</text>
+<text xml:space="preserve" text-anchor="start" x="651.62" y="-311" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DxfData()</text>
 </a>
 </g>
 </g>
 <!-- Node3&#45;&gt;Node1 -->
 <g id="edge2" class="edge">
 <title>Node3&#45;&gt;Node1</title>
-<path fill="none" stroke="#404040" d="M670.22,-303.32C665.74,-292.4 660.55,-279.75 655.05,-266.35"/>
-<polygon fill="none" stroke="#404040" points="655.04,-266.33 649.06,-262.3 650.48,-255.23 656.46,-259.26 655.04,-266.33"/>
-<text xml:space="preserve" text-anchor="middle" x="679.67" y="-275.75" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;cData</text>
+<path fill="none" stroke="#404040" d="M670.05,-303.32C665.51,-292.4 660.26,-279.75 654.7,-266.35"/>
+<polygon fill="none" stroke="#404040" points="654.68,-266.31 648.69,-262.3 650.08,-255.23 656.08,-259.23 654.68,-266.31"/>
+<text xml:space="preserve" text-anchor="middle" x="683.52" y="-275.75" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_data</text>
 </g>
 <!-- Node4 -->
 <g id="node4" class="node">
@@ -138,8 +138,8 @@ var sectionId = 'dynsection-1';
 <!-- Node4&#45;&gt;Node3 -->
 <g id="edge3" class="edge">
 <title>Node4&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M130.96,-430.99C134.12,-429.92 137.27,-428.92 140.38,-428 209.79,-407.38 228.5,-406.05 300.38,-397.25 370.76,-388.64 546.87,-402.96 631.78,-379.37"/>
-<polygon fill="none" stroke="#404040" points="631.82,-379.36 636.31,-373.72 643.25,-375.71 638.75,-381.34 631.82,-379.36"/>
+<path fill="none" stroke="#404040" d="M130.96,-430.99C134.12,-429.92 137.27,-428.92 140.38,-428 209.79,-407.38 228.5,-406.05 300.38,-397.25 370.55,-388.66 546.03,-402.6 630.91,-379.32"/>
+<polygon fill="none" stroke="#404040" points="630.94,-379.31 635.46,-373.69 642.38,-375.7 637.86,-381.32 630.94,-379.31"/>
 <text xml:space="preserve" text-anchor="middle" x="328.88" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +lineTypes</text>
 </g>
 <!-- Node5 -->
@@ -158,8 +158,8 @@ var sectionId = 'dynsection-1';
 <!-- Node5&#45;&gt;Node3 -->
 <g id="edge4" class="edge">
 <title>Node5&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M279.89,-430.71C282.74,-429.75 285.58,-428.84 288.38,-428 357.2,-407.32 375.99,-407.52 447.12,-397.25 526.41,-385.81 554.28,-407.16 632.18,-379.7"/>
-<polygon fill="none" stroke="#404040" points="631.96,-379.79 636.19,-373.95 643.21,-375.6 638.98,-381.44 631.96,-379.79"/>
+<path fill="none" stroke="#404040" d="M279.89,-430.71C282.74,-429.75 285.58,-428.84 288.38,-428 357.2,-407.32 376,-407.53 447.12,-397.25 525.99,-385.85 553.59,-406.71 631.34,-379.64"/>
+<polygon fill="none" stroke="#404040" points="631.08,-379.73 635.33,-373.91 642.34,-375.6 638.09,-381.42 631.08,-379.73"/>
 <text xml:space="preserve" text-anchor="middle" x="467.75" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +layers</text>
 </g>
 <!-- Node6 -->
@@ -178,8 +178,8 @@ var sectionId = 'dynsection-1';
 <!-- Node6&#45;&gt;Node3 -->
 <g id="edge5" class="edge">
 <title>Node6&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M443.39,-428.02C471.14,-417.12 503.36,-405.51 533.38,-397.25 574.12,-386.04 590.37,-395.56 632.11,-379.86"/>
-<polygon fill="none" stroke="#404040" points="632,-379.9 636.04,-373.93 643.11,-375.36 639.07,-381.33 632,-379.9"/>
+<path fill="none" stroke="#404040" d="M443.4,-428.05C471.14,-417.15 503.37,-405.53 533.38,-397.25 573.72,-386.12 589.74,-395.29 631.52,-379.66"/>
+<polygon fill="none" stroke="#404040" points="631.42,-379.7 635.47,-373.74 642.54,-375.18 638.49,-381.15 631.42,-379.7"/>
 <text xml:space="preserve" text-anchor="middle" x="563.38" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +dimStyles</text>
 </g>
 <!-- Node7 -->
@@ -198,8 +198,8 @@ var sectionId = 'dynsection-1';
 <!-- Node7&#45;&gt;Node3 -->
 <g id="edge6" class="edge">
 <title>Node7&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M569.62,-428.05C589.29,-413.47 613.01,-395.89 633.85,-380.44"/>
-<polygon fill="none" stroke="#404040" points="633.76,-380.51 636.2,-373.72 643.4,-373.36 640.97,-380.15 633.76,-380.51"/>
+<path fill="none" stroke="#404040" d="M569.62,-428.05C588.97,-413.71 612.24,-396.46 632.82,-381.2"/>
+<polygon fill="none" stroke="#404040" points="632.94,-381.11 635.38,-374.33 642.58,-373.97 640.15,-380.75 632.94,-381.11"/>
 <text xml:space="preserve" text-anchor="middle" x="628.25" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +VPorts</text>
 </g>
 <!-- Node8 -->
@@ -238,8 +238,8 @@ var sectionId = 'dynsection-1';
 <!-- Node9&#45;&gt;Node3 -->
 <g id="edge8" class="edge">
 <title>Node9&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M801.86,-428.05C782,-413.42 758.01,-395.75 736.98,-380.26"/>
-<polygon fill="none" stroke="#404040" points="737,-380.27 729.79,-379.94 727.34,-373.16 734.54,-373.49 737,-380.27"/>
+<path fill="none" stroke="#404040" d="M801.86,-428.05C782.23,-413.59 758.58,-396.17 737.73,-380.81"/>
+<polygon fill="none" stroke="#404040" points="737.82,-380.88 730.62,-380.54 728.16,-373.76 735.36,-374.1 737.82,-380.88"/>
 <text xml:space="preserve" text-anchor="middle" x="795.58" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +appIds</text>
 </g>
 <!-- Node10 -->
@@ -258,8 +258,8 @@ var sectionId = 'dynsection-1';
 <!-- Node10&#45;&gt;Node3 -->
 <g id="edge9" class="edge">
 <title>Node10&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M1031.29,-428C1009.37,-417.03 983.68,-405.38 959.38,-397.25 885.04,-372.4 795.41,-357.01 739.39,-349.04"/>
-<polygon fill="none" stroke="#404040" points="739.37,-349.04 732.88,-352.17 727.48,-347.39 733.98,-344.25 739.37,-349.04"/>
+<path fill="none" stroke="#404040" d="M1031.29,-428C1009.37,-417.03 983.68,-405.38 959.38,-397.25 885.46,-372.54 796.43,-357.19 740.36,-349.18"/>
+<polygon fill="none" stroke="#404040" points="740.31,-349.17 733.81,-352.3 728.42,-347.51 734.92,-344.38 740.31,-349.17"/>
 <text xml:space="preserve" text-anchor="middle" x="1013.42" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +blocks</text>
 </g>
 <!-- Node11 -->
@@ -280,8 +280,8 @@ var sectionId = 'dynsection-1';
 <!-- Node11&#45;&gt;Node3 -->
 <g id="edge18" class="edge">
 <title>Node11&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M973.97,-540.26C958.87,-500.08 935.67,-444.03 918.38,-428 868.25,-381.54 790.83,-359.74 739.16,-349.87"/>
-<polygon fill="none" stroke="#404040" points="739.3,-349.9 732.69,-352.77 727.49,-347.77 734.11,-344.9 739.3,-349.9"/>
+<path fill="none" stroke="#404040" d="M973.97,-540.26C958.87,-500.08 935.67,-444.03 918.38,-428 868.54,-381.81 791.73,-359.99 740.06,-350.04"/>
+<polygon fill="none" stroke="#404040" points="740.19,-350.07 733.57,-352.93 728.39,-347.92 735,-345.06 740.19,-350.07"/>
 <text xml:space="preserve" text-anchor="middle" x="977.33" y="-456.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +mBlock</text>
 </g>
 <!-- Node11&#45;&gt;Node10 -->
@@ -346,8 +346,8 @@ var sectionId = 'dynsection-1';
 <!-- Node14&#45;&gt;Node3 -->
 <g id="edge13" class="edge">
 <title>Node14&#45;&gt;Node3</title>
-<path fill="none" stroke="#404040" d="M1180.58,-430.6C1177.82,-429.69 1175.08,-428.82 1172.38,-428 1019.11,-381.33 830.5,-357.13 739.52,-347.45"/>
-<polygon fill="none" stroke="#404040" points="739.4,-347.43 733.01,-350.79 727.46,-346.19 733.84,-342.83 739.4,-347.43"/>
+<path fill="none" stroke="#404040" d="M1180.58,-430.6C1177.82,-429.69 1175.08,-428.82 1172.38,-428 1019.54,-381.46 831.56,-357.27 740.29,-347.53"/>
+<polygon fill="none" stroke="#404040" points="740.37,-347.54 733.99,-350.89 728.44,-346.29 734.82,-342.94 740.37,-347.54"/>
 <text xml:space="preserve" text-anchor="middle" x="1118.03" y="-400.5" font-family="Helvetica,sans-Serif" font-size="10.00"> +images</text>
 </g>
 <!-- Node15 -->

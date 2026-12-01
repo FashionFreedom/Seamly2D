@@ -202,7 +202,7 @@ var hierarchy =
       [ "HandlerBase", "dc/d20/classHandlerBase.html", null ],
       [ "SAX2XMLFilterImpl", "de/d91/classSAX2XMLFilterImpl.html", null ]
     ] ],
-    [ "dx_data", "d8/db3/classdx__data.html", null ],
+    [ "DxfData", "d8/db4/classDxfData.html", null ],
     [ "EncodingValidator", "dd/d0c/classEncodingValidator.html", null ],
     [ "EndOfEntityException", "d4/d48/classEndOfEntityException.html", null ],
     [ "EntityResolver", "dc/db4/classEntityResolver.html", [
@@ -670,6 +670,7 @@ var hierarchy =
       [ "TST_VCommandLine", "d0/dcb/classTST__VCommandLine.html", null ],
       [ "TST_VContainer", "d8/d36/classTST__VContainer.html", null ],
       [ "TST_VCubicBezierPath", "de/d02/classTST__VCubicBezierPath.html", null ],
+      [ "TST_VDxf", "d8/d5a/classTST__VDxf.html", null ],
       [ "TST_VGObject", "d4/d53/classTST__VGObject.html", null ],
       [ "TST_VLockGuard", "d7/d69/classTST__VLockGuard.html", null ],
       [ "TST_VPointF", "d5/d29/classTST__VPointF.html", null ],

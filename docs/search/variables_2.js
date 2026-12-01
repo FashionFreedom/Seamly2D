@@ -18,7 +18,7 @@ var searchData=
   ['basesize_15',['baseSize',['../d3/d99/classMeasurementVariableData.html#a5873c5393942076901ec1e5666c0bf22',1,'MeasurementVariableData']]],
   ['bestsize_16',['bestSize',['../d3/dd7/classVBestSquare.html#a6ec6d77d5f44e43944dc00a7f827ed81',1,'VBestSquare']]],
   ['big_17',['big',['../db/de0/classVBank.html#a660d7cea567e034752bb05d2b16b6fcf',1,'VBank']]],
-  ['blocks_18',['blocks',['../d8/db3/classdx__data.html#ad14ed9bb5f71e910da3343be1c9bf8f6',1,'dx_data']]],
+  ['blocks_18',['blocks',['../d8/db4/classDxfData.html#a72c5eb5dc0aa41ee70df47b4de158620',1,'DxfData']]],
   ['bodyarmfoldcirc_5fm_19',['bodyArmfoldCirc_M',['../d0/d91/measurements__def_8h.html#a1ee662891c77b545771b61484a9a7220',1,'bodyArmfoldCirc_M():&#160;measurements_def.cpp'],['../dd/de9/measurements__def_8cpp.html#a1ee662891c77b545771b61484a9a7220',1,'bodyArmfoldCirc_M():&#160;measurements_def.cpp']]],
   ['bodybustcirc_5fm_20',['bodyBustCirc_M',['../dd/de9/measurements__def_8cpp.html#a5d0bad29455fb501ab9d58cbb74c5012',1,'bodyBustCirc_M():&#160;measurements_def.cpp'],['../d0/d91/measurements__def_8h.html#a5d0bad29455fb501ab9d58cbb74c5012',1,'bodyBustCirc_M():&#160;measurements_def.cpp']]],
   ['bodytorsocirc_5fm_21',['bodyTorsoCirc_M',['../dd/de9/measurements__def_8cpp.html#abe76e8fb0da5e54e35437db2c1b79ba2',1,'bodyTorsoCirc_M():&#160;measurements_def.cpp'],['../d0/d91/measurements__def_8h.html#abe76e8fb0da5e54e35437db2c1b79ba2',1,'bodyTorsoCirc_M():&#160;measurements_def.cpp']]],

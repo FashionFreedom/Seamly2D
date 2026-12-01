@@ -15,9 +15,9 @@
 <polygon fill="#999999" stroke="#666666" points="0,-0.5 0,-266.75 125.5,-266.75 125.5,-0.5 0,-0.5"/>
 <text xml:space="preserve" text-anchor="middle" x="62.75" y="-253.25" font-family="Helvetica,sans-Serif" font-size="10.00">dx_iface</text>
 <polyline fill="none" stroke="#666666" points="0,-246 125.5,-246"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; dxfW</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-219.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; cData</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-207" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; version</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-232.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_dxf_writer</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-219.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_data</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-207" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; m_version</text>
 <polyline fill="none" stroke="#666666" points="0,-199.75 125.5,-199.75"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ dx_iface()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~dx_iface()</text>
@@ -30,10 +30,10 @@
 <text xml:space="preserve" text-anchor="start" x="8" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeLTypes()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ writeLayers()</text>
 <text xml:space="preserve" text-anchor="start" x="8" y="-58.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 11 more...</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; InitHeader()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; InitTextstyles()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; InitAppId()</text>
-<text xml:space="preserve" text-anchor="start" x="8" y="-7.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; LocaleToISO()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initHeader()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initTextstyles()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; initAppId()</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-7.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; localeToISO()</text>
 </a>
 </g>
 </g>

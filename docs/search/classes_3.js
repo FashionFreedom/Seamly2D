@@ -176,8 +176,8 @@ var searchData=
   ['dtdscanner_173',['DTDScanner',['../db/d85/classDTDScanner.html',1,'']]],
   ['dtdvalidator_174',['DTDValidator',['../d7/d06/classDTDValidator.html',1,'']]],
   ['durationdatatypevalidator_175',['DurationDatatypeValidator',['../d2/d1c/classDurationDatatypeValidator.html',1,'']]],
-  ['dx_5fdata_176',['dx_data',['../d8/db3/classdx__data.html',1,'']]],
-  ['dx_5fiface_177',['dx_iface',['../de/d1b/classdx__iface.html',1,'']]],
-  ['dx_5fifaceblock_178',['dx_ifaceBlock',['../df/d01/classdx__ifaceBlock.html',1,'']]],
-  ['dx_5fifaceimg_179',['dx_ifaceImg',['../d9/d70/classdx__ifaceImg.html',1,'']]]
+  ['dx_5fiface_176',['dx_iface',['../de/d1b/classdx__iface.html',1,'']]],
+  ['dx_5fifaceblock_177',['dx_ifaceBlock',['../df/d01/classdx__ifaceBlock.html',1,'']]],
+  ['dx_5fifaceimg_178',['dx_ifaceImg',['../d9/d70/classdx__ifaceImg.html',1,'']]],
+  ['dxfdata_179',['DxfData',['../d8/db4/classDxfData.html',1,'']]]
 ];

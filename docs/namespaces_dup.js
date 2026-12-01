@@ -39,6 +39,10 @@ var namespaces_dup =
       [ "childElements", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html#a90bc00f8429f2767711cee83fd7c5b09", null ],
       [ "referencesChanged", "dd/da8/namespaceanonymous__namespace_02savetooloptions_8cpp_03.html#a37fef8eec386cdf9b1548406ee1b6175", null ]
     ] ],
+    [ "anonymous_namespace{tst_vdxf.cpp}", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html", [
+      [ "configureDevice", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af61d27cf3d9e32c58c3ce9cdcaef99ae", null ],
+      [ "squarePiece", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af9d0656669d047c17d1d80dce4815af0", null ]
+    ] ],
     [ "anonymous_namespace{tst_vtoolmove.cpp}", "d7/d5d/namespaceanonymous__namespace_02tst__vtoolmove_8cpp_03.html", [
       [ "moveAngle", "d7/d5d/namespaceanonymous__namespace_02tst__vtoolmove_8cpp_03.html#a2513e9612873952810698e97da058004", null ],
       [ "moveLength", "d7/d5d/namespaceanonymous__namespace_02tst__vtoolmove_8cpp_03.html#a3b179851d0f03fa190ba08ac0d583839", null ],
@@ -217,6 +221,9 @@ var namespaces_dup =
     ] ],
     [ "anonymous_namespace{vdomdocument.cpp}", "d6/db9/namespaceanonymous__namespace_02vdomdocument_8cpp_03.html", [
       [ "SaveNodeCanonically", "d6/db9/namespaceanonymous__namespace_02vdomdocument_8cpp_03.html#a48dca2f0db8a0c3d00d69eff6118f8bf", null ]
+    ] ],
+    [ "anonymous_namespace{vdxfengine.cpp}", "db/df8/namespaceanonymous__namespace_02vdxfengine_8cpp_03.html", [
+      [ "getAamaPolygonError", "db/df8/namespaceanonymous__namespace_02vdxfengine_8cpp_03.html#a423218f79ac8a4ee413f6f3af9eb7eac", null ]
     ] ],
     [ "anonymous_namespace{vlayoutpiece.cpp}", "d8/dfc/namespaceanonymous__namespace_02vlayoutpiece_8cpp_03.html", [
       [ "convertInternalPaths", "d8/dfc/namespaceanonymous__namespace_02vlayoutpiece_8cpp_03.html#a5e2795caa03fd4edf984846671f95daa", null ],

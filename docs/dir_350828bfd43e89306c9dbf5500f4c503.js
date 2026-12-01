@@ -25,6 +25,8 @@ var dir_350828bfd43e89306c9dbf5500f4c503 =
     [ "tst_vcontainer.h", "d1/d36/tst__vcontainer_8h.html", "d1/d36/tst__vcontainer_8h" ],
     [ "tst_vcubicbezierpath.cpp", "dd/d5f/tst__vcubicbezierpath_8cpp.html", null ],
     [ "tst_vcubicbezierpath.h", "d2/da3/tst__vcubicbezierpath_8h.html", "d2/da3/tst__vcubicbezierpath_8h" ],
+    [ "tst_vdxf.cpp", "d6/d40/tst__vdxf_8cpp.html", "d6/d40/tst__vdxf_8cpp" ],
+    [ "tst_vdxf.h", "df/d2c/tst__vdxf_8h.html", "df/d2c/tst__vdxf_8h" ],
     [ "tst_vellipticalarc.cpp", "dc/d83/tst__vellipticalarc_8cpp.html", null ],
     [ "tst_vellipticalarc.h", "df/df7/tst__vellipticalarc_8h.html", "df/df7/tst__vellipticalarc_8h" ],
     [ "tst_vgobject.cpp", "d0/d81/tst__vgobject_8cpp.html", null ],
