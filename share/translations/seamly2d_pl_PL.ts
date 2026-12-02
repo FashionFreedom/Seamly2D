@@ -3523,6 +3523,27 @@ Spróbuj cofnąć ostatnią operację lub naprawić uszkodzoną formułę.</tran
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Zapisz komunikat o błędzie</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Pliki tekstowe</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Nie można zapisać pliku %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5351,6 +5372,65 @@ Program jest dostarczany w stanie&quot;TAK JAK JEST&quot;bez ŻADNEJ GWARANCJI, 
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Przeglądarka dziennika aplikacji</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopiuj do schowka</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Usuń dziennik</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Otwórz folder dzienników</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zamknij</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Bieżąca sesja</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Ostatni dzień (24 godziny)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Ostatnie 2 dni</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Wszystkie pliki dziennika</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Nie można otworzyć pliku: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Usuń plik dziennika</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Czy na pewno chcesz trwale usunąć &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Usuwanie nie powiodło się</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Nie można usunąć &apos;%1&apos;. Plik może być zablokowany przez aktywną sesję.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6499,6 +6579,10 @@ Program jest dostarczany w stanie&quot;TAK JAK JEST&quot;bez ŻADNEJ GWARANCJI, 
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplikuj wybrany element wykroju</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Przeglądarka plików dziennika</translation>
     </message>
     <message>
         <source>New pattern</source>
