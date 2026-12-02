@@ -5378,12 +5378,28 @@ Program ini disediakan SEBAGAIMANA ADANYA TANPA JAMINAN DALAM BENTUK APA PUN, TE
         <translation>Penampil Log Aplikasi</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Nama File</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Tanggal Diubah</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Salin ke Papan Klip</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Simpan Log</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Hapus Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Hapus Semua Log Lama</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5418,16 +5434,58 @@ Program ini disediakan SEBAGAIMANA ADANYA TANPA JAMINAN DALAM BENTUK APA PUN, TE
         <translation>Hapus File Log</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Apakah Anda yakin ingin menghapus &apos;%1&apos; secara permanen?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Apakah Anda yakin ingin memindahkan &apos;%1&apos; ke tempat sampah?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Tidak dapat memindahkan &apos;%1&apos; ke tempat sampah. File mungkin sedang dikunci oleh sesi yang aktif.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Tidak Ada Log Lama</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Tidak ada file log tidak aktif untuk dihapus.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Apakah Anda yakin ingin memindahkan %n file log lama ke tempat sampah?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Penghapusan Tidak Lengkap</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Tidak dapat memindahkan %n file log ke tempat sampah. File mungkin sedang dikunci oleh sesi lain yang sedang berjalan.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Simpan File Log</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>File Log (*.log);;File Teks (*.txt);;Semua File (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Gagal Menyimpan</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Tidak dapat menyimpan file log ke &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Gagal Menghapus</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Tidak dapat menghapus &apos;%1&apos;. File mungkin dikunci oleh sesi aktif.</translation>
     </message>
 </context>
 <context>

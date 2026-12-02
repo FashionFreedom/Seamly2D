@@ -5398,12 +5398,28 @@ El programa se proporciona TAL CUAL, SIN GARANTÍA DE NINGÚN TIPO, INCLUIDAS LA
         <translation>Visor de registros de la aplicación</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Nombre de archivo</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Fecha de modificación</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Copiar al portapapeles</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Guardar registro</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Eliminar registro</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Eliminar todos los registros antiguos</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5438,16 +5454,60 @@ El programa se proporciona TAL CUAL, SIN GARANTÍA DE NINGÚN TIPO, INCLUIDAS LA
         <translation>Eliminar archivo de registro</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>¿Está seguro de que desea eliminar permanentemente &apos;%1&apos;?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>¿Está seguro de que desea mover &apos;%1&apos; a la papelera?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>No se pudo mover &apos;%1&apos; a la papelera. Es posible que esté bloqueado por la sesión activa.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>No hay registros antiguos</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>No hay archivos de registro inactivos para eliminar.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>¿Está seguro de que desea mover %n archivo de registro antiguo a la papelera?</numerusform>
+            <numerusform>¿Está seguro de que desea mover %n archivos de registro antiguos a la papelera?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Eliminación incompleta</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>No se pudo mover %n archivo de registro a la papelera. Es posible que esté bloqueado por otra sesión en ejecución.</numerusform>
+            <numerusform>No se pudieron mover %n archivos de registro a la papelera. Es posible que estén bloqueados por otra sesión en ejecución.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Guardar archivo de registro</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Archivos de registro (*.log);;Archivos de texto (*.txt);;Todos los archivos (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Error al guardar</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>No se pudo guardar el archivo de registro en &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Error al eliminar</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>No se pudo eliminar &apos;%1&apos;. Puede estar bloqueado por la sesión activa.</translation>
     </message>
 </context>
 <context>

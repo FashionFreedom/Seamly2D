@@ -5361,12 +5361,28 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
         <translation>Anwendungsprotokoll-Anzeige</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Dateiname</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Änderungsdatum</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>In die Zwischenablage kopieren</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Protokoll speichern</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Protokoll löschen</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Alle alten Protokolle löschen</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5401,16 +5417,60 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
         <translation>Protokolldatei löschen</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Möchten Sie &apos;%1&apos; wirklich dauerhaft löschen?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Möchten Sie &apos;%1&apos; wirklich in den Papierkorb verschieben?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>&apos;%1&apos; konnte nicht in den Papierkorb verschoben werden. Die Datei ist möglicherweise durch die aktive Sitzung gesperrt.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Keine alten Protokolle</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Es sind keine inaktiven Protokolldateien zum Löschen vorhanden.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Möchten Sie %n alte Protokolldatei wirklich in den Papierkorb verschieben?</numerusform>
+            <numerusform>Möchten Sie %n alte Protokolldateien wirklich in den Papierkorb verschieben?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Löschen unvollständig</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n Protokolldatei konnte nicht in den Papierkorb verschoben werden. Sie ist möglicherweise durch eine andere laufende Sitzung gesperrt.</numerusform>
+            <numerusform>%n Protokolldateien konnten nicht in den Papierkorb verschoben werden. Sie sind möglicherweise durch eine andere laufende Sitzung gesperrt.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Protokolldatei speichern</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Protokolldateien (*.log);;Textdateien (*.txt);;Alle Dateien (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Speichern fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Protokolldatei konnte nicht unter &apos;%1&apos; gespeichert werden:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Löschen fehlgeschlagen</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>&apos;%1&apos; konnte nicht gelöscht werden. Die Datei ist möglicherweise durch die aktive Sitzung gesperrt.</translation>
     </message>
 </context>
 <context>

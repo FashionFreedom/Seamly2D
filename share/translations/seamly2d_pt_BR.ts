@@ -5363,12 +5363,28 @@ O programa é fornecido NO ESTADO EM QUE SE ENCONTRA, SEM QUALQUER GARANTIA DE Q
         <translation>Visualizador de Logs do Aplicativo</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Nome do arquivo</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data de modificação</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Copiar para a Área de Transferência</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Salvar log</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Excluir Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Excluir todos os logs antigos</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5403,16 +5419,60 @@ O programa é fornecido NO ESTADO EM QUE SE ENCONTRA, SEM QUALQUER GARANTIA DE Q
         <translation>Excluir Arquivo de Log</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Tem certeza de que deseja excluir permanentemente &apos;%1&apos;?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Tem certeza de que deseja mover &apos;%1&apos; para a lixeira?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Não foi possível mover &apos;%1&apos; para a lixeira. Ele pode estar bloqueado pela sessão ativa.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nenhum log antigo</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Não há arquivos de log inativos para excluir.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Tem certeza de que deseja mover %n arquivo de log antigo para a lixeira?</numerusform>
+            <numerusform>Tem certeza de que deseja mover %n arquivos de log antigos para a lixeira?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Exclusão incompleta</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Não foi possível mover %n arquivo de log para a lixeira. Ele pode estar bloqueado por outra sessão em execução.</numerusform>
+            <numerusform>Não foi possível mover %n arquivos de log para a lixeira. Eles podem estar bloqueados por outra sessão em execução.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salvar arquivo de log</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Arquivos de log (*.log);;Arquivos de texto (*.txt);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Falha ao salvar</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Não foi possível salvar o arquivo de log em &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Falha ao Excluir</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Não foi possível excluir &apos;%1&apos;. Ele pode estar bloqueado pela sessão ativa.</translation>
     </message>
 </context>
 <context>

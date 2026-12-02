@@ -5378,12 +5378,28 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
         <translation>Sovelluslokin katselin</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Tiedostonimi</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Muokkauspäivä</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Kopioi leikepöydälle</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Tallenna loki</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Poista loki</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Poista kaikki vanhat lokit</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5418,16 +5434,60 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
         <translation>Poista lokitiedosto</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Haluatko varmasti poistaa tiedoston &apos;%1&apos; pysyvästi?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Haluatko varmasti siirtää tiedoston &apos;%1&apos; roskakoriin?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Tiedostoa &apos;%1&apos; ei voitu siirtää roskakoriin. Aktiivinen istunto saattaa pitää sitä lukittuna.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Ei vanhoja lokeja</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Poistettavia käyttämättömiä lokitiedostoja ei ole.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Haluatko varmasti siirtää %n vanhan lokitiedoston roskakoriin?</numerusform>
+            <numerusform>Haluatko varmasti siirtää %n vanhaa lokitiedostoa roskakoriin?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Poisto jäi kesken</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää sitä lukittuna.</numerusform>
+            <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää niitä lukittuina.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Tallenna lokitiedosto</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Lokitiedostot (*.log);;Tekstitiedostot (*.txt);;Kaikki tiedostot (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Tallennus epäonnistui</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Lokitiedostoa ei voitu tallentaa kohteeseen &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Poistaminen epäonnistui</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Tiedostoa &apos;%1&apos; ei voitu poistaa. Aktiivinen istunto on saattanut lukita sen.</translation>
     </message>
 </context>
 <context>

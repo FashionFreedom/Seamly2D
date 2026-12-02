@@ -5379,12 +5379,28 @@ Programul este furnizat CA ATARE, FĂRĂ NICIUN FEL DE GARANȚIE, INCLUSIV GARAN
         <translation>Vizualizator jurnal aplicație</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Nume fișier</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data modificării</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Copiere în clipboard</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Salvare jurnal</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Ștergere jurnal</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Șterge toate jurnalele vechi</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5419,16 +5435,62 @@ Programul este furnizat CA ATARE, FĂRĂ NICIUN FEL DE GARANȚIE, INCLUSIV GARAN
         <translation>Ștergere fișier jurnal</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Sigur doriți să ștergeți definitiv &apos;%1&apos;?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Sigur doriți să mutați &apos;%1&apos; la coșul de gunoi?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Nu s-a putut muta &apos;%1&apos; la coșul de gunoi. Este posibil să fie blocat de sesiunea activă.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Niciun jurnal vechi</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Nu există fișiere jurnal inactive de șters.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Sigur doriți să mutați %n fișier jurnal vechi la coșul de gunoi?</numerusform>
+            <numerusform>Sigur doriți să mutați %n fișiere jurnal vechi la coșul de gunoi?</numerusform>
+            <numerusform>Sigur doriți să mutați %n de fișiere jurnal vechi la coșul de gunoi?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Ștergere incompletă</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Nu s-a putut muta %n fișier jurnal la coșul de gunoi. Este posibil să fie blocat de o altă sesiune care rulează.</numerusform>
+            <numerusform>Nu s-au putut muta %n fișiere jurnal la coșul de gunoi. Este posibil să fie blocate de o altă sesiune care rulează.</numerusform>
+            <numerusform>Nu s-au putut muta %n de fișiere jurnal la coșul de gunoi. Este posibil să fie blocate de o altă sesiune care rulează.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salvare fișier jurnal</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Fișiere jurnal (*.log);;Fișiere text (*.txt);;Toate fișierele (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Salvare eșuată</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Nu s-a putut salva fișierul jurnal în &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Ștergere eșuată</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Nu s-a putut șterge &apos;%1&apos;. Este posibil să fie blocat de sesiunea activă.</translation>
     </message>
 </context>
 <context>

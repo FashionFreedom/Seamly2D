@@ -5380,12 +5380,28 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
         <translation>Προβολή αρχείων καταγραφής εφαρμογής</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Όνομα αρχείου</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Ημερομηνία τροποποίησης</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Αντιγραφή στο πρόχειρο</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Αποθήκευση αρχείου καταγραφής</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Διαγραφή όλων των παλιών αρχείων καταγραφής</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5420,16 +5436,60 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
         <translation>Διαγραφή αρχείου καταγραφής</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε οριστικά το &apos;%1&apos;;</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε το &apos;%1&apos; στον κάδο απορριμμάτων;</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Δεν ήταν δυνατή η μετακίνηση του &apos;%1&apos; στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένο από την ενεργή συνεδρία.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Δεν υπάρχουν παλιά αρχεία καταγραφής</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Δεν υπάρχουν ανενεργά αρχεία καταγραφής προς διαγραφή.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιό αρχείο καταγραφής στον κάδο απορριμμάτων;</numerusform>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιά αρχεία καταγραφής στον κάδο απορριμμάτων;</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Η διαγραφή δεν ολοκληρώθηκε</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Δεν ήταν δυνατή η μετακίνηση %n αρχείου καταγραφής στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένο από άλλη ενεργή συνεδρία.</numerusform>
+            <numerusform>Δεν ήταν δυνατή η μετακίνηση %n αρχείων καταγραφής στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένα από άλλη ενεργή συνεδρία.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Αποθήκευση αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Αρχεία καταγραφής (*.log);;Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Η αποθήκευση απέτυχε</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση του αρχείου καταγραφής στο &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Η διαγραφή απέτυχε</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Δεν ήταν δυνατή η διαγραφή του &apos;%1&apos;. Ενδέχεται να είναι κλειδωμένο από την ενεργή συνεδρία.</translation>
     </message>
 </context>
 <context>
