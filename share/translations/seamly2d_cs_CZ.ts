@@ -5376,12 +5376,28 @@ Program je poskytován TAK, JAK JE, BEZ JAKÉKOLI ZÁRUKY, VČETNĚ ZÁRUKY DESI
         <translation>Prohlížeč protokolů aplikace</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Název souboru</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Datum změny</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Kopírovat do schránky</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Uložit protokol</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Smazat protokol</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Smazat všechny staré protokoly</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5416,16 +5432,58 @@ Program je poskytován TAK, JAK JE, BEZ JAKÉKOLI ZÁRUKY, VČETNĚ ZÁRUKY DESI
         <translation>Smazat soubor protokolu</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Opravdu chcete trvale smazat &apos;%1&apos;?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Opravdu chcete přesunout &apos;%1&apos; do koše?</translation>
     </message>
     <message>
-        <source>Delete Failed</source>
-        <translation>Smazání se nezdařilo</translation>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Soubor &apos;%1&apos; se nepodařilo přesunout do koše. Může být uzamčen aktivní relací.</translation>
     </message>
     <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Soubor &apos;%1&apos; se nepodařilo smazat. Může být uzamčen aktivní relací.</translation>
+        <source>No Old Logs</source>
+        <translation>Žádné staré protokoly</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Neexistují žádné neaktivní soubory protokolu ke smazání.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Opravdu chcete přesunout %n starý soubor protokolu do koše?</numerusform>
+            <numerusform>Opravdu chcete přesunout %n staré soubory protokolu do koše?</numerusform>
+            <numerusform>Opravdu chcete přesunout %n starých souborů protokolu do koše?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Mazání nebylo dokončeno</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n soubor protokolu se nepodařilo přesunout do koše. Může být uzamčen jinou spuštěnou relací.</numerusform>
+            <numerusform>%n soubory protokolu se nepodařilo přesunout do koše. Mohou být uzamčeny jinou spuštěnou relací.</numerusform>
+            <numerusform>%n souborů protokolu se nepodařilo přesunout do koše. Mohou být uzamčeny jinou spuštěnou relací.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Uložit soubor protokolu</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Soubory protokolu (*.log);;Textové soubory (*.txt);;Všechny soubory (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Uložení se nezdařilo</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Soubor protokolu se nepodařilo uložit do &apos;%1&apos;:
+%2</translation>
     </message>
 </context>
 <context>

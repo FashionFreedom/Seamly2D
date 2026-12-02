@@ -5376,12 +5376,28 @@ Seamly2D — це безкоштовне програмне забезпечен
         <translation>Переглядач журналу програми</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Ім&apos;я файлу</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Дата зміни</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Копіювати в буфер обміну</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Зберегти журнал</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Видалити журнал</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Видалити всі старі журнали</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5416,16 +5432,62 @@ Seamly2D — це безкоштовне програмне забезпечен
         <translation>Видалити файл журналу</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Ви впевнені, що хочете остаточно видалити &apos;%1&apos;?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Ви впевнені, що хочете перемістити &apos;%1&apos; до кошика?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Не вдалося перемістити &apos;%1&apos; до кошика. Можливо, файл заблоковано активним сеансом.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Немає старих журналів</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Немає неактивних файлів журналу для видалення.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Ви впевнені, що хочете перемістити %n старий файл журналу до кошика?</numerusform>
+            <numerusform>Ви впевнені, що хочете перемістити %n старі файли журналу до кошика?</numerusform>
+            <numerusform>Ви впевнені, що хочете перемістити %n старих файлів журналу до кошика?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Видалення не завершено</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Не вдалося перемістити %n файл журналу до кошика. Можливо, його заблоковано іншим запущеним сеансом.</numerusform>
+            <numerusform>Не вдалося перемістити %n файли журналу до кошика. Можливо, їх заблоковано іншим запущеним сеансом.</numerusform>
+            <numerusform>Не вдалося перемістити %n файлів журналу до кошика. Можливо, їх заблоковано іншим запущеним сеансом.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Зберегти файл журналу</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Файли журналів (*.log);;Текстові файли (*.txt);;Усі файли (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Помилка збереження</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Не вдалося зберегти файл журналу до &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Помилка видалення</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Не вдалося видалити &apos;%1&apos;. Можливо, він заблокований активним сеансом.</translation>
     </message>
 </context>
 <context>

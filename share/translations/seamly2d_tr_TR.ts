@@ -5378,12 +5378,28 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
         <translation>Uygulama Günlüğü Görüntüleyici</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Dosya Adı</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Değiştirilme Tarihi</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Panoya Kopyala</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Günlüğü Kaydet</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Günlüğü Sil</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Tüm Eski Günlükleri Sil</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5418,16 +5434,60 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
         <translation>Günlük Dosyasını Sil</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>&apos;%1&apos; öğesini kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>&apos;%1&apos; dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>&apos;%1&apos; çöp kutusuna taşınamadı. Etkin oturum tarafından kilitlenmiş olabilir.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Eski Günlük Yok</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Silinecek etkin olmayan günlük dosyası yok.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
+            <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Silme Tamamlanamadı</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilir.</numerusform>
+            <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilirler.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Günlük Dosyasını Kaydet</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Günlük Dosyaları (*.log);;Metin Dosyaları (*.txt);;Tüm Dosyalar (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Kaydetme Başarısız</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Günlük dosyası &apos;%1&apos; konumuna kaydedilemedi:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Silme Başarısız</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>&apos;%1&apos; silinemedi. Etkin oturum tarafından kilitlenmiş olabilir.</translation>
     </message>
 </context>
 <context>

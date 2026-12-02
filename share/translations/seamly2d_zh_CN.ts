@@ -5378,12 +5378,28 @@ Seamly2D 是一款免费（开源）软件。
         <translation>应用程序日志查看器</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>文件名</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>修改日期</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>复制到剪贴板</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>保存日志</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>删除日志</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>删除所有旧日志</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5418,16 +5434,58 @@ Seamly2D 是一款免费（开源）软件。
         <translation>删除日志文件</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>确定要永久删除&apos;%1&apos;吗？</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>确定要将“%1”移到回收站吗?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>无法将“%1”移到回收站。它可能已被当前活动会话锁定.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>没有旧日志</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>没有可删除的非活动日志文件。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>确定要将 %n 个旧日志文件移到回收站吗？</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>删除未完成</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>无法将 %n 个日志文件移到回收站。它们可能已被另一个正在运行的会话锁定。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>保存日志文件</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>日志文件 (*.log);;文本文件 (*.txt);;所有文件 (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>保存失败</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>无法将日志文件保存到“%1”:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>删除失败</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>无法删除&apos;%1&apos;。它可能已被当前活动会话锁定。</translation>
     </message>
 </context>
 <context>

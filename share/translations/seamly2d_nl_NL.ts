@@ -5361,12 +5361,28 @@ Het programma wordt geleverd in de staat waarin het zich bevindt, zonder enige g
         <translation>Toepassingslogboekweergave</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Bestandsnaam</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Gewijzigd op</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Kopiëren naar klembord</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Logboek opslaan</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Logboek verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Alle oude logboeken verwijderen</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5401,16 +5417,60 @@ Het programma wordt geleverd in de staat waarin het zich bevindt, zonder enige g
         <translation>Logbestand verwijderen</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Weet u zeker dat u &apos;%1&apos; definitief wilt verwijderen?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Weet u zeker dat u &apos;%1&apos; naar de prullenbak wilt verplaatsen?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Kan &apos;%1&apos; niet naar de prullenbak verplaatsen. Het bestand is mogelijk vergrendeld door de actieve sessie.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Geen oude logboeken</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Er zijn geen inactieve logbestanden om te verwijderen.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Weet u zeker dat u %n oud logbestand naar de prullenbak wilt verplaatsen?</numerusform>
+            <numerusform>Weet u zeker dat u %n oude logbestanden naar de prullenbak wilt verplaatsen?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Verwijderen onvolledig</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Kan %n logbestand niet naar de prullenbak verplaatsen. Het is mogelijk vergrendeld door een andere actieve sessie.</numerusform>
+            <numerusform>Kan %n logbestanden niet naar de prullenbak verplaatsen. Ze zijn mogelijk vergrendeld door een andere actieve sessie.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Logbestand opslaan</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Logbestanden (*.log);;Tekstbestanden (*.txt);;Alle bestanden (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Opslaan mislukt</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Kan het logbestand niet opslaan naar &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Verwijderen mislukt</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Kan &apos;%1&apos; niet verwijderen. Het is mogelijk vergrendeld door de actieve sessie.</translation>
     </message>
 </context>
 <context>

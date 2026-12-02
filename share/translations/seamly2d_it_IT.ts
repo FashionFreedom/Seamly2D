@@ -5365,12 +5365,28 @@ Il programma viene fornito così com&apos;è, senza alcuna garanzia di alcun tip
         <translation>Visualizzatore registri applicazione</translation>
     </message>
     <message>
+        <source>File Name</source>
+        <translation>Nome file</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data di modifica</translation>
+    </message>
+    <message>
         <source>Copy to Clipboard</source>
         <translation>Copia negli appunti</translation>
     </message>
     <message>
+        <source>Save Log</source>
+        <translation>Salva registro</translation>
+    </message>
+    <message>
         <source>Delete Log</source>
         <translation>Elimina registro</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Elimina tutti i vecchi registri</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
@@ -5405,16 +5421,60 @@ Il programma viene fornito così com&apos;è, senza alcuna garanzia di alcun tip
         <translation>Elimina file di registro</translation>
     </message>
     <message>
-        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
-        <translation>Sei sicuro di voler eliminare definitivamente &apos;%1&apos;?</translation>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Sei sicuro di voler spostare &apos;%1&apos; nel cestino?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Impossibile spostare &apos;%1&apos; nel cestino. Potrebbe essere bloccato dalla sessione attiva.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nessun vecchio registro</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Non ci sono file di registro inattivi da eliminare.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Sei sicuro di voler spostare %n vecchio file di registro nel cestino?</numerusform>
+            <numerusform>Sei sicuro di voler spostare %n vecchi file di registro nel cestino?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Eliminazione incompleta</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Impossibile spostare %n file di registro nel cestino. Potrebbe essere bloccato da un&apos;altra sessione in esecuzione.</numerusform>
+            <numerusform>Impossibile spostare %n file di registro nel cestino. Potrebbero essere bloccati da un&apos;altra sessione in esecuzione.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salva file di registro</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>File di registro (*.log);;File di testo (*.txt);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Salvataggio non riuscito</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Impossibile salvare il file di registro in &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
         <translation>Eliminazione non riuscita</translation>
-    </message>
-    <message>
-        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
-        <translation>Impossibile eliminare &apos;%1&apos;. Potrebbe essere bloccato dalla sessione attiva.</translation>
     </message>
 </context>
 <context>
