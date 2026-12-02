@@ -2890,11 +2890,15 @@ bool PatternPieceDialog::isMainPathValid() const
             ui->status_Label->setText(warning);
             return  false;
         }
-        else if (!isFoldLineValid())
+        else
         {
-            warning += tr("Place On Fold needs two points, with only points on the line between them!");
-            ui->status_Label->setText(warning);
-            return  false;
+            const QString fold_line_warning = foldLineWarning();
+            if (!fold_line_warning.isEmpty())
+            {
+                warning += fold_line_warning;
+                ui->status_Label->setText(warning);
+                return false;
+            }
         }
     }
 
@@ -2902,15 +2906,26 @@ bool PatternPieceDialog::isMainPathValid() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns true when the main path has no fold line nodes, or a valid fold line.
-bool PatternPieceDialog::isFoldLineValid() const
+/// @brief Returns the fold line warning for the main path.
+/// @return empty without fold line nodes, or with a valid fold line.
+QString PatternPieceDialog::foldLineWarning() const
 {
     const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
     const bool has_fold_node = std::any_of(nodes.cbegin(), nodes.cend(), [](const VPieceNode& node)
     {
         return node.isFoldLine();
     });
-    return !has_fold_node || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty();
+    if (!has_fold_node || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty())
+    {
+        return QString();
+    }
+
+    if (VPiece::isCurveBetweenFoldLineEnds(nodes))
+    {
+        return tr("No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold "
+                  "nodes, rearranging the nodes, then recheck the Place On Fold nodes.");
+    }
+    return tr("Place On Fold needs two points, with only points on the line between them!");
 }
 
 //---------------------------------------------------------------------------------------------------------------------

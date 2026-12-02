@@ -403,6 +403,45 @@ void TST_VPiece::FoldLineNodeIndexes() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::CurveBetweenFoldLineEnds_data() const
+{
+    QTest::addColumn<QVector<int>>("fold_nodes");
+    QTest::addColumn<QVector<int>>("excluded_nodes");
+    QTest::addColumn<QVector<int>>("curve_nodes");
+    QTest::addColumn<bool>("expected");
+
+    // Five nodes in a ring, 0 to 4.
+    QTest::newRow("no fold line")    << QVector<int>() << QVector<int>() << QVector<int>{1, 3} << false;
+    QTest::newRow("one node")        << QVector<int>{0} << QVector<int>() << QVector<int>{1, 3} << false;
+    QTest::newRow("three nodes")     << QVector<int>{0, 2, 4} << QVector<int>() << QVector<int>{1, 3} << false;
+    QTest::newRow("only points")     << QVector<int>{1, 3} << QVector<int>() << QVector<int>() << false;
+    QTest::newRow("curve one way")   << QVector<int>{0, 2} << QVector<int>() << QVector<int>{1} << false;
+    QTest::newRow("curve both ways") << QVector<int>{0, 2} << QVector<int>() << QVector<int>{1, 3} << true;
+    QTest::newRow("curve excluded")  << QVector<int>{0, 2} << QVector<int>{1} << QVector<int>{1, 3} << false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that a curve or arc both ways around the path between the fold line ends is found.
+void TST_VPiece::CurveBetweenFoldLineEnds() const
+{
+    QFETCH(QVector<int>, fold_nodes);
+    QFETCH(QVector<int>, excluded_nodes);
+    QFETCH(QVector<int>, curve_nodes);
+    QFETCH(bool, expected);
+
+    QVector<VPieceNode> nodes;
+    for (int i = 0; i < 5; ++i)
+    {
+        VPieceNode node(static_cast<quint32>(i + 1), curve_nodes.contains(i) ? Tool::NodeSpline : Tool::NodePoint);
+        node.setFoldLine(fold_nodes.contains(i));
+        node.SetExcluded(excluded_nodes.contains(i));
+        nodes.append(node);
+    }
+
+    QCOMPARE(VPiece::isCurveBetweenFoldLineEnds(nodes), expected);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief Checks that the cut line runs on the fold line and keeps its width elsewhere.
 void TST_VPiece::FoldLineHasNoSeamAllowance() const
 {

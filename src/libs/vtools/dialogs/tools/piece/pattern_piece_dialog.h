@@ -241,7 +241,7 @@ private:
     bool                        isMainPathValid() const;
     void                        validateObjects(bool value);
     bool                        isMainPathClockwise() const;
-    bool                        isFoldLineValid() const;
+    QString                     foldLineWarning() const;
     void                        updateCurrentCustomSARecord();
     void                        updateCurrentInternalPathRecord();
 

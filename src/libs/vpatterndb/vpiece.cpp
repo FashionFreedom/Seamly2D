@@ -64,6 +64,7 @@
 #include <QSharedPointer>
 #include <QDebug>
 #include <QPainterPath>
+#include <algorithm>
 
 namespace
 {
@@ -161,6 +162,49 @@ bool isStraightPointChain(const QVector<VPieceNode>& nodes, const QVector<int>& 
     }
     return true;
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns both ways around the main path between the two fold line ends.
+/// @param nodes main path nodes.
+/// @return two runs of main path indexes, end to end. Empty without exactly two fold line ends. Skips excluded nodes.
+QVector<QVector<int>> foldLineChains(const QVector<VPieceNode>& nodes)
+{
+    // Indexes of the nodes in the outline, and the positions of the fold line ends among them.
+    QVector<int> active;
+    QVector<int> ends;
+    for (int i = 0; i < nodes.size(); ++i)
+    {
+        if (!nodes.at(i).isExcluded())
+        {
+            if (nodes.at(i).isFoldLine())
+            {
+                ends.append(active.size());
+            }
+            active.append(i);
+        }
+    }
+
+    QVector<QVector<int>> chains;
+    if (ends.size() != 2)
+    {
+        return chains;
+    }
+
+    for (int k = 0; k < 2; ++k)
+    {
+        QVector<int> chain;
+        for (int position = ends.at(k); ; position = (position + 1) % active.size())
+        {
+            chain.append(active.at(position));
+            if (position == ends.at(1 - k))
+            {
+                break;
+            }
+        }
+        chains.append(chain);
+    }
+    return chains;
+}
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -245,46 +289,36 @@ QVector<int> VPiece::foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const
 {
     SCASSERT(data != nullptr);
 
-    // Indexes of the nodes in the outline, and the positions of the fold line ends among them.
-    QVector<int> active;
-    QVector<int> ends;
-    for (int i = 0; i < nodes.size(); ++i)
-    {
-        if (!nodes.at(i).isExcluded())
-        {
-            if (nodes.at(i).isFoldLine())
-            {
-                ends.append(active.size());
-            }
-            active.append(i);
-        }
-    }
-
     QVector<int> best;
-    if (ends.size() != 2)
+    for (const QVector<int>& chain : foldLineChains(nodes))
     {
-        return best;
-    }
-
-    // Try both ways around the path.
-    for (int k = 0; k < 2; ++k)
-    {
-        QVector<int> chain;
-        for (int position = ends.at(k); ; position = (position + 1) % active.size())
-        {
-            chain.append(active.at(position));
-            if (position == ends.at(1 - k))
-            {
-                break;
-            }
-        }
-
         if ((best.isEmpty() || chain.size() < best.size()) && isStraightPointChain(nodes, chain, data))
         {
             best = chain;
         }
     }
     return best;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when both ways around the main path between the two fold line ends hold a curve or arc.
+/// @param nodes main path nodes.
+/// @return false without exactly two fold line ends.
+bool VPiece::isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes)
+{
+    const QVector<QVector<int>> chains = foldLineChains(nodes);
+    if (chains.isEmpty())
+    {
+        return false;
+    }
+
+    return std::all_of(chains.cbegin(), chains.cend(), [&nodes](const QVector<int>& chain)
+    {
+        return std::any_of(chain.cbegin(), chain.cend(), [&nodes](int index)
+        {
+            return nodes.at(index).GetTypeTool() != Tool::NodePoint;
+        });
+    });
 }
 
 //---------------------------------------------------------------------------------------------------------------------

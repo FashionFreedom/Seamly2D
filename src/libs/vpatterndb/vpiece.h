@@ -113,6 +113,7 @@ public:
     QVector<QPointF>         mainPathPoints(const VContainer *data) const;
     QVector<VPointF>         mainPathNodePoints(const VContainer *data, bool showExcluded = false) const;
     static QVector<int>      foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data);
+    static bool              isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes);
     bool                     hasFoldLine(const VContainer* data) const;
     QLineF                   foldLine(const VContainer* data) const;
     QString                  foldLineLength() const;
