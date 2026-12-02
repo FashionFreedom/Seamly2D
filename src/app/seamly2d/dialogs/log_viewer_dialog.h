@@ -28,9 +28,10 @@
 #define LOG_VIEWER_DIALOG_H
 
 #include <QDialog>
+#include <QFileInfo>
 #include <QString>
 
-class QListWidgetItem;
+class QTreeWidgetItem;
 
 namespace Ui
 {
@@ -38,7 +39,7 @@ class LogViewerDialog;
 }
 
 ///
-/// @brief A lightweight dialog for viewing, filtering, copying, and deleting .log files.
+/// @brief A lightweight dialog for viewing, filtering, copying, saving, and deleting .log files.
 ///
 class LogViewerDialog : public QDialog
 {
@@ -61,15 +62,18 @@ public:
 
 private slots:
     void onFilterChanged(int index);
-    void onLogSelectionChanged(QListWidgetItem *current, QListWidgetItem *previous);
+    void onLogSelectionChanged(QTreeWidgetItem *current, QTreeWidgetItem *previous);
     void onCopyClicked();
+    void onSaveLogClicked();
     void onDeleteClicked();
+    void onDeleteOldLogsClicked();
     void onOpenFolderClicked();
 
 private:
     void setupFilterComboBox();
     void loadLogFiles();
     bool matchesFilter(const QString &canonical_path, const QDateTime &last_modified, LogFilter filter) const;
+    bool isCurrentSessionLog(const QFileInfo &file_info) const;
     void updateButtonStates();
 
     Ui::LogViewerDialog *ui;
