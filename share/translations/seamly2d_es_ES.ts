@@ -3543,6 +3543,27 @@ Intente deshacer la última operación o corregir la fórmula defectuosa.</trans
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Guardar mensaje de error</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Archivos de texto</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>No se puede guardar el archivo %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5371,6 +5392,65 @@ El programa se proporciona TAL CUAL, SIN GARANTÍA DE NINGÚN TIPO, INCLUIDAS LA
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Visor de registros de la aplicación</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copiar al portapapeles</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Eliminar registro</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Abrir carpeta de registros</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Cerrar</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesión actual</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Último día (24 horas)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Últimos 2 días</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Todos los archivos de registro</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>No se puede abrir el archivo: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Eliminar archivo de registro</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>¿Está seguro de que desea eliminar permanentemente &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Error al eliminar</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>No se pudo eliminar &apos;%1&apos;. Puede estar bloqueado por la sesión activa.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6413,6 +6493,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplicar la pieza de patrón seleccionada</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Visor de archivos de registro</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

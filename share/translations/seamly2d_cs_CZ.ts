@@ -3523,6 +3523,27 @@ Zkuste prosím vrátit zpět poslední operaci nebo opravit poškozený vzorec.<
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Uložit chybovou zprávu</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Textové soubory</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Soubor %1 nelze uložit.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5349,6 +5370,65 @@ Program je poskytován TAK, JAK JE, BEZ JAKÉKOLI ZÁRUKY, VČETNĚ ZÁRUKY DESI
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Prohlížeč protokolů aplikace</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopírovat do schránky</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Smazat protokol</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Otevřít složku protokolů</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Aktuální relace</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Poslední den (24 hodin)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Poslední 2 dny</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Všechny soubory protokolů</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Nelze otevřít soubor: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Smazat soubor protokolu</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Opravdu chcete trvale smazat &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Smazání se nezdařilo</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Soubor &apos;%1&apos; se nepodařilo smazat. Může být uzamčen aktivní relací.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6395,6 +6475,10 @@ Chcete uložit své změny?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplikovat vybraný díl střihu</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Prohlížeč souborů protokolů</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

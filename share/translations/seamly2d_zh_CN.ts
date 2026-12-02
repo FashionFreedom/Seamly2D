@@ -3523,6 +3523,27 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>保存错误消息</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>文本文件</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>无法保存文件 %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5351,6 +5372,65 @@ Seamly2D 是一款免费（开源）软件。
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>应用程序日志查看器</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>复制到剪贴板</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>删除日志</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>打开日志文件夹</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>当前会话</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>最近 1 天（24 小时）</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>最近 2 天</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>所有日志文件</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>无法打开文件：%1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>删除日志文件</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>确定要永久删除&apos;%1&apos;吗？</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>删除失败</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>无法删除&apos;%1&apos;。它可能已被当前活动会话锁定。</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6397,6 +6477,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>复制选定的纸样裁片</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>日志文件查看器</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

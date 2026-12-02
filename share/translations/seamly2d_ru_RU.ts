@@ -3527,6 +3527,27 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Сохранить сообщение об ошибке</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>ОК</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Текстовые файлы</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Не удается сохранить файл %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5356,6 +5377,65 @@ Seamly2D — это бесплатное программное обеспече
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Просмотр журнала приложения</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Копировать в буфер обмена</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Удалить журнал</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Открыть папку журналов</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Текущий сеанс</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Последний день (24 часа)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Последние 2 дня</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Все файлы журналов</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Не удается открыть файл: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Удалить файл журнала</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Вы уверены, что хотите безвозвратно удалить &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Ошибка удаления</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Не удалось удалить &apos;%1&apos;. Возможно, файл заблокирован активным сеансом.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6397,6 +6477,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Дублировать выбранную деталь выкройки</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Просмотр файлов журналов</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

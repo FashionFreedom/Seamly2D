@@ -3524,6 +3524,27 @@ Vă rugăm să încercați să anulați ultima operațiune sau să remediați fo
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Salvare mesaj de eroare</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Fișiere text</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Nu se poate salva fișierul %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5352,6 +5373,65 @@ Programul este furnizat CA ATARE, FĂRĂ NICIUN FEL DE GARANȚIE, INCLUSIV GARAN
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Vizualizator jurnal aplicație</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copiere în clipboard</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Ștergere jurnal</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Deschidere dosar jurnale</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Închide</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesiunea curentă</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Ultima zi (24 de ore)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Ultimele 2 zile</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Toate fișierele jurnal</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Nu se poate deschide fișierul: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Ștergere fișier jurnal</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Sigur doriți să ștergeți definitiv &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Ștergere eșuată</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Nu s-a putut șterge &apos;%1&apos;. Este posibil să fie blocat de sesiunea activă.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6398,6 +6478,10 @@ Doriți să salvați modificările?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplicare piesă tipar selectată</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Vizualizator fișiere jurnal</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

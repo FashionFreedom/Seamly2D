@@ -3523,6 +3523,27 @@ Silakan coba batalkan operasi terakhir atau perbaiki rumus yang rusak.</translat
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Simpan pesan kesalahan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>File teks</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Tidak dapat menyimpan file %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5351,6 +5372,65 @@ Program ini disediakan SEBAGAIMANA ADANYA TANPA JAMINAN DALAM BENTUK APA PUN, TE
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Penampil Log Aplikasi</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Salin ke Papan Klip</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Hapus Log</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Buka Folder Log</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tutup</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesi Saat Ini</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Hari Terakhir (24 Jam)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>2 Hari Terakhir</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Semua File Log</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tidak dapat membuka file: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Hapus File Log</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Apakah Anda yakin ingin menghapus &apos;%1&apos; secara permanen?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Gagal Menghapus</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Tidak dapat menghapus &apos;%1&apos;. File mungkin dikunci oleh sesi aktif.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6397,6 +6477,10 @@ Apakah anda ingin menyimpan perubahan anda?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplikat bagian pola yang dipilih</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Penampil File Log</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

@@ -3525,6 +3525,27 @@ Please try to undo the latest operation or fix the broken formula.</source>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Αποθήκευση μηνύματος σφάλματος</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Εντάξει</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Αρχεία κειμένου</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Αδυναμία αποθήκευσης του αρχείου %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5353,6 +5374,65 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Προβολή αρχείων καταγραφής εφαρμογής</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Αντιγραφή στο πρόχειρο</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Άνοιγμα φακέλου καταγραφών</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Τρέχουσα συνεδρία</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Τελευταία ημέρα (24 ώρες)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Τελευταίες 2 ημέρες</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Όλα τα αρχεία καταγραφής</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Αδυναμία ανοίγματος αρχείου: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να διαγράψετε οριστικά το &apos;%1&apos;;</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Η διαγραφή απέτυχε</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Δεν ήταν δυνατή η διαγραφή του &apos;%1&apos;. Ενδέχεται να είναι κλειδωμένο από την ενεργή συνεδρία.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6399,6 +6479,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Αντιγραφή επιλεγμένου κομματιού πατρόν</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Προβολή αρχείων καταγραφής</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

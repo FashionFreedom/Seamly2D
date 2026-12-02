@@ -3523,6 +3523,27 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Tallenna virheilmoitus</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Tekstitiedostot</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Tiedostoa %1 ei voi tallentaa.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5351,6 +5372,65 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Sovelluslokin katselin</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopioi leikepöydälle</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Poista loki</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Avaa lokikansio</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulje</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Nykyinen istunto</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Viimeinen päivä (24 tuntia)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Viimeiset 2 päivää</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Kaikki lokitiedostot</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tiedostoa ei voi avata: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Poista lokitiedosto</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Haluatko varmasti poistaa tiedoston &apos;%1&apos; pysyvästi?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Poistaminen epäonnistui</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Tiedostoa &apos;%1&apos; ei voitu poistaa. Aktiivinen istunto on saattanut lukita sen.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6397,6 +6477,10 @@ Haluatko tallentaa muutokset?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Monista valittu kaavapala</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Lokitiedostojen katselin</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

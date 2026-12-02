@@ -3508,6 +3508,27 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Foutmelding opslaan</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Tekstbestanden</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Kan het bestand %1 niet opslaan.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5334,6 +5355,65 @@ Het programma wordt geleverd in de staat waarin het zich bevindt, zonder enige g
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Toepassingslogboekweergave</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopiëren naar klembord</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Logboek verwijderen</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Logboekmap openen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Afsluiten</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Huidige sessie</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Laatste dag (24 uur)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Laatste 2 dagen</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Alle logbestanden</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Kan bestand niet openen: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Logbestand verwijderen</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Weet u zeker dat u &apos;%1&apos; definitief wilt verwijderen?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Verwijderen mislukt</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Kan &apos;%1&apos; niet verwijderen. Het is mogelijk vergrendeld door de actieve sessie.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6380,6 +6460,10 @@ Wil je de veranderingen opslaan?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Geselecteerd patroondeel dupliceren</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Logbestandweergave</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

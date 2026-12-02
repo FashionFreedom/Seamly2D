@@ -3543,6 +3543,27 @@ points de contrôle</translation>
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Enregistrer le message d&apos;erreur</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Fichiers texte</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Impossible d&apos;enregistrer le fichier %1.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5375,6 +5396,65 @@ Le programme est fourni &quot;TEL QUEL&quot;sans aucune garantie, y compris la g
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Visionneuse de journaux d&apos;application</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copier dans le presse-papiers</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Supprimer le journal</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Ouvrir le dossier des journaux</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Session actuelle</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Dernier jour (24 heures)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>2 derniers jours</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Tous les fichiers journaux</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Impossible d&apos;ouvrir le fichier : %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Supprimer le fichier journal</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Voulez-vous vraiment supprimer définitivement &apos;%1&apos; ?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Échec de la suppression</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>Impossible de supprimer &apos;%1&apos;. Il est peut-être verrouillé par la session active.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6417,6 +6497,10 @@ Voulez-vous sauvegarder les changements ?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Dupliquer la pièce de patron sélectionnée</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Visionneuse de fichiers journaux</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

@@ -214,7 +214,7 @@ void ErrorMessageDialog::saveMessage()
     if (!file.open(QIODevice::WriteOnly | QIODevice::Text | QIODevice::Truncate))
     {
         QMessageBox::warning(this, tr("Save error message"),
-                             tr("Can't save the file %1.\n%2").arg(QDir::toNativeSeparators(file_name),
+                             tr("Can not save the file %1.\n%2").arg(QDir::toNativeSeparators(file_name),
                                                                    file.errorString()));
         return;
     }
@@ -229,7 +229,7 @@ void ErrorMessageDialog::saveMessage()
     if (out.status() != QTextStream::Ok || !file.flush())
     {
         QMessageBox::warning(this, tr("Save error message"),
-                             tr("Can't save the file %1.\n%2").arg(QDir::toNativeSeparators(file_name),
+                             tr("Can not save the file %1.\n%2").arg(QDir::toNativeSeparators(file_name),
                                                                    file.errorString()));
     }
 }

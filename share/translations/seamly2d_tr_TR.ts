@@ -3523,6 +3523,27 @@ Lütfen son işlemi geri almayı veya bozuk formülü düzeltmeyi deneyin.</tran
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Hata mesajını kaydet</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Metin dosyaları</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>%1 dosyası kaydedilemiyor.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5351,6 +5372,65 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Uygulama Günlüğü Görüntüleyici</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Panoya Kopyala</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Günlüğü Sil</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Günlük Klasörünü Aç</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Geçerli Oturum</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Son Gün (24 Saat)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Son 2 Gün</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Tüm Günlük Dosyaları</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Dosya açılamıyor: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Günlük Dosyasını Sil</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>&apos;%1&apos; öğesini kalıcı olarak silmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Silme Başarısız</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>&apos;%1&apos; silinemedi. Etkin oturum tarafından kilitlenmiş olabilir.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6397,6 +6477,10 @@ Do you want to save your changes?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Seçili kalıp parçasını çoğalt</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Günlük Dosyası Görüntüleyici</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

@@ -3508,6 +3508,27 @@ Bitte versuchen Sie, den letzten Vorgang rückgängig zu machen oder die fehlerh
     </message>
 </context>
 <context>
+    <name>ErrorMessageDialog</name>
+    <message>
+        <source>Save error message</source>
+        <translation>Fehlermeldung speichern</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Text files</source>
+        <translation>Textdateien</translation>
+    </message>
+    <message>
+        <source>Can not save the file %1.
+%2</source>
+        <translation>Die Datei %1 kann nicht gespeichert werden.
+%2</translation>
+    </message>
+</context>
+<context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
@@ -5334,6 +5355,65 @@ Das Programm wird WIE ES IST, OHNE GEWÄHRLEISTUNG JEGLICHER ART, EINSCHLIESSLIC
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Anwendungsprotokoll-Anzeige</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>In die Zwischenablage kopieren</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Protokoll löschen</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Protokollordner öffnen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Aktuelle Sitzung</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Letzter Tag (24 Stunden)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Letzte 2 Tage</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Alle Protokolldateien</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Datei kann nicht geöffnet werden: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Protokolldatei löschen</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete &apos;%1&apos;?</source>
+        <translation>Möchten Sie &apos;%1&apos; wirklich dauerhaft löschen?</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Löschen fehlgeschlagen</translation>
+    </message>
+    <message>
+        <source>Could not delete &apos;%1&apos;. It may be locked by the active session.</source>
+        <translation>&apos;%1&apos; konnte nicht gelöscht werden. Die Datei ist möglicherweise durch die aktive Sitzung gesperrt.</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6380,6 +6460,10 @@ Sollen die Änderungen gespeichert werden?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Ausgewähltes Schnittteil duplizieren</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Protokolldatei-Anzeige</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
