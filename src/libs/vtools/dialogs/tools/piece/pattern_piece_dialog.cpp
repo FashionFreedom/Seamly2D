@@ -1010,7 +1010,6 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
         {
             setFoldLineNode(item, fold_line); // skips curve nodes
         }
-        updateFoldCheckBox();
     }
     else // notch actions - apply to every selected point node, keeping its other notch settings
     {
@@ -2918,6 +2917,7 @@ bool PatternPieceDialog::isFoldLineValid() const
 void PatternPieceDialog::validateObjects(bool value)
 {
     flagMainPath = value;
+    updateFoldCheckBox(); // a move, delete or exclude can add or remove the fold line
     CheckState();
 }
 
