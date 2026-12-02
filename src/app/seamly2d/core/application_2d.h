@@ -97,6 +97,8 @@ public:
     virtual void                       openSettings() override;
     VSettings                         *Seamly2DSettings();
 
+    QString                            logDirPath()const;
+
 protected:
     virtual void                       initTranslateVariables() override;
     virtual bool	                   event(QEvent *e) override;
@@ -109,7 +111,6 @@ private:
     std::shared_ptr<VLockGuard<QFile>> m_lockLog;
     std::shared_ptr<QTextStream>       m_out;
 
-    QString                            logDirPath()const;
     QString                            logPath()const;
     bool                               createLogDir()const;
     void                               beginLogging();

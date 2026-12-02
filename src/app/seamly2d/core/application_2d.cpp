@@ -89,7 +89,7 @@ Q_LOGGING_CATEGORY(vApp, "v.application")
 
 QT_WARNING_POP
 
-constexpr auto DAYS_TO_KEEP_LOGS = 3;
+constexpr auto DAYS_TO_KEEP_LOGS = 7;
 
 //---------------------------------------------------------------------------------------------------------------------
 inline void noisyFailureMsgHandler(QtMsgType type, const QMessageLogContext &context, const QString &msg)
