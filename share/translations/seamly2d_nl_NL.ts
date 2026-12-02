@@ -3782,7 +3782,7 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>Place along Fold</source>
+        <source>Place On Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8227,6 +8227,10 @@ Druk op enter om deze tijdelijk toe te voegen aan de lijst.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Elk punt in het pad moet uniek zijn!</translation>
+    </message>
+    <message>
+        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Place On Fold needs two points, with only points on the line between them!</source>

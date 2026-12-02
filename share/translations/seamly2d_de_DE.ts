@@ -3782,7 +3782,7 @@ Bitte versuchen Sie, den letzten Vorgang rückgängig zu machen oder die fehlerh
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>Place along Fold</source>
+        <source>Place On Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8227,6 +8227,10 @@ Drücken Sie die Eingabetaste, um ihn vorübergehend in die Liste aufzunehmen.</
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Jeder Punkt in dem Verzeichnis muss unterschiedlich sein!</translation>
+    </message>
+    <message>
+        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Place On Fold needs two points, with only points on the line between them!</source>

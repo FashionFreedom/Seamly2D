@@ -3797,7 +3797,7 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
 <context>
     <name>FoldLineGraphic</name>
     <message>
-        <source>Place along Fold</source>
+        <source>Place On Fold</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -8244,6 +8244,10 @@ Lisää se väliaikaisesti listaan painamalla Enter-näppäintä.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Jokaisen polun pisteen on oltava yksilöllinen!</translation>
+    </message>
+    <message>
+        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Place On Fold needs two points, with only points on the line between them!</source>
