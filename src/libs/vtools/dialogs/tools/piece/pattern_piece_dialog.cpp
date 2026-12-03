@@ -2923,12 +2923,25 @@ QString PatternPieceDialog::foldLineWarning() const
         return QString();
     }
 
+    // Excluded nodes don't count.
+    const auto mark_count = [&nodes](FoldLineEnd end)
+    {
+        return std::count_if(nodes.cbegin(), nodes.cend(), [end](const VPieceNode& node)
+        {
+            return !node.isExcluded() && node.foldLineEnd() == end;
+        });
+    };
+    if (mark_count(FoldLineEnd::Begin) != 1 || mark_count(FoldLineEnd::End) != 1)
+    {
+        return tr("Place On Fold needs one Begin point and one End point!");
+    }
+
     if (VPiece::isCurveBetweenFoldLineEnds(nodes))
     {
         return tr("No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold "
                   "nodes, rearranging the nodes, then recheck the Place On Fold nodes.");
     }
-    return tr("Place On Fold needs two points, with only points on the line between them!");
+    return tr("Place On Fold needs only points on the line between its Begin and End points!");
 }
 
 //---------------------------------------------------------------------------------------------------------------------

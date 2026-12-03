@@ -71,6 +71,9 @@ private slots:
     void CurveBetweenFoldLineEnds() const;
     void FoldLineHasNoSeamAllowance() const;
     void FoldLineThroughPointHasNoSeamAllowance() const;
+    void FoldLineRunsBeginToEnd_data() const;
+    void FoldLineRunsBeginToEnd() const;
+    void FoldLineDirectionKeepsCutLine() const;
     void FoldLineNodeAttributeIsRead() const;
     void FoldLineNodeAttributeSchema_data() const;
     void FoldLineNodeAttributeSchema() const;
