@@ -164,11 +164,11 @@ bool isStraightPointChain(const QVector<VPieceNode>& nodes, const QVector<int>& 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns both ways around the main path between the fold line begin and end nodes.
-/// @param nodes main path nodes.
-/// @return two runs of main path indexes in path direction, end to end. Empty without exactly one begin node and one
-///         end node. Skips excluded nodes.
-QVector<QVector<int>> foldLineChains(const QVector<VPieceNode>& nodes)
+/// @brief Returns the main path run from the fold line begin node to its end node.
+/// @param nodes main path nodes. The main path runs clockwise, so the run is clockwise too.
+/// @return main path indexes in path direction, begin node first, end node last. Empty without exactly one begin node
+///         and one end node. Skips excluded nodes.
+QVector<int> foldLineRun(const QVector<VPieceNode>& nodes)
 {
     // Indexes of the nodes in the outline, and the positions of the begin and end nodes among them.
     QVector<int> active;
@@ -190,28 +190,22 @@ QVector<QVector<int>> foldLineChains(const QVector<VPieceNode>& nodes)
         }
     }
 
-    QVector<QVector<int>> chains;
+    QVector<int> run;
     if (begins.size() != 1 || ends.size() != 1)
     {
-        return chains;
+        return run;
     }
 
-    // Walk forward from each mark to the other one.
-    const int marks[2] = {begins.first(), ends.first()};
-    for (int k = 0; k < 2; ++k)
+    // Walk forward from the begin node to the end node; past the last node, go on from the first.
+    for (int position = begins.first(); ; position = (position + 1) % active.size())
     {
-        QVector<int> chain;
-        for (int position = marks[k]; ; position = (position + 1) % active.size())
+        run.append(active.at(position));
+        if (position == ends.first())
         {
-            chain.append(active.at(position));
-            if (position == marks[1 - k])
-            {
-                break;
-            }
+            break;
         }
-        chains.append(chain);
     }
-    return chains;
+    return run;
 }
 }
 
@@ -289,45 +283,29 @@ QVector<VPointF> VPiece::mainPathNodePoints(const VContainer *data, bool showExc
 /// @brief Finds the fold line of a main path.
 /// @param nodes main path nodes.
 /// @param data pattern data with the node points.
-/// @return main path indexes in path direction: first fold node, nodes between, last fold node. The begin node is the
-///         first or the last. Empty without a valid fold line.
+/// @return main path indexes in path direction: begin node, nodes between, end node. Empty without a valid fold line.
 ///
-/// One begin point node and one end point node mark the ends. Nodes between them must be points on the line; no
-/// curves or arcs. Excluded nodes don't count. Of two valid ways around the path, the shorter one wins.
+/// One begin point node and one end point node mark the ends. The fold line runs clockwise from the begin node to the
+/// end node, the same way as the main path. Nodes on that run must be points on the line; no curves or arcs. Excluded
+/// nodes don't count.
 QVector<int> VPiece::foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data)
 {
     SCASSERT(data != nullptr);
 
-    QVector<int> best;
-    for (const QVector<int>& chain : foldLineChains(nodes))
-    {
-        if ((best.isEmpty() || chain.size() < best.size()) && isStraightPointChain(nodes, chain, data))
-        {
-            best = chain;
-        }
-    }
-    return best;
+    const QVector<int> run = foldLineRun(nodes);
+    return !run.isEmpty() && isStraightPointChain(nodes, run, data) ? run : QVector<int>();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns true when both ways around the main path between the fold line begin and end nodes hold a curve or
-/// arc.
+/// @brief Returns true when a curve or arc lies on the clockwise run from the fold line begin node to its end node.
 /// @param nodes main path nodes.
 /// @return false without exactly one begin node and one end node.
 bool VPiece::isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes)
 {
-    const QVector<QVector<int>> chains = foldLineChains(nodes);
-    if (chains.isEmpty())
+    const QVector<int> run = foldLineRun(nodes);
+    return std::any_of(run.cbegin(), run.cend(), [&nodes](int index)
     {
-        return false;
-    }
-
-    return std::all_of(chains.cbegin(), chains.cend(), [&nodes](const QVector<int>& chain)
-    {
-        return std::any_of(chain.cbegin(), chain.cend(), [&nodes](int index)
-        {
-            return nodes.at(index).GetTypeTool() != Tool::NodePoint;
-        });
+        return nodes.at(index).GetTypeTool() != Tool::NodePoint;
     });
 }
 
@@ -351,11 +329,8 @@ QLineF VPiece::foldLine(const VContainer* data) const
         return QLineF();
     }
 
-    // The indexes run in path direction; the begin node sits at either end.
-    const VPieceNode& first = nodes.at(indexes.first());
-    const VPieceNode& last = nodes.at(indexes.last());
-    const QLineF line(nodePoint(first, data), nodePoint(last, data));
-    return first.foldLineEnd() == FoldLineEnd::Begin ? line : QLineF(line.p2(), line.p1());
+    // The indexes run from the begin node to the end node.
+    return QLineF(nodePoint(nodes.at(indexes.first()), data), nodePoint(nodes.at(indexes.last()), data));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

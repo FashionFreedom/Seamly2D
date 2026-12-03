@@ -2946,12 +2946,13 @@ QString PatternPieceDialog::foldLineWarning() const
         return tr("Place On Fold needs one Begin point and one End point!");
     }
 
+    // The fold line runs clockwise from the Begin point to the End point.
     if (VPiece::isCurveBetweenFoldLineEnds(nodes))
     {
-        return tr("No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold "
-                  "nodes, rearranging the nodes, then recheck the Place On Fold nodes.");
+        return tr("No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. "
+                  "Choose other Begin and End points.");
     }
-    return tr("Place On Fold needs only points on the line between its Begin and End points!");
+    return tr("Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!");
 }
 
 //---------------------------------------------------------------------------------------------------------------------

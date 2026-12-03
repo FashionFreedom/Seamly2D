@@ -407,13 +407,14 @@ void TST_VPiece::FoldLineNodeIndexes_data() const
     QTest::addColumn<int>("curve_node");
     QTest::addColumn<QVector<int>>("expected");
 
-    // Square A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400). fold_nodes: begin, end, then begin
-    // and end again. The result runs in path direction for either mark order.
+    // Square A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400), clockwise on screen. fold_nodes: begin,
+    // end, then begin and end again. The fold line runs clockwise, in path direction, from begin to end.
     QTest::newRow("no fold line")      << QVector<int>() << QVector<int>() << -1 << QVector<int>();
     QTest::newRow("begin only")        << QVector<int>{1} << QVector<int>() << -1 << QVector<int>();
     QTest::newRow("neighbours")        << QVector<int>{2, 3} << QVector<int>() << -1 << QVector<int>{2, 3};
-    QTest::newRow("end before begin")  << QVector<int>{3, 2} << QVector<int>() << -1 << QVector<int>{2, 3};
-    QTest::newRow("closing segment")   << QVector<int>{0, 4} << QVector<int>() << -1 << QVector<int>{4, 0};
+    QTest::newRow("end before begin")  << QVector<int>{3, 2} << QVector<int>() << -1 << QVector<int>();
+    QTest::newRow("closing segment")   << QVector<int>{4, 0} << QVector<int>() << -1 << QVector<int>{4, 0};
+    QTest::newRow("closing, swapped")  << QVector<int>{0, 4} << QVector<int>() << -1 << QVector<int>();
     QTest::newRow("point between")     << QVector<int>{0, 2} << QVector<int>() << -1 << QVector<int>{0, 1, 2};
     QTest::newRow("corner between")    << QVector<int>{1, 3} << QVector<int>() << -1 << QVector<int>();
     QTest::newRow("two begins")        << QVector<int>{1, 2, 3} << QVector<int>() << -1 << QVector<int>();
@@ -425,7 +426,8 @@ void TST_VPiece::FoldLineNodeIndexes_data() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Checks that a begin point and an end point with only points on the line between them make a fold line.
+/// @brief Checks that a begin point and an end point with only points on the line between them, clockwise, make a
+/// fold line.
 void TST_VPiece::FoldLineNodeIndexes() const
 {
     QFETCH(QVector<int>, fold_nodes);
@@ -457,18 +459,20 @@ void TST_VPiece::CurveBetweenFoldLineEnds_data() const
     QTest::addColumn<QVector<int>>("curve_nodes");
     QTest::addColumn<bool>("expected");
 
-    // Five nodes in a ring, 0 to 4.
-    QTest::newRow("no fold line")    << QVector<int>() << QVector<int>() << QVector<int>{1, 3} << false;
-    QTest::newRow("one node")        << QVector<int>{0} << QVector<int>() << QVector<int>{1, 3} << false;
-    QTest::newRow("two begins")      << QVector<int>{0, 2, 4} << QVector<int>() << QVector<int>{1, 3} << false;
-    QTest::newRow("only points")     << QVector<int>{1, 3} << QVector<int>() << QVector<int>() << false;
-    QTest::newRow("curve one way")   << QVector<int>{0, 2} << QVector<int>() << QVector<int>{1} << false;
-    QTest::newRow("curve both ways") << QVector<int>{0, 2} << QVector<int>() << QVector<int>{1, 3} << true;
-    QTest::newRow("curve excluded")  << QVector<int>{0, 2} << QVector<int>{1} << QVector<int>{1, 3} << false;
+    // Five nodes in a ring, 0 to 4, in clockwise path direction. fold_nodes: begin, end.
+    QTest::newRow("no fold line")       << QVector<int>() << QVector<int>() << QVector<int>{1, 3} << false;
+    QTest::newRow("one node")           << QVector<int>{0} << QVector<int>() << QVector<int>{1, 3} << false;
+    QTest::newRow("two begins")         << QVector<int>{0, 2, 4} << QVector<int>() << QVector<int>{1, 3} << false;
+    QTest::newRow("only points")        << QVector<int>{1, 3} << QVector<int>() << QVector<int>() << false;
+    QTest::newRow("curve on the run")   << QVector<int>{0, 2} << QVector<int>() << QVector<int>{1} << true;
+    QTest::newRow("curve off the run")  << QVector<int>{0, 2} << QVector<int>() << QVector<int>{3} << false;
+    QTest::newRow("run past last node") << QVector<int>{3, 1} << QVector<int>() << QVector<int>{4} << true;
+    QTest::newRow("curve before begin") << QVector<int>{3, 1} << QVector<int>() << QVector<int>{2} << false;
+    QTest::newRow("curve excluded")     << QVector<int>{0, 2} << QVector<int>{1} << QVector<int>{1, 3} << false;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Checks that a curve or arc both ways around the path between the begin and end nodes is found.
+/// @brief Checks that a curve or arc on the clockwise run from the begin node to the end node is found.
 void TST_VPiece::CurveBetweenFoldLineEnds() const
 {
     QFETCH(QVector<int>, fold_nodes);
@@ -549,15 +553,16 @@ void TST_VPiece::FoldLineRunsBeginToEnd_data() const
     QTest::addColumn<QVector<int>>("fold_nodes");
     QTest::addColumn<QLineF>("expected");
 
-    // Square A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400). fold_nodes: begin, end.
-    QTest::newRow("top edge, with the path")    << QVector<int>{0, 2} << QLineF(QPointF(0, 0), QPointF(400, 0));
-    QTest::newRow("top edge, against the path") << QVector<int>{2, 0} << QLineF(QPointF(400, 0), QPointF(0, 0));
-    QTest::newRow("left edge, with the path")   << QVector<int>{4, 0} << QLineF(QPointF(0, 400), QPointF(0, 0));
-    QTest::newRow("left edge, against the path") << QVector<int>{0, 4} << QLineF(QPointF(0, 0), QPointF(0, 400));
+    // Square A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400), clockwise. fold_nodes: begin, end.
+    QTest::newRow("top edge")    << QVector<int>{0, 2} << QLineF(QPointF(0, 0), QPointF(400, 0));
+    QTest::newRow("right edge")  << QVector<int>{2, 3} << QLineF(QPointF(400, 0), QPointF(400, 400));
+    QTest::newRow("bottom edge") << QVector<int>{3, 4} << QLineF(QPointF(400, 400), QPointF(0, 400));
+    QTest::newRow("left edge")   << QVector<int>{4, 0} << QLineF(QPointF(0, 400), QPointF(0, 0));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Checks that the fold line runs from the begin node to the end node, with its graphic inside the piece.
+/// @brief Checks that the fold line runs clockwise from the begin node to the end node, with its graphic inside the
+/// piece.
 void TST_VPiece::FoldLineRunsBeginToEnd() const
 {
     QFETCH(QVector<int>, fold_nodes);
@@ -579,19 +584,34 @@ void TST_VPiece::FoldLineRunsBeginToEnd() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Checks that swapping the begin and end marks keeps the cut line.
-void TST_VPiece::FoldLineDirectionKeepsCutLine() const
+void TST_VPiece::SwappedFoldLineMarksMakeNoFoldLine_data() const
 {
+    QTest::addColumn<QVector<int>>("fold_nodes");
+
+    // The clockwise run from begin to end goes the long way around the square, over its corners.
+    QTest::newRow("top edge")   << QVector<int>{2, 0};
+    QTest::newRow("right edge") << QVector<int>{3, 2};
+    QTest::newRow("left edge")  << QVector<int>{0, 4};
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that begin and end marks against the clockwise path make no fold line, and the cut line stays closed.
+void TST_VPiece::SwappedFoldLineMarksMakeNoFoldLine() const
+{
+    QFETCH(QVector<int>, fold_nodes);
+
     const Unit unit = Unit::Mm;
     QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
     qApp->setPatternUnit(unit);
 
-    const VPiece with_piece = squareFoldPiece(data.data(), QVector<int>{0, 2});
-    const VPiece against_piece = squareFoldPiece(data.data(), QVector<int>{2, 0});
-    const QVector<QPointF> with_path = with_piece.seamAllowancePoints(data.data());
-    const QVector<QPointF> against_path = against_piece.seamAllowancePoints(data.data());
-    QVERIFY(!with_path.isEmpty());
-    QVERIFY2(samePoints(against_path, with_path), qPrintable(pointsText(against_path)));
+    const VPiece piece = squareFoldPiece(data.data(), fold_nodes);
+    QVERIFY(!piece.hasFoldLine(data.data()));
+    QVERIFY(piece.foldLine(data.data()).isNull());
+    QVERIFY(piece.foldLineGraphic(data.data()).isNull());
+
+    const QVector<QPointF> cut_line = piece.seamAllowancePoints(data.data());
+    const QVector<QPointF> plain_cut_line = squarePiece(data.data()).seamAllowancePoints(data.data());
+    QVERIFY2(samePoints(cut_line, plain_cut_line), qPrintable(pointsText(cut_line)));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -714,8 +734,6 @@ void TST_VPiece::FoldLineOnCutLine_data() const
     const qreal w = ToPixel(square_sa_width, Unit::Mm);
     QTest::newRow("left edge, closing segment") << QVector<int>{4, 0}
                                                 << QLineF(QPointF(0, 400 + w), QPointF(0, -w));
-    QTest::newRow("left edge, against the path") << QVector<int>{0, 4}
-                                                 << QLineF(QPointF(0, -w), QPointF(0, 400 + w));
     QTest::newRow("bottom edge")                << QVector<int>{3, 4}
                                                 << QLineF(QPointF(400 + w, 400), QPointF(-w, 400));
     QTest::newRow("right edge")                 << QVector<int>{2, 3}

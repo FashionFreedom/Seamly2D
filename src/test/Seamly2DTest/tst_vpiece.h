@@ -73,7 +73,8 @@ private slots:
     void FoldLineThroughPointHasNoSeamAllowance() const;
     void FoldLineRunsBeginToEnd_data() const;
     void FoldLineRunsBeginToEnd() const;
-    void FoldLineDirectionKeepsCutLine() const;
+    void SwappedFoldLineMarksMakeNoFoldLine_data() const;
+    void SwappedFoldLineMarksMakeNoFoldLine() const;
     void FoldLineNodeAttributeIsRead() const;
     void FoldLineNodeAttributeSchema_data() const;
     void FoldLineNodeAttributeSchema() const;
