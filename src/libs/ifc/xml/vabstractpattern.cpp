@@ -165,6 +165,7 @@ const QString VAbstractPattern::AttrDateFormat          = QStringLiteral("dateFo
 const QString VAbstractPattern::AttrTimeFormat          = QStringLiteral("timeFormat");
 const QString VAbstractPattern::AttrArrows              = QStringLiteral("arrows");
 const QString VAbstractPattern::AttrArrowLength         = QStringLiteral("arrowLength");
+const QString VAbstractPattern::AttrArrowWidth          = QStringLiteral("arrowWidth");
 const QString VAbstractPattern::AttrNodeReverse         = QStringLiteral("reverse");
 const QString VAbstractPattern::AttrNodeExcluded        = QStringLiteral("excluded");
 const QString VAbstractPattern::AttrNodeFoldLine        = QStringLiteral("foldLine");
@@ -2271,12 +2272,14 @@ QVector<VFormulaField> VAbstractPattern::ListPieceExpressions() const
         expressions << ListNodesExpressions(dom.firstChildElement(TagNodes));
         expressions << ListGrainlineExpressions(dom.firstChildElement(TagGrainline));
 
-        // Fold line arrow length and width.
+        // Fold line: arrow line length and width, arrow head length and width.
         const QDomElement fold_line = dom.firstChildElement(TagFoldLine);
         if (!fold_line.isNull())
         {
             ReadExpressionAttribute(expressions, fold_line, AttrLength);
             ReadExpressionAttribute(expressions, fold_line, AttrWidth);
+            ReadExpressionAttribute(expressions, fold_line, AttrArrowLength);
+            ReadExpressionAttribute(expressions, fold_line, AttrArrowWidth);
         }
     }
 

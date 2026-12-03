@@ -336,6 +336,12 @@ void PatternPieceDialog::SetPiece(const VPiece &piece)
                        piece.foldLineLength().isEmpty() ? VPiece::defaultFoldLineLength(unit) : piece.foldLineLength());
     setFoldLineFormula(ui->foldLineWidthFormula_PlainTextEdit,
                        piece.foldLineWidth().isEmpty() ? VPiece::defaultFoldLineWidth(unit) : piece.foldLineWidth());
+    setFoldLineFormula(ui->foldLineArrowLengthFormula_PlainTextEdit,
+                       piece.foldLineArrowLength().isEmpty() ? VPiece::defaultFoldLineArrowLength(unit)
+                                                             : piece.foldLineArrowLength());
+    setFoldLineFormula(ui->foldLineArrowWidthFormula_PlainTextEdit,
+                       piece.foldLineArrowWidth().isEmpty() ? VPiece::defaultFoldLineArrowWidth(unit)
+                                                            : piece.foldLineArrowWidth());
     m_pieceLabelLines = m_oldData.GetLabelTemplate();
 
     ui->arrow_ComboBox->setCurrentIndex(int(piece.GetGrainlineGeometry().getArrowType()));
@@ -775,6 +781,8 @@ void PatternPieceDialog::closeEvent(QCloseEvent *event)
     ui->arrowlLengthFormula_LineEdit->blockSignals(true);
     ui->foldLineLengthFormula_PlainTextEdit->blockSignals(true);
     ui->foldLineWidthFormula_PlainTextEdit->blockSignals(true);
+    ui->foldLineArrowLengthFormula_PlainTextEdit->blockSignals(true);
+    ui->foldLineArrowWidthFormula_PlainTextEdit->blockSignals(true);
     DialogTool::closeEvent(event);
 }
 
@@ -2688,6 +2696,8 @@ VPiece PatternPieceDialog::CreatePiece() const
     piece.GetPatternPieceData().SetOnFold(ui->fold_CheckBox->isChecked() || piece.hasFoldLine(data));
     piece.setFoldLineLength(getFormulaFromUser(ui->foldLineLengthFormula_PlainTextEdit));
     piece.setFoldLineWidth(getFormulaFromUser(ui->foldLineWidthFormula_PlainTextEdit));
+    piece.setFoldLineArrowLength(getFormulaFromUser(ui->foldLineArrowLengthFormula_PlainTextEdit));
+    piece.setFoldLineArrowWidth(getFormulaFromUser(ui->foldLineArrowWidthFormula_PlainTextEdit));
     piece.GetPatternPieceData().SetLabelTemplate(m_pieceLabelLines);
     piece.GetPatternPieceData().SetVisible(ui->pieceLabel_GroupBox->isChecked());
     piece.GetPatternPieceData().SetLabelWidth(getFormulaFromUser(ui->pieceLabelWidthFormula_LineEdit));
@@ -3523,39 +3533,49 @@ void PatternPieceDialog::initializeAnchorsTab()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Sets the default fold line arrow formulas and connects the formula boxes.
+/// @brief Sets the default fold line formulas and connects the formula boxes.
 void PatternPieceDialog::initializeFoldLineTab()
 {
     const Unit unit = *data->GetPatternUnit();
     setFoldLineFormula(ui->foldLineLengthFormula_PlainTextEdit, VPiece::defaultFoldLineLength(unit));
     setFoldLineFormula(ui->foldLineWidthFormula_PlainTextEdit, VPiece::defaultFoldLineWidth(unit));
+    setFoldLineFormula(ui->foldLineArrowLengthFormula_PlainTextEdit, VPiece::defaultFoldLineArrowLength(unit));
+    setFoldLineFormula(ui->foldLineArrowWidthFormula_PlainTextEdit, VPiece::defaultFoldLineArrowWidth(unit));
 
-    connect(ui->foldLineLengthFormula_PlainTextEdit, &QPlainTextEdit::textChanged, this,
-            &PatternPieceDialog::evaluateFoldLine);
-    connect(ui->foldLineWidthFormula_PlainTextEdit, &QPlainTextEdit::textChanged, this,
-            &PatternPieceDialog::evaluateFoldLine);
-    connect(ui->foldLineLength_ToolButton, &QToolButton::clicked, this, [this]()
+    // Each formula box: a change shows the new value, the button opens the formula wizard.
+    const auto connect_formula = [this](QPlainTextEdit* edit, QToolButton* button, const QString& title)
     {
-        editFoldLineFormula(ui->foldLineLengthFormula_PlainTextEdit, tr("Edit length"));
-    });
-    connect(ui->foldLineWidth_ToolButton, &QToolButton::clicked, this, [this]()
-    {
-        editFoldLineFormula(ui->foldLineWidthFormula_PlainTextEdit, tr("Edit width"));
-    });
+        connect(edit, &QPlainTextEdit::textChanged, this, &PatternPieceDialog::evaluateFoldLine);
+        connect(button, &QToolButton::clicked, this, [this, edit, title]()
+        {
+            editFoldLineFormula(edit, title);
+        });
+    };
+    connect_formula(ui->foldLineLengthFormula_PlainTextEdit, ui->foldLineLength_ToolButton, tr("Edit length"));
+    connect_formula(ui->foldLineWidthFormula_PlainTextEdit, ui->foldLineWidth_ToolButton, tr("Edit width"));
+    connect_formula(ui->foldLineArrowLengthFormula_PlainTextEdit, ui->foldLineArrowLength_ToolButton,
+                    tr("Edit arrow length"));
+    connect_formula(ui->foldLineArrowWidthFormula_PlainTextEdit, ui->foldLineArrowWidth_ToolButton,
+                    tr("Edit arrow width"));
 
     evaluateFoldLine();
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Shows the fold line arrow formula values. Marks the tab for a failed or not positive formula.
+/// @brief Shows the fold line formula values. Marks the tab for a failed or not positive formula.
 void PatternPieceDialog::evaluateFoldLine()
 {
-    QPlainTextEdit* edits[2] = {ui->foldLineLengthFormula_PlainTextEdit, ui->foldLineWidthFormula_PlainTextEdit};
-    QLabel* names[2] = {ui->foldLineLength_Label, ui->foldLineWidth_Label};
-    QLabel* values[2] = {ui->foldLineLengthValue_Label, ui->foldLineWidthValue_Label};
+    // Line length, line width, arrow length, arrow width.
+    QPlainTextEdit* edits[4] = {ui->foldLineLengthFormula_PlainTextEdit, ui->foldLineWidthFormula_PlainTextEdit,
+                                ui->foldLineArrowLengthFormula_PlainTextEdit,
+                                ui->foldLineArrowWidthFormula_PlainTextEdit};
+    QLabel* names[4] = {ui->foldLineLength_Label, ui->foldLineWidth_Label, ui->foldLineArrowLength_Label,
+                        ui->foldLineArrowWidth_Label};
+    QLabel* values[4] = {ui->foldLineLengthValue_Label, ui->foldLineWidthValue_Label,
+                         ui->foldLineArrowLengthValue_Label, ui->foldLineArrowWidthValue_Label};
 
     m_fold_line_formula_ok = true;
-    for (int i = 0; i < 2; ++i)
+    for (int i = 0; i < 4; ++i)
     {
         QString value_text;
         try
@@ -3598,7 +3618,7 @@ void PatternPieceDialog::evaluateFoldLine()
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Opens the formula wizard for a fold line arrow formula.
+/// @brief Opens the formula wizard for a fold line formula.
 void PatternPieceDialog::editFoldLineFormula(QPlainTextEdit* edit, const QString& title)
 {
     EditFormulaDialog dialog(data, NULL_ID, ToolDialog, this);
@@ -3613,7 +3633,7 @@ void PatternPieceDialog::editFoldLineFormula(QPlainTextEdit* edit, const QString
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Shows a fold line arrow formula in user form.
+/// @brief Shows a fold line formula in user form.
 void PatternPieceDialog::setFoldLineFormula(QPlainTextEdit* edit, const QString& formula)
 {
     edit->setPlainText(qApp->translateVariables()->FormulaToUser(formula, qApp->Settings()->getOsSeparator()));

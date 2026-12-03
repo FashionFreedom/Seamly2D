@@ -359,7 +359,7 @@ QLineF VPiece::foldLine(const VContainer* data) const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns the fold line arrow length formula; empty for the default.
+/// @brief Returns the arrow line length formula, arrow tip to arrow tip; empty for the default.
 QString VPiece::foldLineLength() const
 {
     return d->m_fold_line_length;
@@ -372,7 +372,7 @@ void VPiece::setFoldLineLength(const QString& formula)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns the fold line arrow width formula; empty for the default.
+/// @brief Returns the arrow line width formula, fold line to arrow line; empty for the default.
 QString VPiece::foldLineWidth() const
 {
     return d->m_fold_line_width;
@@ -385,21 +385,61 @@ void VPiece::setFoldLineWidth(const QString& formula)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns the default fold line arrow length, 15 cm, in @p unit.
+/// @brief Returns the arrow head length formula, tip to base; empty for the default.
+QString VPiece::foldLineArrowLength() const
+{
+    return d->m_fold_line_arrow_length;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineArrowLength(const QString& formula)
+{
+    d->m_fold_line_arrow_length = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the arrow head width formula, across its base; empty for the default.
+QString VPiece::foldLineArrowWidth() const
+{
+    return d->m_fold_line_arrow_width;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineArrowWidth(const QString& formula)
+{
+    d->m_fold_line_arrow_width = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default arrow line length, 15 cm, in @p unit.
 QString VPiece::defaultFoldLineLength(Unit unit)
 {
     return QString::number(UnitConvertor(15, Unit::Cm, unit));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns the default fold line arrow width, 1.5 cm, in @p unit.
+/// @brief Returns the default arrow line width, 1.5 cm, in @p unit.
 QString VPiece::defaultFoldLineWidth(Unit unit)
 {
     return QString::number(UnitConvertor(1.5, Unit::Cm, unit));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns the fold line arrow and label, sized by the length and width formulas.
+/// @brief Returns the default arrow head length, 0.5 cm, in @p unit.
+QString VPiece::defaultFoldLineArrowLength(Unit unit)
+{
+    return QString::number(UnitConvertor(0.5, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default arrow head width, 0.5 cm, in @p unit.
+QString VPiece::defaultFoldLineArrowWidth(Unit unit)
+{
+    return QString::number(UnitConvertor(0.5, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line arrow and label, sized by the line and arrow formulas.
 /// @return a null graphic without a valid fold line, or for a failed or not positive formula.
 pattern_piece::FoldLineGraphic VPiece::foldLineGraphic(const VContainer* data) const
 {
@@ -411,17 +451,22 @@ pattern_piece::FoldLineGraphic VPiece::foldLineGraphic(const VContainer* data) c
         return pattern_piece::FoldLineGraphic();
     }
 
+    // An empty formula takes its default. The result is in pixels.
     const Unit unit = *data->GetPatternUnit();
-    const QString length_formula = d->m_fold_line_length.isEmpty() ? defaultFoldLineLength(unit)
-                                                                   : d->m_fold_line_length;
-    const QString width_formula = d->m_fold_line_width.isEmpty() ? defaultFoldLineWidth(unit) : d->m_fold_line_width;
+    const auto evaluate = [data, unit](const QString& formula, const QString& default_formula)
+    {
+        Calculator calculator;
+        const QString used = formula.isEmpty() ? default_formula : formula;
+        return ToPixel(calculator.EvalFormula(data->DataVariables(), used), unit);
+    };
+
     try
     {
-        Calculator length_calculator;
-        const qreal length = ToPixel(length_calculator.EvalFormula(data->DataVariables(), length_formula), unit);
-        Calculator width_calculator;
-        const qreal width = ToPixel(width_calculator.EvalFormula(data->DataVariables(), width_formula), unit);
-        return pattern_piece::FoldLineGraphic(fold, mainPathPoints(data), length, width);
+        const qreal length = evaluate(d->m_fold_line_length, defaultFoldLineLength(unit));
+        const qreal width = evaluate(d->m_fold_line_width, defaultFoldLineWidth(unit));
+        const qreal arrow_length = evaluate(d->m_fold_line_arrow_length, defaultFoldLineArrowLength(unit));
+        const qreal arrow_width = evaluate(d->m_fold_line_arrow_width, defaultFoldLineArrowWidth(unit));
+        return pattern_piece::FoldLineGraphic(fold, mainPathPoints(data), length, width, arrow_length, arrow_width);
     }
     catch (const qmu::QmuParserError&)
     {

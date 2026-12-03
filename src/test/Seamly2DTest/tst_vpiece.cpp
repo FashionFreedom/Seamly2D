@@ -639,7 +639,7 @@ void TST_VPiece::FoldLineNodeAttributeSchema_data() const
 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Checks that the current pattern schema takes "begin" and "end" for the node attribute foldLine, and
-/// nothing else.
+/// nothing else. The piece element foldLine holds all four formulas.
 void TST_VPiece::FoldLineNodeAttributeSchema() const
 {
     QFETCH(QString, begin);
@@ -673,7 +673,8 @@ void TST_VPiece::FoldLineNodeAttributeSchema() const
         "<point id=\"12\" idObject=\"2\" inUse=\"true\" mx=\"0\" my=\"0\" type=\"modeling\"/>"
         "</modeling><pieces>"
         "<piece forbidFlipping=\"false\" id=\"13\" inLayout=\"true\" mx=\"0\" my=\"0\" name=\"Front\" "
-        "seamAllowance=\"true\" version=\"2\" width=\"1\"><foldLine length=\"10\" width=\"2\"/><nodes>"
+        "seamAllowance=\"true\" version=\"2\" width=\"1\">"
+        "<foldLine arrowLength=\"0.5\" arrowWidth=\"0.5\" length=\"10\" width=\"2\"/><nodes>"
         "<node foldLine=\"%1\" idObject=\"7\" type=\"NodePoint\"/>"
         "<node idObject=\"8\" type=\"NodePoint\"/>"
         "<node idObject=\"9\" reverse=\"0\" type=\"NodeSpline\"/>"
@@ -827,7 +828,7 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel_data() const
     QTest::addColumn<QPointF>("label_center");
     QTest::addColumn<qreal>("label_angle");
 
-    // Fold line 400 long; arrow length 160 and width 20 give arrow heads 5 long.
+    // Fold line 400 long; arrow line 160 long and 20 wide; arrow heads 5 long.
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
                                   QPointF(0, 400)};
     QTest::newRow("left edge, clockwise on screen")
@@ -869,7 +870,7 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel() const
     QFETCH(QPointF, label_center);
     QFETCH(qreal, label_angle);
 
-    const pattern_piece::FoldLineGraphic graphic(fold, outline, 160, 20);
+    const pattern_piece::FoldLineGraphic graphic(fold, outline, 160, 20, 5, 6);
     QVERIFY(!graphic.isNull());
     QVERIFY2(samePoints(graphic.arrowLine(), arrow_line), qPrintable(pointsText(graphic.arrowLine())));
     QVERIFY(QLineF(graphic.labelCenter(), label_center).length() < 0.01);
@@ -895,14 +896,76 @@ void TST_VPiece::FoldLineGraphicNeedsFoldLineAndOutline() const
     const QVector<QPointF> square{QPointF(0, 0), QPointF(400, 0), QPointF(400, 400), QPointF(0, 400)};
     const QLineF fold(QPointF(0, 400), QPointF(0, 0));
     QVERIFY(pattern_piece::FoldLineGraphic().isNull());
-    QVERIFY(pattern_piece::FoldLineGraphic(QLineF(), square, 160, 20).isNull());
-    QVERIFY(pattern_piece::FoldLineGraphic(fold, square.mid(0, 2), 160, 20).isNull());
-    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 0, 20).isNull());
-    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 160, -1).isNull());
-    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 160, 20).arrowLine().size() == 4);
+    QVERIFY(pattern_piece::FoldLineGraphic(QLineF(), square, 160, 20, 5, 6).isNull());
+    QVERIFY(pattern_piece::FoldLineGraphic(fold, square.mid(0, 2), 160, 20, 5, 6).isNull());
+    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 0, 20, 5, 6).isNull());
+    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 160, -1, 5, 6).isNull());
+    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 160, 20, 0, 6).isNull());
+    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 160, 20, 5, -1).isNull());
+    QVERIFY(pattern_piece::FoldLineGraphic(fold, square, 160, 20, 5, 6).arrowLine().size() == 4);
 
     // An arrow longer than the fold line keeps its tips on the fold line.
-    QCOMPARE(pattern_piece::FoldLineGraphic(fold, square, 1000, 20).labelLength(), qreal(400));
+    QCOMPARE(pattern_piece::FoldLineGraphic(fold, square, 1000, 20, 5, 6).labelLength(), qreal(400));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+namespace
+{
+/// @brief Returns the length of an arrow head, tip to the middle of its base.
+/// @param head tip, then the two base corners.
+qreal headLength(const QVector<QPointF>& head)
+{
+    return QLineF(head.at(0), (head.at(1) + head.at(2)) / 2).length();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the width of an arrow head across its base.
+/// @param head tip, then the two base corners.
+qreal headWidth(const QVector<QPointF>& head)
+{
+    return QLineF(head.at(1), head.at(2)).length();
+}
+} // namespace
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::FoldLineArrowHeadSize_data() const
+{
+    QTest::addColumn<qreal>("arrow_length");
+    QTest::addColumn<qreal>("arrow_width");
+    QTest::addColumn<qreal>("expected_length");
+    QTest::addColumn<qreal>("expected_width");
+
+    // Arrow line 20 wide.
+    QTest::newRow("small heads")              << qreal(8) << qreal(6) << qreal(8) << qreal(6);
+    QTest::newRow("wide heads")               << qreal(4) << qreal(12) << qreal(4) << qreal(12);
+    QTest::newRow("longer than line width")   << qreal(30) << qreal(6) << qreal(20) << qreal(6);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that the arrow head length and width size both heads, and that the line width limits the length.
+void TST_VPiece::FoldLineArrowHeadSize() const
+{
+    QFETCH(qreal, arrow_length);
+    QFETCH(qreal, arrow_width);
+    QFETCH(qreal, expected_length);
+    QFETCH(qreal, expected_width);
+
+    const QVector<QPointF> square{QPointF(0, 0), QPointF(400, 0), QPointF(400, 400), QPointF(0, 400)};
+    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(0, 0)), square, 160, 20,
+                                                 arrow_length, arrow_width);
+    QVERIFY(!graphic.isNull());
+
+    for (const QVector<QPointF>& head : {graphic.startArrowHead(), graphic.endArrowHead()})
+    {
+        QVERIFY2(qAbs(headLength(head) - expected_length) < 0.01, qPrintable(pointsText(head)));
+        QVERIFY2(qAbs(headWidth(head) - expected_width) < 0.01, qPrintable(pointsText(head)));
+    }
+
+    // The arrow line starts and ends at the head bases.
+    const qreal start_gap = QLineF(graphic.arrowLine().first(), graphic.startArrowHead().first()).length();
+    const qreal end_gap = QLineF(graphic.arrowLine().last(), graphic.endArrowHead().first()).length();
+    QVERIFY(qAbs(start_gap - expected_length) < 0.01);
+    QVERIFY(qAbs(end_gap - expected_length) < 0.01);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -911,7 +974,7 @@ void TST_VPiece::FoldLineGraphicMapsUpright() const
 {
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
                                   QPointF(0, 400)};
-    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(0, 0)), square, 160, 20);
+    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(0, 0)), square, 160, 20, 5, 6);
 
     const pattern_piece::FoldLineGraphic moved = graphic.mapped(QTransform::fromTranslate(100, 50));
     QVERIFY(QLineF(moved.labelCenter(), QPointF(110, 250)).length() < 0.01);
@@ -931,7 +994,7 @@ void TST_VPiece::FoldLineGraphicMapsUpright() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Checks that the length and width formulas size the arrow, and that empty formulas give the defaults.
+/// @brief Checks that the line and arrow formulas size the graphic, and that empty formulas give the defaults.
 void TST_VPiece::FoldLineGraphicUsesFormulas() const
 {
     const Unit unit = Unit::Mm;
@@ -942,20 +1005,31 @@ void TST_VPiece::FoldLineGraphicUsesFormulas() const
     VPiece piece = squareFoldPiece(data.data(), QVector<int>{4, 0});
     piece.setFoldLineLength(QStringLiteral("25*2"));
     piece.setFoldLineWidth(QStringLiteral("5"));
+    piece.setFoldLineArrowLength(QStringLiteral("2*2"));
+    piece.setFoldLineArrowWidth(QStringLiteral("3"));
 
     pattern_piece::FoldLineGraphic graphic = piece.foldLineGraphic(data.data());
     QVERIFY(!graphic.isNull());
     QVERIFY(qAbs(graphic.labelLength() - ToPixel(50, unit)) < 0.01);
     QVERIFY(qAbs(graphic.labelRoom() - ToPixel(5, unit)) < 0.01);
+    QVERIFY(qAbs(headLength(graphic.startArrowHead()) - ToPixel(4, unit)) < 0.01);
+    QVERIFY(qAbs(headWidth(graphic.startArrowHead()) - ToPixel(3, unit)) < 0.01);
 
-    // Defaults: 150 mm is longer than the fold line, so the arrow spans the fold line.
+    // Defaults: 150 mm is longer than the fold line, so the arrow line spans the fold line. Heads are 5 mm.
     piece.setFoldLineLength(QString());
     piece.setFoldLineWidth(QString());
+    piece.setFoldLineArrowLength(QString());
+    piece.setFoldLineArrowWidth(QString());
     graphic = piece.foldLineGraphic(data.data());
     QVERIFY(qAbs(graphic.labelLength() - 400) < 0.01);
     QVERIFY(qAbs(graphic.labelRoom() - ToPixel(15, unit)) < 0.01);
+    QVERIFY(qAbs(headLength(graphic.startArrowHead()) - ToPixel(5, unit)) < 0.01);
+    QVERIFY(qAbs(headWidth(graphic.startArrowHead()) - ToPixel(5, unit)) < 0.01);
 
-    // A formula that fails gives no arrow.
+    // A formula that fails gives no graphic.
+    piece.setFoldLineArrowWidth(QStringLiteral("1/0*"));
+    QVERIFY(piece.foldLineGraphic(data.data()).isNull());
+    piece.setFoldLineArrowWidth(QString());
     piece.setFoldLineWidth(QStringLiteral("1/0*"));
     QVERIFY(piece.foldLineGraphic(data.data()).isNull());
 }
@@ -995,7 +1069,7 @@ void TST_VPiece::FlippedFoldLineLabelMovesOnly() const
                                   QPointF(0, 400)};
 
     // A fold line a little off vertical turns the other way after a mirror; its label still reads bottom to top.
-    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(2, 0)), square, 160, 20);
+    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(2, 0)), square, 160, 20, 5, 6);
     const pattern_piece::FoldLineGraphic flipped = graphic.mapped(QTransform(-1, 0, 0, 1, 400, 0));
 
     QVERIFY(graphic.labelAngle() < -89 && graphic.labelAngle() > -91);
@@ -1010,7 +1084,7 @@ void TST_VPiece::FoldLineLabelFitsRoom() const
 {
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
                                   QPointF(0, 400)};
-    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(0, 0)), square, 160, 20);
+    const pattern_piece::FoldLineGraphic graphic(QLineF(QPointF(0, 400), QPointF(0, 0)), square, 160, 20, 5, 6);
 
     // Half the 20 room, and narrower than 80% of the 160 straight part.
     const QFont font = graphic.labelFont(QFont());

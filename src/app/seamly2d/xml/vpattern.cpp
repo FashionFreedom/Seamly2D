@@ -1091,11 +1091,14 @@ void VPattern::ParsePieceGrainline(const QDomElement &domElement, VPiece &piece)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Reads the fold line arrow length and width formulas. A missing attribute gives the default.
+/// @brief Reads the fold line formulas: arrow line length and width, arrow head length and width. A missing
+/// attribute gives the default.
 void VPattern::parsePieceFoldLine(const QDomElement& dom_element, VPiece& piece) const
 {
     piece.setFoldLineLength(GetParametrEmptyString(dom_element, AttrLength));
     piece.setFoldLineWidth(GetParametrEmptyString(dom_element, AttrWidth));
+    piece.setFoldLineArrowLength(GetParametrEmptyString(dom_element, AttrArrowLength));
+    piece.setFoldLineArrowWidth(GetParametrEmptyString(dom_element, AttrArrowWidth));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

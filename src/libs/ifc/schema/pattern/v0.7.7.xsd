@@ -617,6 +617,8 @@
                             <xs:complexType>
                               <xs:attribute name="length" type="xs:string"/>
                               <xs:attribute name="width" type="xs:string"/>
+                              <xs:attribute name="arrowLength" type="xs:string"/>
+                              <xs:attribute name="arrowWidth" type="xs:string"/>
                             </xs:complexType>
                           </xs:element>
                           <xs:element name="nodes" minOccurs="1" maxOccurs="1">

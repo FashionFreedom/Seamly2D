@@ -38,16 +38,10 @@ namespace pattern_piece
 {
 namespace
 {
-/// @brief Arrow head length, as a part of the arrow width.
-constexpr qreal head_length_ratio = 0.25;
-
-/// @brief Half the arrow head width, as a part of the arrow head length.
-constexpr qreal head_half_width_ratio = 0.58;
-
-/// @brief Label text height, as a part of the arrow width.
+/// @brief Label text height, as a part of the arrow line width.
 constexpr qreal label_height_ratio = 0.5;
 
-/// @brief Largest label text width, as a part of the arrow length.
+/// @brief Largest label text width, as a part of the arrow line length.
 constexpr qreal label_width_ratio = 0.8;
 
 /// @brief Largest angle in degrees from the vertical that still counts as vertical.
@@ -121,18 +115,26 @@ FoldLineGraphic::FoldLineGraphic()
 /// @brief Places the arrow line and the label of a fold line.
 /// @param fold_line begin node to end node, either way along the outline.
 /// @param outline main path points in path direction. The graphic goes on the inside of the piece.
-/// @param length arrow tip to arrow tip distance. The fold line length limits it.
-/// @param width fold line to arrow line distance. It also sizes the arrow heads and the label.
+/// @param length arrow line length, arrow tip to arrow tip. The fold line length limits it.
+/// @param width arrow line width, fold line to arrow line. It also sizes the label.
+/// @param arrow_length arrow head length, tip to base. The arrow line width limits it.
+/// @param arrow_width arrow head width across its base.
 ///
 /// The graphic is null for a null fold line, fewer than 3 outline points, or a size that is not a positive number.
-FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline, qreal length, qreal width)
+FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline, qreal length, qreal width,
+                                 qreal arrow_length, qreal arrow_width)
     : FoldLineGraphic()
 {
+    const auto is_size = [](qreal size)
+    {
+        return size > 0 && !qIsInf(size);
+    };
+
     // The outline turn direction gives the inside of the piece.
     const qreal area = signedArea(outline);
     const qreal fold_length = fold_line.length();
-    if (outline.size() < 3 || qFuzzyIsNull(area) || fold_length <= 0 || !(length > 0) || !(width > 0)
-        || qIsInf(length) || qIsInf(width))
+    if (outline.size() < 3 || qFuzzyIsNull(area) || fold_length <= 0 || !is_size(length) || !is_size(width)
+        || !is_size(arrow_length) || !is_size(arrow_width))
     {
         return;
     }
@@ -142,9 +144,10 @@ FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>
     const bool inside_left = (area > 0) != runsAgainstOutline(fold_line, outline);
     const QPointF inside = inside_left ? QPointF(-along.y(), along.x()) : QPointF(along.y(), -along.x());
 
+    // The heads stay on the arrow line ends, between the fold line and the arrow line.
     const qreal straight = qMin(length, fold_length);
-    const qreal head = width * head_length_ratio;
-    const qreal half_width = head * head_half_width_ratio;
+    const qreal head = qMin(arrow_length, width);
+    const qreal half_width = arrow_width / 2;
 
     // Arrow tips on the fold line, centered between its ends.
     const QPointF middle = (fold_line.p1() + fold_line.p2()) / 2;

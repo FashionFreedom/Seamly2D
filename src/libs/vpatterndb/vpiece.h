@@ -120,8 +120,14 @@ public:
     void                     setFoldLineLength(const QString& formula);
     QString                  foldLineWidth() const;
     void                     setFoldLineWidth(const QString& formula);
+    QString                  foldLineArrowLength() const;
+    void                     setFoldLineArrowLength(const QString& formula);
+    QString                  foldLineArrowWidth() const;
+    void                     setFoldLineArrowWidth(const QString& formula);
     static QString           defaultFoldLineLength(Unit unit);
     static QString           defaultFoldLineWidth(Unit unit);
+    static QString           defaultFoldLineArrowLength(Unit unit);
+    static QString           defaultFoldLineArrowWidth(Unit unit);
     pattern_piece::FoldLineGraphic foldLineGraphic(const VContainer* data) const;
     static QLineF            foldLineOnCutLine(const QVector<QPointF>& cut_line, const QLineF& fold);
     static QVector<QPointF>  openAtFoldLine(const QVector<QPointF>& points, const QLineF& fold);

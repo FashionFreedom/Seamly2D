@@ -45,13 +45,14 @@ namespace pattern_piece
 ///
 /// The arrow line lies inside the piece, parallel to the fold line and centered on it. Its ends bend toward the fold
 /// line, and their arrow heads touch it. The label lies between the fold line and the arrow line. Piece formulas set
-/// the arrow length and width. All points use the coordinates of the fold line.
+/// the arrow line length and width, and the arrow head length and width. All points use the coordinates of the fold
+/// line.
 class FoldLineGraphic
 {
 public:
                      FoldLineGraphic();
                      FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>& outline, qreal length,
-                                     qreal width);
+                                     qreal width, qreal arrow_length, qreal arrow_width);
 
     bool             isNull() const;
     QLineF           foldLine() const;

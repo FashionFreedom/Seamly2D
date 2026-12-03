@@ -684,7 +684,7 @@ void PatternPieceTool::addPatternLabel(VAbstractPattern *doc, QDomElement &domEl
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Writes the fold line arrow formulas of a piece with fold line nodes.
+/// @brief Writes the fold line arrow line and arrow head formulas of a piece with fold line nodes.
 void PatternPieceTool::addFoldLine(VAbstractPattern* doc, QDomElement& dom_element, const VPiece& piece)
 {
     const QVector<VPieceNode> nodes = piece.GetPath().getNodes();
@@ -705,6 +705,14 @@ void PatternPieceTool::addFoldLine(VAbstractPattern* doc, QDomElement& dom_eleme
     if (!piece.foldLineWidth().isEmpty())
     {
         doc->SetAttribute(dom_data, VAbstractPattern::AttrWidth, piece.foldLineWidth());
+    }
+    if (!piece.foldLineArrowLength().isEmpty())
+    {
+        doc->SetAttribute(dom_data, VAbstractPattern::AttrArrowLength, piece.foldLineArrowLength());
+    }
+    if (!piece.foldLineArrowWidth().isEmpty())
+    {
+        doc->SetAttribute(dom_data, VAbstractPattern::AttrArrowWidth, piece.foldLineArrowWidth());
     }
     dom_element.appendChild(dom_data);
 }

@@ -87,6 +87,8 @@ private slots:
     void FoldLineGraphicPlacesArrowAndLabel_data() const;
     void FoldLineGraphicPlacesArrowAndLabel() const;
     void FoldLineGraphicNeedsFoldLineAndOutline() const;
+    void FoldLineArrowHeadSize_data() const;
+    void FoldLineArrowHeadSize() const;
     void FoldLineGraphicMapsUpright() const;
     void FoldLineGraphicUsesFormulas() const;
     void FoldLineLabelReadsBottomToTop_data() const;

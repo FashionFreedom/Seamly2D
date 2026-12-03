@@ -377,6 +377,7 @@ public:
     static const QString AttrTimeFormat;
     static const QString AttrArrows;
     static const QString AttrArrowLength;
+    static const QString AttrArrowWidth;
     static const QString AttrNodeReverse;
     static const QString AttrNodeExcluded;
     static const QString AttrNodeFoldLine;
