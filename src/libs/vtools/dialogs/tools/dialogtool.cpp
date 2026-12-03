@@ -730,11 +730,11 @@ NodeInfo DialogTool::getNodeInfo(const VPieceNode &node, bool showNotch) const
     // The row name shows the fold line mark.
     if (node.GetTypeTool() == Tool::NodePoint && node.foldLineEnd() == FoldLineEnd::Begin)
     {
-        info.name += QLatin1Char(' ') + tr("(Place On Fold Begin)");
+        info.name += QLatin1Char(' ') + tr("(Foldline Begin)");
     }
     else if (node.GetTypeTool() == Tool::NodePoint && node.foldLineEnd() == FoldLineEnd::End)
     {
-        info.name += QLatin1Char(' ') + tr("(Place On Fold End)");
+        info.name += QLatin1Char(' ') + tr("(Foldline End)");
     }
 
     return info;
