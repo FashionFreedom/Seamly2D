@@ -663,10 +663,10 @@ QDomElement VAbstractTool::AddSANode(VAbstractPattern *doc, const QString &tagNa
         }
     }
 
-    // Only fold line end nodes carry the attribute.
+    // Only fold line begin and end nodes carry the attribute.
     if (node.isFoldLine())
     {
-        doc->SetAttribute(nod, VAbstractPattern::AttrNodeFoldLine, true);
+        doc->SetAttribute(nod, VAbstractPattern::AttrNodeFoldLine, foldLineEndToString(node.foldLineEnd()));
     }
     else
     {

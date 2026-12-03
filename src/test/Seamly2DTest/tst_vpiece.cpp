@@ -59,10 +59,14 @@
 #include "../vgeometry/vgobject.h"
 #include "../vgeometry/vsplinepath.h"
 #include "../ifc/xml/vabstractpattern.h"
+#include "../ifc/xml/vpatternconverter.h"
+#include "../ifc/exception/vexception.h"
 #include "../vmisc/vabstractapplication.h"
 
 #include <QtTest>
 #include <QDomDocument>
+#include <QFile>
+#include <QTemporaryDir>
 #include <QFontMetricsF>
 #include <QTransform>
 #include <QtMath>
@@ -341,15 +345,29 @@ QString pointsText(const QVector<QPointF>& points)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Returns the squarePiece() square with fold line end marks.
-/// @param fold_nodes main path indexes of the fold line ends.
+/// @brief Returns the fold line mark of a main path node.
+/// @param fold_nodes main path indexes of the marked nodes: begin, end, then begin and end again.
+/// @param index main path index of the node.
+FoldLineEnd foldLineEndAt(const QVector<int>& fold_nodes, int index)
+{
+    const int position = fold_nodes.indexOf(index);
+    if (position < 0)
+    {
+        return FoldLineEnd::None;
+    }
+    return position % 2 == 0 ? FoldLineEnd::Begin : FoldLineEnd::End;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the squarePiece() square with fold line marks.
+/// @param fold_nodes main path indexes of the marked nodes: begin, end, then begin and end again.
 VPiece squareFoldPiece(VContainer* data, const QVector<int>& fold_nodes)
 {
     VPiece piece = squarePiece(data);
     QVector<VPieceNode> nodes = piece.GetPath().getNodes();
-    for (int index : fold_nodes)
+    for (int i = 0; i < nodes.size(); ++i)
     {
-        nodes[index].setFoldLine(true);
+        nodes[i].setFoldLineEnd(foldLineEndAt(fold_nodes, i));
     }
     piece.GetPath().setNodes(nodes);
     return piece;
@@ -419,7 +437,7 @@ void TST_VPiece::FoldLineNodeIndexes() const
     for (int i = 0; i < 5; ++i)
     {
         VPieceNode node(static_cast<quint32>(i + 1), i == curve_node ? Tool::NodeSpline : Tool::NodePoint);
-        node.setFoldLine(fold_nodes.contains(i));
+        node.setFoldLineEnd(foldLineEndAt(fold_nodes, i));
         node.SetExcluded(excluded_nodes.contains(i));
         nodes.append(node);
     }
@@ -458,7 +476,7 @@ void TST_VPiece::CurveBetweenFoldLineEnds() const
     for (int i = 0; i < 5; ++i)
     {
         VPieceNode node(static_cast<quint32>(i + 1), curve_nodes.contains(i) ? Tool::NodeSpline : Tool::NodePoint);
-        node.setFoldLine(fold_nodes.contains(i));
+        node.setFoldLineEnd(foldLineEndAt(fold_nodes, i));
         node.SetExcluded(excluded_nodes.contains(i));
         nodes.append(node);
     }
@@ -477,8 +495,8 @@ void TST_VPiece::FoldLineHasNoSeamAllowance() const
     // Fold line on the left edge, from A5 (0, 400) to A1 (0, 0): the closing segment.
     VPiece piece = squarePiece(data.data());
     QVector<VPieceNode> nodes = piece.GetPath().getNodes();
-    nodes[0].setFoldLine(true);
-    nodes[4].setFoldLine(true);
+    nodes[4].setFoldLineEnd(FoldLineEnd::Begin);
+    nodes[0].setFoldLineEnd(FoldLineEnd::End);
     piece.GetPath().setNodes(nodes);
 
     const QVector<QPointF> cut_line = piece.seamAllowancePoints(data.data());
@@ -522,26 +540,111 @@ void TST_VPiece::FoldLineThroughPointHasNoSeamAllowance() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Checks the pattern file attribute foldLine on a main path node.
+/// @brief Checks the pattern file attribute foldLine on a main path node: begin, end, or none.
 void TST_VPiece::FoldLineNodeAttributeIsRead() const
 {
     QDomDocument doc;
     QDomElement nodes = doc.createElement(QStringLiteral("nodes"));
 
-    QDomElement folded = doc.createElement(QStringLiteral("node"));
-    folded.setAttribute(QStringLiteral("type"), VAbstractPattern::NodePoint);
-    folded.setAttribute(QStringLiteral("idObject"), 7);
-    folded.setAttribute(VAbstractPattern::AttrNodeFoldLine, QStringLiteral("true"));
-    nodes.appendChild(folded);
+    QDomElement begin = doc.createElement(QStringLiteral("node"));
+    begin.setAttribute(QStringLiteral("type"), VAbstractPattern::NodePoint);
+    begin.setAttribute(QStringLiteral("idObject"), 7);
+    begin.setAttribute(VAbstractPattern::AttrNodeFoldLine, QStringLiteral("begin"));
+    nodes.appendChild(begin);
 
-    QDomElement plain = folded.cloneNode().toElement();
+    QDomElement end = begin.cloneNode().toElement();
+    end.setAttribute(VAbstractPattern::AttrNodeFoldLine, QStringLiteral("end"));
+    nodes.appendChild(end);
+
+    QDomElement plain = begin.cloneNode().toElement();
     plain.removeAttribute(VAbstractPattern::AttrNodeFoldLine);
     nodes.appendChild(plain);
 
     const VPiecePath path = VAbstractPattern::ParsePieceNodes(nodes);
-    QCOMPARE(path.nodeCount(), 2);
+    QCOMPARE(path.nodeCount(), 3);
+    QCOMPARE(path.at(0).foldLineEnd(), FoldLineEnd::Begin);
+    QCOMPARE(path.at(1).foldLineEnd(), FoldLineEnd::End);
+    QCOMPARE(path.at(2).foldLineEnd(), FoldLineEnd::None);
     QVERIFY(path.at(0).isFoldLine());
-    QVERIFY(!path.at(1).isFoldLine());
+    QVERIFY(path.at(1).isFoldLine());
+    QVERIFY(!path.at(2).isFoldLine());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::FoldLineNodeAttributeSchema_data() const
+{
+    QTest::addColumn<QString>("begin");
+    QTest::addColumn<QString>("end");
+    QTest::addColumn<bool>("valid");
+
+    QTest::newRow("begin and end") << QStringLiteral("begin") << QStringLiteral("end") << true;
+    QTest::newRow("boolean")       << QStringLiteral("true") << QStringLiteral("true") << false;
+    QTest::newRow("unknown")       << QStringLiteral("begin") << QStringLiteral("finish") << false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that the current pattern schema takes "begin" and "end" for the node attribute foldLine, and
+/// nothing else.
+void TST_VPiece::FoldLineNodeAttributeSchema() const
+{
+    QFETCH(QString, begin);
+    QFETCH(QString, end);
+    QFETCH(bool, valid);
+
+    Q_INIT_RESOURCE(schema);
+
+    // Smallest pattern with a fold line: A, A1 and A2 on a vertical line, a curve from A4 to A3.
+    const QString pattern = QStringLiteral(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+        "<pattern><version>0.7.7</version><unit>cm</unit><description/><notes/><patternLabel/><measurements/>"
+        "<variables/><draftBlock name=\"Block 1\"><calculation>"
+        "<point id=\"1\" mx=\"0\" my=\"0\" name=\"A\" type=\"single\" x=\"2\" y=\"2\"/>"
+        "<point angle=\"270\" basePoint=\"1\" id=\"2\" length=\"20\" lineColor=\"black\" lineType=\"solidLine\" "
+        "mx=\"0\" my=\"0\" name=\"A1\" type=\"endLine\"/>"
+        "<point angle=\"270\" basePoint=\"1\" id=\"3\" length=\"40\" lineColor=\"black\" lineType=\"solidLine\" "
+        "mx=\"0\" my=\"0\" name=\"A2\" type=\"endLine\"/>"
+        "<point angle=\"0\" basePoint=\"3\" id=\"4\" length=\"15\" lineColor=\"black\" lineType=\"solidLine\" "
+        "mx=\"0\" my=\"0\" name=\"A3\" type=\"endLine\"/>"
+        "<point angle=\"0\" basePoint=\"1\" id=\"5\" length=\"12\" lineColor=\"black\" lineType=\"solidLine\" "
+        "mx=\"0\" my=\"0\" name=\"A4\" type=\"endLine\"/>"
+        "<spline angle1=\"270\" angle2=\"90\" color=\"black\" id=\"6\" length1=\"10\" length2=\"10\" point1=\"5\" "
+        "point4=\"4\" type=\"simpleInteractive\"/>"
+        "</calculation><modeling>"
+        "<point id=\"7\" idObject=\"1\" inUse=\"true\" mx=\"0\" my=\"0\" type=\"modeling\"/>"
+        "<point id=\"8\" idObject=\"5\" inUse=\"true\" mx=\"0\" my=\"0\" type=\"modeling\"/>"
+        "<spline id=\"9\" idObject=\"6\" inUse=\"true\" type=\"modelingSpline\"/>"
+        "<point id=\"10\" idObject=\"4\" inUse=\"true\" mx=\"0\" my=\"0\" type=\"modeling\"/>"
+        "<point id=\"11\" idObject=\"3\" inUse=\"true\" mx=\"0\" my=\"0\" type=\"modeling\"/>"
+        "<point id=\"12\" idObject=\"2\" inUse=\"true\" mx=\"0\" my=\"0\" type=\"modeling\"/>"
+        "</modeling><pieces>"
+        "<piece forbidFlipping=\"false\" id=\"13\" inLayout=\"true\" mx=\"0\" my=\"0\" name=\"Front\" "
+        "seamAllowance=\"true\" version=\"2\" width=\"1\"><foldLine length=\"10\" width=\"2\"/><nodes>"
+        "<node foldLine=\"%1\" idObject=\"7\" type=\"NodePoint\"/>"
+        "<node idObject=\"8\" type=\"NodePoint\"/>"
+        "<node idObject=\"9\" reverse=\"0\" type=\"NodeSpline\"/>"
+        "<node idObject=\"10\" type=\"NodePoint\"/>"
+        "<node foldLine=\"%2\" idObject=\"11\" type=\"NodePoint\"/>"
+        "<node idObject=\"12\" type=\"NodePoint\"/>"
+        "</nodes></piece></pieces><groups/></draftBlock></pattern>\n").arg(begin, end);
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString file_name = dir.filePath(QStringLiteral("fold.sm2d"));
+    QFile file(file_name);
+    QVERIFY(file.open(QIODevice::WriteOnly));
+    file.write(pattern.toUtf8());
+    file.close();
+
+    bool accepted = true;
+    try
+    {
+        VDomDocument::ValidateXML(VPatternConverter::CurrentSchema, file_name);
+    }
+    catch (const VException&)
+    {
+        accepted = false;
+    }
+    QCOMPARE(accepted, valid);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

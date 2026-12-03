@@ -298,7 +298,7 @@ private:
     void                        reverseNode(QListWidgetItem *rowItem, bool reverse);
     void                        duplicateNode(QListWidgetItem *rowItem);
     void                        excludeNode(QListWidgetItem *rowItem, bool exclude);
-    void                        setFoldLineNode(QListWidgetItem* row_item, bool fold_line);
+    void                        setFoldLineNode(QListWidgetItem* row_item, FoldLineEnd end);
     void                        updateFoldCheckBox();
     void                        setNotch(QListWidgetItem *rowItem, bool isNotch, bool showCutline, bool showSeamline,
                                          NotchType notchType, NotchSubType notchSubType, qreal notchLength,

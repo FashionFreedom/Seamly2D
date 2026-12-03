@@ -727,9 +727,14 @@ NodeInfo DialogTool::getNodeInfo(const VPieceNode &node, bool showNotch) const
         }
     }
 
-    if (node.GetTypeTool() == Tool::NodePoint && node.isFoldLine())
+    // The row name shows the fold line mark.
+    if (node.GetTypeTool() == Tool::NodePoint && node.foldLineEnd() == FoldLineEnd::Begin)
     {
-        info.name += QLatin1Char(' ') + tr("(Place On Fold)");
+        info.name += QLatin1Char(' ') + tr("(Place On Fold Begin)");
+    }
+    else if (node.GetTypeTool() == Tool::NodePoint && node.foldLineEnd() == FoldLineEnd::End)
+    {
+        info.name += QLatin1Char(' ') + tr("(Place On Fold End)");
     }
 
     return info;

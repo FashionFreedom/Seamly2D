@@ -900,7 +900,8 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
 
     QAction *actionReverse   = nullptr;
     QAction *actionDuplicate = nullptr;
-    QAction* action_fold_line = nullptr;
+    QAction* action_fold_line_begin = nullptr;
+    QAction* action_fold_line_end = nullptr;
 
     if (rowNode.GetTypeTool() != Tool::NodePoint)
     {
@@ -949,10 +950,14 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
 
         actionRemoveNotch = menu->addAction(tr("Remove Notch"));
 
-        // isMainPathValid() reports an invalid fold line.
-        action_fold_line = menu->addAction(tr("Place On Fold"));
-        action_fold_line->setCheckable(true);
-        action_fold_line->setChecked(rowNode.isFoldLine());
+        // Fold line begin and end marks. isMainPathValid() reports an invalid fold line.
+        QMenu* fold_line_menu = menu->addMenu(tr("Place On Fold"));
+        action_fold_line_begin = fold_line_menu->addAction(tr("Begin"));
+        action_fold_line_begin->setCheckable(true);
+        action_fold_line_begin->setChecked(rowNode.foldLineEnd() == FoldLineEnd::Begin);
+        action_fold_line_end = fold_line_menu->addAction(tr("End"));
+        action_fold_line_end->setCheckable(true);
+        action_fold_line_end->setChecked(rowNode.foldLineEnd() == FoldLineEnd::End);
 
         QAction *separator = new QAction(this);
         separator->setSeparator(true);
@@ -1003,13 +1008,11 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
             excludeNode(item, exclude);
         }
     }
-    else if (selectedAction == action_fold_line)
+    else if (selectedAction == action_fold_line_begin || selectedAction == action_fold_line_end)
     {
-        const bool fold_line = !rowNode.isFoldLine();
-        for (QListWidgetItem* item : items)
-        {
-            setFoldLineNode(item, fold_line); // skips curve nodes
-        }
+        // A checked mark clears. An unchecked mark moves to this row.
+        const FoldLineEnd end = selectedAction == action_fold_line_begin ? FoldLineEnd::Begin : FoldLineEnd::End;
+        setFoldLineNode(rowItem, rowNode.foldLineEnd() == end ? FoldLineEnd::None : end);
     }
     else // notch actions - apply to every selected point node, keeping its other notch settings
     {
@@ -3992,20 +3995,35 @@ QString PatternPieceDialog::createPieceName() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Marks a point node as a fold line end, or clears the mark. Skips curve nodes.
+/// @brief Sets the fold line mark of a point node. Skips curve nodes.
 /// @param row_item list widget item of the row.
-/// @param fold_line true for a fold line end.
-void PatternPieceDialog::setFoldLineNode(QListWidgetItem* row_item, bool fold_line)
+/// @param end begin, end, or none to clear the mark. A begin or end mark leaves the other rows.
+void PatternPieceDialog::setFoldLineNode(QListWidgetItem* row_item, FoldLineEnd end)
 {
-    VPieceNode row_node = qvariant_cast<VPieceNode>(row_item->data(Qt::UserRole));
-    if (row_node.GetTypeTool() != Tool::NodePoint)
+    if (qvariant_cast<VPieceNode>(row_item->data(Qt::UserRole)).GetTypeTool() != Tool::NodePoint)
     {
         return;
     }
-    row_node.setFoldLine(fold_line);
-    const NodeInfo info = getNodeInfo(row_node, true);
-    row_item->setData(Qt::UserRole, QVariant::fromValue(row_node));
-    row_item->setText(info.name);
+
+    // Writes the mark to the row data and the row name.
+    const auto mark_row = [this](QListWidgetItem* item, FoldLineEnd mark)
+    {
+        VPieceNode node = qvariant_cast<VPieceNode>(item->data(Qt::UserRole));
+        node.setFoldLineEnd(mark);
+        item->setData(Qt::UserRole, QVariant::fromValue(node));
+        item->setText(getNodeInfo(node, true).name);
+    };
+
+    // One begin node and one end node: clear the mark from the other rows first.
+    for (int i = 0; end != FoldLineEnd::None && i < ui->mainPath_ListWidget->count(); ++i)
+    {
+        QListWidgetItem* item = ui->mainPath_ListWidget->item(i);
+        if (item != row_item && qvariant_cast<VPieceNode>(item->data(Qt::UserRole)).foldLineEnd() == end)
+        {
+            mark_row(item, FoldLineEnd::None);
+        }
+    }
+    mark_row(row_item, end);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
