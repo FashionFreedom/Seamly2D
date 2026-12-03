@@ -409,6 +409,7 @@ var annotated_dup =
     [ "LocalFileFormatTarget", "dc/d8f/classLocalFileFormatTarget.html", "dc/d8f/classLocalFileFormatTarget" ],
     [ "LocalFileInputSource", "dd/d30/classLocalFileInputSource.html", "dd/d30/classLocalFileInputSource" ],
     [ "Locator", "d3/d50/classLocator.html", "d3/d50/classLocator" ],
+    [ "LogViewerDialog", "df/d5c/classLogViewerDialog.html", "df/d5c/classLogViewerDialog" ],
     [ "MacOSLCPTranscoder", "dd/d92/classMacOSLCPTranscoder.html", "dd/d92/classMacOSLCPTranscoder" ],
     [ "MacOSTranscoder", "d6/d04/classMacOSTranscoder.html", "d6/d04/classMacOSTranscoder" ],
     [ "MacOSUnicodeConverter", "d1/d0d/classMacOSUnicodeConverter.html", "d1/d0d/classMacOSUnicodeConverter" ],

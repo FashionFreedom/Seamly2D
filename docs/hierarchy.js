@@ -381,6 +381,7 @@ var hierarchy =
       [ "ExportProgressDialog", "d7/deb/classExportProgressDialog.html", null ],
       [ "FinalMeasurementsDialog", "db/d14/classFinalMeasurementsDialog.html", null ],
       [ "ImageDialog", "d3/db4/classImageDialog.html", null ],
+      [ "LogViewerDialog", "df/d5c/classLogViewerDialog.html", null ],
       [ "MeShortcutsDialog", "dd/d67/classMeShortcutsDialog.html", null ],
       [ "MeasurementDatabaseDialog", "d3/d63/classMeasurementDatabaseDialog.html", null ],
       [ "NewMeasurementsDialog", "dc/da3/classNewMeasurementsDialog.html", null ],
