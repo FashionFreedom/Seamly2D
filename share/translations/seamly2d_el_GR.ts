@@ -2917,7 +2917,11 @@ p, li { white-space: pre-wrap; }
         <translation>Σημείο στη δεξιά άκρη</translation>
     </message>
     <message>
-        <source>(Place On Fold)</source>
+        <source>(Place On Fold Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Place On Fold End)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8160,6 +8164,14 @@ Press enter to temporarily add it to the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Τέλος</translation>
+    </message>
+    <message>
         <source>Excluded</source>
         <translation>Εξαιρούμενο</translation>
     </message>
@@ -8224,6 +8236,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Επεξεργασία πλάτους περιθωρίου ραφής μετά</translation>
     </message>
     <message>
+        <source>Place On Fold needs only points on the line between its Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Γραμμή κόκκων</translation>
     </message>
@@ -8248,11 +8264,11 @@ Press enter to temporarily add it to the list.</source>
         <translation>Κάθε σημείο στο μονοπάτι πρέπει να είναι μοναδικό!</translation>
     </message>
     <message>
-        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
+        <source>Place On Fold needs one Begin point and one End point!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

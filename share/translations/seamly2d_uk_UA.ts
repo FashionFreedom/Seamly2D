@@ -2917,10 +2917,6 @@ p, li { white-space: pre-wrap; }
         <translation>Сама права точка</translation>
     </message>
     <message>
-        <source>(Place On Fold)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>by length</source>
         <translation>за довжиною</translation>
     </message>
@@ -2939,6 +2935,14 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>by first edge symmetry</source>
         <translation>за симетрією першого ребра</translation>
+    </message>
+    <message>
+        <source>(Place On Fold Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Place On Fold End)</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>by second edge symmetry</source>
@@ -8159,6 +8163,14 @@ Press enter to temporarily add it to the list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Кінець</translation>
+    </message>
+    <message>
         <source>Excluded</source>
         <translation>Виключений</translation>
     </message>
@@ -8227,6 +8239,10 @@ Press enter to temporarily add it to the list.</source>
         <translation>Редагувати ширину прибавки на шви після</translation>
     </message>
     <message>
+        <source>Place On Fold needs only points on the line between its Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Нитка основи</translation>
     </message>
@@ -8275,11 +8291,11 @@ Press enter to temporarily add it to the list.</source>
         <translation>Кожна точка в контурі повинна бути унікальною!</translation>
     </message>
     <message>
-        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
+        <source>Place On Fold needs one Begin point and one End point!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

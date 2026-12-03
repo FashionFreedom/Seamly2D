@@ -2901,7 +2901,11 @@ p, li { white-space: pre-wrap; }
         <translation>Jobboldali legszélső pont</translation>
     </message>
     <message>
-        <source>(Place On Fold)</source>
+        <source>(Place On Fold Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Place On Fold End)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8237,6 +8241,14 @@ Menti a módosításokat?</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Vég</translation>
+    </message>
+    <message>
         <source>Excluded</source>
         <translation>Kizárva</translation>
     </message>
@@ -8333,11 +8345,15 @@ Menti a módosításokat?</translation>
         <translation>Az útvonal minden pontjának egyedinek kell lennie!</translation>
     </message>
     <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Place On Fold needs two points, with only points on the line between them!</source>
+        <source>Place On Fold needs only points on the line between its Begin and End points!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
