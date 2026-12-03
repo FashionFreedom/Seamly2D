@@ -357,6 +357,31 @@ VPiece squareFoldPiece(VContainer* data, const QVector<int>& fold_nodes)
 } // namespace
 
 //---------------------------------------------------------------------------------------------------------------------
+void TST_VPiece::FoldLineEndStrings_data() const
+{
+    QTest::addColumn<FoldLineEnd>("end");
+    QTest::addColumn<QString>("text");
+
+    QTest::newRow("none")  << FoldLineEnd::None << QString();
+    QTest::newRow("begin") << FoldLineEnd::Begin << QStringLiteral("begin");
+    QTest::newRow("end")   << FoldLineEnd::End << QStringLiteral("end");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks the pattern file values of the fold line marks, both ways.
+void TST_VPiece::FoldLineEndStrings() const
+{
+    QFETCH(FoldLineEnd, end);
+    QFETCH(QString, text);
+
+    QCOMPARE(foldLineEndToString(end), text);
+    QCOMPARE(stringToFoldLineEnd(text), end);
+
+    // An unknown value marks nothing.
+    QCOMPARE(stringToFoldLineEnd(QStringLiteral("true")), FoldLineEnd::None);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void TST_VPiece::FoldLineNodeIndexes_data() const
 {
     QTest::addColumn<QVector<int>>("fold_nodes");

@@ -63,6 +63,8 @@ public:
 private slots:
     void ClearLoop();
     void Issue620();
+    void FoldLineEndStrings_data() const;
+    void FoldLineEndStrings() const;
     void FoldLineNodeIndexes_data() const;
     void FoldLineNodeIndexes() const;
     void CurveBetweenFoldLineEnds_data() const;
