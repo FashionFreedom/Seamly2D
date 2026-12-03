@@ -72,7 +72,7 @@ public:
     static qreal     uprightAngle(const QLineF& line);
 
 private:
-    QLineF           m_fold_line;        ///< Start node to end node.
+    QLineF           m_fold_line;        ///< Begin node to end node.
     QVector<QPointF> m_arrow_line;       ///< Start head base to end head base.
     QVector<QPointF> m_start_arrow_head; ///< Head at the start side, tip first.
     QVector<QPointF> m_end_arrow_head;   ///< Head at the end side, tip first.

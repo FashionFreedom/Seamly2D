@@ -675,6 +675,17 @@ void TST_VPiece::FoldLineGraphicPlacesArrowAndLabel_data() const
         << QVector<QPointF>{QPointF(5, 280), QPointF(20, 280), QPointF(20, 120), QPointF(5, 120)}
         << QPointF(10, 200) << qreal(-90);
 
+    // A fold line against the outline direction keeps the graphic inside.
+    QTest::newRow("left edge, against the outline")
+        << QLineF(QPointF(0, 0), QPointF(0, 400)) << square
+        << QVector<QPointF>{QPointF(5, 120), QPointF(20, 120), QPointF(20, 280), QPointF(5, 280)}
+        << QPointF(10, 200) << qreal(-90);
+
+    QTest::newRow("top edge, against the outline")
+        << QLineF(QPointF(400, 0), QPointF(0, 0)) << square
+        << QVector<QPointF>{QPointF(280, 5), QPointF(280, 20), QPointF(120, 20), QPointF(120, 5)}
+        << QPointF(200, 10) << qreal(0);
+
     const QVector<QPointF> reversed{QPointF(0, 0), QPointF(0, 400), QPointF(400, 400), QPointF(400, 0),
                                     QPointF(200, 0)};
     QTest::newRow("left edge, counterclockwise on screen")

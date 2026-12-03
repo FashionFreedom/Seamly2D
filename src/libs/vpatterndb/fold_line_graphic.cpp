@@ -28,6 +28,8 @@
 
 #include "fold_line_graphic.h"
 
+#include "../vgeometry/vgobject.h"
+
 #include <QCoreApplication>
 #include <QFontMetricsF>
 #include <QtMath>
@@ -67,6 +69,28 @@ qreal signedArea(const QVector<QPointF>& points)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when the fold line runs against the outline direction.
+/// @param fold_line fold line.
+/// @param outline closed outline.
+/// @return false when no outline edge lies on the fold line.
+bool runsAgainstOutline(const QLineF& fold_line, const QVector<QPointF>& outline)
+{
+    for (int i = 0; i < outline.size(); ++i)
+    {
+        // An outline edge on the fold line gives the outline direction there.
+        const QPointF& from = outline.at(i);
+        const QPointF& to = outline.at((i + 1) % outline.size());
+        if (QLineF(from, to).length() > VGObject::accuracyPointOnLine
+            && VGObject::IsPointOnLineSegment(from, fold_line.p1(), fold_line.p2())
+            && VGObject::IsPointOnLineSegment(to, fold_line.p1(), fold_line.p2()))
+        {
+            return QPointF::dotProduct(to - from, fold_line.p2() - fold_line.p1()) < 0;
+        }
+    }
+    return false;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief Returns the points mapped by @p transform.
 QVector<QPointF> mapPoints(const QTransform& transform, const QVector<QPointF>& points)
 {
@@ -95,7 +119,7 @@ FoldLineGraphic::FoldLineGraphic()
 
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Places the arrow line and the label of a fold line.
-/// @param fold_line start node to end node, in path direction.
+/// @param fold_line begin node to end node, either way along the outline.
 /// @param outline main path points in path direction. The graphic goes on the inside of the piece.
 /// @param length arrow tip to arrow tip distance. The fold line length limits it.
 /// @param width fold line to arrow line distance. It also sizes the arrow heads and the label.
@@ -113,8 +137,10 @@ FoldLineGraphic::FoldLineGraphic(const QLineF& fold_line, const QVector<QPointF>
         return;
     }
 
+    // The inside lies left of the outline direction for a positive area. A fold line against it swaps sides.
     const QPointF along = (fold_line.p2() - fold_line.p1()) / fold_length;
-    const QPointF inside = area > 0 ? QPointF(-along.y(), along.x()) : QPointF(along.y(), -along.x());
+    const bool inside_left = (area > 0) != runsAgainstOutline(fold_line, outline);
+    const QPointF inside = inside_left ? QPointF(-along.y(), along.x()) : QPointF(along.y(), -along.x());
 
     const qreal straight = qMin(length, fold_length);
     const qreal head = width * head_length_ratio;
