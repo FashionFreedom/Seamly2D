@@ -5437,7 +5437,7 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
     <message>
         <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
-        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε το &apos;%1&apos; στον κάδο απορριμμάτων;</translation>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε το &apos;%1&apos; στον κάδο απορριμμάτων?</translation>
     </message>
     <message>
         <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
@@ -5454,8 +5454,8 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     <message numerus="yes">
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
         <translation>
-            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιό αρχείο καταγραφής στον κάδο απορριμμάτων;</numerusform>
-            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιά αρχεία καταγραφής στον κάδο απορριμμάτων;</numerusform>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιό αρχείο καταγραφής στον κάδο απορριμμάτων?</numerusform>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιά αρχεία καταγραφής στον κάδο απορριμμάτων?</numerusform>
         </translation>
     </message>
     <message>

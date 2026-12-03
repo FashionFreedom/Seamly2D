@@ -5447,12 +5447,12 @@ Seamly2D 是一款免费（开源）软件。
     </message>
     <message>
         <source>There are no inactive log files to delete.</source>
-        <translation>没有可删除的非活动日志文件。</translation>
+        <translation>没有可删除的非活动日志文件.</translation>
     </message>
     <message numerus="yes">
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
         <translation>
-            <numerusform>确定要将 %n 个旧日志文件移到回收站吗？</numerusform>
+            <numerusform>确定要将 %n 个旧日志文件移到回收站吗?</numerusform>
         </translation>
     </message>
     <message>
@@ -5462,7 +5462,7 @@ Seamly2D 是一款免费（开源）软件。
     <message numerus="yes">
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
         <translation>
-            <numerusform>无法将 %n 个日志文件移到回收站。它们可能已被另一个正在运行的会话锁定。</numerusform>
+            <numerusform>无法将 %n 个日志文件移到回收站。它们可能已被另一个正在运行的会话锁定.</numerusform>
         </translation>
     </message>
     <message>
