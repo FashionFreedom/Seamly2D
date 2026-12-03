@@ -201,7 +201,7 @@ private:
     bool                        m_inLayout;
     bool                        m_isLocked;
     bool                        m_user_on_fold; ///< User choice for the "On fold" box.
-    bool                        m_fold_line_formula_ok; ///< Fold line arrow formulas give positive values.
+    bool                        m_fold_line_formula_ok; ///< Fold line formulas give positive values.
 
     QPointer<DialogTool>             m_dialog;
     QPointer<PieceAnchorPointVisual> m_anchorPoints;
@@ -272,6 +272,8 @@ private:
     void                        evaluateFoldLine();
     void                        editFoldLineFormula(QPlainTextEdit* edit, const QString& title);
     void                        setFoldLineFormula(QPlainTextEdit* edit, const QString& formula);
+    void                        initializeFoldLineLists();
+    void                        foldLinePointChanged();
     void                        initializeAnchorsTab();
     void                        initializeNotchesTab();
     void                        initAnchorPointComboboxes();

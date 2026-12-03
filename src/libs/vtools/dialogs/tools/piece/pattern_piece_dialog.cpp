@@ -598,6 +598,15 @@ void PatternPieceDialog::CheckState()
         setErrorText(TabOrder::Paths, tr("Paths"));
     }
 
+    // Place On Fold tab: formula errors, or a fold line warning from validateObjects().
+    if (m_fold_line_formula_ok && ui->foldLineStatus_Label->text().isEmpty())
+    {
+        clearErrorText(TabOrder::FoldLine, tr("Place On Fold "));
+    }
+    else
+    {
+        setErrorText(TabOrder::FoldLine, tr("Place On Fold"));
+    }
 }
 
 void PatternPieceDialog::setErrorText(TabOrder tab, QString text)
@@ -1275,6 +1284,7 @@ void PatternPieceDialog::nodeListChanged()
     }
     initializeNodesList();
     initializeNotchesList();
+    initializeFoldLineLists();
     customSeamAllowanceChanged(ui->customSeamAllowance_ListWidget->currentRow());
     setMoveExclusions();
 }
@@ -2941,6 +2951,19 @@ QString PatternPieceDialog::foldLineWarning() const
             return !node.isExcluded() && node.foldLineEnd() == end;
         });
     };
+
+    // One point in both lists: foldLinePointChanged() gave its row the begin mark and no row the end mark.
+    const quint32 begin_id = ui->foldLineBegin_ComboBox->currentData().toUInt();
+    const bool begin_row_marked = std::any_of(nodes.cbegin(), nodes.cend(), [begin_id](const VPieceNode& node)
+    {
+        return node.GetId() == begin_id && node.foldLineEnd() == FoldLineEnd::Begin;
+    });
+    if (begin_id != NULL_ID && begin_id == ui->foldLineEnd_ComboBox->currentData().toUInt() && begin_row_marked
+        && mark_count(FoldLineEnd::End) == 0)
+    {
+        return tr("Place On Fold needs different Begin and End points!");
+    }
+
     if (mark_count(FoldLineEnd::Begin) != 1 || mark_count(FoldLineEnd::End) != 1)
     {
         return tr("Place On Fold needs one Begin point and one End point!");
@@ -2960,6 +2983,11 @@ void PatternPieceDialog::validateObjects(bool value)
 {
     flagMainPath = value;
     updateFoldCheckBox(); // a move, delete or exclude can add or remove the fold line
+
+    // The Place On Fold tab shows the fold line warning too.
+    const QString fold_line_warning = foldLineWarning();
+    ui->foldLineStatus_Label->setText(fold_line_warning.isEmpty() ? QString()
+                                                                  : DialogWarningIcon() + fold_line_warning);
     CheckState();
 }
 
@@ -3559,7 +3587,92 @@ void PatternPieceDialog::initializeFoldLineTab()
     connect_formula(ui->foldLineArrowWidthFormula_PlainTextEdit, ui->foldLineArrowWidth_ToolButton,
                     tr("Edit arrow width"));
 
+    // A choice in the Begin or End list moves that mark in the main path.
+    initializeFoldLineLists();
+    connect(ui->foldLineBegin_ComboBox, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
+            &PatternPieceDialog::foldLinePointChanged);
+    connect(ui->foldLineEnd_ComboBox, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
+            &PatternPieceDialog::foldLinePointChanged);
+
     evaluateFoldLine();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Fills the Begin and End lists with the main path points. Each list shows the point with its mark.
+///
+/// Excluded points are not in the lists. "None" is first.
+void PatternPieceDialog::initializeFoldLineLists()
+{
+    QComboBox* boxes[2] = {ui->foldLineBegin_ComboBox, ui->foldLineEnd_ComboBox};
+    const FoldLineEnd marks[2] = {FoldLineEnd::Begin, FoldLineEnd::End};
+    const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
+
+    for (int k = 0; k < 2; ++k)
+    {
+        QComboBox* box = boxes[k];
+        box->blockSignals(true);
+        box->clear();
+        box->addItem(tr("None"), NULL_ID);
+        for (const VPieceNode& node : nodes)
+        {
+            if (node.GetTypeTool() != Tool::NodePoint || node.isExcluded())
+            {
+                continue;
+            }
+
+            // The point name without the mark.
+            VPieceNode plain = node;
+            plain.setFoldLineEnd(FoldLineEnd::None);
+            box->addItem(getNodeInfo(plain).name, node.GetId());
+            if (node.foldLineEnd() == marks[k])
+            {
+                box->setCurrentIndex(box->count() - 1);
+            }
+        }
+        box->blockSignals(false);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Moves the fold line marks in the main path to the points in the Begin and End lists.
+///
+/// A point in both lists keeps the begin mark; foldLineWarning() reports it. The lists keep the user choice.
+void PatternPieceDialog::foldLinePointChanged()
+{
+    const quint32 begin_id = ui->foldLineBegin_ComboBox->currentData().toUInt();
+    const quint32 end_id = ui->foldLineEnd_ComboBox->currentData().toUInt();
+
+    for (int i = 0; i < ui->mainPath_ListWidget->count(); ++i)
+    {
+        QListWidgetItem* item = ui->mainPath_ListWidget->item(i);
+        const VPieceNode node = qvariant_cast<VPieceNode>(item->data(Qt::UserRole));
+        FoldLineEnd mark = FoldLineEnd::None;
+        if (node.GetId() == begin_id)
+        {
+            mark = FoldLineEnd::Begin;
+        }
+        else if (node.GetId() == end_id)
+        {
+            mark = FoldLineEnd::End;
+        }
+
+        if (node.foldLineEnd() != mark)
+        {
+            setFoldLineNode(item, mark);
+        }
+    }
+
+    // Refresh the piece and the other node lists, but not the Begin and End lists.
+    if (!applyAllowed)
+    {
+        auto visPath = qobject_cast<PatternPieceVisual*>(vis);
+        SCASSERT(visPath != nullptr);
+        visPath->SetPiece(CreatePiece());
+        visPath->RefreshGeometry();
+    }
+    initializeNodesList();
+    initializeNotchesList();
+    validateObjects(isMainPathValid());
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -3607,14 +3720,7 @@ void PatternPieceDialog::evaluateFoldLine()
         values[i]->setText(value_text);
     }
 
-    if (m_fold_line_formula_ok)
-    {
-        clearErrorText(TabOrder::FoldLine, tr("Place On Fold "));
-    }
-    else
-    {
-        setErrorText(TabOrder::FoldLine, tr("Place On Fold"));
-    }
+    // CheckState() marks the tab.
     CheckState();
 }
 
