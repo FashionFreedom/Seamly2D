@@ -8081,15 +8081,43 @@ Premere Invio per aggiungerlo temporaneamente all&apos;elenco.</translation>
         <translation>Intersezione</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Linea</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Arrow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Distance between the arrow tips along the fold line</source>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Distance between the fold line and the arrow line. It also sizes the arrow heads and the label.</source>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8221,7 +8249,19 @@ Premere Invio per aggiungerlo temporaneamente all&apos;elenco.</translation>
         <translation>Modifica la larghezza del margine di cucitura dopo</translation>
     </message>
     <message>
-        <source>Place On Fold needs only points on the line between its Begin and End points!</source>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -8249,11 +8289,11 @@ Premere Invio per aggiungerlo temporaneamente all&apos;elenco.</translation>
         <translation>Ogni punto del percorso deve essere univoco!</translation>
     </message>
     <message>
-        <source>Place On Fold needs one Begin point and one End point!</source>
+        <source>Place On Fold needs different Begin and End points!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No curves or arcs can exist between the Place On Fold nodes. Try unchecking the Place On Fold nodes, rearranging the nodes, then recheck the Place On Fold nodes.</source>
+        <source>Place On Fold needs one Begin point and one End point!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
