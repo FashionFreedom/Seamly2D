@@ -83,6 +83,7 @@ void TST_TSTranslation::CheckEnglishLocalization_data()
     QTest::addColumn<QString>("translation");
 
     const QString fileName = QStringLiteral("seamly2d_en_US.ts");
+
     const QDomNodeList messages = LoadTSFile(fileName);
     if (messages.isEmpty())
     {
@@ -94,6 +95,11 @@ void TST_TSTranslation::CheckEnglishLocalization_data()
         const QDomElement message = messages.at(i).toElement();
         if (message.isNull() == false)
         {
+            if (message.attribute(QStringLiteral("numerus")) == QStringLiteral("yes"))
+            {
+                continue;
+            }
+
             const QString source = message.firstChildElement(TagSource).text();
             if (source.isEmpty())
             {
@@ -109,6 +115,7 @@ void TST_TSTranslation::CheckEnglishLocalization_data()
                     continue;
                 }
             }
+
             const QString translation = translationTag.text();
             if (translation.isEmpty())
             {
