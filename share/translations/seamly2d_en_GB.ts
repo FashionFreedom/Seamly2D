@@ -2902,11 +2902,11 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished">Rightmost point</translation>
     </message>
     <message>
-        <source>(Place On Fold Begin)</source>
+        <source>(Foldline Begin)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>(Place On Fold End)</source>
+        <source>(Foldline End)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

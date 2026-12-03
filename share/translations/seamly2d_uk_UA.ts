@@ -2917,6 +2917,14 @@ p, li { white-space: pre-wrap; }
         <translation>Сама права точка</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>за довжиною</translation>
     </message>
@@ -2935,14 +2943,6 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>by first edge symmetry</source>
         <translation>за симетрією першого ребра</translation>
-    </message>
-    <message>
-        <source>(Place On Fold Begin)</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>(Place On Fold End)</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>by second edge symmetry</source>

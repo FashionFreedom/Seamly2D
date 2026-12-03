@@ -2917,11 +2917,11 @@ p, li { 空白:预换行； }
         <translation>最右边的点</translation>
     </message>
     <message>
-        <source>(Place On Fold Begin)</source>
+        <source>(Foldline Begin)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>(Place On Fold End)</source>
+        <source>(Foldline End)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

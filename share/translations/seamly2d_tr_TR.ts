@@ -2917,11 +2917,11 @@ p, li { boşluk: ön sarma; }
         <translation>En sağdaki nokta</translation>
     </message>
     <message>
-        <source>(Place On Fold Begin)</source>
+        <source>(Foldline Begin)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>(Place On Fold End)</source>
+        <source>(Foldline End)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
