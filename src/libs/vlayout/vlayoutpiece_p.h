@@ -59,6 +59,7 @@
 #include "../vpatterndb/floatItemData/vpiecelabeldata.h"
 #include "../vpatterndb/floatItemData/vpatternlabeldata.h"
 #include "../vpatterndb/floatItemData/vgrainlinedata.h"
+#include "../vpatterndb/fold_line_graphic.h"
 #include "../vmisc/diagnostic.h"
 #include "vlayoutpiecepath.h"
 
@@ -84,6 +85,8 @@ public:
           pieceLabel(),
           patternInfo(),
           grainlinePoints(),
+          m_fold_line(),
+          m_fold_line_graphic(),
           m_tmPiece(),
           m_tmPattern()
     {}
@@ -102,6 +105,8 @@ public:
           pieceLabel(piece.pieceLabel),
           patternInfo(piece.patternInfo),
           grainlinePoints(piece.grainlinePoints),
+          m_fold_line(piece.m_fold_line),
+          m_fold_line_graphic(piece.m_fold_line_graphic),
           m_tmPiece(piece.m_tmPiece),
           m_tmPattern(piece.m_tmPattern)
     {}
@@ -120,6 +125,8 @@ public:
     QVector<QPointF>           pieceLabel;         /// @brief pieceLabel piece label rectangle
     QVector<QPointF>           patternInfo;        /// @brief patternInfo pattern info rectangle
     QVector<QPointF>           grainlinePoints;    /// @brief grainlineInfo line
+    QLineF                     m_fold_line;        ///< Fold line, node to node, in piece coordinates.
+    pattern_piece::FoldLineGraphic m_fold_line_graphic; ///< Fold line arrow and label, in piece coordinates.
     VTextManager               m_tmPiece;          /// @brief m_tmPiece text manager for laying out piece info
     VTextManager               m_tmPattern;        /// @brief m_tmPattern text manager for laying out pattern info */
 

@@ -129,6 +129,8 @@ PatternPieceDialog::PatternPieceDialog(const VContainer *data, const quint32 &to
     , m_my(0)
     , m_inLayout(true)
     , m_isLocked(false)
+    , m_user_on_fold(false)
+    , m_fold_line_formula_ok(true)
     , m_dialog()
     , m_anchorPoints()
     , m_oldData()
@@ -164,6 +166,7 @@ PatternPieceDialog::PatternPieceDialog(const VContainer *data, const quint32 &to
     initializePropertiesTab();
     initializeLabelsTab();
     initializeGrainlineTab();
+    initializeFoldLineTab();
     initializeAnchorsTab();
     initializeNotchesTab();
 
@@ -260,6 +263,7 @@ VPiece PatternPieceDialog::GetPiece() const
 //---------------------------------------------------------------------------------------------------------------------
 void PatternPieceDialog::SetPiece(const VPiece &piece)
 {
+    m_fold_line_sa = FoldLineSeamAllowance();
     ui->mainPath_ListWidget->clear();
     for (int i = 0; i < piece.GetPath().nodeCount(); ++i)
     {
@@ -324,7 +328,21 @@ void PatternPieceDialog::SetPiece(const VPiece &piece)
     setCurrentText(ui->foldPosition_ComboBox, m_oldData.GetFoldPosition());
 
     ui->quantity_SpinBox->setValue(m_oldData.GetQuantity());
-    ui->fold_CheckBox->setChecked(m_oldData.IsOnFold());
+    // A valid fold line sets "on fold"; the user choice stays apart.
+    m_user_on_fold = m_oldData.IsOnFold() && !piece.hasFoldLine(data);
+    updateFoldCheckBox();
+
+    const Unit unit = *data->GetPatternUnit();
+    setFoldLineFormula(ui->foldLineLengthFormula_PlainTextEdit,
+                       piece.foldLineLength().isEmpty() ? VPiece::defaultFoldLineLength(unit) : piece.foldLineLength());
+    setFoldLineFormula(ui->foldLineWidthFormula_PlainTextEdit,
+                       piece.foldLineWidth().isEmpty() ? VPiece::defaultFoldLineWidth(unit) : piece.foldLineWidth());
+    setFoldLineFormula(ui->foldLineArrowLengthFormula_PlainTextEdit,
+                       piece.foldLineArrowLength().isEmpty() ? VPiece::defaultFoldLineArrowLength(unit)
+                                                             : piece.foldLineArrowLength());
+    setFoldLineFormula(ui->foldLineArrowWidthFormula_PlainTextEdit,
+                       piece.foldLineArrowWidth().isEmpty() ? VPiece::defaultFoldLineArrowWidth(unit)
+                                                            : piece.foldLineArrowWidth());
     m_pieceLabelLines = m_oldData.GetLabelTemplate();
 
     ui->arrow_ComboBox->setCurrentIndex(int(piece.GetGrainlineGeometry().getArrowType()));
@@ -545,6 +563,7 @@ void PatternPieceDialog::CheckState()
     ok_Button->setEnabled(flagName
                     && flagFormula
                     && flagMainPath
+                    && m_fold_line_formula_ok
                     && flagGrainlineArrow && (flagGrainlineFormula || flagGrainlineAnchor)
                     && flagPieceLabelAngle && (flagPieceLabelFormula || flagPieceLabelAnchor)
                     && flagPatternLabelAngle && (flagPatternLabelFormula || flagPatternLabelAnchor));
@@ -580,6 +599,15 @@ void PatternPieceDialog::CheckState()
         setErrorText(TabOrder::Paths, tr("Paths"));
     }
 
+    // Place On Fold tab: formula errors, or a fold line warning from validateObjects().
+    if (m_fold_line_formula_ok && ui->foldLineStatus_Label->text().isEmpty())
+    {
+        clearErrorText(TabOrder::FoldLine, tr("Place On Fold "));
+    }
+    else
+    {
+        setErrorText(TabOrder::FoldLine, tr("Place On Fold"));
+    }
 }
 
 void PatternPieceDialog::setErrorText(TabOrder tab, QString text)
@@ -761,6 +789,10 @@ void PatternPieceDialog::closeEvent(QCloseEvent *event)
     ui->rotationFormula_LineEdit->blockSignals(true);
     ui->lengthFormula_LineEdit->blockSignals(true);
     ui->arrowlLengthFormula_LineEdit->blockSignals(true);
+    ui->foldLineLengthFormula_PlainTextEdit->blockSignals(true);
+    ui->foldLineWidthFormula_PlainTextEdit->blockSignals(true);
+    ui->foldLineArrowLengthFormula_PlainTextEdit->blockSignals(true);
+    ui->foldLineArrowWidthFormula_PlainTextEdit->blockSignals(true);
     DialogTool::closeEvent(event);
 }
 
@@ -886,6 +918,8 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
 
     QAction *actionReverse   = nullptr;
     QAction *actionDuplicate = nullptr;
+    QAction* action_fold_line_begin = nullptr;
+    QAction* action_fold_line_end = nullptr;
 
     if (rowNode.GetTypeTool() != Tool::NodePoint)
     {
@@ -933,6 +967,15 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
         action3Notch = notchCountMenu->addAction(QIcon(), QStringLiteral("3"));
 
         actionRemoveNotch = menu->addAction(tr("Remove Notch"));
+
+        // Fold line begin and end marks. isMainPathValid() reports an invalid fold line.
+        QMenu* fold_line_menu = menu->addMenu(tr("Place On Fold"));
+        action_fold_line_begin = fold_line_menu->addAction(tr("Begin"));
+        action_fold_line_begin->setCheckable(true);
+        action_fold_line_begin->setChecked(rowNode.foldLineEnd() == FoldLineEnd::Begin);
+        action_fold_line_end = fold_line_menu->addAction(tr("End"));
+        action_fold_line_end->setCheckable(true);
+        action_fold_line_end->setChecked(rowNode.foldLineEnd() == FoldLineEnd::End);
 
         QAction *separator = new QAction(this);
         separator->setSeparator(true);
@@ -982,6 +1025,12 @@ void PatternPieceDialog::showMainPathContextMenu(const QPoint &pos)
         {
             excludeNode(item, exclude);
         }
+    }
+    else if (selectedAction == action_fold_line_begin || selectedAction == action_fold_line_end)
+    {
+        // A checked mark clears. An unchecked mark moves to this row.
+        const FoldLineEnd end = selectedAction == action_fold_line_begin ? FoldLineEnd::Begin : FoldLineEnd::End;
+        setFoldLineNode(rowItem, rowNode.foldLineEnd() == end ? FoldLineEnd::None : end);
     }
     else // notch actions - apply to every selected point node, keeping its other notch settings
     {
@@ -1227,15 +1276,10 @@ void PatternPieceDialog::showAnchorsContextMenu(const QPoint &pos)
 //---------------------------------------------------------------------------------------------------------------------
 void PatternPieceDialog::nodeListChanged()
 {
-    if (!applyAllowed)
-    {
-        auto visPath = qobject_cast<PatternPieceVisual *>(vis);
-        SCASSERT(visPath != nullptr);
-        visPath->SetPiece(CreatePiece());
-        visPath->RefreshGeometry();
-    }
+    refreshVisual();
     initializeNodesList();
     initializeNotchesList();
+    initializeFoldLineLists();
     customSeamAllowanceChanged(ui->customSeamAllowance_ListWidget->currentRow());
     setMoveExclusions();
 }
@@ -1309,6 +1353,7 @@ void PatternPieceDialog::nodeChanged(int index)
             w2Formula = qApp->translateVariables()->FormulaToUser(w2Formula, qApp->Settings()->getOsSeparator());
 
             ui->afterWidthFormula_PlainTextEdit->setPlainText(w2Formula);
+            lockFoldLineSeamAllowance();
 
             //Angle type
             ui->angle_ComboBox->setEnabled(true);
@@ -2404,6 +2449,7 @@ void PatternPieceDialog::evaluateBeforeWidth()
         const QString formulaSABefore = getFormulaFromUser(ui->beforeWidthFormula_PlainTextEdit);
         updateNodeBeforeSeamAllowance(formulaSABefore);
         enableDefaultButton(ui->beforeDefault_PushButton, formulaSABefore);
+        lockFoldLineSeamAllowance();
     }
 }
 
@@ -2420,6 +2466,7 @@ void PatternPieceDialog::evaluateAfterWidth()
         const QString formulaSAAfter = getFormulaFromUser(ui->afterWidthFormula_PlainTextEdit);
         updateNodeAfterSeamAllowance(formulaSAAfter);
         enableDefaultButton(ui->afterDefault_PushButton, formulaSAAfter);
+        lockFoldLineSeamAllowance();
     }
 }
 
@@ -2654,7 +2701,11 @@ VPiece PatternPieceDialog::CreatePiece() const
     piece.GetPatternPieceData().SetTilt(ui->tilt_ComboBox->currentData().toString());
     piece.GetPatternPieceData().SetFoldPosition(ui->foldPosition_ComboBox->currentData().toString());
     piece.GetPatternPieceData().SetQuantity(ui->quantity_SpinBox->value());
-    piece.GetPatternPieceData().SetOnFold(ui->fold_CheckBox->isChecked());
+    piece.GetPatternPieceData().SetOnFold(ui->fold_CheckBox->isChecked() || piece.hasFoldLine(data));
+    piece.setFoldLineLength(getFormulaFromUser(ui->foldLineLengthFormula_PlainTextEdit));
+    piece.setFoldLineWidth(getFormulaFromUser(ui->foldLineWidthFormula_PlainTextEdit));
+    piece.setFoldLineArrowLength(getFormulaFromUser(ui->foldLineArrowLengthFormula_PlainTextEdit));
+    piece.setFoldLineArrowWidth(getFormulaFromUser(ui->foldLineArrowWidthFormula_PlainTextEdit));
     piece.GetPatternPieceData().SetLabelTemplate(m_pieceLabelLines);
     piece.GetPatternPieceData().SetVisible(ui->pieceLabel_GroupBox->isChecked());
     piece.GetPatternPieceData().SetLabelWidth(getFormulaFromUser(ui->pieceLabelWidthFormula_LineEdit));
@@ -2860,15 +2911,88 @@ bool PatternPieceDialog::isMainPathValid() const
             ui->status_Label->setText(warning);
             return  false;
         }
+        else
+        {
+            const QString fold_line_warning = foldLineWarning();
+            if (!fold_line_warning.isEmpty())
+            {
+                warning += fold_line_warning;
+                ui->status_Label->setText(warning);
+                return false;
+            }
+        }
     }
 
     return true;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line warning for the main path.
+/// @return empty without fold line nodes, or with a valid fold line.
+QString PatternPieceDialog::foldLineWarning() const
+{
+    const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
+    const bool has_fold_node = std::any_of(nodes.cbegin(), nodes.cend(), [](const VPieceNode& node)
+    {
+        return node.isFoldLine();
+    });
+    if (!has_fold_node || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty())
+    {
+        return QString();
+    }
+
+    // Excluded nodes don't count.
+    const auto mark_count = [&nodes](FoldLineEnd end)
+    {
+        return std::count_if(nodes.cbegin(), nodes.cend(), [end](const VPieceNode& node)
+        {
+            return !node.isExcluded() && node.foldLineEnd() == end;
+        });
+    };
+
+    // One point in both lists: foldLinePointChanged() gave its row the begin mark and no row the end mark.
+    const quint32 begin_id = ui->foldLineBegin_ComboBox->currentData().toUInt();
+    const bool begin_row_marked = std::any_of(nodes.cbegin(), nodes.cend(), [begin_id](const VPieceNode& node)
+    {
+        return node.GetId() == begin_id && node.foldLineEnd() == FoldLineEnd::Begin;
+    });
+    if (begin_id != NULL_ID && begin_id == ui->foldLineEnd_ComboBox->currentData().toUInt() && begin_row_marked
+        && mark_count(FoldLineEnd::End) == 0)
+    {
+        return tr("Place On Fold needs different Begin and End points!");
+    }
+
+    if (mark_count(FoldLineEnd::Begin) != 1 || mark_count(FoldLineEnd::End) != 1)
+    {
+        return tr("Place On Fold needs one Begin point and one End point!");
+    }
+
+    // The fold line runs clockwise from the Begin point to the End point.
+    if (VPiece::isCurveBetweenFoldLineEnds(nodes))
+    {
+        return tr("No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. "
+                  "Choose other Begin and End points.");
+    }
+    return tr("Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!");
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void PatternPieceDialog::validateObjects(bool value)
 {
     flagMainPath = value;
+    updateFoldCheckBox(); // a move, delete or exclude can add or remove the fold line
+
+    // Show the widths the fold line changed.
+    if (updateFoldLineSeamAllowance())
+    {
+        refreshVisual();
+        nodeChanged(ui->nodes_ComboBox->currentIndex());
+    }
+
+    // The Place On Fold tab shows the fold line warning too.
+    const QString fold_line_warning = foldLineWarning();
+    ui->foldLineStatus_Label->setText(fold_line_warning.isEmpty() ? QString()
+                                                                  : DialogWarningIcon() + fold_line_warning);
     CheckState();
 }
 
@@ -3252,6 +3376,12 @@ void PatternPieceDialog::initializePropertiesTab()
 
     connect(ui->pieceName_LineEdit, &QLineEdit::textChanged, this, &PatternPieceDialog::pieceNameChanged);
     connect(ui->colorPicker_ToolButton, &QToolButton::clicked, this, &PatternPieceDialog::pieceColorChanged);
+
+    // Only a click records the user choice.
+    connect(ui->fold_CheckBox, &QCheckBox::clicked, this, [this](bool checked)
+    {
+        m_user_on_fold = checked;
+    });
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -3434,6 +3564,240 @@ void PatternPieceDialog::initializeAnchorsTab()
     ui->anchorPoints_ListWidget->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->anchorPoints_ListWidget, &QListWidget::customContextMenuRequested, this,
             &PatternPieceDialog::showAnchorsContextMenu);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the default fold line formulas and connects the formula boxes.
+void PatternPieceDialog::initializeFoldLineTab()
+{
+    const Unit unit = *data->GetPatternUnit();
+    setFoldLineFormula(ui->foldLineLengthFormula_PlainTextEdit, VPiece::defaultFoldLineLength(unit));
+    setFoldLineFormula(ui->foldLineWidthFormula_PlainTextEdit, VPiece::defaultFoldLineWidth(unit));
+    setFoldLineFormula(ui->foldLineArrowLengthFormula_PlainTextEdit, VPiece::defaultFoldLineArrowLength(unit));
+    setFoldLineFormula(ui->foldLineArrowWidthFormula_PlainTextEdit, VPiece::defaultFoldLineArrowWidth(unit));
+
+    // Each formula box: a change shows the new value, the button opens the formula wizard.
+    const auto connect_formula = [this](QPlainTextEdit* edit, QToolButton* button, const QString& title)
+    {
+        connect(edit, &QPlainTextEdit::textChanged, this, &PatternPieceDialog::evaluateFoldLine);
+        connect(button, &QToolButton::clicked, this, [this, edit, title]()
+        {
+            editFoldLineFormula(edit, title);
+        });
+    };
+    connect_formula(ui->foldLineLengthFormula_PlainTextEdit, ui->foldLineLength_ToolButton, tr("Edit length"));
+    connect_formula(ui->foldLineWidthFormula_PlainTextEdit, ui->foldLineWidth_ToolButton, tr("Edit width"));
+    connect_formula(ui->foldLineArrowLengthFormula_PlainTextEdit, ui->foldLineArrowLength_ToolButton,
+                    tr("Edit arrow length"));
+    connect_formula(ui->foldLineArrowWidthFormula_PlainTextEdit, ui->foldLineArrowWidth_ToolButton,
+                    tr("Edit arrow width"));
+
+    // A choice in the Begin or End list moves that mark in the main path.
+    initializeFoldLineLists();
+    connect(ui->foldLineBegin_ComboBox, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
+            &PatternPieceDialog::foldLinePointChanged);
+    connect(ui->foldLineEnd_ComboBox, static_cast<void (QComboBox::*)(int)>(&QComboBox::currentIndexChanged), this,
+            &PatternPieceDialog::foldLinePointChanged);
+
+    evaluateFoldLine();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Fills the Begin and End lists with the main path points. Each list shows the point with its mark.
+///
+/// Excluded points are not in the lists. "None" is first.
+void PatternPieceDialog::initializeFoldLineLists()
+{
+    QComboBox* boxes[2] = {ui->foldLineBegin_ComboBox, ui->foldLineEnd_ComboBox};
+    const FoldLineEnd marks[2] = {FoldLineEnd::Begin, FoldLineEnd::End};
+    const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
+
+    for (int k = 0; k < 2; ++k)
+    {
+        QComboBox* box = boxes[k];
+        box->blockSignals(true);
+        box->clear();
+        box->addItem(tr("None"), NULL_ID);
+        for (const VPieceNode& node : nodes)
+        {
+            if (node.GetTypeTool() != Tool::NodePoint || node.isExcluded())
+            {
+                continue;
+            }
+
+            // The point name without the mark.
+            VPieceNode plain = node;
+            plain.setFoldLineEnd(FoldLineEnd::None);
+            box->addItem(getNodeInfo(plain).name, node.GetId());
+            if (node.foldLineEnd() == marks[k])
+            {
+                box->setCurrentIndex(box->count() - 1);
+            }
+        }
+        box->blockSignals(false);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Moves the fold line marks in the main path to the points in the Begin and End lists.
+///
+/// A point in both lists keeps the begin mark; foldLineWarning() reports it. The lists keep the user choice.
+void PatternPieceDialog::foldLinePointChanged()
+{
+    const quint32 begin_id = ui->foldLineBegin_ComboBox->currentData().toUInt();
+    const quint32 end_id = ui->foldLineEnd_ComboBox->currentData().toUInt();
+
+    for (int i = 0; i < ui->mainPath_ListWidget->count(); ++i)
+    {
+        QListWidgetItem* item = ui->mainPath_ListWidget->item(i);
+        const VPieceNode node = qvariant_cast<VPieceNode>(item->data(Qt::UserRole));
+        FoldLineEnd mark = FoldLineEnd::None;
+        if (node.GetId() == begin_id)
+        {
+            mark = FoldLineEnd::Begin;
+        }
+        else if (node.GetId() == end_id)
+        {
+            mark = FoldLineEnd::End;
+        }
+
+        if (node.foldLineEnd() != mark)
+        {
+            setFoldLineNode(item, mark);
+        }
+    }
+
+    // Refresh the piece and the other node lists, but not the Begin and End lists.
+    refreshVisual();
+    initializeNodesList();
+    initializeNotchesList();
+    validateObjects(isMainPathValid());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the main path seam allowance widths on the fold line to 0.
+/// @return true if a width or a fold line side changed.
+///
+/// A side that leaves the fold line gets its width back.
+bool PatternPieceDialog::updateFoldLineSeamAllowance()
+{
+    QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
+    const FoldLineSeamAllowance old_sides = m_fold_line_sa;
+    const bool changed = VPiece::setFoldLineSeamAllowance(nodes, data, m_fold_line_sa);
+    if (changed)
+    {
+        for (int i = 0; i < nodes.size(); ++i)
+        {
+            ui->mainPath_ListWidget->item(i)->setData(Qt::UserRole, QVariant::fromValue(nodes.at(i)));
+        }
+    }
+
+    // A side with 0 can join the fold line with no width change. Its fields still need the lock.
+    return changed || old_sides.before.keys() != m_fold_line_sa.before.keys()
+                   || old_sides.after.keys() != m_fold_line_sa.after.keys();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Locks the seam allowance widths of the selected node on its fold line sides. They stay 0.
+void PatternPieceDialog::lockFoldLineSeamAllowance()
+{
+    const quint32 id = ui->nodes_ComboBox->currentData().toUInt();
+    if (m_fold_line_sa.before.contains(id))
+    {
+        ui->beforeWidthFormula_PlainTextEdit->setEnabled(false);
+        ui->beforeExpr_ToolButton->setEnabled(false);
+        ui->beforeDefault_PushButton->setEnabled(false);
+    }
+    if (m_fold_line_sa.after.contains(id))
+    {
+        ui->afterWidthFormula_PlainTextEdit->setEnabled(false);
+        ui->afterExpr_ToolButton->setEnabled(false);
+        ui->afterDefault_PushButton->setEnabled(false);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Draws the piece again while the dialog adds a new piece.
+void PatternPieceDialog::refreshVisual()
+{
+    if (!applyAllowed)
+    {
+        auto visPath = qobject_cast<PatternPieceVisual*>(vis);
+        SCASSERT(visPath != nullptr);
+        visPath->SetPiece(CreatePiece());
+        visPath->RefreshGeometry();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Shows the fold line formula values. Marks the tab for a failed or not positive formula.
+void PatternPieceDialog::evaluateFoldLine()
+{
+    // Line length, line width, arrow length, arrow width.
+    QPlainTextEdit* edits[4] = {ui->foldLineLengthFormula_PlainTextEdit, ui->foldLineWidthFormula_PlainTextEdit,
+                                ui->foldLineArrowLengthFormula_PlainTextEdit,
+                                ui->foldLineArrowWidthFormula_PlainTextEdit};
+    QLabel* names[4] = {ui->foldLineLength_Label, ui->foldLineWidth_Label, ui->foldLineArrowLength_Label,
+                        ui->foldLineArrowWidth_Label};
+    QLabel* values[4] = {ui->foldLineLengthValue_Label, ui->foldLineWidthValue_Label,
+                         ui->foldLineArrowLengthValue_Label, ui->foldLineArrowWidthValue_Label};
+
+    m_fold_line_formula_ok = true;
+    for (int i = 0; i < 4; ++i)
+    {
+        QString value_text;
+        try
+        {
+            const QString formula = qApp->translateVariables()->FormulaFromUser(edits[i]->toPlainText().simplified(),
+                                                                                qApp->Settings()->getOsSeparator());
+            Calculator calculation;
+            const qreal value = calculation.EvalFormula(data->DataVariables(), formula);
+            if (qIsInf(value) || qIsNaN(value))
+            {
+                throw qmu::QmuParserError(tr("Infinite/undefined result"));
+            }
+            if (value <= 0)
+            {
+                throw qmu::QmuParserError(tr("Length should be positive"));
+            }
+            value_text = QString::number(value, 'f', 2) + QLatin1Char(' ') + UnitsToStr(qApp->patternUnit());
+            values[i]->setToolTip(tr("Value"));
+            ChangeColor(names[i], okColor);
+        }
+        catch (qmu::QmuParserError& error)
+        {
+            value_text = tr("Error");
+            values[i]->setToolTip(tr("Parser error: %1").arg(error.GetMsg()));
+            ChangeColor(names[i], Qt::red);
+            m_fold_line_formula_ok = false;
+        }
+        values[i]->setText(value_text);
+    }
+
+    // CheckState() marks the tab.
+    CheckState();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Opens the formula wizard for a fold line formula.
+void PatternPieceDialog::editFoldLineFormula(QPlainTextEdit* edit, const QString& title)
+{
+    EditFormulaDialog dialog(data, NULL_ID, ToolDialog, this);
+    dialog.setWindowTitle(title);
+    dialog.SetFormula(qApp->translateVariables()->TryFormulaFromUser(edit->toPlainText(),
+                                                                     qApp->Settings()->getOsSeparator()));
+    dialog.setCheckLessThanZero(true);
+    if (dialog.exec() == QDialog::Accepted)
+    {
+        setFoldLineFormula(edit, dialog.GetFormula().replace(QLatin1Char('\n'), QLatin1Char(' ')));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Shows a fold line formula in user form.
+void PatternPieceDialog::setFoldLineFormula(QPlainTextEdit* edit, const QString& formula)
+{
+    edit->setPlainText(qApp->translateVariables()->FormulaToUser(formula, qApp->Settings()->getOsSeparator()));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -3822,6 +4186,50 @@ QString PatternPieceDialog::createPieceName() const
     rowItem->setIcon(QIcon(info.icon));
     rowItem->setText(info.name);
     rowItem->setFont(NodeFont(rowNode.isExcluded()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the fold line mark of a point node. Skips curve nodes.
+/// @param row_item list widget item of the row.
+/// @param end begin, end, or none to clear the mark. A begin or end mark leaves the other rows.
+void PatternPieceDialog::setFoldLineNode(QListWidgetItem* row_item, FoldLineEnd end)
+{
+    if (qvariant_cast<VPieceNode>(row_item->data(Qt::UserRole)).GetTypeTool() != Tool::NodePoint)
+    {
+        return;
+    }
+
+    // Writes the mark to the row data and the row name.
+    const auto mark_row = [this](QListWidgetItem* item, FoldLineEnd mark)
+    {
+        VPieceNode node = qvariant_cast<VPieceNode>(item->data(Qt::UserRole));
+        node.setFoldLineEnd(mark);
+        item->setData(Qt::UserRole, QVariant::fromValue(node));
+        item->setText(getNodeInfo(node, true).name);
+    };
+
+    // One begin node and one end node: clear the mark from the other rows first.
+    for (int i = 0; end != FoldLineEnd::None && i < ui->mainPath_ListWidget->count(); ++i)
+    {
+        QListWidgetItem* item = ui->mainPath_ListWidget->item(i);
+        if (item != row_item && qvariant_cast<VPieceNode>(item->data(Qt::UserRole)).foldLineEnd() == end)
+        {
+            mark_row(item, FoldLineEnd::None);
+        }
+    }
+    mark_row(row_item, end);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks and locks the "on fold" box while the main path has a valid fold line.
+///
+/// Without a fold line, the box shows the user choice again.
+void PatternPieceDialog::updateFoldCheckBox()
+{
+    const bool has_fold_line =
+        !VPiece::foldLineNodeIndexes(GetListInternals<VPieceNode>(ui->mainPath_ListWidget), data).isEmpty();
+    ui->fold_CheckBox->setChecked(has_fold_line || m_user_on_fold);
+    ui->fold_CheckBox->setEnabled(!has_fold_line);
 }
 
 //---------------------------------------------------------------------------------------------------------------------

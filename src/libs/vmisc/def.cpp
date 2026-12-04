@@ -870,6 +870,42 @@ NotchSubType stringToNotchSubType(const QString &value)
     return NotchSubType::Straightforward;
 }
 
+const QString strFoldLineBegin = QStringLiteral("begin");
+const QString strFoldLineEnd   = QStringLiteral("end");
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the pattern file value of a fold line mark.
+/// @return "begin" or "end"; empty for FoldLineEnd::None.
+QString foldLineEndToString(FoldLineEnd end)
+{
+    switch (end)
+    {
+        case FoldLineEnd::Begin:
+            return strFoldLineBegin;
+        case FoldLineEnd::End:
+            return strFoldLineEnd;
+        default:
+            break;
+    }
+    return QString();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line mark of a pattern file value.
+/// @return FoldLineEnd::None for an empty or unknown value.
+FoldLineEnd stringToFoldLineEnd(const QString& value)
+{
+    if (value == strFoldLineBegin)
+    {
+        return FoldLineEnd::Begin;
+    }
+    if (value == strFoldLineEnd)
+    {
+        return FoldLineEnd::End;
+    }
+    return FoldLineEnd::None;
+}
+
 
 //---------------------------------------------------------------------------------------------------------------------
 Unit StrToUnits(const QString &unit)

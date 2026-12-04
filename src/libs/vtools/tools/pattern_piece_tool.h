@@ -54,6 +54,7 @@
 #include <qcompilerdetection.h>
 #include <QObject>
 #include <QGraphicsPathItem>
+#include <QGraphicsSimpleTextItem>
 
 #include "vinteractivetool.h"
 
@@ -118,6 +119,7 @@ public:
     static void addPieceLabel(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
     static void addPatternLabel(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
     static void addGrainline(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
+    static void addFoldLine(VAbstractPattern* doc, QDomElement& dom_element, const VPiece& piece);
 
     void                 updatePiece(const VPiece &piece);
     void                 RefreshGeometry();
@@ -199,12 +201,17 @@ private:
     VTextGraphicsItem      *m_patternInfo;
     VGrainlineItem         *m_grainLine;
     QGraphicsPathItem      *m_notches;
+    QGraphicsPathItem*       m_fold_line;             ///< Fold line.
+    QGraphicsPathItem*       m_fold_line_arrow;       ///< Arrow line that points at the fold line.
+    QGraphicsPathItem*       m_fold_line_arrow_heads; ///< Filled arrow heads.
+    QGraphicsSimpleTextItem* m_fold_line_label;       ///< "Place On Fold" label.
 
                            PatternPieceTool(VAbstractPattern *doc, VContainer *data, const quint32 &id,
                                               const Source &typeCreation, VMainGraphicsScene *scene,
                                               const QString &blockName, QGraphicsItem * parent = nullptr);
 
     void                  updateExcludeState();
+    void                  refreshFoldLine(const VPiece& piece, const QVector<QPointF>& seam_allowance_points);
     void                  updateInternalPaths();
     QString               makeToolTip() const;
 

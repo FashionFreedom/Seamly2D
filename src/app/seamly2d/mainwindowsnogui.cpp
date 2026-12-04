@@ -1191,6 +1191,19 @@ void MainWindowsNoGUI::convertPdfToPs(const QStringList &params) const
 //---------------------------------------------------------------------------------------------------------------------
 void MainWindowsNoGUI::ObjFile(const QString &name, QGraphicsRectItem *paper, QGraphicsScene *scene) const
 {
+    // OBJ holds piece faces. The open fold line arrow would close into a false face, so the arrow and label stay out.
+    QList<QGraphicsItem*> hidden_items;
+    for (QGraphicsItem* item : scene->items())
+    {
+        const QString item_name = item->data(0).toString();
+        if (item->isVisible() && (item_name == QLatin1String("foldLineArrow")
+                                  || item_name == QLatin1String("foldLineLabel")))
+        {
+            item->setVisible(false);
+            hidden_items.append(item);
+        }
+    }
+
     VObjPaintDevice generator;
     generator.setFileName(name);
     generator.setSize(paper->rect().size().toSize());
@@ -1199,6 +1212,11 @@ void MainWindowsNoGUI::ObjFile(const QString &name, QGraphicsRectItem *paper, QG
     painter.begin(&generator);
     scene->render(&painter, paper->rect(), paper->rect(), Qt::IgnoreAspectRatio);
     painter.end();
+
+    for (QGraphicsItem* item : hidden_items)
+    {
+        item->setVisible(true);
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------

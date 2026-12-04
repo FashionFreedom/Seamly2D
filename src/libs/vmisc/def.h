@@ -270,6 +270,17 @@ enum class NotchSubType : unsigned char
 QString      notchSubTypeToString(NotchSubType type);
 NotchSubType stringToNotchSubType(const QString &value);
 
+/// @brief Fold line mark of a main path node.
+enum class FoldLineEnd : unsigned char
+{
+    None = 0, // Default
+    Begin,
+    End
+};
+
+QString      foldLineEndToString(FoldLineEnd end);
+FoldLineEnd  stringToFoldLineEnd(const QString& value);
+
 
 Unit         StrToUnits(const QString &unit);
 QString      UnitsToStr(const Unit &unit, const bool translate = false);

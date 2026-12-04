@@ -75,6 +75,11 @@ class QGraphicsItem;
 class QGraphicsPathItem;
 class VTextManager;
 
+namespace pattern_piece
+{
+class FoldLineGraphic;
+}
+
 class VLayoutPiece :public VAbstractPiece
 {
     Q_DECLARE_TR_FUNCTIONS(VLayoutPiece)
@@ -126,6 +131,11 @@ public:
 
     void                      setGrainline(const VGrainlineData& geom, const VContainer *pattern);
     QVector<QPointF>          getGrainline() const;
+
+    void                      setFoldLine(const QLineF& fold_line, const pattern_piece::FoldLineGraphic& graphic);
+    QLineF                    getFoldLine() const;
+    QLineF                    getFoldLineOnCutLine() const;
+    pattern_piece::FoldLineGraphic getFoldLineGraphic() const;
 
     QTransform                getTransform() const;
     void                      setTransform(const QTransform &transform);
@@ -179,6 +189,8 @@ private:
     void                                 createLabelItem(QGraphicsItem *parent, const QVector<QPointF> &labelShape,
                                                          const VTextManager &tm, bool textAsPaths) const;
     void                                 createGrainlineItem(QGraphicsItem *parent, bool textAsPaths) const;
+    void                                 createFoldLineItem(QGraphicsItem* parent, bool text_as_paths) const;
+    QPainterPath                         openAtFoldLine(const QVector<QPointF>& points) const;
 
     template <class T>
     QVector<T>                           Map(const QVector<T> &points) const;
