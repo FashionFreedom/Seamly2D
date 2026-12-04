@@ -53,6 +53,7 @@
 
 #include <QtGlobal>
 #include <QLineF>
+#include <QMap>
 #include <QSharedDataPointer>
 #include <QSharedPointer>
 
@@ -71,6 +72,13 @@ struct NotchData
     bool         isNotch {};
     bool         showCutline {};
     bool         showSeamline {};
+};
+
+/// Seam allowance width formulas that the fold line replaced with 0, by node id.
+struct FoldLineSeamAllowance
+{
+    QMap<quint32, QString> before {}; ///< Before widths.
+    QMap<quint32, QString> after {};  ///< After widths.
 };
 
 class VPieceData;
@@ -114,6 +122,8 @@ public:
     QVector<VPointF>         mainPathNodePoints(const VContainer *data, bool showExcluded = false) const;
     static QVector<int>      foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data);
     static bool              isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes);
+    static bool              setFoldLineSeamAllowance(QVector<VPieceNode>& nodes, const VContainer* data,
+                                                      FoldLineSeamAllowance& replaced);
     bool                     hasFoldLine(const VContainer* data) const;
     QLineF                   foldLine(const VContainer* data) const;
     QString                  foldLineLength() const;

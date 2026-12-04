@@ -493,6 +493,71 @@ void TST_VPiece::CurveBetweenFoldLineEnds() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Checks that the fold line sets its seam allowance widths to 0, and gives them back when it moves.
+void TST_VPiece::FoldLineSetsSeamAllowanceToZero() const
+{
+    const Unit unit = Unit::Mm;
+    QScopedPointer<VContainer> data(new VContainer(nullptr, &unit));
+    QVector<VPieceNode> nodes = squarePiece(data.data()).GetPath().getNodes();
+    const QString zero = QStringLiteral("0");
+    const QString user_width = QStringLiteral("5");
+    nodes[1].setBeforeSAFormula(user_width);
+
+    // Sets the marks: begin index, end index; -1 for none.
+    const auto mark = [&nodes](int begin, int end)
+    {
+        for (int i = 0; i < nodes.size(); ++i)
+        {
+            nodes[i].setFoldLineEnd(i == begin ? FoldLineEnd::Begin : i == end ? FoldLineEnd::End : FoldLineEnd::None);
+        }
+    };
+
+    // Before and after widths of each node.
+    const auto widths = [&nodes]()
+    {
+        QStringList list;
+        for (const VPieceNode& node : nodes)
+        {
+            list << node.GetFormulaSABefore() + QLatin1Char('|') + node.GetFormulaSAAfter();
+        }
+        return list;
+    };
+    const QString sa = currentSeamAllowance;
+
+    // Fold line A1 to A3 through A2: A1 after, A2 both sides, A3 before.
+    FoldLineSeamAllowance replaced;
+    mark(0, 2);
+    QVERIFY(VPiece::setFoldLineSeamAllowance(nodes, data.data(), replaced));
+    QCOMPARE(widths(), QStringList({sa + "|0", "0|0", "0|" + sa, sa + "|" + sa, sa + "|" + sa}));
+
+    // No change the second time.
+    QVERIFY(!VPiece::setFoldLineSeamAllowance(nodes, data.data(), replaced));
+
+    // End moves to A2: A2 after and A3 before get their widths back.
+    mark(0, 1);
+    QVERIFY(VPiece::setFoldLineSeamAllowance(nodes, data.data(), replaced));
+    QCOMPARE(widths(), QStringList({sa + "|0", "0|" + sa, sa + "|" + sa, sa + "|" + sa, sa + "|" + sa}));
+
+    // No fold line: A2 before gets the user width back.
+    mark(-1, -1);
+    QVERIFY(VPiece::setFoldLineSeamAllowance(nodes, data.data(), replaced));
+    QCOMPARE(widths(), QStringList({sa + "|" + sa, user_width + "|" + sa, sa + "|" + sa, sa + "|" + sa,
+                                    sa + "|" + sa}));
+    QVERIFY(replaced.before.isEmpty() && replaced.after.isEmpty());
+
+    // A saved fold line has 0 already. Without the fold line, the piece width comes back, not 0.
+    mark(0, 1);
+    nodes[0].setAfterSAFormula(zero);
+    nodes[1].setBeforeSAFormula(zero);
+    FoldLineSeamAllowance opened;
+    QVERIFY(!VPiece::setFoldLineSeamAllowance(nodes, data.data(), opened));
+    mark(-1, -1);
+    QVERIFY(VPiece::setFoldLineSeamAllowance(nodes, data.data(), opened));
+    QCOMPARE(nodes.at(0).GetFormulaSAAfter(), sa);
+    QCOMPARE(nodes.at(1).GetFormulaSABefore(), sa);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief Checks that the cut line runs on the fold line and keeps its width elsewhere.
 void TST_VPiece::FoldLineHasNoSeamAllowance() const
 {

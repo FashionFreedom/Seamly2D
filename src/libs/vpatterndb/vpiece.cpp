@@ -310,6 +310,85 @@ bool VPiece::isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the seam allowance widths on the fold line to 0.
+/// @param nodes main path nodes. The function changes their width formulas.
+/// @param data pattern data with the node points.
+/// @param replaced widths that the fold line replaced. Keep it between calls, so a side that leaves the fold line gets
+///        its width back.
+/// @return true if a width formula changed.
+///
+/// Fold line sides: after the begin node, before the end node, and both sides of the nodes between. A replaced width
+/// of 0 goes back as the piece width.
+bool VPiece::setFoldLineSeamAllowance(QVector<VPieceNode>& nodes, const VContainer* data,
+                                      FoldLineSeamAllowance& replaced)
+{
+    const QVector<int> run = foldLineNodeIndexes(nodes, data);
+
+    // Node ids with a fold line side.
+    QSet<quint32> before_ids;
+    QSet<quint32> after_ids;
+    for (int i = 0; i < run.size(); ++i)
+    {
+        const quint32 id = nodes.at(run.at(i)).GetId();
+        if (i > 0)
+        {
+            before_ids.insert(id);
+        }
+        if (i < run.size() - 1)
+        {
+            after_ids.insert(id);
+        }
+    }
+
+    const QString zero = QStringLiteral("0");
+
+    // A fold line side keeps its width in saved and gets 0. A side that leaves the fold line gets its width back.
+    const auto side_formula = [&zero](const QString& formula, quint32 id, const QSet<quint32>& fold_ids,
+                                      QMap<quint32, QString>& saved)
+    {
+        if (fold_ids.contains(id))
+        {
+            if (!saved.contains(id))
+            {
+                saved.insert(id, formula);
+            }
+            return zero;
+        }
+        if (saved.contains(id))
+        {
+            const QString width = saved.value(id);
+            return width == zero ? currentSeamAllowance : width;
+        }
+        return formula;
+    };
+
+    bool changed = false;
+    for (VPieceNode& node : nodes)
+    {
+        const QString before = side_formula(node.GetFormulaSABefore(), node.GetId(), before_ids, replaced.before);
+        const QString after = side_formula(node.GetFormulaSAAfter(), node.GetId(), after_ids, replaced.after);
+        if (before != node.GetFormulaSABefore() || after != node.GetFormulaSAAfter())
+        {
+            node.setBeforeSAFormula(before);
+            node.setAfterSAFormula(after);
+            changed = true;
+        }
+    }
+
+    // Forget the sides that left the fold line. A node can be in the path twice, so this waits for the loop end.
+    const auto forget = [](QMap<quint32, QString>& saved, const QSet<quint32>& fold_ids)
+    {
+        for (auto it = saved.begin(); it != saved.end();)
+        {
+            it = fold_ids.contains(it.key()) ? std::next(it) : saved.erase(it);
+        }
+    };
+    forget(replaced.before, before_ids);
+    forget(replaced.after, after_ids);
+    return changed;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /// @brief Returns true when the main path has a valid fold line.
 bool VPiece::hasFoldLine(const VContainer* data) const
 {

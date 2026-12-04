@@ -263,6 +263,7 @@ VPiece PatternPieceDialog::GetPiece() const
 //---------------------------------------------------------------------------------------------------------------------
 void PatternPieceDialog::SetPiece(const VPiece &piece)
 {
+    m_fold_line_sa = FoldLineSeamAllowance();
     ui->mainPath_ListWidget->clear();
     for (int i = 0; i < piece.GetPath().nodeCount(); ++i)
     {
@@ -1275,13 +1276,7 @@ void PatternPieceDialog::showAnchorsContextMenu(const QPoint &pos)
 //---------------------------------------------------------------------------------------------------------------------
 void PatternPieceDialog::nodeListChanged()
 {
-    if (!applyAllowed)
-    {
-        auto visPath = qobject_cast<PatternPieceVisual *>(vis);
-        SCASSERT(visPath != nullptr);
-        visPath->SetPiece(CreatePiece());
-        visPath->RefreshGeometry();
-    }
+    refreshVisual();
     initializeNodesList();
     initializeNotchesList();
     initializeFoldLineLists();
@@ -1358,6 +1353,7 @@ void PatternPieceDialog::nodeChanged(int index)
             w2Formula = qApp->translateVariables()->FormulaToUser(w2Formula, qApp->Settings()->getOsSeparator());
 
             ui->afterWidthFormula_PlainTextEdit->setPlainText(w2Formula);
+            lockFoldLineSeamAllowance();
 
             //Angle type
             ui->angle_ComboBox->setEnabled(true);
@@ -2453,6 +2449,7 @@ void PatternPieceDialog::evaluateBeforeWidth()
         const QString formulaSABefore = getFormulaFromUser(ui->beforeWidthFormula_PlainTextEdit);
         updateNodeBeforeSeamAllowance(formulaSABefore);
         enableDefaultButton(ui->beforeDefault_PushButton, formulaSABefore);
+        lockFoldLineSeamAllowance();
     }
 }
 
@@ -2469,6 +2466,7 @@ void PatternPieceDialog::evaluateAfterWidth()
         const QString formulaSAAfter = getFormulaFromUser(ui->afterWidthFormula_PlainTextEdit);
         updateNodeAfterSeamAllowance(formulaSAAfter);
         enableDefaultButton(ui->afterDefault_PushButton, formulaSAAfter);
+        lockFoldLineSeamAllowance();
     }
 }
 
@@ -2983,6 +2981,13 @@ void PatternPieceDialog::validateObjects(bool value)
 {
     flagMainPath = value;
     updateFoldCheckBox(); // a move, delete or exclude can add or remove the fold line
+
+    // Show the widths the fold line changed.
+    if (updateFoldLineSeamAllowance())
+    {
+        refreshVisual();
+        nodeChanged(ui->nodes_ComboBox->currentIndex());
+    }
 
     // The Place On Fold tab shows the fold line warning too.
     const QString fold_line_warning = foldLineWarning();
@@ -3663,6 +3668,58 @@ void PatternPieceDialog::foldLinePointChanged()
     }
 
     // Refresh the piece and the other node lists, but not the Begin and End lists.
+    refreshVisual();
+    initializeNodesList();
+    initializeNotchesList();
+    validateObjects(isMainPathValid());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the main path seam allowance widths on the fold line to 0.
+/// @return true if a width or a fold line side changed.
+///
+/// A side that leaves the fold line gets its width back.
+bool PatternPieceDialog::updateFoldLineSeamAllowance()
+{
+    QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
+    const FoldLineSeamAllowance old_sides = m_fold_line_sa;
+    const bool changed = VPiece::setFoldLineSeamAllowance(nodes, data, m_fold_line_sa);
+    if (changed)
+    {
+        for (int i = 0; i < nodes.size(); ++i)
+        {
+            ui->mainPath_ListWidget->item(i)->setData(Qt::UserRole, QVariant::fromValue(nodes.at(i)));
+        }
+    }
+
+    // A side with 0 can join the fold line with no width change. Its fields still need the lock.
+    return changed || old_sides.before.keys() != m_fold_line_sa.before.keys()
+                   || old_sides.after.keys() != m_fold_line_sa.after.keys();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Locks the seam allowance widths of the selected node on its fold line sides. They stay 0.
+void PatternPieceDialog::lockFoldLineSeamAllowance()
+{
+    const quint32 id = ui->nodes_ComboBox->currentData().toUInt();
+    if (m_fold_line_sa.before.contains(id))
+    {
+        ui->beforeWidthFormula_PlainTextEdit->setEnabled(false);
+        ui->beforeExpr_ToolButton->setEnabled(false);
+        ui->beforeDefault_PushButton->setEnabled(false);
+    }
+    if (m_fold_line_sa.after.contains(id))
+    {
+        ui->afterWidthFormula_PlainTextEdit->setEnabled(false);
+        ui->afterExpr_ToolButton->setEnabled(false);
+        ui->afterDefault_PushButton->setEnabled(false);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Draws the piece again while the dialog adds a new piece.
+void PatternPieceDialog::refreshVisual()
+{
     if (!applyAllowed)
     {
         auto visPath = qobject_cast<PatternPieceVisual*>(vis);
@@ -3670,9 +3727,6 @@ void PatternPieceDialog::foldLinePointChanged()
         visPath->SetPiece(CreatePiece());
         visPath->RefreshGeometry();
     }
-    initializeNodesList();
-    initializeNotchesList();
-    validateObjects(isMainPathValid());
 }
 
 //---------------------------------------------------------------------------------------------------------------------

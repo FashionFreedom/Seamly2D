@@ -69,6 +69,7 @@ private slots:
     void FoldLineNodeIndexes() const;
     void CurveBetweenFoldLineEnds_data() const;
     void CurveBetweenFoldLineEnds() const;
+    void FoldLineSetsSeamAllowanceToZero() const;
     void FoldLineHasNoSeamAllowance() const;
     void FoldLineThroughPointHasNoSeamAllowance() const;
     void FoldLineRunsBeginToEnd_data() const;
