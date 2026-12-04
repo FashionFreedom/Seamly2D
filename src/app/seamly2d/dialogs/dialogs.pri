@@ -12,6 +12,7 @@ HEADERS += \
     $$PWD/export_progress_dialog.h \
     $$PWD/layoutsettings_dialog.h \
     $$PWD/dialoglayoutprogress.h \
+    $$PWD/log_viewer_dialog.h \
     $$PWD/variables_dialog.h \
     $$PWD/final_measurements_dialog.h \
     $$PWD/export_layout_dialog.h \
@@ -39,6 +40,7 @@ SOURCES += \
     $$PWD/export_progress_dialog.cpp \
     $$PWD/layoutsettings_dialog.cpp \
     $$PWD/dialoglayoutprogress.cpp \
+    $$PWD/log_viewer_dialog.cpp \
     $$PWD/variables_dialog.cpp \
     $$PWD/final_measurements_dialog.cpp \
     $$PWD/export_layout_dialog.cpp \
@@ -69,6 +71,7 @@ FORMS += \
     $$PWD/groups_widget.ui \
     $$PWD/history_dialog.ui \
     $$PWD/layoutsettings_dialog.ui \
+    $$PWD/log_viewer_dialog.ui \
     $$PWD/pieces_widget.ui \
     $$PWD/piece_info_dialog.ui \
     $$PWD/shortcuts_dialog.ui \

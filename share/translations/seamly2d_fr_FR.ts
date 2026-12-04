@@ -3554,20 +3554,21 @@ points de contrôle</translation>
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Enregistrer le message d&apos;erreur</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Fichiers texte</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossible d&apos;enregistrer le fichier %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5410,6 +5411,125 @@ Le programme est fourni &quot;TEL QUEL&quot;sans aucune garantie, y compris la g
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Visionneuse de journaux d&apos;application</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nom du fichier</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Date de modification</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copier dans le presse-papiers</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Enregistrer le journal</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Supprimer le journal</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Supprimer tous les anciens journaux</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Ouvrir le dossier des journaux</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fermer</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Session actuelle</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Dernier jour (24 heures)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>2 derniers jours</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Tous les fichiers journaux</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Impossible d&apos;ouvrir le fichier : %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Supprimer le fichier journal</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Voulez-vous vraiment déplacer « %1 » vers la corbeille ?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Impossible de déplacer « %1 » vers la corbeille. Il est peut-être verrouillé par la session active.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Aucun ancien journal</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Il n&apos;y a aucun fichier journal inactif à supprimer.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Voulez-vous vraiment déplacer %n ancien fichier journal vers la corbeille ?</numerusform>
+            <numerusform>Voulez-vous vraiment déplacer %n anciens fichiers journaux vers la corbeille ?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Suppression incomplète</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Impossible de déplacer %n fichier journal vers la corbeille. Il est peut-être verrouillé par une autre session en cours.</numerusform>
+            <numerusform>Impossible de déplacer %n fichiers journaux vers la corbeille. Ils sont peut-être verrouillés par une autre session en cours.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Enregistrer le fichier journal</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Fichiers journaux (*.log);;Fichiers texte (*.txt);;Tous les fichiers (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Échec de l&apos;enregistrement</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Impossible d&apos;enregistrer le fichier journal sous « %1 » :
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Échec de la suppression</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6452,6 +6572,10 @@ Voulez-vous sauvegarder les changements ?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Dupliquer la pièce de patron sélectionnée</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Visionneuse de fichiers journaux</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

@@ -3536,20 +3536,21 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Αποθήκευση μηνύματος σφάλματος</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Εντάξει</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Αρχεία κειμένου</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Αδυναμία αποθήκευσης του αρχείου %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5388,6 +5389,125 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Προβολή αρχείων καταγραφής εφαρμογής</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Όνομα αρχείου</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Ημερομηνία τροποποίησης</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Αντιγραφή στο πρόχειρο</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Αποθήκευση αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Διαγραφή όλων των παλιών αρχείων καταγραφής</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Άνοιγμα φακέλου καταγραφών</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Τρέχουσα συνεδρία</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Τελευταία ημέρα (24 ώρες)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Τελευταίες 2 ημέρες</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Όλα τα αρχεία καταγραφής</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Αδυναμία ανοίγματος αρχείου: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Διαγραφή αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Είστε βέβαιοι ότι θέλετε να μετακινήσετε το &apos;%1&apos; στον κάδο απορριμμάτων?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Δεν ήταν δυνατή η μετακίνηση του &apos;%1&apos; στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένο από την ενεργή συνεδρία.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Δεν υπάρχουν παλιά αρχεία καταγραφής</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Δεν υπάρχουν ανενεργά αρχεία καταγραφής προς διαγραφή.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιό αρχείο καταγραφής στον κάδο απορριμμάτων?</numerusform>
+            <numerusform>Είστε βέβαιοι ότι θέλετε να μετακινήσετε %n παλιά αρχεία καταγραφής στον κάδο απορριμμάτων?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Η διαγραφή δεν ολοκληρώθηκε</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Δεν ήταν δυνατή η μετακίνηση %n αρχείου καταγραφής στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένο από άλλη ενεργή συνεδρία.</numerusform>
+            <numerusform>Δεν ήταν δυνατή η μετακίνηση %n αρχείων καταγραφής στον κάδο απορριμμάτων. Ενδέχεται να είναι κλειδωμένα από άλλη ενεργή συνεδρία.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Αποθήκευση αρχείου καταγραφής</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Αρχεία καταγραφής (*.log);;Αρχεία κειμένου (*.txt);;Όλα τα αρχεία (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Η αποθήκευση απέτυχε</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Δεν ήταν δυνατή η αποθήκευση του αρχείου καταγραφής στο &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Η διαγραφή απέτυχε</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6434,6 +6554,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Αντιγραφή επιλεγμένου κομματιού πατρόν</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Προβολή αρχείων καταγραφής</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

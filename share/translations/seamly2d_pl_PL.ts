@@ -3534,20 +3534,21 @@ Spróbuj cofnąć ostatnią operację lub naprawić uszkodzoną formułę.</tran
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Zapisz komunikat o błędzie</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Pliki tekstowe</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Nie można zapisać pliku %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5386,6 +5387,127 @@ Program jest dostarczany w stanie&quot;TAK JAK JEST&quot;bez ŻADNEJ GWARANCJI, 
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Przeglądarka dziennika aplikacji</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nazwa pliku</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data modyfikacji</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopiuj do schowka</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Zapisz dziennik</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Usuń dziennik</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Usuń wszystkie stare dzienniki</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Otwórz folder dzienników</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zamknij</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Bieżąca sesja</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Ostatni dzień (24 godziny)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Ostatnie 2 dni</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Wszystkie pliki dziennika</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Nie można otworzyć pliku: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Usuń plik dziennika</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Czy na pewno chcesz przenieść &apos;%1&apos; do kosza?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Nie można przenieść &apos;%1&apos; do kosza. Plik może być zablokowany przez aktywną sesję.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Brak starych dzienników</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Brak nieaktywnych plików dziennika do usunięcia.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Czy na pewno chcesz przenieść %n stary plik dziennika do kosza?</numerusform>
+            <numerusform>Czy na pewno chcesz przenieść %n stare pliki dziennika do kosza?</numerusform>
+            <numerusform>Czy na pewno chcesz przenieść %n starych plików dziennika do kosza?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Usuwanie niekompletne</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Nie można przenieść %n pliku dziennika do kosza. Może być zablokowany przez inną uruchomioną sesję.</numerusform>
+            <numerusform>Nie można przenieść %n plików dziennika do kosza. Mogą być zablokowane przez inną uruchomioną sesję.</numerusform>
+            <numerusform>Nie można przenieść %n plików dziennika do kosza. Mogą być zablokowane przez inną uruchomioną sesję.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Zapisz plik dziennika</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Pliki dziennika (*.log);;Pliki tekstowe (*.txt);;Wszystkie pliki (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Zapisywanie nie powiodło się</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Nie można zapisać pliku dziennika w &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Usuwanie nie powiodło się</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6534,6 +6656,10 @@ Program jest dostarczany w stanie&quot;TAK JAK JEST&quot;bez ŻADNEJ GWARANCJI, 
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplikuj wybrany element wykroju</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Przeglądarka plików dziennika</translation>
     </message>
     <message>
         <source>New pattern</source>

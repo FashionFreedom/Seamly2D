@@ -61,6 +61,7 @@
 #include "dialogs/dialogs.h"
 #include "dialogs/calculator_dialog.h"
 #include "dialogs/decimalchart_dialog.h"
+#include "dialogs/log_viewer_dialog.h"
 #include "dialogs/export_progress_dialog.h"
 #include "../ifc/exception/vexceptionobjecterror.h"
 #include "../ifc/exception/vexceptionconversionerror.h"
@@ -5016,6 +5017,7 @@ void MainWindow::setWidgetsEnabled(bool enable)
     //enable utilities menu actions
     ui->calculator_Action->setEnabled(enable);
     ui->decimalChart_Action->setEnabled(enable);
+    ui->log_file_viewer_action->setEnabled(enable);
 
     //enable help menu
     ui->shortcuts_Action->setEnabled(enable);
@@ -6711,18 +6713,26 @@ void MainWindow::createActions()
     //Utilities menu
     connect(ui->calculator_Action, &QAction::triggered, this, [this]()
     {
-        CalculatorDialog *calcDialog = new CalculatorDialog(this);
-        calcDialog->setAttribute(Qt::WA_DeleteOnClose, true);
-        calcDialog->setWindowTitle(tr("Calculator"));
-        calcDialog->adjustSize();
-        calcDialog->show();
+        CalculatorDialog *calc_dialog = new CalculatorDialog(this);
+        calc_dialog->setAttribute(Qt::WA_DeleteOnClose, true);
+        calc_dialog->setWindowTitle(tr("Calculator"));
+        calc_dialog->adjustSize();
+        calc_dialog->show();
     });
 
     connect(ui->decimalChart_Action, &QAction::triggered, this, [this]()
     {
-        DecimalChartDialog *decimalchartDialog = new DecimalChartDialog(this);
-        decimalchartDialog->setAttribute(Qt::WA_DeleteOnClose, true);
-        decimalchartDialog->show();
+        DecimalChartDialog *decimal_chart_dialog = new DecimalChartDialog(this);
+        decimal_chart_dialog->setAttribute(Qt::WA_DeleteOnClose, true);
+        decimal_chart_dialog->show();
+    });
+
+    connect(ui->log_file_viewer_action, &QAction::triggered, this, [this]()
+    {
+        QString dir = qApp->logDirPath();
+        LogViewerDialog *log_file_viewer_dialog = new LogViewerDialog(dir, QString(), this);
+        log_file_viewer_dialog->setAttribute(Qt::WA_DeleteOnClose, true);
+        log_file_viewer_dialog->show();
     });
 
     //Help menu

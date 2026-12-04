@@ -3520,20 +3520,21 @@ punti di controllo</translation>
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Salva messaggio di errore</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>File di testo</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Impossibile salvare il file %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5373,6 +5374,125 @@ Il programma viene fornito così com&apos;è, senza alcuna garanzia di alcun tip
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Visualizzatore registri applicazione</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nome file</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data di modifica</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copia negli appunti</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Salva registro</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Elimina registro</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Elimina tutti i vecchi registri</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Apri cartella registri</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Vicino</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sessione corrente</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Ultimo giorno (24 ore)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Ultimi 2 giorni</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Tutti i file di registro</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Impossibile aprire il file: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Elimina file di registro</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Sei sicuro di voler spostare &apos;%1&apos; nel cestino?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Impossibile spostare &apos;%1&apos; nel cestino. Potrebbe essere bloccato dalla sessione attiva.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nessun vecchio registro</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Non ci sono file di registro inattivi da eliminare.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Sei sicuro di voler spostare %n vecchio file di registro nel cestino?</numerusform>
+            <numerusform>Sei sicuro di voler spostare %n vecchi file di registro nel cestino?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Eliminazione incompleta</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Impossibile spostare %n file di registro nel cestino. Potrebbe essere bloccato da un&apos;altra sessione in esecuzione.</numerusform>
+            <numerusform>Impossibile spostare %n file di registro nel cestino. Potrebbero essere bloccati da un&apos;altra sessione in esecuzione.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salva file di registro</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>File di registro (*.log);;File di testo (*.txt);;Tutti i file (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Salvataggio non riuscito</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Impossibile salvare il file di registro in &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Eliminazione non riuscita</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6419,6 +6539,10 @@ Vuoi salvare i cambiamenti?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplica il pezzo del cartamodello selezionato</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Visualizzatore file di registro</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

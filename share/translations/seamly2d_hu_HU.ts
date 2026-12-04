@@ -3534,20 +3534,21 @@ Kérjük, próbálja meg visszavonni a legutóbbi műveletet, vagy javítsa ki a
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Simpan pesan kesalahan</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>File teks</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tidak dapat menyimpan file %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5385,6 +5386,125 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Penampil Log Aplikasi</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Fájlnév</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Módosítás dátuma</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Salin ke Papan Klip</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Napló mentése</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Hapus Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Összes régi napló törlése</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Buka Folder Log</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sesi Saat Ini</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Hari Terakhir (24 Jam)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>2 Hari Terakhir</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Semua File Log</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tidak dapat membuka file: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Hapus File Log</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Biztosan a kukába szeretné helyezni a következőt: &apos;%1&apos;?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>A(z) &apos;%1&apos; nem helyezhető a kukába. Lehet, hogy az aktív munkamenet zárolja.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nincsenek régi naplók</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Nincsenek törölhető inaktív naplófájlok.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
+            <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>A törlés nem fejeződött be</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja.</numerusform>
+            <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja őket.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Naplófájl mentése</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Naplófájlok (*.log);;Szövegfájlok (*.txt);;Minden fájl (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>A mentés sikertelen</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Nem sikerült a naplófájl mentése ide: &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Gagal Menghapus</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6533,6 +6653,10 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Kijelölt szabásminta-darab duplikálása</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Penampil File Log</translation>
     </message>
     <message>
         <source>New pattern</source>

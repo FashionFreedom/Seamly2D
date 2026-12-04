@@ -349,6 +349,7 @@
     </property>
     <addaction name="calculator_Action"/>
     <addaction name="decimalChart_Action"/>
+    <addaction name="log_file_viewer_action"/>
    </widget>
    <addaction name="file_Menu"/>
    <addaction name="edit_Menu"/>
@@ -2390,8 +2391,8 @@
              <rect>
               <x>0</x>
               <y>0</y>
-              <width>120</width>
-              <height>108</height>
+              <width>98</width>
+              <height>28</height>
              </rect>
             </property>
             <property name="toolTip">
@@ -4943,6 +4944,11 @@
    </property>
    <property name="shortcut">
     <string notr="true">Ctrl+D</string>
+   </property>
+  </action>
+  <action name="log_file_viewer_action">
+   <property name="text">
+    <string>Log File Viewer</string>
    </property>
   </action>
  </widget>

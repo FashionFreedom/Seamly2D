@@ -3519,20 +3519,21 @@ Probeer de laatste bewerking ongedaan te maken of de defecte formule te herstell
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Foutmelding opslaan</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekstbestanden</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Kan het bestand %1 niet opslaan.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5369,6 +5370,125 @@ Het programma wordt geleverd in de staat waarin het zich bevindt, zonder enige g
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Toepassingslogboekweergave</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Bestandsnaam</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Gewijzigd op</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopiëren naar klembord</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Logboek opslaan</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Logboek verwijderen</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Alle oude logboeken verwijderen</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Logboekmap openen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Afsluiten</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Huidige sessie</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Laatste dag (24 uur)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Laatste 2 dagen</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Alle logbestanden</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Kan bestand niet openen: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Logbestand verwijderen</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Weet u zeker dat u &apos;%1&apos; naar de prullenbak wilt verplaatsen?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Kan &apos;%1&apos; niet naar de prullenbak verplaatsen. Het bestand is mogelijk vergrendeld door de actieve sessie.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Geen oude logboeken</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Er zijn geen inactieve logbestanden om te verwijderen.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Weet u zeker dat u %n oud logbestand naar de prullenbak wilt verplaatsen?</numerusform>
+            <numerusform>Weet u zeker dat u %n oude logbestanden naar de prullenbak wilt verplaatsen?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Verwijderen onvolledig</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Kan %n logbestand niet naar de prullenbak verplaatsen. Het is mogelijk vergrendeld door een andere actieve sessie.</numerusform>
+            <numerusform>Kan %n logbestanden niet naar de prullenbak verplaatsen. Ze zijn mogelijk vergrendeld door een andere actieve sessie.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Logbestand opslaan</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Logbestanden (*.log);;Tekstbestanden (*.txt);;Alle bestanden (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Opslaan mislukt</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Kan het logbestand niet opslaan naar &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Verwijderen mislukt</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6415,6 +6535,10 @@ Wil je de veranderingen opslaan?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Geselecteerd patroondeel dupliceren</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Logbestandweergave</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

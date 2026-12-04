@@ -3534,20 +3534,21 @@ Yritä kumota viimeisin operaatio tai korjata rikkinäinen kaava.</translation>
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Tallenna virheilmoitus</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekstitiedostot</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Tiedostoa %1 ei voi tallentaa.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5386,6 +5387,125 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Sovelluslokin katselin</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Tiedostonimi</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Muokkauspäivä</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Kopioi leikepöydälle</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Tallenna loki</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Poista loki</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Poista kaikki vanhat lokit</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Avaa lokikansio</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulje</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Nykyinen istunto</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Viimeinen päivä (24 tuntia)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Viimeiset 2 päivää</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Kaikki lokitiedostot</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Tiedostoa ei voi avata: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Poista lokitiedosto</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Haluatko varmasti siirtää tiedoston &apos;%1&apos; roskakoriin?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Tiedostoa &apos;%1&apos; ei voitu siirtää roskakoriin. Aktiivinen istunto saattaa pitää sitä lukittuna.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Ei vanhoja lokeja</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Poistettavia käyttämättömiä lokitiedostoja ei ole.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Haluatko varmasti siirtää %n vanhan lokitiedoston roskakoriin?</numerusform>
+            <numerusform>Haluatko varmasti siirtää %n vanhaa lokitiedostoa roskakoriin?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Poisto jäi kesken</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää sitä lukittuna.</numerusform>
+            <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää niitä lukittuina.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Tallenna lokitiedosto</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Lokitiedostot (*.log);;Tekstitiedostot (*.txt);;Kaikki tiedostot (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Tallennus epäonnistui</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Lokitiedostoa ei voitu tallentaa kohteeseen &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Poistaminen epäonnistui</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6432,6 +6552,10 @@ Haluatko tallentaa muutokset?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Monista valittu kaavapala</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Lokitiedostojen katselin</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

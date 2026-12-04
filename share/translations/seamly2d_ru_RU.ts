@@ -3538,20 +3538,21 @@ Please try to undo the latest operation or fix the broken formula.</source>
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Сохранить сообщение об ошибке</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>ОК</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Текстовые файлы</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Не удается сохранить файл %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5391,6 +5392,127 @@ Seamly2D — это бесплатное программное обеспече
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Просмотр журнала приложения</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Имя файла</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Дата изменения</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Копировать в буфер обмена</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Сохранить журнал</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Удалить журнал</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Удалить все старые журналы</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Открыть папку журналов</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Текущий сеанс</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Последний день (24 часа)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Последние 2 дня</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Все файлы журналов</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Не удается открыть файл: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Удалить файл журнала</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Вы действительно хотите переместить &apos;%1&apos; в корзину?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Не удалось переместить &apos;%1&apos; в корзину. Возможно, файл заблокирован активным сеансом.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Нет старых журналов</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Нет неактивных файлов журнала для удаления.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Вы действительно хотите переместить %n старый файл журнала в корзину?</numerusform>
+            <numerusform>Вы действительно хотите переместить %n старых файла журнала в корзину?</numerusform>
+            <numerusform>Вы действительно хотите переместить %n старых файлов журнала в корзину?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Удаление не завершено</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Не удалось переместить %n файл журнала в корзину. Возможно, он заблокирован другим запущенным сеансом.</numerusform>
+            <numerusform>Не удалось переместить %n файла журнала в корзину. Возможно, они заблокированы другим запущенным сеансом.</numerusform>
+            <numerusform>Не удалось переместить %n файлов журнала в корзину. Возможно, они заблокированы другим запущенным сеансом.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Сохранить файл журнала</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Файлы журналов (*.log);;Текстовые файлы (*.txt);;Все файлы (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Ошибка сохранения</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Не удалось сохранить файл журнала в &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Ошибка удаления</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6432,6 +6554,10 @@ Do you want to save your changes?</source>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Дублировать выбранную деталь выкройки</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Просмотр файлов журналов</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>

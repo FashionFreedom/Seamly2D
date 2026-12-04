@@ -3519,20 +3519,21 @@ Tente desfazer a última operação ou corrigir a fórmula quebrada.</translatio
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Salvar mensagem de erro</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Arquivos de texto</translation>
     </message>
     <message>
-        <source>Can&apos;t save the file %1.
+        <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Não é possível salvar o arquivo %1.
+%2</translation>
     </message>
 </context>
 <context>
@@ -5371,6 +5372,125 @@ O programa é fornecido NO ESTADO EM QUE SE ENCONTRA, SEM QUALQUER GARANTIA DE Q
     </message>
 </context>
 <context>
+    <name>LogViewerDialog</name>
+    <message>
+        <source>Application Log Viewer</source>
+        <translation>Visualizador de Logs do Aplicativo</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <translation>Nome do arquivo</translation>
+    </message>
+    <message>
+        <source>Date Modified</source>
+        <translation>Data de modificação</translation>
+    </message>
+    <message>
+        <source>Copy to Clipboard</source>
+        <translation>Copiar para a Área de Transferência</translation>
+    </message>
+    <message>
+        <source>Save Log</source>
+        <translation>Salvar log</translation>
+    </message>
+    <message>
+        <source>Delete Log</source>
+        <translation>Excluir Log</translation>
+    </message>
+    <message>
+        <source>Delete All Old Logs</source>
+        <translation>Excluir todos os logs antigos</translation>
+    </message>
+    <message>
+        <source>Open Log Folder</source>
+        <translation>Abrir Pasta de Logs</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Current Session</source>
+        <translation>Sessão Atual</translation>
+    </message>
+    <message>
+        <source>Last Day (24 Hours)</source>
+        <translation>Último Dia (24 Horas)</translation>
+    </message>
+    <message>
+        <source>Last 2 Days</source>
+        <translation>Últimos 2 Dias</translation>
+    </message>
+    <message>
+        <source>All Log Files</source>
+        <translation>Todos os Arquivos de Log</translation>
+    </message>
+    <message>
+        <source>Unable to open file: %1</source>
+        <translation>Não foi possível abrir o arquivo: %1</translation>
+    </message>
+    <message>
+        <source>Delete Log File</source>
+        <translation>Excluir Arquivo de Log</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
+        <translation>Tem certeza de que deseja mover &apos;%1&apos; para a lixeira?</translation>
+    </message>
+    <message>
+        <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
+        <translation>Não foi possível mover &apos;%1&apos; para a lixeira. Ele pode estar bloqueado pela sessão ativa.</translation>
+    </message>
+    <message>
+        <source>No Old Logs</source>
+        <translation>Nenhum log antigo</translation>
+    </message>
+    <message>
+        <source>There are no inactive log files to delete.</source>
+        <translation>Não há arquivos de log inativos para excluir.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Are you sure you want to move %n old log file(s) to the trash?</source>
+        <translation>
+            <numerusform>Tem certeza de que deseja mover %n arquivo de log antigo para a lixeira?</numerusform>
+            <numerusform>Tem certeza de que deseja mover %n arquivos de log antigos para a lixeira?</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Delete Incomplete</source>
+        <translation>Exclusão incompleta</translation>
+    </message>
+    <message numerus="yes">
+        <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
+        <translation>
+            <numerusform>Não foi possível mover %n arquivo de log para a lixeira. Ele pode estar bloqueado por outra sessão em execução.</numerusform>
+            <numerusform>Não foi possível mover %n arquivos de log para a lixeira. Eles podem estar bloqueados por outra sessão em execução.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Save Log File</source>
+        <translation>Salvar arquivo de log</translation>
+    </message>
+    <message>
+        <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
+        <translation>Arquivos de log (*.log);;Arquivos de texto (*.txt);;Todos os arquivos (*)</translation>
+    </message>
+    <message>
+        <source>Save Failed</source>
+        <translation>Falha ao salvar</translation>
+    </message>
+    <message>
+        <source>Could not save log file to &apos;%1&apos;:
+%2</source>
+        <translation>Não foi possível salvar o arquivo de log em &apos;%1&apos;:
+%2</translation>
+    </message>
+    <message>
+        <source>Delete Failed</source>
+        <translation>Falha ao Excluir</translation>
+    </message>
+</context>
+<context>
     <name>MainWindow</name>
     <message>
         <source>Seamly2D</source>
@@ -6417,6 +6537,10 @@ Deseja salvar suas alterações?</translation>
     <message>
         <source>Duplicate selected pattern piece</source>
         <translation>Duplicar a parte do molde selecionada</translation>
+    </message>
+    <message>
+        <source>Log File Viewer</source>
+        <translation>Visualizador de Arquivos de Log</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
