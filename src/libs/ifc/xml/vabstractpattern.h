@@ -331,6 +331,7 @@ public:
     static const QString TagCustomerName;
     static const QString TagPatternLabel;
     static const QString TagGrainline;
+    static const QString TagFoldLine;
     static const QString TagPath;
     static const QString TagNodes;
     static const QString TagNode;
@@ -376,8 +377,10 @@ public:
     static const QString AttrTimeFormat;
     static const QString AttrArrows;
     static const QString AttrArrowLength;
+    static const QString AttrArrowWidth;
     static const QString AttrNodeReverse;
     static const QString AttrNodeExcluded;
+    static const QString AttrNodeFoldLine;
     static const QString AttrNodeIsNotch;
     static const QString AttrNodeNotchType;
     static const QString AttrNodeNotchSubType;

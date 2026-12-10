@@ -51,15 +51,20 @@
 #include "vpiece.h"
 #include "vpiece_p.h"
 #include "vcontainer.h"
+#include "calculator.h"
+#include "fold_line_graphic.h"
+#include "../qmuparser/qmuparsererror.h"
 #include "../vgeometry/vpointf.h"
 #include "../vgeometry/vabstractcurve.h"
 #include "../vgeometry/varc.h"
 #include "../vmisc/vabstractapplication.h"
 #include "../vmisc/vcommonsettings.h"
 
+#include <QSet>
 #include <QSharedPointer>
 #include <QDebug>
 #include <QPainterPath>
+#include <algorithm>
 
 namespace
 {
@@ -110,6 +115,97 @@ bool notchesPossible(const QVector<VPieceNode> &path)
     }
 
     return countPointNodes >= 3 || (countPointNodes >= 1 && countOthers >= 1);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when two points are closer than RemoveDublicates() keeps apart.
+bool samePoint(const QPointF& a, const QPointF& b)
+{
+    return qAbs(a.x() - b.x()) < VGObject::accuracyPointOnLine && qAbs(a.y() - b.y()) < VGObject::accuracyPointOnLine;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the position of a point node.
+QPointF nodePoint(const VPieceNode& node, const VContainer* data)
+{
+    return static_cast<QPointF>(*data->GeometricObject<VPointF>(node.GetId()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when a run of main path nodes is a straight line of point nodes.
+/// @param nodes main path nodes.
+/// @param chain main path indexes of the run, end to end.
+/// @param data pattern data with the node points.
+bool isStraightPointChain(const QVector<VPieceNode>& nodes, const QVector<int>& chain, const VContainer* data)
+{
+    for (int index : chain)
+    {
+        if (nodes.at(index).GetTypeTool() != Tool::NodePoint)
+        {
+            return false;
+        }
+    }
+
+    const QPointF start = nodePoint(nodes.at(chain.first()), data);
+    const QPointF end = nodePoint(nodes.at(chain.last()), data);
+    if (samePoint(start, end))
+    {
+        return false;
+    }
+
+    for (int i = 1; i < chain.size() - 1; ++i)
+    {
+        if (!VGObject::IsPointOnLineSegment(nodePoint(nodes.at(chain.at(i)), data), start, end))
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the main path run from the fold line begin node to its end node.
+/// @param nodes main path nodes. The main path runs clockwise, so the run is clockwise too.
+/// @return main path indexes in path direction, begin node first, end node last. Empty without exactly one begin node
+///         and one end node. Skips excluded nodes.
+QVector<int> foldLineRun(const QVector<VPieceNode>& nodes)
+{
+    // Indexes of the nodes in the outline, and the positions of the begin and end nodes among them.
+    QVector<int> active;
+    QVector<int> begins;
+    QVector<int> ends;
+    for (int i = 0; i < nodes.size(); ++i)
+    {
+        if (!nodes.at(i).isExcluded())
+        {
+            if (nodes.at(i).foldLineEnd() == FoldLineEnd::Begin)
+            {
+                begins.append(active.size());
+            }
+            else if (nodes.at(i).foldLineEnd() == FoldLineEnd::End)
+            {
+                ends.append(active.size());
+            }
+            active.append(i);
+        }
+    }
+
+    QVector<int> run;
+    if (begins.size() != 1 || ends.size() != 1)
+    {
+        return run;
+    }
+
+    // Walk forward from the begin node to the end node; past the last node, go on from the first.
+    for (int position = begins.first(); ; position = (position + 1) % active.size())
+    {
+        run.append(active.at(position));
+        if (position == ends.first())
+        {
+            break;
+        }
+    }
+    return run;
 }
 }
 
@@ -184,6 +280,412 @@ QVector<VPointF> VPiece::mainPathNodePoints(const VContainer *data, bool showExc
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+/// @brief Finds the fold line of a main path.
+/// @param nodes main path nodes.
+/// @param data pattern data with the node points.
+/// @return main path indexes in path direction: begin node, nodes between, end node. Empty without a valid fold line.
+///
+/// One begin point node and one end point node mark the ends. The fold line runs clockwise from the begin node to the
+/// end node, the same way as the main path. Nodes on that run must be points on the line; no curves or arcs. Excluded
+/// nodes don't count.
+QVector<int> VPiece::foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data)
+{
+    SCASSERT(data != nullptr);
+
+    const QVector<int> run = foldLineRun(nodes);
+    return !run.isEmpty() && isStraightPointChain(nodes, run, data) ? run : QVector<int>();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when a curve or arc lies on the clockwise run from the fold line begin node to its end node.
+/// @param nodes main path nodes.
+/// @return false without exactly one begin node and one end node.
+bool VPiece::isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes)
+{
+    const QVector<int> run = foldLineRun(nodes);
+    return std::any_of(run.cbegin(), run.cend(), [&nodes](int index)
+    {
+        return nodes.at(index).GetTypeTool() != Tool::NodePoint;
+    });
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the seam allowance widths on the fold line to 0.
+/// @param nodes main path nodes. The function changes their width formulas.
+/// @param data pattern data with the node points.
+/// @param replaced widths that the fold line replaced. Keep it between calls, so a side that leaves the fold line gets
+///        its width back.
+/// @return true if a width formula changed.
+///
+/// Fold line sides: after the begin node, before the end node, and both sides of the nodes between. A replaced width
+/// of 0 goes back as the piece width.
+bool VPiece::setFoldLineSeamAllowance(QVector<VPieceNode>& nodes, const VContainer* data,
+                                      FoldLineSeamAllowance& replaced)
+{
+    const QVector<int> run = foldLineNodeIndexes(nodes, data);
+
+    // Node ids with a fold line side.
+    QSet<quint32> before_ids;
+    QSet<quint32> after_ids;
+    for (int i = 0; i < run.size(); ++i)
+    {
+        const quint32 id = nodes.at(run.at(i)).GetId();
+        if (i > 0)
+        {
+            before_ids.insert(id);
+        }
+        if (i < run.size() - 1)
+        {
+            after_ids.insert(id);
+        }
+    }
+
+    const QString zero = QStringLiteral("0");
+
+    // A fold line side keeps its width in saved and gets 0. A side that leaves the fold line gets its width back.
+    const auto side_formula = [&zero](const QString& formula, quint32 id, const QSet<quint32>& fold_ids,
+                                      QMap<quint32, QString>& saved)
+    {
+        if (fold_ids.contains(id))
+        {
+            if (!saved.contains(id))
+            {
+                saved.insert(id, formula);
+            }
+            return zero;
+        }
+        if (saved.contains(id))
+        {
+            const QString width = saved.value(id);
+            return width == zero ? currentSeamAllowance : width;
+        }
+        return formula;
+    };
+
+    bool changed = false;
+    for (VPieceNode& node : nodes)
+    {
+        const QString before = side_formula(node.GetFormulaSABefore(), node.GetId(), before_ids, replaced.before);
+        const QString after = side_formula(node.GetFormulaSAAfter(), node.GetId(), after_ids, replaced.after);
+        if (before != node.GetFormulaSABefore() || after != node.GetFormulaSAAfter())
+        {
+            node.setBeforeSAFormula(before);
+            node.setAfterSAFormula(after);
+            changed = true;
+        }
+    }
+
+    // Forget the sides that left the fold line. A node can be in the path twice, so this waits for the loop end.
+    const auto forget = [](QMap<quint32, QString>& saved, const QSet<quint32>& fold_ids)
+    {
+        for (auto it = saved.begin(); it != saved.end();)
+        {
+            it = fold_ids.contains(it.key()) ? std::next(it) : saved.erase(it);
+        }
+    };
+    forget(replaced.before, before_ids);
+    forget(replaced.after, after_ids);
+    return changed;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true when the main path has a valid fold line.
+bool VPiece::hasFoldLine(const VContainer* data) const
+{
+    return !foldLineNodeIndexes(GetPath().getNodes(), data).isEmpty();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line, begin node to end node; a null line without a valid fold line.
+QLineF VPiece::foldLine(const VContainer* data) const
+{
+    SCASSERT(data != nullptr);
+
+    const QVector<VPieceNode> nodes = GetPath().getNodes();
+    const QVector<int> indexes = foldLineNodeIndexes(nodes, data);
+    if (indexes.isEmpty())
+    {
+        return QLineF();
+    }
+
+    // The indexes run from the begin node to the end node.
+    return QLineF(nodePoint(nodes.at(indexes.first()), data), nodePoint(nodes.at(indexes.last()), data));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the arrow line length formula, arrow tip to arrow tip; empty for the default.
+QString VPiece::foldLineLength() const
+{
+    return d->m_fold_line_length;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineLength(const QString& formula)
+{
+    d->m_fold_line_length = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the arrow line width formula, fold line to arrow line; empty for the default.
+QString VPiece::foldLineWidth() const
+{
+    return d->m_fold_line_width;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineWidth(const QString& formula)
+{
+    d->m_fold_line_width = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the arrow head length formula, tip to base; empty for the default.
+QString VPiece::foldLineArrowLength() const
+{
+    return d->m_fold_line_arrow_length;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineArrowLength(const QString& formula)
+{
+    d->m_fold_line_arrow_length = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the arrow head width formula, across its base; empty for the default.
+QString VPiece::foldLineArrowWidth() const
+{
+    return d->m_fold_line_arrow_width;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+void VPiece::setFoldLineArrowWidth(const QString& formula)
+{
+    d->m_fold_line_arrow_width = formula;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default arrow line length, 15 cm, in @p unit.
+QString VPiece::defaultFoldLineLength(Unit unit)
+{
+    return QString::number(UnitConvertor(15, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default arrow line width, 1.5 cm, in @p unit.
+QString VPiece::defaultFoldLineWidth(Unit unit)
+{
+    return QString::number(UnitConvertor(1.5, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default arrow head length, 0.5 cm, in @p unit.
+QString VPiece::defaultFoldLineArrowLength(Unit unit)
+{
+    return QString::number(UnitConvertor(0.5, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the default arrow head width, 0.5 cm, in @p unit.
+QString VPiece::defaultFoldLineArrowWidth(Unit unit)
+{
+    return QString::number(UnitConvertor(0.5, Unit::Cm, unit));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line arrow and label, sized by the line and arrow formulas.
+/// @return a null graphic without a valid fold line, or for a failed or not positive formula.
+pattern_piece::FoldLineGraphic VPiece::foldLineGraphic(const VContainer* data) const
+{
+    SCASSERT(data != nullptr);
+
+    const QLineF fold = foldLine(data);
+    if (fold.isNull())
+    {
+        return pattern_piece::FoldLineGraphic();
+    }
+
+    // An empty formula takes its default. The result is in pixels.
+    const Unit unit = *data->GetPatternUnit();
+    const auto evaluate = [data, unit](const QString& formula, const QString& default_formula)
+    {
+        Calculator calculator;
+        const QString used = formula.isEmpty() ? default_formula : formula;
+        return ToPixel(calculator.EvalFormula(data->DataVariables(), used), unit);
+    };
+
+    try
+    {
+        const qreal length = evaluate(d->m_fold_line_length, defaultFoldLineLength(unit));
+        const qreal width = evaluate(d->m_fold_line_width, defaultFoldLineWidth(unit));
+        const qreal arrow_length = evaluate(d->m_fold_line_arrow_length, defaultFoldLineArrowLength(unit));
+        const qreal arrow_width = evaluate(d->m_fold_line_arrow_width, defaultFoldLineArrowWidth(unit));
+        return pattern_piece::FoldLineGraphic(fold, mainPathPoints(data), length, width, arrow_length, arrow_width);
+    }
+    catch (const qmu::QmuParserError&)
+    {
+        return pattern_piece::FoldLineGraphic();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Extends the fold line to the cut line.
+/// @param cut_line closed cut line; the first point may repeat at the end.
+/// @param fold begin node to end node.
+/// @return the fold line between the cut line ends on it; @p fold when no cut line edge lies on it.
+///
+/// The cut line runs along the fold line and past both nodes. Of the runs of cut line edges on the fold line, the one
+/// that covers most of it gives the ends. The result is never shorter than @p fold.
+QLineF VPiece::foldLineOnCutLine(const QVector<QPointF>& cut_line, const QLineF& fold)
+{
+    QVector<QPointF> ring = cut_line;
+    if (ring.size() > 1 && samePoint(ring.first(), ring.last()))
+    {
+        ring.removeLast();
+    }
+    const int count = ring.size();
+    const qreal length = fold.length();
+
+    // Edge i runs from vertex i to vertex i + 1. Start after an edge off the fold line, so no run wraps.
+    QVector<bool> on_fold(count, false);
+    int first_off = -1;
+    for (int i = 0; count >= 3 && length > 0 && i < count; ++i)
+    {
+        on_fold[i] = VGObject::IsPointOnLineviaPDP(ring.at(i), fold.p1(), fold.p2())
+                     && VGObject::IsPointOnLineviaPDP(ring.at((i + 1) % count), fold.p1(), fold.p2());
+        if (!on_fold.at(i) && first_off < 0)
+        {
+            first_off = i;
+        }
+    }
+
+    // Distance along the fold line from its begin node.
+    const QPointF direction = length > 0 ? (fold.p2() - fold.p1()) / length : QPointF();
+    const auto along = [&fold, &direction](const QPointF& point)
+    {
+        return QPointF::dotProduct(point - fold.p1(), direction);
+    };
+
+    // Each run spans [run_first, run_last]; the best run overlaps the fold line most.
+    qreal best_overlap = 0;
+    qreal best_first = 0;
+    qreal best_last = length;
+    bool in_run = false;
+    qreal run_first = 0;
+    qreal run_last = 0;
+    for (int k = 1; first_off >= 0 && k <= count; ++k)
+    {
+        const int i = (first_off + k) % count;
+        if (on_fold.at(i))
+        {
+            const qreal from = along(ring.at(i));
+            const qreal to   = along(ring.at((i + 1) % count));
+            run_first = in_run ? qMin(run_first, qMin(from, to)) : qMin(from, to);
+            run_last  = in_run ? qMax(run_last, qMax(from, to)) : qMax(from, to);
+            in_run = true;
+        }
+        else
+        {
+            // An edge off the fold line ends the run.
+            const qreal overlap = qMin(run_last, length) - qMax(run_first, qreal(0));
+            if (in_run && overlap > best_overlap)
+            {
+                best_overlap = overlap;
+                best_first = run_first;
+                best_last = run_last;
+            }
+            in_run = false;
+        }
+    }
+
+    QLineF extended = fold;
+    if (best_overlap > 0)
+    {
+        extended = QLineF(fold.p1() + direction * qMin(best_first, qreal(0)),
+                          fold.p1() + direction * qMax(best_last, length));
+    }
+    return extended;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Removes the part of a closed line that lies on the fold line.
+/// @param points closed line; the first point may repeat at the end.
+/// @param fold fold line of the piece.
+/// @return the open line, from the vertex after the removed run to the vertex where it starts. Without an edge on the
+///         fold line: @p points, closed with its first point.
+///
+/// Of several runs of edges on the fold line, the longest goes.
+QVector<QPointF> VPiece::openAtFoldLine(const QVector<QPointF>& points, const QLineF& fold)
+{
+    QVector<QPointF> ring = points;
+    if (ring.size() > 1 && samePoint(ring.first(), ring.last()))
+    {
+        ring.removeLast();
+    }
+    const int count = ring.size();
+
+    // Edge i runs from vertex i to vertex i + 1. Start after an edge off the fold line, so no run wraps.
+    QVector<bool> on_fold(count, false);
+    int first_off = -1;
+    for (int i = 0; count >= 3 && !fold.isNull() && i < count; ++i)
+    {
+        on_fold[i] = VGObject::IsPointOnLineviaPDP(ring.at(i), fold.p1(), fold.p2())
+                     && VGObject::IsPointOnLineviaPDP(ring.at((i + 1) % count), fold.p1(), fold.p2());
+        if (!on_fold.at(i) && first_off < 0)
+        {
+            first_off = i;
+        }
+    }
+
+    // The longest run of edges on the fold line.
+    int best_start = -1;
+    int best_count = 0;
+    qreal best_length = 0;
+    int run_start = -1;
+    int run_count = 0;
+    qreal run_length = 0;
+    for (int k = 1; first_off >= 0 && k <= count; ++k)
+    {
+        const int i = (first_off + k) % count;
+        if (on_fold.at(i))
+        {
+            run_start = run_count == 0 ? i : run_start;
+            ++run_count;
+            run_length += QLineF(ring.at(i), ring.at((i + 1) % count)).length();
+        }
+        else
+        {
+            // An edge off the fold line ends the run.
+            if (run_count > 0 && run_length > best_length)
+            {
+                best_start = run_start;
+                best_count = run_count;
+                best_length = run_length;
+            }
+            run_count = 0;
+            run_length = 0;
+        }
+    }
+
+    // From the vertex after the run to the vertex where it starts.
+    QVector<QPointF> line;
+    if (best_start >= 0)
+    {
+        const int start = (best_start + best_count) % count;
+        for (int k = 0; k <= count - best_count; ++k)
+        {
+            line.append(ring.at((start + k) % count));
+        }
+    }
+    else if (!ring.isEmpty())
+    {
+        line = ring;
+        line.append(ring.first());
+    }
+    return line;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 QVector<QPointF> VPiece::seamAllowancePoints(const VContainer *data) const
 {
     SCASSERT(data != nullptr);
@@ -199,6 +701,18 @@ QVector<QPointF> VPiece::seamAllowancePoints(const VContainer *data) const
     bool insertingCSA = false;
     const qreal width = ToPixel(GetSAWidth(), *data->GetPatternUnit());
     const QVector<VPieceNode> unitedPath = GetUnitedPath(data);
+
+    // No seam allowance on the fold line: after its first node in path direction, before its last node, around the
+    // nodes between. The begin and end marks don't change the sides.
+    const QVector<VPieceNode> main_nodes = GetPath().getNodes();
+    const QVector<int> fold_indexes = foldLineNodeIndexes(main_nodes, data);
+    const quint32 fold_first_id = fold_indexes.isEmpty() ? NULL_ID : main_nodes.at(fold_indexes.first()).GetId();
+    const quint32 fold_last_id = fold_indexes.isEmpty() ? NULL_ID : main_nodes.at(fold_indexes.last()).GetId();
+    QSet<quint32> fold_middle_ids;
+    for (int i = 1; i < fold_indexes.size() - 1; ++i)
+    {
+        fold_middle_ids.insert(main_nodes.at(fold_indexes.at(i)).GetId());
+    }
 
     QVector<VSAPoint> pointsEkv;
     for (int i = 0; i< unitedPath.size(); ++i)
@@ -216,6 +730,15 @@ QVector<QPointF> VPiece::seamAllowancePoints(const VContainer *data) const
                 if (!insertingCSA)
                 {
                     pointsEkv.append(VPiecePath::PreparePointEkv(node, data));
+                    const bool fold_middle = fold_middle_ids.contains(node.GetId());
+                    if (fold_middle || (node.isFoldLine() && node.GetId() == fold_first_id))
+                    {
+                        pointsEkv.last().SetSAAfter(0);
+                    }
+                    if (fold_middle || (node.isFoldLine() && node.GetId() == fold_last_id))
+                    {
+                        pointsEkv.last().SetSABefore(0);
+                    }
 
                     recordIndex = IsCSAStart(records, node.GetId());
                     if (recordIndex != -1 && records.at(recordIndex).includeType == PiecePathIncludeType::AsCustomSA)

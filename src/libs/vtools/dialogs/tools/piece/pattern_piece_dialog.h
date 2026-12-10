@@ -59,7 +59,8 @@
 
 #include <QSoundEffect>
 
-enum TabOrder {Properties=0, Paths=1, SeamAllowance= 2, Labels=3, AnchorPoints=4, Grainline=5, Notches=6, Count=7};
+enum TabOrder {Properties=0, Paths=1, SeamAllowance= 2, Labels=3, AnchorPoints=4, Grainline=5, Notches=6, FoldLine=7,
+               Count=8};
 
 namespace Ui
 {
@@ -199,6 +200,9 @@ private:
     qreal                       m_my;
     bool                        m_inLayout;
     bool                        m_isLocked;
+    bool                        m_user_on_fold; ///< User choice for the "On fold" box.
+    bool                        m_fold_line_formula_ok; ///< Fold line formulas give positive values.
+    FoldLineSeamAllowance       m_fold_line_sa; ///< Seam allowance widths the fold line replaced with 0.
 
     QPointer<DialogTool>             m_dialog;
     QPointer<PieceAnchorPointVisual> m_anchorPoints;
@@ -238,6 +242,7 @@ private:
     bool                        isMainPathValid() const;
     void                        validateObjects(bool value);
     bool                        isMainPathClockwise() const;
+    QString                     foldLineWarning() const;
     void                        updateCurrentCustomSARecord();
     void                        updateCurrentInternalPathRecord();
 
@@ -264,6 +269,15 @@ private:
     void                        initializePropertiesTab();
     void                        initializeLabelsTab();
     void                        initializeGrainlineTab();
+    void                        initializeFoldLineTab();
+    void                        evaluateFoldLine();
+    void                        editFoldLineFormula(QPlainTextEdit* edit, const QString& title);
+    void                        setFoldLineFormula(QPlainTextEdit* edit, const QString& formula);
+    void                        initializeFoldLineLists();
+    void                        foldLinePointChanged();
+    bool                        updateFoldLineSeamAllowance();
+    void                        lockFoldLineSeamAllowance();
+    void                        refreshVisual();
     void                        initializeAnchorsTab();
     void                        initializeNotchesTab();
     void                        initAnchorPointComboboxes();
@@ -290,6 +304,8 @@ private:
     void                        reverseNode(QListWidgetItem *rowItem, bool reverse);
     void                        duplicateNode(QListWidgetItem *rowItem);
     void                        excludeNode(QListWidgetItem *rowItem, bool exclude);
+    void                        setFoldLineNode(QListWidgetItem* row_item, FoldLineEnd end);
+    void                        updateFoldCheckBox();
     void                        setNotch(QListWidgetItem *rowItem, bool isNotch, bool showCutline, bool showSeamline,
                                          NotchType notchType, NotchSubType notchSubType, qreal notchLength,
                                          qreal notchWidth, int notchCount);

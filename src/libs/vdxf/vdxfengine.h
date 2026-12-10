@@ -141,6 +141,7 @@ private:
     void exportAAMAInternals(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
     void exportAAMANotches(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
     void exportAAMAGrainline(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
+    void exportAAMAFoldLine(dx_ifaceBlock* piece_block, const VLayoutPiece& piece);
     void exportAAMAText(dx_ifaceBlock *detail_block, const VLayoutPiece &piece);
     void exportAAMAGlobalText(const QSharedPointer<dx_iface> &input, const QVector<VLayoutPiece> &pieces);
 
