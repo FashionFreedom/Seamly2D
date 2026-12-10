@@ -5390,7 +5390,7 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
     <name>LogViewerDialog</name>
     <message>
         <source>Application Log Viewer</source>
-        <translation>Sovelluslokin katselin</translation>
+        <translation>Sovelluslokin katseluohjelma</translation>
     </message>
     <message>
         <source>File Name</source>
@@ -5479,7 +5479,7 @@ Ohjelma toimitetaan SELLAISENAAN ILMAN MINKÄÄNLAISTA TAKUUTA, MUKAAN LUKIEN SU
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
         <translation>
             <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää sitä lukittuna.</numerusform>
-            <numerusform>%n lokitiedostoa ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää niitä lukittuina.</numerusform>
+            <numerusform>%n lokitiedostoja ei voitu siirtää roskakoriin. Toinen käynnissä oleva istunto saattaa pitää niitä lukittuina.</numerusform>
         </translation>
     </message>
     <message>
@@ -6555,7 +6555,7 @@ Haluatko tallentaa muutokset?</translation>
     </message>
     <message>
         <source>Log File Viewer</source>
-        <translation>Lokitiedostojen katselin</translation>
+        <translation>Lokitiedostojen katseluohjelma</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
