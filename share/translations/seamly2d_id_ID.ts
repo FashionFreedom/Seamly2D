@@ -2917,6 +2917,14 @@ p, li { spasi: pra-bungkus; }
         <translation>Titik paling kanan</translation>
     </message>
     <message>
+        <source>(Foldline Begin)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(Foldline End)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>by length</source>
         <translation>berdasarkan panjang</translation>
     </message>
@@ -3789,6 +3797,13 @@ Silakan coba batalkan operasi terakhir atau perbaiki rumus yang rusak.</translat
     <message>
         <source>Description:</source>
         <translation>Deskripsi:</translation>
+    </message>
+</context>
+<context>
+    <name>FoldLineGraphic</name>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7857,6 +7872,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Takik </translation>
     </message>
     <message>
+        <source>Place On Fold </source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Piece name:</source>
         <translation>Nama bagian:</translation>
     </message>
@@ -8197,6 +8216,46 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Persimpangan</translation>
     </message>
     <message>
+        <source>Foldline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin point:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last point of the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished">Garis</translation>
+    </message>
+    <message>
+        <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head length, from its tip to its base. The line width limits it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Arrow head width across its base</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance between the arrow tips along the fold line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Geometry</source>
         <translation>Geometri</translation>
     </message>
@@ -8247,6 +8306,18 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>VExternal</source>
         <translation>VEksternal</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished">Selesai</translation>
     </message>
     <message>
         <source>Excluded</source>
@@ -8313,6 +8384,22 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Edit lebar kelonggaran jahitan setelah</translation>
     </message>
     <message>
+        <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit arrow width</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Grainline</source>
         <translation>Garis Butir</translation>
     </message>
@@ -8335,6 +8422,14 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Each point in the path must be unique!</source>
         <translation>Setiap titik di jalur harus unik!</translation>
+    </message>
+    <message>
+        <source>Place On Fold needs different Begin and End points!</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place On Fold needs one Begin point and one End point!</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9726,6 +9821,10 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Cutouts</source>
         <translation>Potongan</translation>
+    </message>
+    <message>
+        <source>Place On Fold</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Labels</source>

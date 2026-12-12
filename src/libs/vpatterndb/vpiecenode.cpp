@@ -418,3 +418,24 @@ void VPieceNode::SetExcluded(bool exclude)
 {
     d->m_excluded = exclude;
 }
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns true for a fold line begin or end node.
+bool VPieceNode::isFoldLine() const
+{
+    return d->m_fold_line_end != FoldLineEnd::None;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line mark: begin, end, or none.
+FoldLineEnd VPieceNode::foldLineEnd() const
+{
+    return d->m_fold_line_end;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Marks the node as the fold line begin or end, or clears the mark with FoldLineEnd::None.
+void VPieceNode::setFoldLineEnd(FoldLineEnd end)
+{
+    d->m_fold_line_end = end;
+}

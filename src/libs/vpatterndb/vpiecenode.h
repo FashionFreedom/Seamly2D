@@ -92,6 +92,10 @@ public:
     bool                isExcluded() const;
     void                SetExcluded(bool exclude);
 
+    bool                isFoldLine() const;
+    FoldLineEnd         foldLineEnd() const;
+    void                setFoldLineEnd(FoldLineEnd end);
+
     qreal               GetSABefore(const VContainer *data) const;
     qreal               GetSABefore(const VContainer *data, Unit unit) const;
 
