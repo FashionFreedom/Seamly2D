@@ -2936,7 +2936,7 @@ QString PatternPieceDialog::foldLineWarning() const
     const QVector<VPieceNode> nodes = GetListInternals<VPieceNode>(ui->mainPath_ListWidget);
     const bool has_fold_node = std::any_of(nodes.cbegin(), nodes.cend(), [](const VPieceNode& node)
     {
-        return node.isFoldLine();
+        return !node.isExcluded() && node.isFoldLine();
     });
     if (!has_fold_node || !VPiece::foldLineNodeIndexes(nodes, data).isEmpty())
     {
