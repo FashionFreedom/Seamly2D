@@ -563,7 +563,9 @@ void PatternPieceDialog::CheckState()
     ok_Button->setEnabled(flagName
                     && flagFormula
                     && flagMainPath
-                    && m_fold_line_formula_ok
+                    && (m_fold_line_formula_ok
+                        || VPiece::foldLineNodeIndexes(
+                            GetListInternals<VPieceNode>(ui->mainPath_ListWidget), data).isEmpty())
                     && flagGrainlineArrow && (flagGrainlineFormula || flagGrainlineAnchor)
                     && flagPieceLabelAngle && (flagPieceLabelFormula || flagPieceLabelAnchor)
                     && flagPatternLabelAngle && (flagPatternLabelFormula || flagPatternLabelAnchor));
