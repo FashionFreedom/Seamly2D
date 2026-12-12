@@ -1196,8 +1196,8 @@ void MainWindowsNoGUI::ObjFile(const QString &name, QGraphicsRectItem *paper, QG
     for (QGraphicsItem* item : scene->items())
     {
         const QString item_name = item->data(0).toString();
-        if (item->isVisible() && (item_name == QLatin1String("foldLineArrow")
-                                  || item_name == QLatin1String("foldLineLabel")))
+        if (item->parentItem() != nullptr && item->isVisible()
+            && (item_name == QLatin1String("foldLineArrow") || item_name == QLatin1String("foldLineLabel")))
         {
             item->setVisible(false);
             hidden_items.append(item);
