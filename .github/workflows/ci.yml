@@ -211,8 +211,8 @@ jobs:
     needs: version
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
-      WINDOWS_RELEASE_BUILD: ${{ github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
-      SIGN_WINDOWS_WITH_AWS: ${{ vars.WINDOWS_SIGNING_CERTIFICATE_PEM != '' && github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+      WINDOWS_RELEASE_BUILD: ${{ github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)) }}
+      SIGN_WINDOWS_WITH_AWS: ${{ vars.WINDOWS_SIGNING_CERTIFICATE_PEM != '' && github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)) }}
     strategy:
       matrix:
         include:
@@ -384,8 +384,8 @@ jobs:
   document:
     permissions:
       contents: write
-    # Deploy Doxygen documentation for scheduled releases (schedule) and manual releases (workflow_dispatch) and pre-releases (push)
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    # Deploy documentation for releases and pre-releases.
+    if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_release && github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
 
     steps:
