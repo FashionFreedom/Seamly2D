@@ -1,47 +1,39 @@
-# Code Signing Implementation
+# Windows code signing
 
-## Overview
+Seamly uses Jsign and AWS KMS to sign Windows release artifacts. GitHub Actions assumes an AWS IAM role through OpenID Connect (OIDC).
 
-The code signing workflow is integrated into the main CI workflow (`ci.yml`) and provides secure digital signing for Windows executables using Google Cloud KMS with CloudHSM.
+## Set up AWS and the certificate
 
-## Implementation
+1. Confirm that your certificate authority supports issuance for an AWS KMS key.
+2. Create an asymmetric RSA KMS key for signing. Use the key size and validation process that the certificate authority requires.
+3. Obtain a publicly trusted code signing certificate for that key. Keep the leaf and intermediate certificates in PEM format.
+4. Configure an IAM role for GitHub Actions. Restrict its OIDC trust to the audience and subject below.
 
-### 1. **Secrets and inputs**
+| Claim | Value |
+| --- | --- |
+| token.actions.githubusercontent.com:aud | sts.amazonaws.com |
+| token.actions.githubusercontent.com:sub | repo:FashionFreedom/Seamly2D:ref:refs/heads/develop |
 
-**Required GitHub Secrets**:
-- `SEAMLY_SIGNING_PROJECT_ID` (Google Cloud project number, e.g., "244418363949")
-- `SEAMLY_SIGNING_LOCATION` (KMS location, e.g., "us-central1")
-- `SEAMLY_SIGNING_KEYRING_NAME` (KMS keyring name)
-- `SEAMLY_SIGNING_KEY_NAME` (KMS key name)
-- `SEAMLY_SIGNING_SA_KEY` (Service account JSON key)
+Grant the role access to the signing key in IAM and the KMS key policy. Limit kms:DescribeKey and kms:Sign to the signing key ARN. Jsign also documents kms:ListKeys, which AWS requires on resource *.
 
-### 2. **Usage**
+See [GitHub's AWS OIDC guide](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) and the [Jsign AWS KMS guide](https://ebourg.github.io/jsign/#example-awskms).
 
-**To Skip Signing (Emergency Override)**:
-1. Go to repository **Settings** → **Secrets and variables** → **Actions**
-2. Remove the **Secret** `SEAMLY_SIGNING_PROJECT_ID`
+## Set the GitHub repository variables
 
-3. Push to `develop` branch to trigger workflow
-4. Workflow will:
-   - ✅ Build Windows 64-bit and 32-bit executables
-   - ⏭️ Skip signing approval step entirely
-   - 📦 Release unsigned executables with warnings
+Open **Settings → Secrets and variables → Actions → Variables**.
 
-**To Re-enable Signing**:
-1. Add the **Secret** `SEAMLY_SIGNING_PROJECT_ID` back in
-2. Push to `develop` branch
-3. Normal signing workflow will resume with approval required
+| Variable | Value |
+| --- | --- |
+| WINDOWS_SIGNING_AWS_ROLE_ARN | ARN of the IAM role that can sign releases |
+| WINDOWS_SIGNING_AWS_REGION | AWS region of the KMS key |
+| WINDOWS_SIGNING_KMS_KEY_ID | KMS key ID or alias, such as alias/seamly-windows-signing |
+| WINDOWS_SIGNING_CERTIFICATE_PEM | Public PEM certificate chain, with the leaf certificate first |
 
-**Security Considerations**:
-- ⚠️ **WARNING**: Unsigned executables may trigger security warnings
-- Should only be used for testing or emergency releases
-- Clear audit trail shows when signing was skipped
-- Requires repository variable access (typically maintainer level)
-- Not recommended for production releases unless absolutely necessary
+## Test before publishing
 
-**When to Use**:
-- Certificate expiration during critical release
-- Google Cloud KMS service disruption
-- Signing infrastructure maintenance
-- Testing builds without signing overhead
-- Emergency security patches that cannot wait for signing
+1. Dispatch **CI** on develop. Clear **Publish the release after CI passes**.
+2. Confirm that both Windows jobs sign and verify their artifacts.
+3. Install the x64 artifact on Windows 11 with Smart App Control enabled.
+4. Launch Seamly2D and SeamlyMe. Confirm that both apps open.
+
+The CI workflow signs scheduled and manual builds on develop. A Windows signing error blocks publication. Pull requests produce unsigned test artifacts.

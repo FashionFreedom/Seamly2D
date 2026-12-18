@@ -1,6 +1,10 @@
 param(
     [Parameter(Mandatory)]
-    [string]$Path
+    [string]$Path,
+    [Parameter(Mandatory)]
+    [string]$JsignJar,
+    [Parameter(Mandatory)]
+    [string]$CertificateChain
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,24 +19,15 @@ if ($files.Count -eq 0) {
     throw "No Windows binaries found in $Path."
 }
 
-$accessToken = & gcloud auth print-access-token
-if ($LASTEXITCODE -ne 0 -or -not $accessToken) {
-    throw 'Google Cloud did not provide a signing access token.'
-}
-if ($env:GITHUB_ACTIONS -eq 'true') {
-    Write-Output "::add-mask::$accessToken"
-}
-
-$keyRing = "projects/$env:SEAMLY_SIGNING_PROJECT_ID/locations/$env:SEAMLY_SIGNING_LOCATION/keyRings/$env:SEAMLY_SIGNING_KEYRING_NAME"
 $signingArguments = @(
-    '-jar', (Join-Path $PSScriptRoot 'jsign.jar')
-    '--storetype', 'GOOGLECLOUD'
-    '--storepass', $accessToken
-    '--keystore', $keyRing
-    '--alias', $env:SEAMLY_SIGNING_KEY_NAME
-    '--certfile', (Join-Path $PSScriptRoot 'codesign-chain.pem')
+    '-jar', $JsignJar
+    '--storetype', 'AWS'
+    '--keystore', $env:AWS_REGION
+    '--alias', $env:WINDOWS_SIGNING_KMS_KEY_ID
+    '--certfile', $CertificateChain
     '--alg', 'SHA-256'
-    '--tsaurl', 'http://timestamp.sectigo.com'
+    '--tsmode', 'RFC3161'
+    '--tsaurl', 'http://timestamp.digicert.com'
 )
 
 foreach ($file in $files) {
