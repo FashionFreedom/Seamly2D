@@ -257,16 +257,12 @@ jobs:
       - name: install NSIS
         run: choco install nsis -y
 
-      - name: create seamly2d-installer.exe
-        # copy seamly2d and seamlyme directory trees prepared by windeployqt and create installer
-        # uses parameters in seamly2d-installer.nsi to create the installer exe
+      - name: Stage Windows installer files
         run: |
           mkdir windows-build
           Copy-Item -Path 'src\app\seamly2d\bin\*' -Destination windows-build -Recurse
           Copy-Item -Path 'src\app\seamlyme\bin\*' -Destination windows-build -Recurse -Force
           Copy-Item -Path dist\seamly2d-installer.nsi -Destination windows-build
-          cd windows-build
-          & 'C:\Program Files (x86)\NSIS\makensis.exe' seamly2d-installer.nsi
 
       - name: Authenticate to Google Cloud (for signing)
         uses: google-github-actions/auth@v3
@@ -287,29 +283,39 @@ jobs:
 
       - name: Set up Java (for signing)
         uses: actions/setup-java@v5
+        env:
+          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
+        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
         with:
           java-version: 17
           distribution: 'temurin'
 
-      - name: Sign executables
+      - name: Sign Windows applications and build the installer
         env:
+          REQUIRE_WINDOWS_SIGNING: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == 'develop' }}
           SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
-        shell: bash
+          SEAMLY_SIGNING_LOCATION: ${{ secrets.SEAMLY_SIGNING_LOCATION }}
+          SEAMLY_SIGNING_KEYRING_NAME: ${{ secrets.SEAMLY_SIGNING_KEYRING_NAME }}
+          SEAMLY_SIGNING_KEY_NAME: ${{ secrets.SEAMLY_SIGNING_KEY_NAME }}
         run: |
-          java -jar .github/workflows/signing/jsign.jar \
-          --storetype GOOGLECLOUD \
-          --storepass "$(gcloud auth print-access-token)" \
-          --keystore "projects/${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}/locations/${{ secrets.SEAMLY_SIGNING_LOCATION }}/keyRings/${{ secrets.SEAMLY_SIGNING_KEYRING_NAME }}" \
-          --alias "${{ secrets.SEAMLY_SIGNING_KEY_NAME }}" \
-          --certfile .github/workflows/signing/codesign-chain.pem \
-          --tsaurl http://timestamp.sectigo.com \
-          windows-build/Seamly2D-installer.exe
+          $signingConfigured = [bool]$env:SEAMLY_SIGNING_PROJECT_ID
+          if ($env:REQUIRE_WINDOWS_SIGNING -eq 'true' -and -not $signingConfigured) {
+            throw 'Windows release builds require code signing credentials.'
+          }
+          if ($signingConfigured) {
+            & ./.github/workflows/signing/sign-windows.ps1 -Path windows-build
+          }
 
-      - name: Print installer signature
-        run: |
-          Get-AuthenticodeSignature windows-build\Seamly2D-installer.exe
+          # NSIS embeds the staged files. Sign them before this step.
+          Push-Location windows-build
+          & 'C:\Program Files (x86)\NSIS\makensis.exe' seamly2d-installer.nsi
+          Pop-Location
+          if ($LASTEXITCODE -ne 0) {
+            throw "NSIS failed with exit code $LASTEXITCODE."
+          }
+          if ($signingConfigured) {
+            & ./.github/workflows/signing/sign-windows.ps1 -Path windows-build\Seamly2D-installer.exe
+          }
 
       - name: pack installer file into .zip
         run: |
