@@ -29,6 +29,14 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 | WINDOWS_SIGNING_KMS_KEY_ID | KMS key ID or alias, such as alias/seamly-windows-signing |
 | WINDOWS_SIGNING_CERTIFICATE_PEM | Public PEM certificate chain, with the leaf certificate first |
 
+## Publish releases while the certificate is pending
+
+Set `WINDOWS_SIGNING_ALLOW_SELF_SIGNED` to `true` to publish while the public certificate is pending. The Windows release notes identify the temporary signature and explain that Smart App Control can block the build.
+
+CI generates a temporary certificate for each Windows build that uses self-signing. The job verifies the signature against that certificate. It does not add the certificate to Windows trust stores.
+
+Set `WINDOWS_SIGNING_CERTIFICATE_PEM` when the issuer delivers the certificate. The release build then uses AWS KMS. Remove `WINDOWS_SIGNING_ALLOW_SELF_SIGNED` after the signed CI test passes.
+
 ## Test before publishing
 
 1. Dispatch **CI** on develop. Clear **Publish the release after CI passes**.
@@ -36,4 +44,4 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 3. Install the x64 artifact on Windows 11 with Smart App Control enabled.
 4. Launch Seamly2D and SeamlyMe. Confirm that both apps open.
 
-The CI workflow signs scheduled and manual builds on develop. A Windows signing error blocks publication. Pull requests produce unsigned test artifacts.
+The CI workflow signs scheduled and manual builds on develop. Pull requests use self-signing. CI extracts the finished installer and compares each packaged executable and DLL with the signed file. A signing error or a file mismatch blocks publication.
