@@ -3,7 +3,6 @@ param(
     [string]$Path,
     [Parameter(Mandatory)]
     [string]$JsignJar,
-    [Parameter(Mandatory)]
     [string]$CertificateChain,
     [string]$SelfSignedPfx,
     [string]$SelfSignedVerifier
@@ -26,9 +25,10 @@ if ($SelfSignedPfx) {
     $signingArguments += @('--storetype', 'PKCS12', '--keystore', $SelfSignedPfx,
         '--storepass', 'env:SEAMLY_TEMP_SIGNING_PASSWORD')
 } else {
-    $signingArguments += @('--storetype', 'AWS', '--keystore', $env:AWS_REGION,
-        '--alias', $env:WINDOWS_SIGNING_KMS_KEY_ID, '--certfile', $CertificateChain,
-        '--tsmode', 'RFC3161', '--tsaurl', 'http://timestamp.digicert.com')
+    # Use the certificate chain from Azure.
+    $signingArguments += @('--storetype', 'TRUSTEDSIGNING', '--keystore', $env:AZURE_SIGNING_ENDPOINT,
+        '--alias', "$env:AZURE_SIGNING_ACCOUNT/$env:AZURE_SIGNING_PROFILE",
+        '--storepass', 'env:AZURE_SIGNING_ACCESS_TOKEN')
 }
 
 foreach ($file in $files) {

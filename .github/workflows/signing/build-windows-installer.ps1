@@ -21,11 +21,7 @@ if ((Split-Path -Parent $scratchPath) -ne [IO.Path]::GetTempPath().TrimEnd('\', 
 
 try {
     $signingParameters = @{ JsignJar = $JsignJar }
-    if ($env:SIGN_WINDOWS_WITH_AWS -eq 'true') {
-        $chain = Join-Path $scratchPath 'windows-signing-chain.pem'
-        Set-Content -LiteralPath $chain -Value $env:WINDOWS_SIGNING_CERTIFICATE_PEM -Encoding ascii
-        $signingParameters.CertificateChain = $chain
-    } else {
+    if ($env:SIGN_WINDOWS_WITH_AZURE -ne 'true') {
         $signingParameters.SelfSignedVerifier = (Resolve-Path -LiteralPath $SelfSignedVerifier).Path
         $rsa = [Security.Cryptography.RSA]::Create(3072)
         $request = [Security.Cryptography.X509Certificates.CertificateRequest]::new(
