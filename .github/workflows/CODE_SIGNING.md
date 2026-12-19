@@ -1,22 +1,36 @@
 # Windows code signing
 
-Seamly uses Jsign and AWS KMS to sign Windows release artifacts. GitHub Actions assumes an AWS IAM role through OpenID Connect (OIDC).
+Seamly uses Azure Artifact Signing Public Trust to sign Windows releases. GitHub Actions signs in to Azure with OpenID Connect (OIDC).
 
-## Set up AWS and the certificate
+## Validate the publisher
 
-1. Confirm that your certificate authority supports issuance for an AWS KMS key.
-2. Create an asymmetric RSA KMS key for signing. Use the key size and validation process that the certificate authority requires.
-3. Obtain a publicly trusted code signing certificate for that key. Keep the leaf and intermediate certificates in PEM format.
-4. Configure an IAM role for GitHub Actions. Restrict its OIDC trust to the audience and subject below.
+1. Open the Seamly Azure subscription in the Azure portal.
+2. Register the `Microsoft.CodeSigning` resource provider.
+3. Create an Artifact Signing account. Select **Basic** and a supported region.
+4. Assign **Artifact Signing Identity Verifier** to the company representative through **Access control (IAM)**.
+5. Open **Identity validations**. Select **Organization → New identity → Public**.
+6. Enter the official company name, address, business identifier, and website. Use the company’s current legal records.
+7. Enter the representative’s name as shown on their government ID. Use their monitored company email address.
+8. Enter a second email address on the same domain. Check the certificate subject preview and submit the request.
+9. Follow the verification link from Microsoft. Complete any requests in **Action Required**.
+10. When Azure shows **Completed**, create a **Public Trust** certificate profile for the validated organization.
+
+See Microsoft’s [Artifact Signing quickstart](https://learn.microsoft.com/en-us/azure/artifact-signing/quickstart) and [role assignments](https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles).
+
+## Grant GitHub access to sign
+
+1. Create a single-tenant Microsoft Entra app registration for Seamly2D release signing.
+2. Add a federated credential for the GitHub repository and `develop` branch. Use these claims.
 
 | Claim | Value |
 | --- | --- |
-| token.actions.githubusercontent.com:aud | sts.amazonaws.com |
-| token.actions.githubusercontent.com:sub | repo:FashionFreedom/Seamly2D:ref:refs/heads/develop |
+| Issuer | `https://token.actions.githubusercontent.com` |
+| Audience | `api://AzureADTokenExchange` |
+| Subject | `repo:FashionFreedom/Seamly2D:ref:refs/heads/develop` |
 
-Grant the role access to the signing key in IAM and the KMS key policy. Limit kms:DescribeKey and kms:Sign to the signing key ARN. Jsign also documents kms:ListKeys, which AWS requires on resource *.
+Grant **Artifact Signing Certificate Profile Signer** to the app’s service principal. Scope the role to the Public Trust certificate profile.
 
-See [GitHub's AWS OIDC guide](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) and the [Jsign AWS KMS guide](https://ebourg.github.io/jsign/#example-awskms).
+See Microsoft’s [GitHub OIDC setup](https://github.com/Azure/artifact-signing-action/blob/main/docs/OIDC.md) and [profile role assignments](https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles).
 
 ## Set the GitHub repository variables
 
@@ -24,24 +38,18 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 
 | Variable | Value |
 | --- | --- |
-| WINDOWS_SIGNING_AWS_ROLE_ARN | ARN of the IAM role that can sign releases |
-| WINDOWS_SIGNING_AWS_REGION | AWS region of the KMS key |
-| WINDOWS_SIGNING_KMS_KEY_ID | KMS key ID or alias, such as alias/seamly-windows-signing |
-| WINDOWS_SIGNING_CERTIFICATE_PEM | Public PEM certificate chain, with the leaf certificate first |
-
-## Publish releases while the certificate is pending
-
-Set `WINDOWS_SIGNING_ALLOW_SELF_SIGNED` to `true` to publish while the public certificate is pending. The Windows release notes identify the temporary signature and explain that Smart App Control can block the build.
-
-CI generates a temporary certificate for each Windows build that uses self-signing. The job verifies the signature against that certificate. It does not add the certificate to Windows trust stores.
-
-Set `WINDOWS_SIGNING_CERTIFICATE_PEM` when the issuer delivers the certificate. The release build then uses AWS KMS. Remove `WINDOWS_SIGNING_ALLOW_SELF_SIGNED` after the signed CI test passes.
+| `AZURE_SIGNING_TENANT_ID` | Entra directory (tenant) ID |
+| `AZURE_SIGNING_CLIENT_ID` | App registration application (client) ID |
+| `AZURE_SIGNING_SUBSCRIPTION_ID` | Subscription ID for the signing account |
+| `AZURE_SIGNING_ENDPOINT` | Regional HTTPS endpoint, such as `https://eus.codesigning.azure.net` |
+| `AZURE_SIGNING_ACCOUNT` | Artifact Signing account name |
+| `AZURE_SIGNING_PROFILE` | Public Trust certificate profile name |
 
 ## Test before publishing
 
-1. Dispatch **CI** on develop. Clear **Publish the release after CI passes**.
+1. Dispatch **CI** on `develop`. Clear **Publish the release after CI passes**.
 2. Confirm that both Windows jobs sign and verify their artifacts.
 3. Install the x64 artifact on Windows 11 with Smart App Control enabled.
 4. Launch Seamly2D and SeamlyMe. Confirm that both apps open.
 
-The CI workflow signs scheduled and manual builds on develop. Pull requests use self-signing. CI extracts the finished installer and compares each packaged executable and DLL with the signed file. A signing error or a file mismatch blocks publication.
+CI signs and verifies both apps and the bundled DLLs before NSIS packages them. CI signs the installer, extracts it, and checks each packaged file against the signed file. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.

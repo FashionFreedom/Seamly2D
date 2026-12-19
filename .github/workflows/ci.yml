@@ -211,8 +211,8 @@ jobs:
     needs: version
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
-      WINDOWS_RELEASE_BUILD: ${{ github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)) }}
-      SIGN_WINDOWS_WITH_AWS: ${{ vars.WINDOWS_SIGNING_CERTIFICATE_PEM != '' && github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.publish_release)) }}
+      # Use Public Trust for release builds and manual tests on develop.
+      SIGN_WINDOWS_WITH_AZURE: ${{ github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
     strategy:
       matrix:
         include:
@@ -232,24 +232,23 @@ jobs:
           persist-credentials: false
 
       - name: Check Windows signing configuration
-        if: env.WINDOWS_RELEASE_BUILD == 'true'
+        if: env.SIGN_WINDOWS_WITH_AZURE == 'true'
         env:
-          WINDOWS_SIGNING_ALLOW_SELF_SIGNED: ${{ vars.WINDOWS_SIGNING_ALLOW_SELF_SIGNED }}
-          WINDOWS_SIGNING_AWS_ROLE_ARN: ${{ vars.WINDOWS_SIGNING_AWS_ROLE_ARN }}
-          WINDOWS_SIGNING_AWS_REGION: ${{ vars.WINDOWS_SIGNING_AWS_REGION }}
-          WINDOWS_SIGNING_KMS_KEY_ID: ${{ vars.WINDOWS_SIGNING_KMS_KEY_ID }}
+          AZURE_SIGNING_TENANT_ID: ${{ vars.AZURE_SIGNING_TENANT_ID }}
+          AZURE_SIGNING_CLIENT_ID: ${{ vars.AZURE_SIGNING_CLIENT_ID }}
+          AZURE_SIGNING_SUBSCRIPTION_ID: ${{ vars.AZURE_SIGNING_SUBSCRIPTION_ID }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
         run: |
-          if ($env:SIGN_WINDOWS_WITH_AWS -ne 'true') {
-            if ($env:WINDOWS_SIGNING_ALLOW_SELF_SIGNED -ne 'true') {
-              throw 'Set a trusted signing certificate or explicitly enable temporary self-signed Windows releases.'
-            }
-            Write-Output '::warning::These Windows artifacts use a temporary self-signed certificate.'
-            return
-          }
-          foreach ($name in 'WINDOWS_SIGNING_AWS_ROLE_ARN', 'WINDOWS_SIGNING_AWS_REGION', 'WINDOWS_SIGNING_KMS_KEY_ID') {
+          foreach ($name in ('TENANT_ID', 'CLIENT_ID', 'SUBSCRIPTION_ID', 'ENDPOINT', 'ACCOUNT', 'PROFILE')) {
+            $name = "AZURE_SIGNING_$name"
             if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
-              throw "Set the repository variable $name before running a Windows release build."
+              throw "Set the repository variable $name for Azure Artifact Signing."
             }
+          }
+          if ($env:AZURE_SIGNING_ENDPOINT -notmatch '^https://[a-z0-9]+\.codesigning\.azure\.net/?$') {
+            throw 'Set AZURE_SIGNING_ENDPOINT to the regional HTTPS endpoint for the signing account.'
           }
 
       # aqt/py7zr run on the x64 host, before the ARM cross-compiler environment.
@@ -301,17 +300,19 @@ jobs:
           java-version: 17
           distribution: 'temurin'
 
-      - name: Configure AWS credentials for Windows signing
-        if: env.SIGN_WINDOWS_WITH_AWS == 'true'
-        uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+      - name: Sign in to Azure with OIDC
+        if: env.SIGN_WINDOWS_WITH_AZURE == 'true'
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
-          aws-region: ${{ vars.WINDOWS_SIGNING_AWS_REGION }}
-          role-to-assume: ${{ vars.WINDOWS_SIGNING_AWS_ROLE_ARN }}
+          tenant-id: ${{ vars.AZURE_SIGNING_TENANT_ID }}
+          client-id: ${{ vars.AZURE_SIGNING_CLIENT_ID }}
+          subscription-id: ${{ vars.AZURE_SIGNING_SUBSCRIPTION_ID }}
 
       - name: Sign, build, and verify the Windows installer
         env:
-          WINDOWS_SIGNING_KMS_KEY_ID: ${{ vars.WINDOWS_SIGNING_KMS_KEY_ID }}
-          WINDOWS_SIGNING_CERTIFICATE_PEM: ${{ vars.WINDOWS_SIGNING_CERTIFICATE_PEM }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
         run: |
           $jsign = Join-Path $env:RUNNER_TEMP 'jsign-7.6.jar'
           Invoke-WebRequest 'https://github.com/ebourg/jsign/releases/download/7.6/jsign-7.6.jar' -OutFile $jsign
@@ -319,7 +320,14 @@ jobs:
             throw 'The Jsign download failed the SHA-256 check.'
           }
           $verifier = ''
-          if ($env:SIGN_WINDOWS_WITH_AWS -ne 'true') {
+          if ($env:SIGN_WINDOWS_WITH_AZURE -eq 'true') {
+            # Keep the access token in this step.
+            $env:AZURE_SIGNING_ACCESS_TOKEN = az account get-access-token --resource https://codesigning.azure.net --query accessToken --output tsv
+            if ($LASTEXITCODE -ne 0 -or -not $env:AZURE_SIGNING_ACCESS_TOKEN) {
+              throw 'Azure CLI could not get an Artifact Signing access token.'
+            }
+            Write-Output "::add-mask::$env:AZURE_SIGNING_ACCESS_TOKEN"
+          } else {
             $archive = Join-Path $env:RUNNER_TEMP 'osslsigncode.zip'
             $tools = Join-Path $env:RUNNER_TEMP 'osslsigncode'
             Invoke-WebRequest 'https://github.com/mtrojnar/osslsigncode/releases/download/2.16/osslsigncode-2.16-windows-amd64.zip' -OutFile $archive
@@ -372,7 +380,6 @@ jobs:
           tag_name: v${{ env.VERSION_NUMBER }}
           name: ${{ env.VERSION_NUMBER }}
           generate_release_notes: true
-          body: ${{ vars.WINDOWS_SIGNING_CERTIFICATE_PEM == '' && '> **Windows signing:** This release uses a temporary self-signed certificate. Smart App Control may block the Windows installer and apps.' || '' }}
           fail_on_unmatched_files: true
           prerelease: false
           files: |
