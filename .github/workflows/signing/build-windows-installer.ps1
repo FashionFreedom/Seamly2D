@@ -20,7 +20,7 @@ if ((Split-Path -Parent $scratchPath) -ne [IO.Path]::GetTempPath().TrimEnd('\', 
 }
 
 try {
-    $signingParameters = @{ JsignJar = $JsignJar }
+    $signingParameters = @{ JsignJar = (Resolve-Path -LiteralPath $JsignJar).Path }
     if ($env:SIGN_WINDOWS_WITH_AZURE -ne 'true') {
         $signingParameters.SelfSignedVerifier = (Resolve-Path -LiteralPath $SelfSignedVerifier).Path
         $rsa = [Security.Cryptography.RSA]::Create(3072)
@@ -50,6 +50,9 @@ try {
 
     $payload = @(Get-ChildItem -LiteralPath $stageDirectory -Recurse -File |
         Where-Object { $_.Extension -in '.exe', '.dll' -and $_.FullName -ne $installer })
+    if (Test-Path -LiteralPath (Join-Path $stageDirectory 'uninstall.exe')) {
+        throw 'Remove the staged uninstall.exe so NSIS can generate the uninstaller.'
+    }
     $payloadNames = $payload.Name
     if ($payloadNames -notcontains 'seamly2d.exe' -or $payloadNames -notcontains 'seamlyme.exe' -or
         -not ($payloadNames -like 'xerces-c_*.dll')) {
@@ -63,14 +66,23 @@ try {
         $hashes[$relativePath] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
     }
 
-    # Sign the staged files before NSIS embeds them.
+    # Keep a verified copy of the uninstaller for the hash check.
+    $signedUninstaller = Join-Path $scratchPath 'uninstall.exe'
+    $signer = Join-Path $PSScriptRoot 'sign-windows.ps1'
+    $command = 'pwsh.exe -NoProfile -NonInteractive -File "{0}" -SignedCopy "{1}"' -f $signer, $signedUninstaller
+    foreach ($parameter in $signingParameters.GetEnumerator()) {
+        $command += ' -{0} "{1}"' -f $parameter.Key, $parameter.Value
+    }
+    $env:SEAMLY_NSIS_UNINSTALLER_COMMAND = $command
     Push-Location $stageDirectory
     try {
-        & $MakeNsis 'seamly2d-installer.nsi'
+        & $MakeNsis '/DSEAMLY_SIGN_UNINSTALLER' 'seamly2d-installer.nsi'
         if ($LASTEXITCODE -ne 0) { throw "NSIS failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
+        Remove-Item -LiteralPath Env:SEAMLY_NSIS_UNINSTALLER_COMMAND
     }
+    $hashes['uninstall.exe'] = (Get-FileHash -LiteralPath $signedUninstaller -Algorithm SHA256).Hash
     & "$PSScriptRoot/sign-windows.ps1" -Path $installer @signingParameters
 
     $extracted = Join-Path $scratchPath 'extracted'
@@ -85,7 +97,7 @@ try {
             throw "Installer payload differs from the signed file: $relativePath"
         }
     }
-    Write-Output "Verified $($hashes.Count) signed payload files in the finished installer, including both apps and Xerces."
+    Write-Output "Verified $($hashes.Count) signed payload files, including both apps, Xerces, and the uninstaller."
 } finally {
     Remove-Item -LiteralPath Env:SEAMLY_TEMP_SIGNING_PASSWORD -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $scratchPath -Recurse -Force

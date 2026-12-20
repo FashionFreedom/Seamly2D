@@ -52,4 +52,4 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 3. Install the x64 artifact on Windows 11 with Smart App Control enabled.
 4. Launch Seamly2D and SeamlyMe. Confirm that both apps open.
 
-CI signs and verifies both apps and the bundled DLLs before NSIS packages them. CI signs the installer, extracts it, and checks each packaged file against the signed file. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.
+CI signs and verifies both apps and the bundled DLLs before NSIS packages them. NSIS signs the generated uninstaller before it adds it to the installer. CI signs the installer, extracts it, and checks the payload and uninstaller against the signed files. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.

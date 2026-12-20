@@ -5,7 +5,8 @@ param(
     [string]$JsignJar,
     [string]$CertificateChain,
     [string]$SelfSignedPfx,
-    [string]$SelfSignedVerifier
+    [string]$SelfSignedVerifier,
+    [string]$SignedCopy
 )
 
 $ErrorActionPreference = 'Stop'
@@ -56,3 +57,6 @@ foreach ($file in $files) {
 }
 
 Write-Output "Verified $($files.Count) Windows signatures in $Path."
+if ($SignedCopy) {
+    Copy-Item -LiteralPath $target.FullName -Destination $SignedCopy
+}
