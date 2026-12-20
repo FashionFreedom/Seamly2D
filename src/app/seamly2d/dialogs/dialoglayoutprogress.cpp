@@ -114,7 +114,10 @@ void DialogLayoutProgress::Error(const LayoutErrors &state)
             qCritical() << tr("Couldn't prepare data for creation layout");
             break;
         case LayoutErrors::EmptyPaperError:
-            qCritical() << tr("One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.");
+            qCritical() << tr("One or more pattern pieces are bigger than the paper format you selected. "
+                              "Return to the Layout dialog and select a larger paper size, such as a wide paper roll "
+                              "or a custom size, to create a Layout Image large enough to hold all pattern pieces. "
+                              "Then export the Layout Image as a tiled PDF for printing.");
             break;
         case LayoutErrors::ProcessStoped:
         default:
