@@ -54,8 +54,7 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 3. Confirm that GitHub skips the **publish** job.
 4. Download `Seamly2D-windows.zip` for x64 and `Seamly2D-win-arm64.zip` for ARM64.
 5. Test each installer on Windows 11 with Smart App Control enabled. Launch Seamly2D and SeamlyMe, then run the uninstaller.
-6. After both installers pass, set `AZURE_SIGNING_RELEASES_ENABLED` to `true` to allow publication.
 
-On `develop`, CI signs scheduled and manual builds with Azure. The release gate applies to scheduled and manual publication. For a manual release, select **Publish the release after CI passes**.
+On `develop`, scheduled CI signs both Windows installers with Azure and publishes the weekly release after all builds pass. To publish a manual release, select **Publish the release after CI passes**.
 
 CI builds the Windows files in a job without access to Azure. Only the separate release signing job can request an Azure token. The packaging job signs both apps, the DLLs, the NSIS System.dll plug-in, and the generated uninstaller. It signs the installer and verifies that the extracted files match the signed files. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.
