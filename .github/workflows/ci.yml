@@ -46,10 +46,6 @@ jobs:
             qt-arch: win64_msvc2022_64
             qmake: qmake
             release-file: Seamly2D-windows.zip
-          - msvc-arch: amd64_arm64
-            qt-arch: win64_msvc2022_arm64_cross_compiled
-            qmake: host-qmake
-            release-file: Seamly2D-win-arm64.zip
 
     steps:
       - name: Checkout code
