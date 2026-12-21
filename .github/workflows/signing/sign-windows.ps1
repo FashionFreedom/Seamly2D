@@ -2,6 +2,8 @@ param(
     [Parameter(Mandatory)]
     [string]$Path,
     [Parameter(Mandatory)]
+    [string]$Java,
+    [Parameter(Mandatory)]
     [string]$JsignJar,
     [string]$CertificateChain,
     [string]$SelfSignedPfx,
@@ -35,7 +37,7 @@ if ($SelfSignedPfx) {
 foreach ($file in $files) {
     $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
     if ($signature.Status -eq 'NotSigned' -or $signature.SignatureType -eq 'Catalog') {
-        & java @signingArguments $file.FullName
+        & $Java @signingArguments $file.FullName
         if ($LASTEXITCODE -ne 0) {
             throw "Jsign failed for $($file.FullName)."
         }

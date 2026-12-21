@@ -58,4 +58,4 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 
 On `develop`, CI signs scheduled and manual builds with Azure. The release gate applies to scheduled and manual publication. For a manual release, select **Publish the release after CI passes**.
 
-CI signs and verifies both apps and the bundled DLLs before NSIS packages them. NSIS signs the generated uninstaller before it adds it to the installer. CI signs the installer, extracts it, and checks the payload and uninstaller against the signed files. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.
+CI builds the Windows files in a job without access to Azure. Only the separate release signing job can request an Azure token. The packaging job signs both apps, the DLLs, the NSIS System.dll plug-in, and the generated uninstaller. It signs the installer and verifies that the extracted files match the signed files. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.
