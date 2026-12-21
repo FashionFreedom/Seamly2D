@@ -6,7 +6,33 @@ permissions:
   contents: read
 
 jobs:
+  wait-for-x64:
+    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/codex/test-azure-artifact-signing'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Wait for the x64 files from PR 1899
+        run: |
+          run="repos/$GITHUB_REPOSITORY/actions/runs/50723954484"
+          while true; do
+            count=$(gh api "$run/artifacts" --jq '[.artifacts[] | select(.name == "windows-stage-Seamly2D-windows.zip" and .expired == false)] | length')
+            if [ "$count" -eq 1 ]; then
+              exit 0
+            fi
+            state=$(gh api "$run" --jq .status)
+            if [ "$state" = completed ]; then
+              echo 'The PR build ended without a usable x64 artifact.'
+              exit 1
+            fi
+            sleep 10
+          done
+
   windows-sign:
+    needs: wait-for-x64
     if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/codex/test-azure-artifact-signing'
     permissions:
       actions: read
