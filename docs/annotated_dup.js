@@ -3,6 +3,9 @@ var annotated_dup =
     [ "anonymous_namespace{piece_info_dialog.cpp}", "dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03.html", [
       [ "NumericItem", "d6/dbf/classanonymous__namespace_02piece__info__dialog_8cpp_03_1_1NumericItem.html", "d6/dbf/classanonymous__namespace_02piece__info__dialog_8cpp_03_1_1NumericItem" ]
     ] ],
+    [ "pattern_piece", "d0/d86/namespacepattern__piece.html", [
+      [ "FoldLineGraphic", "d8/d56/classpattern__piece_1_1FoldLineGraphic.html", "d8/d56/classpattern__piece_1_1FoldLineGraphic" ]
+    ] ],
     [ "qmu", "da/d92/namespaceqmu.html", [
       [ "Test", "d8/d1e/namespaceqmu_1_1Test.html", [
         [ "QmuParserTester", "da/d59/classqmu_1_1Test_1_1QmuParserTester.html", "da/d59/classqmu_1_1Test_1_1QmuParserTester" ]
@@ -346,6 +349,7 @@ var annotated_dup =
     [ "FinalMeasurementsDialog", "db/d14/classFinalMeasurementsDialog.html", "db/d14/classFinalMeasurementsDialog" ],
     [ "FlagJanitor", "de/dac/classFlagJanitor.html", "de/dac/classFlagJanitor" ],
     [ "FloatDatatypeValidator", "d2/d53/classFloatDatatypeValidator.html", "d2/d53/classFloatDatatypeValidator" ],
+    [ "FoldLineSeamAllowance", "d5/d8b/structFoldLineSeamAllowance.html", "d5/d8b/structFoldLineSeamAllowance" ],
     [ "FvUpdater", "d5/d23/classFvUpdater.html", "d5/d23/classFvUpdater" ],
     [ "GeneralAttributeCheck", "d9/d11/classGeneralAttributeCheck.html", "d9/d11/classGeneralAttributeCheck" ],
     [ "Grammar", "dc/d89/classGrammar.html", "dc/d89/classGrammar" ],

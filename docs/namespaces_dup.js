@@ -31,6 +31,9 @@ var namespaces_dup =
       [ "enableDefaultButton", "d7/d49/namespaceanonymous__namespace_02pattern__piece__dialog_8cpp_03.html#af04aa336f20ec8424e3ff06065363df1", null ],
       [ "getFormulaFromUser", "d7/d49/namespaceanonymous__namespace_02pattern__piece__dialog_8cpp_03.html#a6e4259470f736c8f847d8d04b3fef36d", null ]
     ] ],
+    [ "anonymous_namespace{pattern_piece_tool.cpp}", "d7/dad/namespaceanonymous__namespace_02pattern__piece__tool_8cpp_03.html", [
+      [ "openAtFoldLinePath", "d7/dad/namespaceanonymous__namespace_02pattern__piece__tool_8cpp_03.html#af916c5a717fc420e124998144be6242a", null ]
+    ] ],
     [ "anonymous_namespace{piece_info_dialog.cpp}", "dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03.html", "dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03" ],
     [ "anonymous_namespace{preferencespatternpage.cpp}", "d1/dbe/namespaceanonymous__namespace_02preferencespatternpage_8cpp_03.html", [
       [ "initAllStringsComboBox", "d1/dbe/namespaceanonymous__namespace_02preferencespatternpage_8cpp_03.html#a97383a8b46e2afedbc957a5c56b7522f", null ]
@@ -42,6 +45,16 @@ var namespaces_dup =
     [ "anonymous_namespace{tst_vdxf.cpp}", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html", [
       [ "configureDevice", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af61d27cf3d9e32c58c3ce9cdcaef99ae", null ],
       [ "squarePiece", "d5/dbd/namespaceanonymous__namespace_02tst__vdxf_8cpp_03.html#af9d0656669d047c17d1d80dce4815af0", null ]
+    ] ],
+    [ "anonymous_namespace{tst_vpiece.cpp}", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html", [
+      [ "foldLineEndAt", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#a532eda76feb17823996f89fdf20de037", null ],
+      [ "headLength", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#a8fafdbff4e1c8923614505dd938e9846", null ],
+      [ "headWidth", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#ac672cd285aac43306d71cfdfec27c975", null ],
+      [ "pointsText", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#aed17a8025d9cf8e06eec96c10453cf9e", null ],
+      [ "samePoints", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#a0e3533dd39aee6ec1f1677909ee34f34", null ],
+      [ "squareFoldPiece", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#ac3751c0a965c3d5782b9882a0723d85a", null ],
+      [ "squarePiece", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#afc0907764ad9ff34b798613a7c5e2416", null ],
+      [ "square_sa_width", "d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#aec2f10fec30f375d2099c87bbf49228f", null ]
     ] ],
     [ "anonymous_namespace{tst_vtoolmove.cpp}", "d7/d5d/namespaceanonymous__namespace_02tst__vtoolmove_8cpp_03.html", [
       [ "moveAngle", "d7/d5d/namespaceanonymous__namespace_02tst__vtoolmove_8cpp_03.html#a2513e9612873952810698e97da058004", null ],
@@ -64,6 +77,9 @@ var namespaces_dup =
       [ "SymlinkCopyDirRecursive", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a8dd613aa76590f88f4a60fee8b89ae13", null ],
       [ "automationDataDirectory", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#ad897da3c087743ae130beff5e953289e", null ],
       [ "pointNameSize", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a7136b7a2ed9ead08f0f849054160457b", null ],
+      [ "setting_default_fold_line_color", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#aa6a0c1e5e758f2ecf0b8bc5c21eceb55", null ],
+      [ "setting_default_fold_line_linetype", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a83384e3f8627decf56f95977c2d27ffd", null ],
+      [ "setting_default_fold_line_lineweight", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a79c189f61ca3a585b9e92a85b76a0fbe", null ],
       [ "settingBackupPath", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a33d50aa96456f560a5ac1845a77a682c", null ],
       [ "settingConfigurationAddress", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#a7308b7a66e0e6d69b9b7aab47d4253d3", null ],
       [ "settingConfigurationAppTheme", "d5/dc3/namespaceanonymous__namespace_02vcommonsettings_8cpp_03.html#acaad9fa4b240d692d418f29f99cb9ead", null ],
@@ -247,8 +263,12 @@ var namespaces_dup =
     ] ],
     [ "anonymous_namespace{vpiece.cpp}", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html", [
       [ "closedPathLength", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#add1449284f343afe972fc0da097d66b2", null ],
+      [ "foldLineRun", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a491ddb71862cf9c1ffd95598ef64cf0a", null ],
+      [ "isStraightPointChain", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a40a3c03eec457e1f7a575f028457c2b0", null ],
+      [ "nodePoint", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a39da7d79f71ea609b0a13abb2444f543", null ],
       [ "notchesPossible", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#ae8655eab9eb2b655a9d590a4f9773c79", null ],
-      [ "PieceMissingNodes", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a0b92f230191728dbaf33b543114ee48b", null ]
+      [ "PieceMissingNodes", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a0b92f230191728dbaf33b543114ee48b", null ],
+      [ "samePoint", "d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#af25acfbd2b878595b3bf665dad03cc1d", null ]
     ] ],
     [ "anonymous_namespace{vpiecenode.cpp}", "d2/d4b/namespaceanonymous__namespace_02vpiecenode_8cpp_03.html", [
       [ "EvalFormula", "d2/d4b/namespaceanonymous__namespace_02vpiecenode_8cpp_03.html#affc4d572e7531f04d94c466f495a3f7f", null ]
@@ -305,6 +325,7 @@ var namespaces_dup =
       [ "PreparePlaceholders", "db/dc8/namespaceanonymous__namespace_02vtextmanager_8cpp_03.html#a88d38d5a844b780e9d471ef2e836a2f6", null ],
       [ "ReplacePlaceholders", "db/dc8/namespaceanonymous__namespace_02vtextmanager_8cpp_03.html#a91aaaf6b1495aa6560f1cb8e37421b01", null ]
     ] ],
+    [ "pattern_piece", "d0/d86/namespacepattern__piece.html", "d0/d86/namespacepattern__piece" ],
     [ "qmu", "da/d92/namespaceqmu.html", "da/d92/namespaceqmu" ],
     [ "QT_WARNING_POP", "dd/db0/namespaceQT__WARNING__POP.html", [
       [ "AddAnchorPoint", "dd/db0/namespaceQT__WARNING__POP.html#a2b286f4796b5eee87dd0027e705ab661", null ],

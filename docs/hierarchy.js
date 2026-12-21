@@ -222,6 +222,8 @@ var hierarchy =
     [ "ExportFormat", "d4/d95/structExportFormat.html", null ],
     [ "face_s", "d3/d07/structface__s.html", null ],
     [ "FlagJanitor< T >", "de/dac/classFlagJanitor.html", null ],
+    [ "pattern_piece::FoldLineGraphic", "d8/d56/classpattern__piece_1_1FoldLineGraphic.html", null ],
+    [ "FoldLineSeamAllowance", "d5/d8b/structFoldLineSeamAllowance.html", null ],
     [ "GroupAttributes", "d8/d6b/structGroupAttributes.html", null ],
     [ "halfedge_s", "d3/d38/structhalfedge__s.html", null ],
     [ "HasDOMChildImpl", "d1/d9d/classHasDOMChildImpl.html", [
@@ -621,6 +623,7 @@ var hierarchy =
     [ "QMap< QString, quint32 >", "d0/d4c/classQMap.html", null ],
     [ "QMap< QString, VPE::VAbstractPropertyFactory * >", "d0/d4c/classQMap.html", null ],
     [ "QMap< QString, VPE::VProperty * >", "d0/d4c/classQMap.html", null ],
+    [ "QMap< quint32, QString >", "d0/d4c/classQMap.html", null ],
     [ "QMap< quint32, quint32 >", "d0/d4c/classQMap.html", null ],
     [ "QMap< quint32, VAbstractSimple * >", "d0/d4c/classQMap.html", null ],
     [ "QMap< VPE::VProperty *, QString >", "d0/d4c/classQMap.html", null ],

@@ -37,7 +37,7 @@ var dir_350828bfd43e89306c9dbf5500f4c503 =
     [ "tst_vlockguard.h", "d1/d29/tst__vlockguard_8h.html", "d1/d29/tst__vlockguard_8h" ],
     [ "tst_vmeasurements.cpp", "d3/dd1/tst__vmeasurements_8cpp.html", null ],
     [ "tst_vmeasurements.h", "dd/dd7/tst__vmeasurements_8h.html", "dd/dd7/tst__vmeasurements_8h" ],
-    [ "tst_vpiece.cpp", "d6/d2d/tst__vpiece_8cpp.html", null ],
+    [ "tst_vpiece.cpp", "d6/d2d/tst__vpiece_8cpp.html", "d6/d2d/tst__vpiece_8cpp" ],
     [ "tst_vpiece.h", "d2/de1/tst__vpiece_8h.html", "d2/de1/tst__vpiece_8h" ],
     [ "tst_vpointf.cpp", "d0/d57/tst__vpointf_8cpp.html", null ],
     [ "tst_vpointf.h", "d7/d4a/tst__vpointf_8h.html", "d7/d4a/tst__vpointf_8h" ],

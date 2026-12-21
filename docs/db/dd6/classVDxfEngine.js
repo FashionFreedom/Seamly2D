@@ -17,6 +17,7 @@ var classVDxfEngine =
     [ "end", "db/dd6/classVDxfEngine.html#affe05281c3011e35104e2dbda4a7b505", null ],
     [ "exportAAMACutLine", "db/dd6/classVDxfEngine.html#ad78d5f80d65852c4963aee2d0b3385ec", null ],
     [ "exportAAMACutouts", "db/dd6/classVDxfEngine.html#af0df85352a8a418e447fba8988c9b8a8", null ],
+    [ "exportAAMAFoldLine", "db/dd6/classVDxfEngine.html#a2c1a6abd7c4b373dcf859670c159ec00", null ],
     [ "exportAAMAGlobalText", "db/dd6/classVDxfEngine.html#a074b2b6391798005c458b8fe6eef1e44", null ],
     [ "exportAAMAGrainline", "db/dd6/classVDxfEngine.html#a096f5ade99b632bbdaf2091141a48951", null ],
     [ "exportAAMAInternals", "db/dd6/classVDxfEngine.html#a76cf3cbe2c01b4a61dd30c22b74b0a09", null ],

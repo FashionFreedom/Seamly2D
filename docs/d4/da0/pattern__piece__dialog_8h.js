@@ -9,6 +9,7 @@ var pattern__piece__dialog_8h =
       [ "AnchorPoints", "d4/da0/pattern__piece__dialog_8h.html#a99e233a1cb0213a420b931b50195e09eae86defcf857dc8f6903fa9b232e62887", null ],
       [ "Grainline", "d4/da0/pattern__piece__dialog_8h.html#a99e233a1cb0213a420b931b50195e09ea16df9dcf6567b12764cb3984ad2a7e3c", null ],
       [ "Notches", "d4/da0/pattern__piece__dialog_8h.html#a99e233a1cb0213a420b931b50195e09eac3290b93306a30906cafab335bf40594", null ],
+      [ "FoldLine", "d4/da0/pattern__piece__dialog_8h.html#a99e233a1cb0213a420b931b50195e09eab7fb61d154d9c8bd9165ebd61e7bb49f", null ],
       [ "Count", "d4/da0/pattern__piece__dialog_8h.html#a99e233a1cb0213a420b931b50195e09ea928f33270be19855038d0245a0fa06a1", null ]
     ] ]
 ];

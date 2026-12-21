@@ -4,6 +4,8 @@ var dir_223cdb8d508b79a19c2b95144d044f4d =
     [ "variables", "dir_3ca4be1edb5cabe1332bbec92b525c91.html", "dir_3ca4be1edb5cabe1332bbec92b525c91" ],
     [ "calculator.cpp", "db/d8e/vpatterndb_2calculator_8cpp.html", null ],
     [ "calculator.h", "db/db8/vpatterndb_2calculator_8h.html", "db/db8/vpatterndb_2calculator_8h" ],
+    [ "fold_line_graphic.cpp", "df/d02/fold__line__graphic_8cpp.html", "df/d02/fold__line__graphic_8cpp" ],
+    [ "fold_line_graphic.h", "d5/db0/fold__line__graphic_8h.html", "d5/db0/fold__line__graphic_8h" ],
     [ "measurements_def.cpp", "dd/de9/measurements__def_8cpp.html", "dd/de9/measurements__def_8cpp" ],
     [ "measurements_def.h", "d0/d91/measurements__def_8h.html", "d0/d91/measurements__def_8h" ],
     [ "pmsystems.cpp", "d4/d4f/pmsystems_8cpp.html", "d4/d4f/pmsystems_8cpp" ],

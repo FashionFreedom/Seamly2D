@@ -145,6 +145,15 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a3d0976fe0640a0f15ded13e47310b26f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a15f97d422bb57b6dbad1c129a48f97d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/dac/classVPieceNode.html#a15f97d422bb57b6dbad1c129a48f97d4">SetExcluded</a> (bool exclude)</td></tr>
 <tr class="separator:a15f97d422bb57b6dbad1c129a48f97d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1fa75e0790463ac20fb76aef801b873"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/dac/classVPieceNode.html#aa1fa75e0790463ac20fb76aef801b873">isFoldLine</a> () const</td></tr>
+<tr class="memdesc:aa1fa75e0790463ac20fb76aef801b873"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true for a fold line begin or end node.  <br /></td></tr>
+<tr class="separator:aa1fa75e0790463ac20fb76aef801b873"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a92c59e11f02e7bbfd0382d57a3d80a46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/dac/classVPieceNode.html#a92c59e11f02e7bbfd0382d57a3d80a46">foldLineEnd</a> () const</td></tr>
+<tr class="memdesc:a92c59e11f02e7bbfd0382d57a3d80a46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fold line mark: begin, end, or none.  <br /></td></tr>
+<tr class="separator:a92c59e11f02e7bbfd0382d57a3d80a46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab67ce84fb73188db37ed366c3ac75744"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/dac/classVPieceNode.html#ab67ce84fb73188db37ed366c3ac75744">setFoldLineEnd</a> (<a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a> end)</td></tr>
+<tr class="memdesc:ab67ce84fb73188db37ed366c3ac75744"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the node as the fold line begin or end, or clears the mark with FoldLineEnd::None.  <br /></td></tr>
+<tr class="separator:ab67ce84fb73188db37ed366c3ac75744"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0fd1e0c7313ae61b9991cc878cdd97ac"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/dac/classVPieceNode.html#a0fd1e0c7313ae61b9991cc878cdd97ac">GetSABefore</a> (const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data) const</td></tr>
 <tr class="separator:a0fd1e0c7313ae61b9991cc878cdd97ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a21933c7ac9961e7b3307dbcca417d224"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d7/dac/classVPieceNode.html#a21933c7ac9961e7b3307dbcca417d224">GetSABefore</a> (const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data, <a class="el" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> unit) const</td></tr>
@@ -317,6 +326,31 @@ Friends</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a92c59e11f02e7bbfd0382d57a3d80a46" name="a92c59e11f02e7bbfd0382d57a3d80a46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92c59e11f02e7bbfd0382d57a3d80a46">&#9670;&#160;</a></span>foldLineEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a> VPieceNode::foldLineEnd </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the fold line mark: begin, end, or none. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00431">431</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d6/d2d/tst__vpiece_8cpp_source.html#l00684">TST_VPiece::FoldLineNodeAttributeIsRead()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03647">PatternPieceDialog::foldLinePointChanged()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+
+</div>
+</div>
 <a id="a6951d978b78bdac7e1365a513d8545fd" name="a6951d978b78bdac7e1365a513d8545fd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6951d978b78bdac7e1365a513d8545fd">&#9670;&#160;</a></span>GetAngleType()</h2>
 
@@ -334,9 +368,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00272">272</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00422">InternalPathDialog::nodeChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01271">PatternPieceDialog::nodeChanged()</a>, and <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l01016">VPiecePath::PreparePointEkv()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00422">InternalPathDialog::nodeChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01317">PatternPieceDialog::nodeChanged()</a>, and <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l01016">VPiecePath::PreparePointEkv()</a>.</p>
 
 </div>
 </div>
@@ -357,9 +391,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00257">257</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00422">InternalPathDialog::nodeChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01271">PatternPieceDialog::nodeChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00422">InternalPathDialog::nodeChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01317">PatternPieceDialog::nodeChanged()</a>.</p>
 
 </div>
 </div>
@@ -380,9 +414,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00215">215</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00422">InternalPathDialog::nodeChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01271">PatternPieceDialog::nodeChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00422">InternalPathDialog::nodeChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01317">PatternPieceDialog::nodeChanged()</a>.</p>
 
 </div>
 </div>
@@ -403,9 +437,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00149">149</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00447">QT_WARNING_POP::AddNodeArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00489">QT_WARNING_POP::AddNodeElArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00398">QT_WARNING_POP::AddNodePoint()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00533">QT_WARNING_POP::AddNodeSpline()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00568">QT_WARNING_POP::AddNodeSplinePath()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00109">anonymous_namespace{vpiecepath.cpp}::CurveEndPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00082">anonymous_namespace{vpiecepath.cpp}::CurveStartPoint()</a>, <a class="el" href="../../d4/dea/internal__path__tool_8cpp_source.html#l00356">InternalPathTool::decrementNodes()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00739">PatternPieceTool::EnableToolMove()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00671">QT_WARNING_POP::FindIndexJ()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01135">InternalPathDialog::getItemById()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02959">PatternPieceDialog::getItemById()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00489">InsertNodesDialog::getLastNodeId()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01151">InternalPathDialog::getLastNodeId()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00768">VPiece::getNodeSAPoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02975">PatternPieceDialog::getPreviousId()</a>, <a class="el" href="../../d4/dea/internal__path__tool_8cpp_source.html#l00344">InternalPathTool::incrementNodes()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03175">PatternPieceDialog::initializeCSAPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02262">PatternPieceTool::initializeNode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00939">InternalPathDialog::initializeNodesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02883">PatternPieceDialog::initializeNodesList()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00972">InternalPathDialog::initializeNotchesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02925">PatternPieceDialog::initializeNotchesList()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00544">InsertNodesDialog::insertCurveNodes()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00638">DialogTool::isEachPointNameUnique()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00613">VPiecePath::MissingNodes()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00734">DialogTool::newNodeItem()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01906">PatternPieceTool::nodeAngleChanged()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01989">PatternPieceTool::nodeExcluded()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00878">VPiecePath::NodeNextPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00827">VPiecePath::NodePreviousPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../d3/d49/vpattern_8cpp_source.html#l03543">VPattern::ParsePathElement()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00468">VPiecePath::PathNodePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00390">VPiecePath::PathPoints()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00761">PatternPieceTool::pieceLockedChanged()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00357">QT_WARNING_POP::PointsOnEdge()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00755">VAbstractTool::PrepareNode()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l01016">VPiecePath::PreparePointEkv()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00778">VPiecePath::RemoveEdge()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00122">anonymous_namespace{dialogtool.cpp}::RowId()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00187">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00497">VPiecePath::seamAllowancePoints()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l01383">QT_WARNING_POP::unitePieces()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01759">PatternPieceTool::updateExcludeState()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00840">QT_WARNING_POP::UpdateNodeArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00867">QT_WARNING_POP::UpdateNodeElArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00827">QT_WARNING_POP::UpdateNodePoint()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00896">QT_WARNING_POP::UpdateNodeSpline()</a>, and <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00923">QT_WARNING_POP::UpdateNodeSplinePath()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00447">QT_WARNING_POP::AddNodeArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00489">QT_WARNING_POP::AddNodeElArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00398">QT_WARNING_POP::AddNodePoint()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00533">QT_WARNING_POP::AddNodeSpline()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00568">QT_WARNING_POP::AddNodeSplinePath()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00109">anonymous_namespace{vpiecepath.cpp}::CurveEndPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00082">anonymous_namespace{vpiecepath.cpp}::CurveStartPoint()</a>, <a class="el" href="../../d4/dea/internal__path__tool_8cpp_source.html#l00356">InternalPathTool::decrementNodes()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00791">PatternPieceTool::EnableToolMove()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00671">QT_WARNING_POP::FindIndexJ()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03647">PatternPieceDialog::foldLinePointChanged()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01135">InternalPathDialog::getItemById()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03085">PatternPieceDialog::getItemById()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00489">InsertNodesDialog::getLastNodeId()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01151">InternalPathDialog::getLastNodeId()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01291">VPiece::getNodeSAPoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03101">PatternPieceDialog::getPreviousId()</a>, <a class="el" href="../../d4/dea/internal__path__tool_8cpp_source.html#l00344">InternalPathTool::incrementNodes()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03301">PatternPieceDialog::initializeCSAPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02387">PatternPieceTool::initializeNode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00939">InternalPathDialog::initializeNodesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03009">PatternPieceDialog::initializeNodesList()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00972">InternalPathDialog::initializeNotchesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03051">PatternPieceDialog::initializeNotchesList()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00544">InsertNodesDialog::insertCurveNodes()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00638">DialogTool::isEachPointNameUnique()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00613">VPiecePath::MissingNodes()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00744">DialogTool::newNodeItem()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02031">PatternPieceTool::nodeAngleChanged()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02114">PatternPieceTool::nodeExcluded()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00878">VPiecePath::NodeNextPoint()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00129">anonymous_namespace{vpiece.cpp}::nodePoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00827">VPiecePath::NodePreviousPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../d3/d49/vpattern_8cpp_source.html#l03558">VPattern::ParsePathElement()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00468">VPiecePath::PathNodePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00390">VPiecePath::PathPoints()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00813">PatternPieceTool::pieceLockedChanged()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00357">QT_WARNING_POP::PointsOnEdge()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00765">VAbstractTool::PrepareNode()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l01016">VPiecePath::PreparePointEkv()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00778">VPiecePath::RemoveEdge()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00122">anonymous_namespace{dialogtool.cpp}::RowId()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00689">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00497">VPiecePath::seamAllowancePoints()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l01383">QT_WARNING_POP::unitePieces()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01832">PatternPieceTool::updateExcludeState()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00840">QT_WARNING_POP::UpdateNodeArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00867">QT_WARNING_POP::UpdateNodeElArc()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00827">QT_WARNING_POP::UpdateNodePoint()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00896">QT_WARNING_POP::UpdateNodeSpline()</a>, and <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00923">QT_WARNING_POP::UpdateNodeSplinePath()</a>.</p>
 
 </div>
 </div>
@@ -426,9 +460,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00393">393</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01119">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01029">VPiece::createSeamAllowanceNotch()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01642">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01552">VPiece::createSeamAllowanceNotch()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>.</p>
 
 </div>
 </div>
@@ -449,9 +483,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00405">405</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01119">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01029">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01642">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01552">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -472,9 +506,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00369">369</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01119">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01029">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01642">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01552">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -495,9 +529,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00326">326</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01119">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01029">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00496">InternalPathDialog::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01642">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01552">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00496">InternalPathDialog::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -518,9 +552,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00314">314</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01119">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01029">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00496">InternalPathDialog::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01642">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01552">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00496">InternalPathDialog::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -541,9 +575,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00381">381</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01119">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01029">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01642">VPiece::createBuiltInSaNotch()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01552">VPiece::createSeamAllowanceNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -564,9 +598,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00173">173</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00373">PatternPieceDialog::ChosenObject()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l01246">QT_WARNING_POP::createUnionPaths()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00109">anonymous_namespace{vpiecepath.cpp}::CurveEndPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00082">anonymous_namespace{vpiecepath.cpp}::CurveStartPoint()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00768">VPiece::getNodeSAPoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00878">VPiecePath::NodeNextPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00827">VPiecePath::NodePreviousPoint()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00187">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00497">VPiecePath::seamAllowancePoints()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00271">InternalPathDialog::showContextMenu()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00391">PatternPieceDialog::ChosenObject()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l01246">QT_WARNING_POP::createUnionPaths()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00109">anonymous_namespace{vpiecepath.cpp}::CurveEndPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00082">anonymous_namespace{vpiecepath.cpp}::CurveStartPoint()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01291">VPiece::getNodeSAPoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00878">VPiecePath::NodeNextPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00827">VPiecePath::NodePreviousPoint()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00689">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00497">VPiecePath::seamAllowancePoints()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00271">InternalPathDialog::showContextMenu()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -588,7 +622,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00230">230</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, and <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, and <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, and <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l01016">VPiecePath::PreparePointEkv()</a>.</p>
 
@@ -622,7 +656,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00241">241</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
 </div>
 </div>
@@ -644,7 +678,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00188">188</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, and <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, and <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, and <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l01016">VPiecePath::PreparePointEkv()</a>.</p>
 
@@ -678,7 +712,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00199">199</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00532">currentSeamAllowance</a>, <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
 </div>
 </div>
@@ -699,9 +733,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00161">161</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00639">QT_WARNING_POP::AddNodeToNewPath()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l01246">QT_WARNING_POP::createUnionPaths()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00109">anonymous_namespace{vpiecepath.cpp}::CurveEndPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00082">anonymous_namespace{vpiecepath.cpp}::CurveStartPoint()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03800">PatternPieceDialog::duplicateNode()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00739">PatternPieceTool::EnableToolMove()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00768">VPiece::getNodeSAPoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03175">PatternPieceDialog::initializeCSAPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02262">PatternPieceTool::initializeNode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00939">InternalPathDialog::initializeNodesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02883">PatternPieceDialog::initializeNodesList()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00972">InternalPathDialog::initializeNotchesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02925">PatternPieceDialog::initializeNotchesList()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00638">DialogTool::isEachPointNameUnique()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00926">VPiece::isNotchVisible()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00734">DialogTool::newNodeItem()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01906">PatternPieceTool::nodeAngleChanged()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02024">PatternPieceTool::nodeDeleted()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01989">PatternPieceTool::nodeExcluded()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00878">VPiecePath::NodeNextPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00827">VPiecePath::NodePreviousPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00096">anonymous_namespace{vpiece.cpp}::notchesPossible()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00468">VPiecePath::PathNodePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00390">VPiecePath::PathPoints()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00761">PatternPieceTool::pieceLockedChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03007">PatternPieceDialog::pointNodesExist()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00755">VAbstractTool::PrepareNode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03782">PatternPieceDialog::reverseNode()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00187">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00497">VPiecePath::seamAllowancePoints()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00293">setNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00271">InternalPathDialog::showContextMenu()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01759">PatternPieceTool::updateExcludeState()</a>, and <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00991">QT_WARNING_POP::UpdatePathNode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00639">QT_WARNING_POP::AddNodeToNewPath()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l01246">QT_WARNING_POP::createUnionPaths()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00109">anonymous_namespace{vpiecepath.cpp}::CurveEndPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00064">anonymous_namespace{vpiecepath.cpp}::CurvePoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00082">anonymous_namespace{vpiecepath.cpp}::CurveStartPoint()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04166">PatternPieceDialog::duplicateNode()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00791">PatternPieceTool::EnableToolMove()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01291">VPiece::getNodeSAPoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03301">PatternPieceDialog::initializeCSAPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02387">PatternPieceTool::initializeNode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00939">InternalPathDialog::initializeNodesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03009">PatternPieceDialog::initializeNodesList()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00972">InternalPathDialog::initializeNotchesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03051">PatternPieceDialog::initializeNotchesList()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00638">DialogTool::isEachPointNameUnique()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01449">VPiece::isNotchVisible()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00744">DialogTool::newNodeItem()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02031">PatternPieceTool::nodeAngleChanged()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02149">PatternPieceTool::nodeDeleted()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02114">PatternPieceTool::nodeExcluded()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00878">VPiecePath::NodeNextPoint()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00827">VPiecePath::NodePreviousPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00101">anonymous_namespace{vpiece.cpp}::notchesPossible()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00468">VPiecePath::PathNodePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00390">VPiecePath::PathPoints()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l00813">PatternPieceTool::pieceLockedChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03133">PatternPieceDialog::pointNodesExist()</a>, <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00765">VAbstractTool::PrepareNode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04148">PatternPieceDialog::reverseNode()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00689">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00497">VPiecePath::seamAllowancePoints()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00293">setNotch()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00271">InternalPathDialog::showContextMenu()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01832">PatternPieceTool::updateExcludeState()</a>, and <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00991">QT_WARNING_POP::UpdatePathNode()</a>.</p>
 
 </div>
 </div>
@@ -722,9 +756,34 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00411">411</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00319">VPiece::createNotchLines()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03815">PatternPieceDialog::excludeNode()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00545">DialogTool::FindNotExcludedNodeDown()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00576">DialogTool::FindNotExcludedNodeUp()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03175">PatternPieceDialog::initializeCSAPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02262">PatternPieceTool::initializeNode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02883">PatternPieceDialog::initializeNodesList()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00926">VPiece::isNotchVisible()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00734">DialogTool::newNodeItem()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00096">anonymous_namespace{vpiece.cpp}::notchesPossible()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00468">VPiecePath::PathNodePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00390">VPiecePath::PathPoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03007">PatternPieceDialog::pointNodesExist()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00187">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>, and <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01759">PatternPieceTool::updateExcludeState()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00842">VPiece::createNotchLines()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04181">PatternPieceDialog::excludeNode()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00545">DialogTool::FindNotExcludedNodeDown()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00576">DialogTool::FindNotExcludedNodeUp()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03301">PatternPieceDialog::initializeCSAPoint()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02387">PatternPieceTool::initializeNode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03009">PatternPieceDialog::initializeNodesList()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01449">VPiece::isNotchVisible()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00744">DialogTool::newNodeItem()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00101">anonymous_namespace{vpiece.cpp}::notchesPossible()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00468">VPiecePath::PathNodePoints()</a>, <a class="el" href="../../da/de1/vpiecepath_8cpp_source.html#l00390">VPiecePath::PathPoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03133">PatternPieceDialog::pointNodesExist()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00689">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>, and <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01832">PatternPieceTool::updateExcludeState()</a>.</p>
+
+</div>
+</div>
+<a id="aa1fa75e0790463ac20fb76aef801b873" name="aa1fa75e0790463ac20fb76aef801b873"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1fa75e0790463ac20fb76aef801b873">&#9670;&#160;</a></span>isFoldLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool VPieceNode::isFoldLine </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns true for a fold line begin or end node. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00424">424</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d6/d2d/tst__vpiece_8cpp_source.html#l00684">TST_VPiece::FoldLineNodeAttributeIsRead()</a>, and <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00689">VPiece::seamAllowancePoints()</a>.</p>
 
 </div>
 </div>
@@ -745,7 +804,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00302">302</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
 </div>
 </div>
@@ -766,9 +825,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00287">287</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00319">VPiece::createNotchLines()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00972">InternalPathDialog::initializeNotchesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l02925">PatternPieceDialog::initializeNotchesList()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00926">VPiece::isNotchVisible()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00842">VPiece::createNotchLines()</a>, <a class="el" href="../../d1/db3/dialogtool_8cpp_source.html#l00683">DialogTool::getNodeInfo()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00972">InternalPathDialog::initializeNotchesList()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03051">PatternPieceDialog::initializeNotchesList()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01449">VPiece::isNotchVisible()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -790,7 +849,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00119">119</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
 </div>
 </div>
@@ -812,9 +871,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00263">263</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d6/d91/vnodedetail_8cpp_source.html#l00107">anonymous_namespace{vnodedetail.cpp}::ConvertAfter()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01197">InternalPathDialog::updateNodeAfterSeamAllowance()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03054">PatternPieceDialog::updateNodeAfterSeamAllowance()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d6/d91/vnodedetail_8cpp_source.html#l00107">anonymous_namespace{vnodedetail.cpp}::ConvertAfter()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01197">InternalPathDialog::updateNodeAfterSeamAllowance()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03180">PatternPieceDialog::updateNodeAfterSeamAllowance()</a>.</p>
 
 </div>
 </div>
@@ -836,9 +895,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00278">278</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01006">InternalPathDialog::nodeAngleChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01504">PatternPieceDialog::nodeAngleChanged()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01906">PatternPieceTool::nodeAngleChanged()</a>, and <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01006">InternalPathDialog::nodeAngleChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01551">PatternPieceDialog::nodeAngleChanged()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02031">PatternPieceTool::nodeAngleChanged()</a>, and <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>.</p>
 
 </div>
 </div>
@@ -860,9 +919,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00221">221</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d6/d91/vnodedetail_8cpp_source.html#l00092">anonymous_namespace{vnodedetail.cpp}::ConvertBefore()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01181">InternalPathDialog::updateNodeBeforeSeamAllowance()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03038">PatternPieceDialog::updateNodeBeforeSeamAllowance()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d6/d91/vnodedetail_8cpp_source.html#l00092">anonymous_namespace{vnodedetail.cpp}::ConvertBefore()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l01181">InternalPathDialog::updateNodeBeforeSeamAllowance()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03164">PatternPieceDialog::updateNodeBeforeSeamAllowance()</a>.</p>
 
 </div>
 </div>
@@ -884,9 +943,35 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00417">417</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03800">PatternPieceDialog::duplicateNode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03815">PatternPieceDialog::excludeNode()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00544">InsertNodesDialog::insertCurveNodes()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01989">PatternPieceTool::nodeExcluded()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00157">InsertNodesDialog::SelectedObject()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d6/d2d/tst__vpiece_8cpp_source.html#l00476">TST_VPiece::CurveBetweenFoldLineEnds()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04166">PatternPieceDialog::duplicateNode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04181">PatternPieceDialog::excludeNode()</a>, <a class="el" href="../../d6/d2d/tst__vpiece_8cpp_source.html#l00431">TST_VPiece::FoldLineNodeIndexes()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00544">InsertNodesDialog::insertCurveNodes()</a>, <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02114">PatternPieceTool::nodeExcluded()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00157">InsertNodesDialog::SelectedObject()</a>.</p>
+
+</div>
+</div>
+<a id="ab67ce84fb73188db37ed366c3ac75744" name="ab67ce84fb73188db37ed366c3ac75744"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab67ce84fb73188db37ed366c3ac75744">&#9670;&#160;</a></span>setFoldLineEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VPieceNode::setFoldLineEnd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a>&#160;</td>
+          <td class="paramname"><em>end</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks the node as the fold line begin or end, or clears the mark with FoldLineEnd::None. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00438">438</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../d6/d2d/tst__vpiece_8cpp_source.html#l00476">TST_VPiece::CurveBetweenFoldLineEnds()</a>, <a class="el" href="../../d6/d2d/tst__vpiece_8cpp_source.html#l00431">TST_VPiece::FoldLineNodeIndexes()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03611">PatternPieceDialog::initializeFoldLineLists()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04197">PatternPieceDialog::setFoldLineNode()</a>.</p>
 
 </div>
 </div>
@@ -908,9 +993,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00155">155</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00639">QT_WARNING_POP::AddNodeToNewPath()</a>, and <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00737">VAbstractTool::PrepareNodes()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d4/d9f/union__tool_8cpp_source.html#l00639">QT_WARNING_POP::AddNodeToNewPath()</a>, and <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00747">VAbstractTool::PrepareNodes()</a>.</p>
 
 </div>
 </div>
@@ -932,7 +1017,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00308">308</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
 </div>
 </div>
@@ -954,9 +1039,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00293">293</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>, and <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00161">GetTypeTool()</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>, and <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00161">GetTypeTool()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -978,9 +1063,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00387">387</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01808">PatternPieceDialog::notchAngleChanged()</a>, and <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01855">PatternPieceDialog::notchAngleChanged()</a>, and <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>.</p>
 
 </div>
 </div>
@@ -1002,9 +1087,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00399">399</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01831">PatternPieceDialog::notchCountChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01878">PatternPieceDialog::notchCountChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>.</p>
 
 </div>
 </div>
@@ -1026,9 +1111,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00363">363</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01760">PatternPieceDialog::notchLengthChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01807">PatternPieceDialog::notchLengthChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>.</p>
 
 </div>
 </div>
@@ -1050,9 +1135,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00332">332</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00658">InternalPathDialog::notchSubTypeChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01690">PatternPieceDialog::notchSubTypeChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00658">InternalPathDialog::notchSubTypeChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01737">PatternPieceDialog::notchSubTypeChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>.</p>
 
 </div>
 </div>
@@ -1074,9 +1159,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00320">320</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00606">InternalPathDialog::notchTypeChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01633">PatternPieceDialog::notchTypeChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00606">InternalPathDialog::notchTypeChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01680">PatternPieceDialog::notchTypeChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -1098,9 +1183,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00375">375</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01784">PatternPieceDialog::notchWidthChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01831">PatternPieceDialog::notchWidthChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>.</p>
 
 </div>
 </div>
@@ -1122,9 +1207,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00179">179</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03782">PatternPieceDialog::reverseNode()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, and <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00271">InternalPathDialog::showContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04148">PatternPieceDialog::reverseNode()</a>, <a class="el" href="../../d3/d22/insert__nodes__dialog_8cpp_source.html#l00289">InsertNodesDialog::showContextMenu()</a>, and <a class="el" href="../../de/d8d/internal__path__dialog_8cpp_source.html#l00271">InternalPathDialog::showContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -1146,9 +1231,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00344">344</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01723">PatternPieceDialog::showNotchChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01770">PatternPieceDialog::showNotchChanged()</a>.</p>
 
 </div>
 </div>
@@ -1170,9 +1255,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00356">356</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l01944">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00781">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l03832">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01741">PatternPieceDialog::showSeamlineNotchChanged()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dea/pattern__piece__tool_8cpp_source.html#l02069">PatternPieceTool::notchChanged()</a>, <a class="el" href="../../de/d7d/vabstractpattern_8cpp_source.html#l00784">VAbstractPattern::ParseSANode()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l04242">PatternPieceDialog::setNotch()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01788">PatternPieceDialog::showSeamlineNotchChanged()</a>.</p>
 
 </div>
 </div>
@@ -1194,7 +1279,7 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00167">167</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
 </div>
 </div>
@@ -1215,9 +1300,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00338">338</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -1238,9 +1323,9 @@ Friends</h2></td></tr>
 
 <p class="definition">Definition at line <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00350">350</a> of file <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html">vpiecenode.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00604">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01332">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00834">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d9/d4e/vabstracttool_8cpp_source.html#l00630">VAbstractTool::AddSANode()</a>, <a class="el" href="../../d4/d7b/vnodepoint_8cpp_source.html#l00319">VNodePoint::contextMenuEvent()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00634">PatternPieceDialog::eventFilter()</a>, <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l01379">PatternPieceDialog::notchChanged()</a>, and <a class="el" href="../../de/d46/pattern__piece__dialog_8cpp_source.html#l00868">PatternPieceDialog::showMainPathContextMenu()</a>.</p>
 
 </div>
 </div>
@@ -1370,9 +1455,9 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00141">141</a> of file <a class="el" href="../../d1/da0/vpiecenode_8h_source.html">vpiecenode.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d1/da0/vpiecenode_8h_source.html#l00145">145</a> of file <a class="el" href="../../d1/da0/vpiecenode_8h_source.html">vpiecenode.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00272">GetAngleType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00257">GetFormulaSAAfter()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00215">GetFormulaSABefore()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00149">GetId()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00393">getNotchAngle()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00405">getNotchCount()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00369">getNotchLength()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00326">getNotchSubType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00314">getNotchType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00381">getNotchWidth()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00173">GetReverse()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00230">GetSAAfter()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00188">GetSABefore()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00161">GetTypeTool()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00411">isExcluded()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00302">IsMainPathNode()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00287">isNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00119">operator=()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00263">setAfterSAFormula()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00278">SetAngleType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00221">setBeforeSAFormula()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00417">SetExcluded()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00155">SetId()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00308">SetMainPathNode()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00293">setNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00387">setNotchAngle()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00399">setNotchCount()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00363">setNotchLength()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00332">setNotchSubType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00320">setNotchType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00375">setNotchWidth()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00179">SetReverse()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00344">setShowNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00356">setShowSeamlineNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00167">SetTypeTool()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00338">showNotch()</a>, and <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00350">showSeamlineNotch()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00431">foldLineEnd()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00272">GetAngleType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00257">GetFormulaSAAfter()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00215">GetFormulaSABefore()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00149">GetId()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00393">getNotchAngle()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00405">getNotchCount()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00369">getNotchLength()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00326">getNotchSubType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00314">getNotchType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00381">getNotchWidth()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00173">GetReverse()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00230">GetSAAfter()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00188">GetSABefore()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00161">GetTypeTool()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00411">isExcluded()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00424">isFoldLine()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00302">IsMainPathNode()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00287">isNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00119">operator=()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00263">setAfterSAFormula()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00278">SetAngleType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00221">setBeforeSAFormula()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00417">SetExcluded()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00438">setFoldLineEnd()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00155">SetId()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00308">SetMainPathNode()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00293">setNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00387">setNotchAngle()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00399">setNotchCount()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00363">setNotchLength()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00332">setNotchSubType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00320">setNotchType()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00375">setNotchWidth()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00179">SetReverse()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00344">setShowNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00356">setShowSeamlineNotch()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00167">SetTypeTool()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00338">showNotch()</a>, and <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00350">showSeamlineNotch()</a>.</p>
 
 </div>
 </div>

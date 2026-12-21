@@ -34,6 +34,11 @@ var def_8h =
       [ "Forward", "d4/da4/def_8h.html#a1b2993a5d049d3ac565a9a8d0209084aa67d2f6740a8eaebf4d5c6f79be8da481", null ],
       [ "Backward", "d4/da4/def_8h.html#a1b2993a5d049d3ac565a9a8d0209084aab3263eb38f8903efc271cc7a760da510", null ]
     ] ],
+    [ "FoldLineEnd", "d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f", [
+      [ "None", "d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa6adf97f83acf6453d4a6a4b1070f3754", null ],
+      [ "Begin", "d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa1a06729125544cab7cee73195fc044f0", null ],
+      [ "End", "d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa87557f11575c0ad78e4e28abedc13b6e", null ]
+    ] ],
     [ "GHeights", "d4/da4/def_8h.html#a4b7c0f8c2e84b979340816a0d8e6767c", [
       [ "ALL", "d4/da4/def_8h.html#a4b7c0f8c2e84b979340816a0d8e6767ca5fb1f955b45e38e31789286a1790398d", null ],
       [ "H50", "d4/da4/def_8h.html#a4b7c0f8c2e84b979340816a0d8e6767cad1b0e30914a2c99c4d610fbc7affbd63", null ],
@@ -376,6 +381,7 @@ var def_8h =
     [ "darkPalette", "d4/da4/def_8h.html#afb038b6cec2eacb97d0e4c0268cb375f", null ],
     [ "directionToString", "d4/da4/def_8h.html#a2e4bae6ace9ea7638b5174f65c4bb4c2", null ],
     [ "fileDialog", "d4/da4/def_8h.html#a58e50c3dcf5e9d809ad9f6f4a64f254c", null ],
+    [ "foldLineEndToString", "d4/da4/def_8h.html#a101df7603ae0604e125083d99f3d4c12", null ],
     [ "FromPixel", "d4/da4/def_8h.html#ad344c39a9d756b7ae9a7c0fb7ab4767b", null ],
     [ "GetMinPrinterFields", "d4/da4/def_8h.html#add7320b6951a9336f34f515402f29388", null ],
     [ "GetPrinterFields", "d4/da4/def_8h.html#a2cd5bde5ec66f27f34b8844839fe6da2", null ],
@@ -394,6 +400,7 @@ var def_8h =
     [ "SetItemOverrideCursor", "d4/da4/def_8h.html#ac50ba30a64d21ea38312134c435a5a34", null ],
     [ "ShowInGraphicalShell", "d4/da4/def_8h.html#a7b1907f9df8d8f726641e41137e42fe9", null ],
     [ "stringToDirection", "d4/da4/def_8h.html#a0f5ef2298723cb5f383b195f71422bc3", null ],
+    [ "stringToFoldLineEnd", "d4/da4/def_8h.html#adf99d78bc3729033bea4dcacb60baae0", null ],
     [ "stringToNotchSubType", "d4/da4/def_8h.html#afe3d74de98705f0a262de22f028cbb1d", null ],
     [ "stringToNotchType", "d4/da4/def_8h.html#ade9d3157f89470d2e21387fd88334fd9", null ],
     [ "strippedName", "d4/da4/def_8h.html#a87d0bbeb72fd3f881aec730edcfb9248", null ],

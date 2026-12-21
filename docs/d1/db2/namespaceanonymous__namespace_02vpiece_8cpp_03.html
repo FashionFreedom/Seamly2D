@@ -110,6 +110,18 @@ Functions</h2></td></tr>
 <tr class="separator:a0b92f230191728dbaf33b543114ee48b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae8655eab9eb2b655a9d590a4f9773c79"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#ae8655eab9eb2b655a9d590a4f9773c79">notchesPossible</a> (const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;path)</td></tr>
 <tr class="separator:ae8655eab9eb2b655a9d590a4f9773c79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af25acfbd2b878595b3bf665dad03cc1d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#af25acfbd2b878595b3bf665dad03cc1d">samePoint</a> (const QPointF &amp;a, const QPointF &amp;b)</td></tr>
+<tr class="memdesc:af25acfbd2b878595b3bf665dad03cc1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when two points are closer than RemoveDublicates() keeps apart.  <br /></td></tr>
+<tr class="separator:af25acfbd2b878595b3bf665dad03cc1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39da7d79f71ea609b0a13abb2444f543"><td class="memItemLeft" align="right" valign="top">QPointF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a39da7d79f71ea609b0a13abb2444f543">nodePoint</a> (const <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &amp;node, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data)</td></tr>
+<tr class="memdesc:a39da7d79f71ea609b0a13abb2444f543"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the position of a point node.  <br /></td></tr>
+<tr class="separator:a39da7d79f71ea609b0a13abb2444f543"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40a3c03eec457e1f7a575f028457c2b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a40a3c03eec457e1f7a575f028457c2b0">isStraightPointChain</a> (const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;nodes, const QVector&lt; int &gt; &amp;chain, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data)</td></tr>
+<tr class="memdesc:a40a3c03eec457e1f7a575f028457c2b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when a run of main path nodes is a straight line of point nodes.  <br /></td></tr>
+<tr class="separator:a40a3c03eec457e1f7a575f028457c2b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a491ddb71862cf9c1ffd95598ef64cf0a"><td class="memItemLeft" align="right" valign="top">QVector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a491ddb71862cf9c1ffd95598ef64cf0a">foldLineRun</a> (const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;nodes)</td></tr>
+<tr class="memdesc:a491ddb71862cf9c1ffd95598ef64cf0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the main path run from the fold line begin node to its end node.  <br /></td></tr>
+<tr class="separator:a491ddb71862cf9c1ffd95598ef64cf0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add1449284f343afe972fc0da097d66b2"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#add1449284f343afe972fc0da097d66b2">closedPathLength</a> (QVector&lt; QPointF &gt; points)</td></tr>
 <tr class="separator:add1449284f343afe972fc0da097d66b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -130,9 +142,124 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00289">289</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00812">812</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d3/d4f/vabstractcurve_8cpp_source.html#l00499">VAbstractCurve::PathLength()</a>.</p>
+
+</div>
+</div>
+<a id="a491ddb71862cf9c1ffd95598ef64cf0a" name="a491ddb71862cf9c1ffd95598ef64cf0a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a491ddb71862cf9c1ffd95598ef64cf0a">&#9670;&#160;</a></span>foldLineRun()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QVector&lt; int &gt; anonymous_namespace{vpiece.cpp}::foldLineRun </td>
+          <td>(</td>
+          <td class="paramtype">const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>nodes</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the main path run from the fold line begin node to its end node. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodes</td><td>main path nodes. The main path runs clockwise, so the run is clockwise too. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>main path indexes in path direction, begin node first, end node last. Empty without exactly one begin node and one end node. Skips excluded nodes. </dd></dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00171">171</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa1a06729125544cab7cee73195fc044f0">Begin</a>, and <a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa87557f11575c0ad78e4e28abedc13b6e">End</a>.</p>
+
+</div>
+</div>
+<a id="a40a3c03eec457e1f7a575f028457c2b0" name="a40a3c03eec457e1f7a575f028457c2b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40a3c03eec457e1f7a575f028457c2b0">&#9670;&#160;</a></span>isStraightPointChain()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool anonymous_namespace{vpiece.cpp}::isStraightPointChain </td>
+          <td>(</td>
+          <td class="paramtype">const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;&#160;</td>
+          <td class="paramname"><em>nodes</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QVector&lt; int &gt; &amp;&#160;</td>
+          <td class="paramname"><em>chain</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *&#160;</td>
+          <td class="paramname"><em>data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns true when a run of main path nodes is a straight line of point nodes. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodes</td><td>main path nodes. </td></tr>
+    <tr><td class="paramname">chain</td><td>main path indexes of the run, end to end. </td></tr>
+    <tr><td class="paramname">data</td><td>pattern data with the node points. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00139">139</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../da/d37/vgobject_8cpp_source.html#l00484">VGObject::IsPointOnLineSegment()</a>, <a class="el" href="../../d4/da4/def_8h.html#ab8460ab56e3e92e57d3ed3b717492395acd7236e1d584dcfc791f42196931e665">NodePoint</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00129">nodePoint()</a>, and <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00122">samePoint()</a>.</p>
+
+</div>
+</div>
+<a id="a39da7d79f71ea609b0a13abb2444f543" name="a39da7d79f71ea609b0a13abb2444f543"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39da7d79f71ea609b0a13abb2444f543">&#9670;&#160;</a></span>nodePoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QPointF anonymous_namespace{vpiece.cpp}::nodePoint </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &amp;&#160;</td>
+          <td class="paramname"><em>node</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *&#160;</td>
+          <td class="paramname"><em>data</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the position of a point node. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00129">129</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d3/df7/vcontainer_8h_source.html#l00404">VContainer::GeometricObject()</a>, and <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00149">VPieceNode::GetId()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00139">isStraightPointChain()</a>.</p>
 
 </div>
 </div>
@@ -152,7 +279,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00096">96</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00101">101</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00161">VPieceNode::GetTypeTool()</a>, <a class="el" href="../../d8/dba/vpiecenode_8cpp_source.html#l00411">VPieceNode::isExcluded()</a>, and <a class="el" href="../../d4/da4/def_8h.html#ab8460ab56e3e92e57d3ed3b717492395acd7236e1d584dcfc791f42196931e665">NodePoint</a>.</p>
 
@@ -184,7 +311,43 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00066">66</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00071">71</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+
+</div>
+</div>
+<a id="af25acfbd2b878595b3bf665dad03cc1d" name="af25acfbd2b878595b3bf665dad03cc1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af25acfbd2b878595b3bf665dad03cc1d">&#9670;&#160;</a></span>samePoint()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool anonymous_namespace{vpiece.cpp}::samePoint </td>
+          <td>(</td>
+          <td class="paramtype">const QPointF &amp;&#160;</td>
+          <td class="paramname"><em>a</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const QPointF &amp;&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns true when two points are closer than RemoveDublicates() keeps apart. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00122">122</a> of file <a class="el" href="../../df/d7a/vpiece_8cpp_source.html">vpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d2/d07/vgobject_8h_source.html#l00126">VGObject::accuracyPointOnLine</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00139">isStraightPointChain()</a>.</p>
 
 </div>
 </div>

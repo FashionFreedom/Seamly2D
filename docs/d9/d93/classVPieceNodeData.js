@@ -11,6 +11,7 @@ var classVPieceNodeData =
     [ "m_angleType", "d9/d93/classVPieceNodeData.html#a56f2e0e27b03bca03e945ea927b4b73f", null ],
     [ "m_beforeWidthFormula", "d9/d93/classVPieceNodeData.html#a83abfead0955a974e14b9f237e973a2c", null ],
     [ "m_excluded", "d9/d93/classVPieceNodeData.html#a8e7dfd8ff3c2beabe7b00e17e2041cca", null ],
+    [ "m_fold_line_end", "d9/d93/classVPieceNodeData.html#a78f43bf038b16a5f36860fa3d127dfc1", null ],
     [ "m_id", "d9/d93/classVPieceNodeData.html#a8b9d430363d5581510a7660ad17d7e71", null ],
     [ "m_isMainPathNode", "d9/d93/classVPieceNodeData.html#a779add36b47ed6278a52d09e096438cb", null ],
     [ "m_isNotch", "d9/d93/classVPieceNodeData.html#a1a4e62247e6e58634e38997ca5a2c96a", null ],

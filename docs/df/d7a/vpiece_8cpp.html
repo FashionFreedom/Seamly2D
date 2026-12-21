@@ -107,14 +107,19 @@ $(document).ready(function(){initNavTree('df/d7a/vpiece_8cpp.html','../../'); in
 <div class="textblock"><code>#include &quot;<a class="el" href="../../d0/d59/vpiece_8h_source.html">vpiece.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d8/da5/vpiece__p_8h_source.html">vpiece_p.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d3/df7/vcontainer_8h_source.html">vcontainer.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../db/db8/vpatterndb_2calculator_8h_source.html">calculator.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../d5/db0/fold__line__graphic_8h_source.html">fold_line_graphic.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="../../da/d49/qmuparsererror_8h_source.html">../qmuparser/qmuparsererror.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d1/d48/vpointf_8h_source.html">../vgeometry/vpointf.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d5/d82/vabstractcurve_8h_source.html">../vgeometry/vabstractcurve.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../de/d12/varc_8h_source.html">../vgeometry/varc.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d5/d74/vabstractapplication_8h_source.html">../vmisc/vabstractapplication.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="../../d4/d5c/vcommonsettings_8h_source.html">../vmisc/vcommonsettings.h</a>&quot;</code><br />
+<code>#include &lt;QSet&gt;</code><br />
 <code>#include &lt;QSharedPointer&gt;</code><br />
 <code>#include &lt;QDebug&gt;</code><br />
 <code>#include &lt;QPainterPath&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for vpiece.cpp:</div>
 <div class="dyncontent">
@@ -135,6 +140,18 @@ Functions</h2></td></tr>
 <tr class="separator:a0b92f230191728dbaf33b543114ee48b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae8655eab9eb2b655a9d590a4f9773c79"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#ae8655eab9eb2b655a9d590a4f9773c79">anonymous_namespace{vpiece.cpp}::notchesPossible</a> (const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;path)</td></tr>
 <tr class="separator:ae8655eab9eb2b655a9d590a4f9773c79"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af25acfbd2b878595b3bf665dad03cc1d"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#af25acfbd2b878595b3bf665dad03cc1d">anonymous_namespace{vpiece.cpp}::samePoint</a> (const QPointF &amp;a, const QPointF &amp;b)</td></tr>
+<tr class="memdesc:af25acfbd2b878595b3bf665dad03cc1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when two points are closer than RemoveDublicates() keeps apart.  <br /></td></tr>
+<tr class="separator:af25acfbd2b878595b3bf665dad03cc1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a39da7d79f71ea609b0a13abb2444f543"><td class="memItemLeft" align="right" valign="top">QPointF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a39da7d79f71ea609b0a13abb2444f543">anonymous_namespace{vpiece.cpp}::nodePoint</a> (const <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &amp;node, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data)</td></tr>
+<tr class="memdesc:a39da7d79f71ea609b0a13abb2444f543"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the position of a point node.  <br /></td></tr>
+<tr class="separator:a39da7d79f71ea609b0a13abb2444f543"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a40a3c03eec457e1f7a575f028457c2b0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a40a3c03eec457e1f7a575f028457c2b0">anonymous_namespace{vpiece.cpp}::isStraightPointChain</a> (const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;nodes, const QVector&lt; int &gt; &amp;chain, const <a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data)</td></tr>
+<tr class="memdesc:a40a3c03eec457e1f7a575f028457c2b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when a run of main path nodes is a straight line of point nodes.  <br /></td></tr>
+<tr class="separator:a40a3c03eec457e1f7a575f028457c2b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a491ddb71862cf9c1ffd95598ef64cf0a"><td class="memItemLeft" align="right" valign="top">QVector&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#a491ddb71862cf9c1ffd95598ef64cf0a">anonymous_namespace{vpiece.cpp}::foldLineRun</a> (const QVector&lt; <a class="el" href="../../d7/dac/classVPieceNode.html">VPieceNode</a> &gt; &amp;nodes)</td></tr>
+<tr class="memdesc:a491ddb71862cf9c1ffd95598ef64cf0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the main path run from the fold line begin node to its end node.  <br /></td></tr>
+<tr class="separator:a491ddb71862cf9c1ffd95598ef64cf0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add1449284f343afe972fc0da097d66b2"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d1/db2/namespaceanonymous__namespace_02vpiece_8cpp_03.html#add1449284f343afe972fc0da097d66b2">anonymous_namespace{vpiece.cpp}::closedPathLength</a> (QVector&lt; QPointF &gt; points)</td></tr>
 <tr class="separator:add1449284f343afe972fc0da097d66b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>

@@ -176,6 +176,18 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a52ac5dbfa55d78f0fe45374f8470f1e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afacf3508bbedd1aec62d15200320562b"><td class="memItemLeft" align="right" valign="top">QVector&lt; QPointF &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#afacf3508bbedd1aec62d15200320562b">getGrainline</a> () const</td></tr>
 <tr class="separator:afacf3508bbedd1aec62d15200320562b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee978293a1aff8838d78a23378a15ca5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#aee978293a1aff8838d78a23378a15ca5">setFoldLine</a> (const QLineF &amp;fold_line, const <a class="el" href="../../d8/d56/classpattern__piece_1_1FoldLineGraphic.html">pattern_piece::FoldLineGraphic</a> &amp;graphic)</td></tr>
+<tr class="memdesc:aee978293a1aff8838d78a23378a15ca5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the fold line and its arrow and label, in piece coordinates.  <br /></td></tr>
+<tr class="separator:aee978293a1aff8838d78a23378a15ca5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24f51d58963a79c9fa74e338351fbefd"><td class="memItemLeft" align="right" valign="top">QLineF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#a24f51d58963a79c9fa74e338351fbefd">getFoldLine</a> () const</td></tr>
+<tr class="memdesc:a24f51d58963a79c9fa74e338351fbefd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fold line, node to node, in layout coordinates; a null line for a piece without one.  <br /></td></tr>
+<tr class="separator:a24f51d58963a79c9fa74e338351fbefd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aadb709758f6d7acf688603298b521c2f"><td class="memItemLeft" align="right" valign="top">QLineF&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#aadb709758f6d7acf688603298b521c2f">getFoldLineOnCutLine</a> () const</td></tr>
+<tr class="memdesc:aadb709758f6d7acf688603298b521c2f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fold line out to the cut line, in layout coordinates.  <br /></td></tr>
+<tr class="separator:aadb709758f6d7acf688603298b521c2f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff24826b5144d83e8fbe95d33b429a56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d8/d56/classpattern__piece_1_1FoldLineGraphic.html">pattern_piece::FoldLineGraphic</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#aff24826b5144d83e8fbe95d33b429a56">getFoldLineGraphic</a> () const</td></tr>
+<tr class="memdesc:aff24826b5144d83e8fbe95d33b429a56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fold line arrow and label in layout coordinates.  <br /></td></tr>
+<tr class="separator:aff24826b5144d83e8fbe95d33b429a56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a246883617259653be40b89e84a7e129a"><td class="memItemLeft" align="right" valign="top">QTransform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#a246883617259653be40b89e84a7e129a">getTransform</a> () const</td></tr>
 <tr class="separator:a246883617259653be40b89e84a7e129a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a947962edbcbd5af426391b830b40ce56"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#a947962edbcbd5af426391b830b40ce56">setTransform</a> (const QTransform &amp;transform)</td></tr>
@@ -328,6 +340,12 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a53602fa3f1f3ed482385835893c6332b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d84b83675502744bbfb5eeb68ca8d16"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#a0d84b83675502744bbfb5eeb68ca8d16">createGrainlineItem</a> (QGraphicsItem *parent, bool textAsPaths) const</td></tr>
 <tr class="separator:a0d84b83675502744bbfb5eeb68ca8d16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cd0389f6428380668b10b2600b5cd1c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#a5cd0389f6428380668b10b2600b5cd1c">createFoldLineItem</a> (QGraphicsItem *parent, bool text_as_paths) const</td></tr>
+<tr class="memdesc:a5cd0389f6428380668b10b2600b5cd1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the fold line, its arrow and its label in the Preferences fold line style.  <br /></td></tr>
+<tr class="separator:a5cd0389f6428380668b10b2600b5cd1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36a1c98fba70dbad020ad82c12329c4e"><td class="memItemLeft" align="right" valign="top">QPainterPath&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#a36a1c98fba70dbad020ad82c12329c4e">openAtFoldLine</a> (const QVector&lt; QPointF &gt; &amp;points) const</td></tr>
+<tr class="memdesc:a36a1c98fba70dbad020ad82c12329c4e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a closed line without its edges on the fold line, in layout coordinates.  <br /></td></tr>
+<tr class="separator:a36a1c98fba70dbad020ad82c12329c4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4c9a38fdb141daaa4f8defab5e9080a"><td class="memTemplParams" colspan="2">template&lt;class T &gt; </td></tr>
 <tr class="memitem:ae4c9a38fdb141daaa4f8defab5e9080a"><td class="memTemplItemLeft" align="right" valign="top">QVector&lt; T &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="../../df/de5/classVLayoutPiece.html#ae4c9a38fdb141daaa4f8defab5e9080a">Map</a> (const QVector&lt; T &gt; &amp;points) const</td></tr>
 <tr class="separator:ae4c9a38fdb141daaa4f8defab5e9080a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -356,7 +374,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock">
-<p class="definition">Definition at line <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00078">78</a> of file <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html">vlayoutpiece.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00083">83</a> of file <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html">vlayoutpiece.h</a>.</p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="af6c5adc88b1dd75c14efe69089b12f10" name="af6c5adc88b1dd75c14efe69089b12f10"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af6c5adc88b1dd75c14efe69089b12f10">&#9670;&#160;</a></span>VLayoutPiece() <span class="overload">[1/2]</span></h2>
@@ -373,7 +391,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00398">398</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00399">399</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
 </div>
 </div>
@@ -393,7 +411,7 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00404">404</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00405">405</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
 </div>
 </div>
@@ -420,7 +438,7 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00422">422</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00423">423</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
 </div>
 </div>
@@ -459,9 +477,9 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">426</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">427</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00990">createAllowancePath()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00970">createMainPath()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00319">VPiece::createNotchLines()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00616">VPiece::GetGrainlineGeometry()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01081">VAbstractPiece::GetMx()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01093">VAbstractPiece::GetMy()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00098">VAbstractPiece::GetName()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00598">VPiece::GetPatternInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00574">VPiece::GetPatternPieceData()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00195">VAbstractPiece::GetSAWidth()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00147">VAbstractPiece::IsForbidFlipping()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00183">VAbstractPiece::isHideSeamLine()</a>, <a class="el" href="../../d1/d6b/vabstractfloatitemdata_8cpp_source.html#l00101">VAbstractFloatItemData::IsVisible()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00173">VPiece::mainPathPoints()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00187">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00942">setCutoutPaths()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00153">VAbstractPiece::SetForbidFlipping()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00639">setGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00930">setInternalPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00483">setMainPathPoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01087">VAbstractPiece::SetMx()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01099">VAbstractPiece::SetMy()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00104">VAbstractPiece::SetName()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00899">setNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00601">setPatternText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00542">setPieceText()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00201">VAbstractPiece::SetSAWidth()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00497">setSeamAllowancePoints()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01039">createAllowancePath()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01013">createMainPath()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00842">VPiece::createNotchLines()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00400">VPiece::foldLine()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00498">VPiece::foldLineGraphic()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01139">VPiece::GetGrainlineGeometry()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01081">VAbstractPiece::GetMx()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01093">VAbstractPiece::GetMy()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00098">VAbstractPiece::GetName()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01121">VPiece::GetPatternInfo()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l01097">VPiece::GetPatternPieceData()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00195">VAbstractPiece::GetSAWidth()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00147">VAbstractPiece::IsForbidFlipping()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00183">VAbstractPiece::isHideSeamLine()</a>, <a class="el" href="../../d1/d6b/vabstractfloatitemdata_8cpp_source.html#l00101">VAbstractFloatItemData::IsVisible()</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00269">VPiece::mainPathPoints()</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00689">VPiece::seamAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00985">setCutoutPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00694">setFoldLine()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00153">VAbstractPiece::SetForbidFlipping()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00642">setGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00973">setInternalPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00486">setMainPathPoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01087">VAbstractPiece::SetMx()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l01099">VAbstractPiece::SetMy()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00104">VAbstractPiece::SetName()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00942">setNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00604">setPatternText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00545">setPieceText()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00201">VAbstractPiece::SetSAWidth()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00500">setSeamAllowancePoints()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d8/de8/mainwindowsnogui_8cpp_source.html#l00796">MainWindowsNoGUI::preparePiecesForLayout()</a>.</p>
 
@@ -491,11 +509,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01274">1274</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01413">1413</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00990">createAllowancePath()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00192">lineTypeToPenStyle()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01039">createAllowancePath()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00192">lineTypeToPenStyle()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -514,11 +532,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00990">990</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01039">1039</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00491">getSeamAllowancePoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00494">getSeamAllowancePoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01362">openAtFoldLine()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01274">createAllowanceItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01413">createAllowanceItem()</a>.</p>
 
 </div>
 </div>
@@ -556,11 +574,62 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01055">1055</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01109">1109</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00447">SCASSERT</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00458">SCASSERT</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
+
+</div>
+</div>
+<a id="a5cd0389f6428380668b10b2600b5cd1c" name="a5cd0389f6428380668b10b2600b5cd1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cd0389f6428380668b10b2600b5cd1c">&#9670;&#160;</a></span>createFoldLineItem()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VLayoutPiece::createFoldLineItem </td>
+          <td>(</td>
+          <td class="paramtype">QGraphicsItem *&#160;</td>
+          <td class="paramname"><em>parent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>text_as_paths</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Draws the fold line, its arrow and its label in the Preferences fold line style. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">parent</td><td>piece item. </td></tr>
+    <tr><td class="paramname">text_as_paths</td><td>true draws the label and the arrow heads as outlines, as the labels and the grainline. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01294">1294</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00184">pattern_piece::FoldLineGraphic::arrowLine()</a>, <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00198">pattern_piece::FoldLineGraphic::endArrowHead()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00702">getFoldLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00725">getFoldLineGraphic()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00712">getFoldLineOnCutLine()</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00170">pattern_piece::FoldLineGraphic::isNull()</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00257">pattern_piece::FoldLineGraphic::labelFont()</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00289">pattern_piece::FoldLineGraphic::labelPath()</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00306">pattern_piece::FoldLineGraphic::labelText()</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00276">pattern_piece::FoldLineGraphic::labelTransform()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00192">lineTypeToPenStyle()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00458">SCASSERT</a>, <a class="el" href="../../df/d02/fold__line__graphic_8cpp_source.html#l00191">pattern_piece::FoldLineGraphic::startArrowHead()</a>, <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>, and <a class="el" href="../../db/d7d/global_8cpp_source.html#l00061">widthHairLine</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -598,11 +667,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01212">1212</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01267">1267</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00682">getGrainline()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d4/da4/def_8h_source.html#l00447">SCASSERT</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00685">getGrainline()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d4/da4/def_8h_source.html#l00458">SCASSERT</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -640,11 +709,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01042">1042</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01096">1096</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00447">SCASSERT</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00458">SCASSERT</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -694,11 +763,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01111">1111</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01166">1166</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00054">TextLine::bold</a>, <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00251">VTextManager::GetFont()</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00285">VTextManager::GetSourceLine()</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00275">VTextManager::GetSourceLinesCount()</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00233">VTextManager::GetSpacing()</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00055">TextLine::italic</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00056">TextLine::m_eAlign</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00053">TextLine::m_iFontSize</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00052">TextLine::m_text</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00447">SCASSERT</a>, and <a class="el" href="../../db/d7d/global_8cpp_source.html#l00061">widthHairLine</a>.</p>
+<p class="reference">References <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00054">TextLine::bold</a>, <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00251">VTextManager::GetFont()</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00285">VTextManager::GetSourceLine()</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00275">VTextManager::GetSourceLinesCount()</a>, <a class="el" href="../../d8/d70/vtextmanager_8cpp_source.html#l00233">VTextManager::GetSpacing()</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00055">TextLine::italic</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00056">TextLine::m_eAlign</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00053">TextLine::m_iFontSize</a>, <a class="el" href="../../d7/df6/vtextmanager_8h_source.html#l00052">TextLine::m_text</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, <a class="el" href="../../d4/da4/def_8h_source.html#l00458">SCASSERT</a>, and <a class="el" href="../../db/d7d/global_8cpp_source.html#l00061">widthHairLine</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -725,11 +794,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01249">1249</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01388">1388</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00970">createMainPath()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00192">lineTypeToPenStyle()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01013">createMainPath()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../de/d31/ifcdef_8cpp_source.html#l00192">lineTypeToPenStyle()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -748,11 +817,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00970">970</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01013">1013</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">getContourPoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00183">VAbstractPiece::isHideSeamLine()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">getContourPoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00183">VAbstractPiece::isHideSeamLine()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01362">openAtFoldLine()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01249">createMainItem()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00298">VPosition::intersectionType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01388">createMainItem()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00298">VPosition::intersectionType()</a>.</p>
 
 </div>
 </div>
@@ -780,11 +849,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01290">1290</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01429">1429</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01022">createNotchesPath()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01076">createNotchesPath()</a>, <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>, <a class="el" href="../../d7/d61/application__2d_8h_source.html#l00066">qApp</a>, and <a class="el" href="../../d6/d0b/def_8cpp_source.html#l00223">ToPixel()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>.</p>
 
 </div>
 </div>
@@ -803,11 +872,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01022">1022</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01076">1076</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00893">getNotches()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00936">getNotches()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01290">createNotchesItem()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01429">createNotchesItem()</a>.</p>
 
 </div>
 </div>
@@ -826,9 +895,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00824">824</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00867">867</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00816">LayoutBoundingRect()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00859">LayoutBoundingRect()</a>.</p>
 
 </div>
 </div>
@@ -866,11 +935,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01335">1335</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01474">1474</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00781">LayoutEdge()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00775">pieceEdge()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00824">LayoutEdge()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00818">pieceEdge()</a>.</p>
 
 </div>
 </div>
@@ -908,11 +977,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01369">1369</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01508">1508</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00793">LayoutEdgeByPoint()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00787">pieceEdgeByPoint()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00836">LayoutEdgeByPoint()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00830">pieceEdgeByPoint()</a>.</p>
 
 </div>
 </div>
@@ -931,11 +1000,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">477</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">480</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00077">TST_VLayoutPiece::Case1()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00140">TST_VLayoutPiece::Case2()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00181">TST_VLayoutPiece::Case3()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00970">createMainPath()</a>, <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00792">VDxfEngine::exportAAMACutLine()</a>, <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00812">VDxfEngine::exportAAMASeamLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01302">getMainPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00799">pieceBoundingRect()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00865">SetLayoutAllowancePoints()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00077">TST_VLayoutPiece::Case1()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00140">TST_VLayoutPiece::Case2()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00181">TST_VLayoutPiece::Case3()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01013">createMainPath()</a>, <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00794">VDxfEngine::exportAAMACutLine()</a>, <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00814">VDxfEngine::exportAAMASeamLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01441">getMainPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00842">pieceBoundingRect()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">SetLayoutAllowancePoints()</a>.</p>
 
 </div>
 </div>
@@ -954,9 +1023,86 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00936">936</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00979">979</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
+
+</div>
+</div>
+<a id="a24f51d58963a79c9fa74e338351fbefd" name="a24f51d58963a79c9fa74e338351fbefd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24f51d58963a79c9fa74e338351fbefd">&#9670;&#160;</a></span>getFoldLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QLineF VLayoutPiece::getFoldLine </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the fold line, node to node, in layout coordinates; a null line for a piece without one. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00702">702</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01294">createFoldLineItem()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00712">getFoldLineOnCutLine()</a>.</p>
+
+</div>
+</div>
+<a id="aff24826b5144d83e8fbe95d33b429a56" name="aff24826b5144d83e8fbe95d33b429a56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff24826b5144d83e8fbe95d33b429a56">&#9670;&#160;</a></span>getFoldLineGraphic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="../../d8/d56/classpattern__piece_1_1FoldLineGraphic.html">pattern_piece::FoldLineGraphic</a> VLayoutPiece::getFoldLineGraphic </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the fold line arrow and label in layout coordinates. </p>
+<p>A mirrored piece moves the label to the mirrored place; the label text still reads upright. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00725">725</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01294">createFoldLineItem()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00896">VDxfEngine::exportAAMAFoldLine()</a>.</p>
+
+</div>
+</div>
+<a id="aadb709758f6d7acf688603298b521c2f" name="aadb709758f6d7acf688603298b521c2f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aadb709758f6d7acf688603298b521c2f">&#9670;&#160;</a></span>getFoldLineOnCutLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">QLineF VLayoutPiece::getFoldLineOnCutLine </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Returns the fold line out to the cut line, in layout coordinates. </p>
+<p>The fold line has no seam allowance, so the cut line meets it past both nodes. A piece without a cut line gives <a class="el" href="../../df/de5/classVLayoutPiece.html#a24f51d58963a79c9fa74e338351fbefd" title="Returns the fold line, node to node, in layout coordinates; a null line for a piece without one.">getFoldLine()</a>. </p>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00712">712</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00539">VPiece::foldLineOnCutLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00702">getFoldLine()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01294">createFoldLineItem()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00896">VDxfEngine::exportAAMAFoldLine()</a>.</p>
 
 </div>
 </div>
@@ -975,11 +1121,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00682">682</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00685">685</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01212">createGrainlineItem()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00877">VDxfEngine::exportAAMAGrainline()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01267">createGrainlineItem()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00879">VDxfEngine::exportAAMAGrainline()</a>.</p>
 
 </div>
 </div>
@@ -998,9 +1144,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00924">924</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00967">967</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 </div>
 </div>
@@ -1020,9 +1166,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">1085</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">1139</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01274">createAllowanceItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01055">createCutoutPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01212">createGrainlineItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01042">createInternalPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01111">createLabelItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01249">createMainItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01290">createNotchesItem()</a>, <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00098">VAbstractPiece::GetName()</a>, and <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01413">createAllowanceItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01109">createCutoutPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01294">createFoldLineItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01267">createGrainlineItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01096">createInternalPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01166">createLabelItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01388">createMainItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01429">createNotchesItem()</a>, <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00098">VAbstractPiece::GetName()</a>, and <a class="el" href="../../d0/d61/svg__generator_8cpp_source.html#l00036">ObjectName</a>.</p>
 
 </div>
 </div>
@@ -1041,11 +1187,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00517">517</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00520">520</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01068">LayoutAllowancePath()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00816">LayoutBoundingRect()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01122">LayoutAllowancePath()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00859">LayoutBoundingRect()</a>.</p>
 
 </div>
 </div>
@@ -1064,9 +1210,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00700">700</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00743">743</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 </div>
 </div>
@@ -1093,11 +1239,11 @@ Additional Inherited Members</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01302">1302</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01441">1441</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">getContourPoints()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">getContourPoints()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00639">setGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00601">setPatternText()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00542">setPieceText()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00642">setGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00604">setPatternText()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00545">setPieceText()</a>.</p>
 
 </div>
 </div>
@@ -1116,11 +1262,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00893">893</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00936">936</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01022">createNotchesPath()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00860">VDxfEngine::exportAAMANotches()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01076">createNotchesPath()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00862">VDxfEngine::exportAAMANotches()</a>.</p>
 
 </div>
 </div>
@@ -1139,9 +1285,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00595">595</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00598">598</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 </div>
 </div>
@@ -1160,9 +1306,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00582">582</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00585">585</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 </div>
 </div>
@@ -1181,11 +1327,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00536">536</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00539">539</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00891">VDxfEngine::exportAAMAText()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00943">VDxfEngine::exportAAMAText()</a>.</p>
 
 </div>
 </div>
@@ -1204,11 +1350,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00523">523</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00526">526</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00891">VDxfEngine::exportAAMAText()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00943">VDxfEngine::exportAAMAText()</a>.</p>
 
 </div>
 </div>
@@ -1227,11 +1373,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00491">491</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00494">494</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00990">createAllowancePath()</a>, <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00792">VDxfEngine::exportAAMACutLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00799">pieceBoundingRect()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00865">SetLayoutAllowancePoints()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01039">createAllowancePath()</a>, <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00794">VDxfEngine::exportAAMACutLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00842">pieceBoundingRect()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">SetLayoutAllowancePoints()</a>.</p>
 
 </div>
 </div>
@@ -1250,9 +1396,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00688">688</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00731">731</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00157">VPosition::saveCandidate()</a>.</p>
 
@@ -1274,11 +1420,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">908</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00951">951</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00846">VDxfEngine::exportAAMACutouts()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00829">VDxfEngine::exportAAMAInternals()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00848">VDxfEngine::exportAAMACutouts()</a>, and <a class="el" href="../../dd/d66/vdxfengine_8cpp_source.html#l00831">VDxfEngine::exportAAMAInternals()</a>.</p>
 
 </div>
 </div>
@@ -1297,9 +1443,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01323">1323</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01462">1462</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00157">VPosition::saveCandidate()</a>.</p>
 
@@ -1320,9 +1466,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00831">831</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00874">874</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
 
 </div>
 </div>
@@ -1341,9 +1487,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01068">1068</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01122">1122</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00517">getLayoutAllowancePoints()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00520">getLayoutAllowancePoints()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00298">VPosition::intersectionType()</a>.</p>
 
@@ -1364,11 +1510,11 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00816">816</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00859">859</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00517">getLayoutAllowancePoints()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00520">getLayoutAllowancePoints()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00824">Diagonal()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00298">VPosition::intersectionType()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00867">Diagonal()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00298">VPosition::intersectionType()</a>.</p>
 
 </div>
 </div>
@@ -1388,9 +1534,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00781">781</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00824">824</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01335">Edge()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01474">Edge()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d5d/vcontour_8cpp_source.html#l00366">VContour::AppendWhole()</a>, <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00344">VPosition::combineEdges()</a>, <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00383">VPosition::rotateEdges()</a>, and <a class="el" href="../../df/d5d/vcontour_8cpp_source.html#l00158">VContour::UniteWithContour()</a>.</p>
 
@@ -1412,9 +1558,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00793">793</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00836">836</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01369">EdgeByPoint()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01508">EdgeByPoint()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00178">VPosition::edgesIntersect()</a>.</p>
 
@@ -1435,9 +1581,9 @@ Additional Inherited Members</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00769">769</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00812">812</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d1/dd1/vlayoutpaper_8cpp_source.html#l00378">VLayoutPaper::addToSheet()</a>, <a class="el" href="../../df/d5d/vcontour_8cpp_source.html#l00366">VContour::AppendWhole()</a>, <a class="el" href="../../d1/dd1/vlayoutpaper_8cpp_source.html#l00330">VLayoutPaper::arrangePiece()</a>, and <a class="el" href="../../df/d5d/vcontour_8cpp_source.html#l00158">VContour::UniteWithContour()</a>.</p>
 
@@ -1469,11 +1615,11 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">949</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">992</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01369">EdgeByPoint()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00682">getGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00517">getLayoutAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00893">getNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00491">getSeamAllowancePoints()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">internalPathsForCut()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01508">EdgeByPoint()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00685">getGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00520">getLayoutAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00936">getNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00494">getSeamAllowancePoints()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00951">internalPathsForCut()</a>.</p>
 
 </div>
 </div>
@@ -1493,11 +1639,51 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00730">730</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00773">773</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00178">VPosition::edgesIntersect()</a>.</p>
+
+</div>
+</div>
+<a id="a36a1c98fba70dbad020ad82c12329c4e" name="a36a1c98fba70dbad020ad82c12329c4e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36a1c98fba70dbad020ad82c12329c4e">&#9670;&#160;</a></span>openAtFoldLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">QPainterPath VLayoutPiece::openAtFoldLine </td>
+          <td>(</td>
+          <td class="paramtype">const QVector&lt; QPointF &gt; &amp;&#160;</td>
+          <td class="paramname"><em>points</em></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Returns a closed line without its edges on the fold line, in layout coordinates. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">points</td><td>closed line in piece coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01362">1362</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../df/d7a/vpiece_8cpp_source.html#l00618">VPiece::openAtFoldLine()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01039">createAllowancePath()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01013">createMainPath()</a>.</p>
 
 </div>
 </div>
@@ -1517,9 +1703,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00410">410</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00411">411</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00083">VAbstractPiece::operator=()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00083">VAbstractPiece::operator=()</a>.</p>
 
 </div>
 </div>
@@ -1538,9 +1724,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00799">799</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00842">842</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00491">getSeamAllowancePoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00494">getSeamAllowancePoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00178">VPosition::edgesIntersect()</a>, <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00298">VPosition::intersectionType()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00261">VPosition::rotatedEdgeIntersects()</a>.</p>
 
@@ -1562,9 +1748,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00775">775</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00818">818</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01335">Edge()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01236">piecePath()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01474">Edge()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01375">piecePath()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00344">VPosition::combineEdges()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00383">VPosition::rotateEdges()</a>.</p>
 
@@ -1586,9 +1772,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00787">787</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00830">830</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01369">EdgeByPoint()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01236">piecePath()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01508">EdgeByPoint()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01375">piecePath()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00178">VPosition::edgesIntersect()</a>.</p>
 
@@ -1609,9 +1795,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00763">763</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00806">806</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01236">piecePath()</a>.</p>
+<p class="reference">References <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01375">piecePath()</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d1/dd1/vlayoutpaper_8cpp_source.html#l00378">VLayoutPaper::addToSheet()</a>, and <a class="el" href="../../d1/dd1/vlayoutpaper_8cpp_source.html#l00330">VLayoutPaper::arrangePiece()</a>.</p>
 
@@ -1640,11 +1826,11 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01236">1236</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01375">1375</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00775">pieceEdge()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00787">pieceEdgeByPoint()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00763">pieceEdgesCount()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00818">pieceEdge()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00830">pieceEdgeByPoint()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00806">pieceEdgesCount()</a>.</p>
 
 </div>
 </div>
@@ -1674,9 +1860,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00720">720</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00763">763</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00344">VPosition::combineEdges()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00383">VPosition::rotateEdges()</a>.</p>
 
@@ -1698,11 +1884,54 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00942">942</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00985">985</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
+
+</div>
+</div>
+<a id="aee978293a1aff8838d78a23378a15ca5" name="aee978293a1aff8838d78a23378a15ca5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee978293a1aff8838d78a23378a15ca5">&#9670;&#160;</a></span>setFoldLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void VLayoutPiece::setFoldLine </td>
+          <td>(</td>
+          <td class="paramtype">const QLineF &amp;&#160;</td>
+          <td class="paramname"><em>fold_line</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="../../d8/d56/classpattern__piece_1_1FoldLineGraphic.html">pattern_piece::FoldLineGraphic</a> &amp;&#160;</td>
+          <td class="paramname"><em>graphic</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the fold line and its arrow and label, in piece coordinates. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fold_line</td><td>fold line, node to node; a null line for a piece without one. </td></tr>
+    <tr><td class="paramname">graphic</td><td>arrow and label; a null graphic draws only the fold line. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00694">694</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
 
 </div>
 </div>
@@ -1732,11 +1961,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00639">639</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00642">642</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../de/d65/vgrainlinedata_8cpp_source.html#l00116">VGrainlineData::getArrowType()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01302">getMainPathItem()</a>, and <a class="el" href="../../d4/da4/def_8h_source.html#l00447">SCASSERT</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../de/d65/vgrainlinedata_8cpp_source.html#l00116">VGrainlineData::getArrowType()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01441">getMainPathItem()</a>, and <a class="el" href="../../d4/da4/def_8h_source.html#l00458">SCASSERT</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
 
 </div>
 </div>
@@ -1756,11 +1985,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00930">930</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00973">973</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
 
 </div>
 </div>
@@ -1779,9 +2008,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00865">865</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">908</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00207">VAbstractPiece::Equidistant()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00491">getSeamAllowancePoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00207">VAbstractPiece::Equidistant()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00494">getSeamAllowancePoints()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>.</p>
 
 </div>
 </div>
@@ -1801,9 +2030,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00706">706</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00749">749</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 </div>
 </div>
@@ -1833,11 +2062,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00483">483</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00486">486</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../dd/d37/vabstractpiece_8h_source.html#l00325">VAbstractPiece::RemoveDublicates()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00189">VAbstractPiece::setHideSeamLine()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../dd/d37/vabstractpiece_8h_source.html#l00325">VAbstractPiece::RemoveDublicates()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00189">VAbstractPiece::setHideSeamLine()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00077">TST_VLayoutPiece::Case1()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00140">TST_VLayoutPiece::Case2()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00181">TST_VLayoutPiece::Case3()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>, <a class="el" href="../../d6/d40/tst__vdxf_8cpp_source.html#l00095">TST_VDxf::invalidPieces()</a>, and <a class="el" href="../../d6/d40/tst__vdxf_8cpp_source.html#l00036">anonymous_namespace{tst_vdxf.cpp}::squarePiece()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00077">TST_VLayoutPiece::Case1()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00140">TST_VLayoutPiece::Case2()</a>, <a class="el" href="../../df/d7f/tst__vlayoutdetail_8cpp_source.html#l00181">TST_VLayoutPiece::Case3()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>, <a class="el" href="../../d6/d40/tst__vdxf_8cpp_source.html#l00095">TST_VDxf::invalidPieces()</a>, and <a class="el" href="../../d6/d40/tst__vdxf_8cpp_source.html#l00036">anonymous_namespace{tst_vdxf.cpp}::squarePiece()</a>.</p>
 
 </div>
 </div>
@@ -1857,9 +2086,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01329">1329</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01468">1468</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d1/dd1/vlayoutpaper_8cpp_source.html#l00436">VLayoutPaper::saveResult()</a>.</p>
 
@@ -1881,11 +2110,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00899">899</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00942">942</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00159">VAbstractPiece::hasSeamAllowance()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
 
 </div>
 </div>
@@ -1927,11 +2156,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00601">601</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00604">604</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../dd/d40/vpatternlabeldata_8cpp_source.html#l00094">VPatternLabelData::getFontSize()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01302">getMainPathItem()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../dd/d40/vpatternlabeldata_8cpp_source.html#l00094">VPatternLabelData::getFontSize()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01441">getMainPathItem()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
 
 </div>
 </div>
@@ -1973,11 +2202,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00542">542</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00545">545</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../dd/d40/vpatternlabeldata_8cpp_source.html#l00094">VPatternLabelData::getFontSize()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01302">getMainPathItem()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../dd/d40/vpatternlabeldata_8cpp_source.html#l00094">VPatternLabelData::getFontSize()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01441">getMainPathItem()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>.</p>
 
 </div>
 </div>
@@ -2013,11 +2242,11 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00497">497</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00500">500</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../dd/d37/vabstractpiece_8h_source.html#l00325">VAbstractPiece::RemoveDublicates()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00165">VAbstractPiece::SetSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00177">VAbstractPiece::SetSeamAllowanceBuiltIn()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00171">VAbstractPiece::hasSeamAllowanceBuiltIn()</a>, <a class="el" href="../../dd/d37/vabstractpiece_8h_source.html#l00325">VAbstractPiece::RemoveDublicates()</a>, <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00165">VAbstractPiece::SetSeamAllowance()</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00177">VAbstractPiece::SetSeamAllowanceBuiltIn()</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00426">Create()</a>, and <a class="el" href="../../d6/d40/tst__vdxf_8cpp_source.html#l00053">TST_VDxf::validLayers()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00427">Create()</a>, and <a class="el" href="../../d6/d40/tst__vdxf_8cpp_source.html#l00053">TST_VDxf::validLayers()</a>.</p>
 
 </div>
 </div>
@@ -2037,9 +2266,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00694">694</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00737">737</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../d1/dd1/vlayoutpaper_8cpp_source.html#l00436">VLayoutPaper::saveResult()</a>.</p>
 
@@ -2060,9 +2289,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00851">851</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00894">894</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00256">VAbstractPiece::sumTrapezoids()</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>, and <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00256">VAbstractPiece::sumTrapezoids()</a>.</p>
 
 </div>
 </div>
@@ -2090,7 +2319,7 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00394">394</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00395">395</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
 <p class="reference">References <a class="el" href="../../d9/d15/vabstractpiece_8cpp_source.html#l00069">VAbstractPiece::Swap()</a>.</p>
 
@@ -2122,9 +2351,9 @@ template&lt;class T &gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00712">712</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00755">755</a> of file <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html">vlayoutpiece.cpp</a>.</p>
 
-<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">d</a>.</p>
+<p class="reference">References <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">d</a>.</p>
 
 <p class="reference">Referenced by <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00344">VPosition::combineEdges()</a>, <a class="el" href="../../d3/d39/vlayoutgenerator_8cpp_source.html#l00626">VLayoutGenerator::movePieces()</a>, and <a class="el" href="../../df/d76/vposition_8cpp_source.html#l00383">VPosition::rotateEdges()</a>.</p>
 
@@ -2151,9 +2380,9 @@ template&lt;class T &gt; </div>
 </table>
 </div><div class="memdoc">
 
-<p class="definition">Definition at line <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00168">168</a> of file <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html">vlayoutpiece.h</a>.</p>
+<p class="definition">Definition at line <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html#l00178">178</a> of file <a class="el" href="../../d6/de0/vlayoutpiece_8h_source.html">vlayoutpiece.h</a>.</p>
 
-<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01055">createCutoutPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01212">createGrainlineItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01042">createInternalPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01111">createLabelItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01335">Edge()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00477">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00936">getCutoutPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00682">getGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00924">getInternalPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01085">GetItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00517">getLayoutAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00700">getLayoutGap()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00893">getNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00595">getPatternText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00582">getPatternTextPosition()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00536">getPieceText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00523">getPieceTextPosition()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00491">getSeamAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00688">getTransform()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">internalPathsForCut()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01323">isMirror()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00831">isNull()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00781">LayoutEdge()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00793">LayoutEdgeByPoint()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00769">LayoutEdgesCount()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00949">Map()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00730">Mirror()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00410">operator=()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01236">piecePath()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00720">Rotate()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00942">setCutoutPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00639">setGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00930">setInternalPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00865">SetLayoutAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00706">setLayoutGap()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00483">setMainPathPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01329">setMirror()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00899">setNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00601">setPatternText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00542">setPieceText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00497">setSeamAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00694">setTransform()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00851">Square()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00712">Translate()</a>.</p>
+<p class="reference">Referenced by <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01039">createAllowancePath()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01109">createCutoutPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01294">createFoldLineItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01267">createGrainlineItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01096">createInternalPathItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01166">createLabelItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01013">createMainPath()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01474">Edge()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00480">getContourPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00979">getCutoutPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00702">getFoldLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00725">getFoldLineGraphic()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00712">getFoldLineOnCutLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00685">getGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00967">getInternalPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01139">GetItem()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00520">getLayoutAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00743">getLayoutGap()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00936">getNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00598">getPatternText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00585">getPatternTextPosition()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00539">getPieceText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00526">getPieceTextPosition()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00494">getSeamAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00731">getTransform()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00951">internalPathsForCut()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01462">isMirror()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00874">isNull()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00824">LayoutEdge()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00836">LayoutEdgeByPoint()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00812">LayoutEdgesCount()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00992">Map()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00773">Mirror()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01362">openAtFoldLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00411">operator=()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01375">piecePath()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00763">Rotate()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00985">setCutoutPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00694">setFoldLine()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00642">setGrainline()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00973">setInternalPaths()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00908">SetLayoutAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00749">setLayoutGap()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00486">setMainPathPoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l01468">setMirror()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00942">setNotches()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00604">setPatternText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00545">setPieceText()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00500">setSeamAllowancePoints()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00737">setTransform()</a>, <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00894">Square()</a>, and <a class="el" href="../../dd/d70/vlayoutpiece_8cpp_source.html#l00755">Translate()</a>.</p>
 
 </div>
 </div>

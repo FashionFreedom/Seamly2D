@@ -58,60 +58,60 @@ var sectionId = 'dynsection-1';
 <g id="node1" class="node">
 <title>Node1</title>
 <g id="a_node1"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="258.38,-0.5 258.38,-674.75 455.12,-674.75 455.12,-0.5 258.38,-0.5"/>
-<text xml:space="preserve" text-anchor="middle" x="356.75" y="-661.25" font-family="Helvetica,sans-Serif" font-size="10.00">PatternPieceDialog</text>
-<polyline fill="none" stroke="#666666" points="258.38,-654 455.12,-654"/>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-640.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-627.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; applyAllowed</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-615" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagGrainlineAnchor</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-602.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPieceLabelAnchor</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-589.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPatternLabelAnchor</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-576.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagGrainlineFormula</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-564" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagGrainlineArrow</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-551.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPieceLabelAngle</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-538.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPieceLabelFormula</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-525.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPatternLabelAngle</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-513" font-family="Helvetica,sans-Serif" font-size="10.00">and 19 more...</text>
-<polyline fill="none" stroke="#666666" points="258.38,-505.75 455.12,-505.75"/>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-492.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ PatternPieceDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-479.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~PatternPieceDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-466.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ pageChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-454" font-family="Helvetica,sans-Serif" font-size="10.00">+ enableApply()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-441.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetPiece()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPiece()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-415.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSeamAllowanceWidthFormula()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-403" font-family="Helvetica,sans-Serif" font-size="10.00">+ UndoStack()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-390.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-377.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-364.75" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveData()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-352" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-339.25" font-family="Helvetica,sans-Serif" font-size="10.00"># eventFilter()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-326.5" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-313.75" font-family="Helvetica,sans-Serif" font-size="10.00"># showEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-301" font-family="Helvetica,sans-Serif" font-size="10.00"># resizeEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-288.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; CreatePiece()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-275.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newMainPathItem()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-262.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newCustomSeamAllowance()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-250" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newInternalPath()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newAnchorPoint()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-224.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getPathName()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-211.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getPieceColor()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-199" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setPieceColor()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getPieceFill()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setPieceFill()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 51 more...</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setErrorText()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; clearErrorText()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pieceNameChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-109.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pieceColorChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-97" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showMainPathContextMenu()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showCustomSAContextMenu()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showInternalPathsContext</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-58.75" font-family="Helvetica,sans-Serif" font-size="10.00">Menu()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showAnchorsContextMenu()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; nodeListChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; enableSeamAllowance()</text>
-<text xml:space="preserve" text-anchor="start" x="266.38" y="-7.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 47 more...</text>
+<polygon fill="#999999" stroke="#666666" points="323.38,-0.5 323.38,-674.75 520.12,-674.75 520.12,-0.5 323.38,-0.5"/>
+<text xml:space="preserve" text-anchor="middle" x="421.75" y="-661.25" font-family="Helvetica,sans-Serif" font-size="10.00">PatternPieceDialog</text>
+<polyline fill="none" stroke="#666666" points="323.38,-654 520.12,-654"/>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-640.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ui</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-627.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; applyAllowed</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-615" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagGrainlineAnchor</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-602.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPieceLabelAnchor</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-589.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPatternLabelAnchor</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-576.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagGrainlineFormula</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-564" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagGrainlineArrow</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-551.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPieceLabelAngle</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-538.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPieceLabelFormula</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-525.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; flagPatternLabelAngle</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-513" font-family="Helvetica,sans-Serif" font-size="10.00">and 21 more...</text>
+<polyline fill="none" stroke="#666666" points="323.38,-505.75 520.12,-505.75"/>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-492.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ PatternPieceDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-479.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~PatternPieceDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-466.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ pageChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-454" font-family="Helvetica,sans-Serif" font-size="10.00">+ enableApply()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-441.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetPiece()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-428.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPiece()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-415.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ getSeamAllowanceWidthFormula()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-403" font-family="Helvetica,sans-Serif" font-size="10.00">+ UndoStack()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-390.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-377.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-364.75" font-family="Helvetica,sans-Serif" font-size="10.00"># SaveData()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-352" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckState()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-339.25" font-family="Helvetica,sans-Serif" font-size="10.00"># eventFilter()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-326.5" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-313.75" font-family="Helvetica,sans-Serif" font-size="10.00"># showEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-301" font-family="Helvetica,sans-Serif" font-size="10.00"># resizeEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-288.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; CreatePiece()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-275.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newMainPathItem()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-262.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newCustomSeamAllowance()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-250" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newInternalPath()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-237.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; newAnchorPoint()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-224.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getPathName()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-211.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getPieceColor()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-199" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setPieceColor()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-186.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; getPieceFill()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-173.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setPieceFill()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-160.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 63 more...</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; setErrorText()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-135.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; clearErrorText()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-122.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pieceNameChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-109.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; pieceColorChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-97" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showMainPathContextMenu()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-84.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showCustomSAContextMenu()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-71.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showInternalPathsContext</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-58.75" font-family="Helvetica,sans-Serif" font-size="10.00">Menu()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; showAnchorsContextMenu()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; nodeListChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-20.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; enableSeamAllowance()</text>
+<text xml:space="preserve" text-anchor="start" x="331.38" y="-7.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 47 more...</text>
 </a>
 </g>
 </g>
@@ -119,81 +119,81 @@ var sectionId = 'dynsection-1';
 <g id="node2" class="node">
 <title>Node2</title>
 <g id="a_node2"><a xlink:href="../../d2/d7b/classDialogTool.html" target="_top" xlink:title="The DialogTool class parent for all dialog of tools.">
-<polygon fill="white" stroke="#666666" points="24.88,-724.5 24.88,-1564.5 194.62,-1564.5 194.62,-724.5 24.88,-724.5"/>
-<text xml:space="preserve" text-anchor="middle" x="109.75" y="-1551" font-family="Helvetica,sans-Serif" font-size="10.00">DialogTool</text>
-<polyline fill="none" stroke="#666666" points="24.88,-1543.75 194.62,-1543.75"/>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1530.25" font-family="Helvetica,sans-Serif" font-size="10.00"># isInitialized</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1517.5" font-family="Helvetica,sans-Serif" font-size="10.00"># flagName</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1504.75" font-family="Helvetica,sans-Serif" font-size="10.00"># flagFormula</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1492" font-family="Helvetica,sans-Serif" font-size="10.00"># flagError</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1479.25" font-family="Helvetica,sans-Serif" font-size="10.00"># timerFormula</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1466.5" font-family="Helvetica,sans-Serif" font-size="10.00"># ok_Button</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1453.75" font-family="Helvetica,sans-Serif" font-size="10.00"># apply_Button</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1441" font-family="Helvetica,sans-Serif" font-size="10.00"># spinBoxAngle</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1428.25" font-family="Helvetica,sans-Serif" font-size="10.00"># plainTextEditFormula</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1415.5" font-family="Helvetica,sans-Serif" font-size="10.00"># labelResultCalculation</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1402.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 10 more...</text>
-<polyline fill="none" stroke="#666666" points="24.88,-1395.5 194.62,-1395.5"/>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1382" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogTool()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1369.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogTool()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1356.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAssociatedTool()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1343.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAssociatedTool()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1331" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1318.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ Build()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1305.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPiecesList()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1292.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetToolId()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1280" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetToolId()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1267.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPointName()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1254.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowTop()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1241.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowUp()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1229" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowDown()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1216.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowBottom()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1203.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setMoveButtonState()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1190.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ selectedRowItems()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1178" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1165.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1152.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ NamePointChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1139.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogAccepted()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1127" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogApply()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1114.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogRejected()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1101.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ FormulaChanged()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1088.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ FormulaChangedPlainText()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1076" font-family="Helvetica,sans-Serif" font-size="10.00">+ ArrowUp()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1063.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ArrowDown()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1050.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 8 more...</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1037.75" font-family="Helvetica,sans-Serif" font-size="10.00"># keyPressEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1025" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-1012.25" font-family="Helvetica,sans-Serif" font-size="10.00"># showEvent()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-999.5" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxPiecesList()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-986.75" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxPoints()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-974" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxArcs()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-961.25" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxSplines()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-948.5" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxSplinesPath()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-935.75" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxCurves()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-923" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxLineType()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-910.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 34 more...</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-897.5" font-family="Helvetica,sans-Serif" font-size="10.00"># FindNotExcludedNodeDown()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-884.75" font-family="Helvetica,sans-Serif" font-size="10.00"># FindNotExcludedNodeUp()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-872" font-family="Helvetica,sans-Serif" font-size="10.00"># isFirstPointSameAsLast()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-859.25" font-family="Helvetica,sans-Serif" font-size="10.00"># doublePointsExist()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-846.5" font-family="Helvetica,sans-Serif" font-size="10.00"># isEachPointNameUnique()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-833.75" font-family="Helvetica,sans-Serif" font-size="10.00"># DialogWarningIcon()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-821" font-family="Helvetica,sans-Serif" font-size="10.00"># NodeFont()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-808.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; FillList()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-795.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; toolIdsAfterCursor()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-782.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isAfterCursor()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-770" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; PrepareList()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-757.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsSpline()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-744.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsSplinePath()</text>
-<text xml:space="preserve" text-anchor="start" x="32.88" y="-731.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; FillCombo()</text>
+<polygon fill="white" stroke="#666666" points="31.88,-724.5 31.88,-1564.5 201.62,-1564.5 201.62,-724.5 31.88,-724.5"/>
+<text xml:space="preserve" text-anchor="middle" x="116.75" y="-1551" font-family="Helvetica,sans-Serif" font-size="10.00">DialogTool</text>
+<polyline fill="none" stroke="#666666" points="31.88,-1543.75 201.62,-1543.75"/>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1530.25" font-family="Helvetica,sans-Serif" font-size="10.00"># isInitialized</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1517.5" font-family="Helvetica,sans-Serif" font-size="10.00"># flagName</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1504.75" font-family="Helvetica,sans-Serif" font-size="10.00"># flagFormula</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1492" font-family="Helvetica,sans-Serif" font-size="10.00"># flagError</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1479.25" font-family="Helvetica,sans-Serif" font-size="10.00"># timerFormula</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1466.5" font-family="Helvetica,sans-Serif" font-size="10.00"># ok_Button</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1453.75" font-family="Helvetica,sans-Serif" font-size="10.00"># apply_Button</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1441" font-family="Helvetica,sans-Serif" font-size="10.00"># spinBoxAngle</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1428.25" font-family="Helvetica,sans-Serif" font-size="10.00"># plainTextEditFormula</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1415.5" font-family="Helvetica,sans-Serif" font-size="10.00"># labelResultCalculation</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1402.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 10 more...</text>
+<polyline fill="none" stroke="#666666" points="31.88,-1395.5 201.62,-1395.5"/>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1382" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogTool()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1369.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~DialogTool()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1356.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAssociatedTool()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1343.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAssociatedTool()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1331" font-family="Helvetica,sans-Serif" font-size="10.00">+ ShowDialog()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1318.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ Build()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1305.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPiecesList()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1292.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetToolId()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1280" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetToolId()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1267.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getPointName()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1254.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowTop()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1241.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowUp()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1229" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowDown()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1216.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ moveListRowBottom()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1203.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setMoveButtonState()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1190.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ selectedRowItems()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1178" font-family="Helvetica,sans-Serif" font-size="10.00">+ ChosenObject()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1165.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ SelectedObject()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1152.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ NamePointChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1139.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogAccepted()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1127" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogApply()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1114.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ DialogRejected()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1101.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ FormulaChanged()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1088.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ FormulaChangedPlainText()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1076" font-family="Helvetica,sans-Serif" font-size="10.00">+ ArrowUp()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1063.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ArrowDown()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1050.5" font-family="Helvetica,sans-Serif" font-size="10.00">and 8 more...</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1037.75" font-family="Helvetica,sans-Serif" font-size="10.00"># keyPressEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1025" font-family="Helvetica,sans-Serif" font-size="10.00"># closeEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-1012.25" font-family="Helvetica,sans-Serif" font-size="10.00"># showEvent()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-999.5" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxPiecesList()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-986.75" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxPoints()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-974" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxArcs()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-961.25" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxSplines()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-948.5" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxSplinesPath()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-935.75" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxCurves()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-923" font-family="Helvetica,sans-Serif" font-size="10.00"># fillComboBoxLineType()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-910.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 34 more...</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-897.5" font-family="Helvetica,sans-Serif" font-size="10.00"># FindNotExcludedNodeDown()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-884.75" font-family="Helvetica,sans-Serif" font-size="10.00"># FindNotExcludedNodeUp()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-872" font-family="Helvetica,sans-Serif" font-size="10.00"># isFirstPointSameAsLast()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-859.25" font-family="Helvetica,sans-Serif" font-size="10.00"># doublePointsExist()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-846.5" font-family="Helvetica,sans-Serif" font-size="10.00"># isEachPointNameUnique()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-833.75" font-family="Helvetica,sans-Serif" font-size="10.00"># DialogWarningIcon()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-821" font-family="Helvetica,sans-Serif" font-size="10.00"># NodeFont()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-808.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; FillList()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-795.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; toolIdsAfterCursor()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-782.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; isAfterCursor()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-770" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; PrepareList()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-757.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsSpline()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-744.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsSplinePath()</text>
+<text xml:space="preserve" text-anchor="start" x="39.88" y="-731.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; FillCombo()</text>
 </a>
 </g>
 </g>
 <!-- Node2&#45;&gt;Node1 -->
 <g id="edge1" class="edge">
 <title>Node2&#45;&gt;Node1</title>
-<path fill="none" stroke="#63b8ff" d="M198.44,-854.51C217.73,-791.63 238.26,-724.73 257.92,-660.66"/>
-<polygon fill="none" stroke="#63b8ff" points="195.13,-853.35 195.54,-863.93 201.82,-855.4 195.13,-853.35"/>
+<path fill="none" stroke="#63b8ff" d="M205.51,-830.05C217.3,-794.04 229.81,-758.05 242.75,-724 266.28,-662.11 295.31,-596.25 323.1,-536.81"/>
+<polygon fill="none" stroke="#63b8ff" points="202.27,-828.69 202.51,-839.28 208.93,-830.85 202.27,-828.69"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
@@ -211,8 +211,8 @@ var sectionId = 'dynsection-1';
 <!-- Node3&#45;&gt;Node2 -->
 <g id="edge2" class="edge">
 <title>Node3&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M31.28,-2029.05C38.42,-1944.61 55.1,-1748.06 69.75,-1583 70.28,-1577.02 70.82,-1570.99 71.36,-1564.92"/>
-<polygon fill="none" stroke="#63b8ff" points="27.8,-2028.68 30.45,-2038.94 34.78,-2029.27 27.8,-2028.68"/>
+<path fill="none" stroke="#63b8ff" d="M31.06,-2029.03C37.79,-1944.55 53.79,-1747.94 69.75,-1583 70.33,-1577.01 70.92,-1570.98 71.51,-1564.91"/>
+<polygon fill="none" stroke="#63b8ff" points="27.58,-2028.68 30.27,-2038.92 34.56,-2029.23 27.58,-2028.68"/>
 </g>
 <!-- Node4 -->
 <g id="node4" class="node">
@@ -264,37 +264,37 @@ var sectionId = 'dynsection-1';
 <!-- Node4&#45;&gt;Node2 -->
 <g id="edge3" class="edge">
 <title>Node4&#45;&gt;Node2</title>
-<path fill="none" stroke="#404040" d="M86.17,-3437.44C89.72,-3075.96 96.59,-2382.08 102.75,-1791.75 103.47,-1722.56 104.25,-1649.19 105.02,-1577.69"/>
-<polygon fill="none" stroke="#404040" points="105.02,-1577.73 101.09,-1571.69 105.15,-1565.73 109.08,-1571.78 105.02,-1577.73"/>
-<text xml:space="preserve" text-anchor="middle" x="113.29" y="-2373.5" font-family="Helvetica,sans-Serif" font-size="10.00"> #data</text>
+<path fill="none" stroke="#404040" d="M85.32,-3437.43C87.81,-3075.94 93.39,-2382.04 102.75,-1791.75 103.85,-1722.55 105.23,-1649.18 106.69,-1577.68"/>
+<polygon fill="none" stroke="#404040" points="106.69,-1577.72 102.82,-1571.64 106.94,-1565.72 110.81,-1571.8 106.69,-1577.72"/>
+<text xml:space="preserve" text-anchor="middle" x="111.45" y="-2373.5" font-family="Helvetica,sans-Serif" font-size="10.00"> #data</text>
 </g>
 <!-- Node6 -->
 <g id="node6" class="node">
 <title>Node6</title>
 <g id="a_node6"><a xlink:href="../../d5/d68/classVDataTool.html" target="_top" xlink:title="The VDataTool class need for getting access to data container of tool.">
-<polygon fill="white" stroke="#666666" points="111.38,-2803.12 111.38,-2967.38 242.12,-2967.38 242.12,-2803.12 111.38,-2803.12"/>
-<text xml:space="preserve" text-anchor="middle" x="176.75" y="-2953.88" font-family="Helvetica,sans-Serif" font-size="10.00">VDataTool</text>
-<polyline fill="none" stroke="#666666" points="111.38,-2946.62 242.12,-2946.62"/>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2933.12" font-family="Helvetica,sans-Serif" font-size="10.00"># _referens</text>
-<polyline fill="none" stroke="#666666" points="111.38,-2925.88 242.12,-2925.88"/>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2912.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VDataTool()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2899.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VDataTool()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2886.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getData()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2874.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setData()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2861.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ referens()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2848.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ isUsed()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2835.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ incrementReferens()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2823.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ decrementReferens()</text>
-<text xml:space="preserve" text-anchor="start" x="119.38" y="-2810.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GroupVisibility()</text>
+<polygon fill="white" stroke="#666666" points="114.38,-2803.12 114.38,-2967.38 245.12,-2967.38 245.12,-2803.12 114.38,-2803.12"/>
+<text xml:space="preserve" text-anchor="middle" x="179.75" y="-2953.88" font-family="Helvetica,sans-Serif" font-size="10.00">VDataTool</text>
+<polyline fill="none" stroke="#666666" points="114.38,-2946.62 245.12,-2946.62"/>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2933.12" font-family="Helvetica,sans-Serif" font-size="10.00"># _referens</text>
+<polyline fill="none" stroke="#666666" points="114.38,-2925.88 245.12,-2925.88"/>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2912.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VDataTool()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2899.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VDataTool()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2886.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ getData()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2874.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ setData()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2861.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ referens()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2848.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ isUsed()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2835.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ incrementReferens()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2823.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ decrementReferens()</text>
+<text xml:space="preserve" text-anchor="start" x="122.38" y="-2810.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GroupVisibility()</text>
 </a>
 </g>
 </g>
 <!-- Node4&#45;&gt;Node6 -->
 <g id="edge7" class="edge">
 <title>Node4&#45;&gt;Node6</title>
-<path fill="none" stroke="#404040" d="M112.54,-3437.57C130.55,-3282.92 152.73,-3092.49 165.75,-2980.72"/>
-<polygon fill="none" stroke="#404040" points="165.76,-2980.63 162.48,-2974.21 167.15,-2968.71 170.42,-2975.14 165.76,-2980.63"/>
-<text xml:space="preserve" text-anchor="middle" x="134.33" y="-3390.75" font-family="Helvetica,sans-Serif" font-size="10.00"> #data</text>
+<path fill="none" stroke="#404040" d="M113.47,-3437.57C132.06,-3282.92 154.95,-3092.49 168.39,-2980.72"/>
+<polygon fill="none" stroke="#404040" points="168.4,-2980.63 165.15,-2974.19 169.84,-2968.71 173.09,-2975.15 168.4,-2980.63"/>
+<text xml:space="preserve" text-anchor="middle" x="135.43" y="-3390.75" font-family="Helvetica,sans-Serif" font-size="10.00"> #data</text>
 </g>
 <!-- Node5 -->
 <g id="node5" class="node">
@@ -351,15 +351,15 @@ var sectionId = 'dynsection-1';
 <!-- Node5&#45;&gt;Node2 -->
 <g id="edge4" class="edge">
 <title>Node5&#45;&gt;Node2</title>
-<path fill="none" stroke="#404040" d="M164.22,-1791.75C158.51,-1724.09 152.28,-1650.17 146.14,-1577.29"/>
-<polygon fill="none" stroke="#404040" points="146.16,-1577.51 141.67,-1571.87 145.15,-1565.55 149.64,-1571.2 146.16,-1577.51"/>
-<text xml:space="preserve" text-anchor="middle" x="204.15" y="-1675.25" font-family="Helvetica,sans-Serif" font-size="10.00"> #associatedTool</text>
+<path fill="none" stroke="#404040" d="M166.33,-1791.75C161.14,-1724.09 155.47,-1650.17 149.88,-1577.29"/>
+<polygon fill="none" stroke="#404040" points="149.89,-1577.52 145.45,-1571.84 148.97,-1565.55 153.42,-1571.23 149.89,-1577.52"/>
+<text xml:space="preserve" text-anchor="middle" x="206.41" y="-1675.25" font-family="Helvetica,sans-Serif" font-size="10.00"> #associatedTool</text>
 </g>
 <!-- Node6&#45;&gt;Node5 -->
 <g id="edge5" class="edge">
 <title>Node6&#45;&gt;Node5</title>
-<path fill="none" stroke="#63b8ff" d="M178.01,-2791.4C179.45,-2684.84 181.89,-2505.08 183.97,-2352.03"/>
-<polygon fill="none" stroke="#63b8ff" points="174.51,-2791.19 177.88,-2801.24 181.51,-2791.28 174.51,-2791.19"/>
+<path fill="none" stroke="#63b8ff" d="M180.67,-2791.4C181.72,-2684.84 183.49,-2505.08 185,-2352.03"/>
+<polygon fill="none" stroke="#63b8ff" points="177.17,-2791.2 180.57,-2801.24 184.17,-2791.27 177.17,-2791.2"/>
 </g>
 <!-- Node7 -->
 <g id="node7" class="node">
@@ -377,105 +377,105 @@ var sectionId = 'dynsection-1';
 <!-- Node7&#45;&gt;Node6 -->
 <g id="edge6" class="edge">
 <title>Node7&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M210.87,-3642.99C205.16,-3516.48 188,-3135.84 180.42,-2967.66"/>
-<polygon fill="none" stroke="#63b8ff" points="207.37,-3643.08 211.31,-3652.91 214.36,-3642.76 207.37,-3643.08"/>
+<path fill="none" stroke="#63b8ff" d="M211.02,-3642.99C205.8,-3516.48 190.06,-3135.84 183.11,-2967.66"/>
+<polygon fill="none" stroke="#63b8ff" points="207.52,-3643.06 211.43,-3652.91 214.52,-3642.77 207.52,-3643.06"/>
 </g>
 <!-- Node8 -->
 <g id="node8" class="node">
 <title>Node8</title>
 <g id="a_node8"><a xlink:href="../../d8/dba/classVAbstractPattern.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="260.25,-2401.5 260.25,-3369 459.25,-3369 459.25,-2401.5 260.25,-2401.5"/>
-<text xml:space="preserve" text-anchor="middle" x="359.75" y="-3355.5" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractPattern</text>
-<polyline fill="none" stroke="#666666" points="260.25,-3348.25 459.25,-3348.25"/>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3334.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagPattern</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3322" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagCalculation</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3309.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagModeling</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3296.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagPieces</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3283.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagPiece</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3271" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagDescription</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3258.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagImage</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3245.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagNotes</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3232.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagMeasurements</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3220" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagVariables</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3207.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 150 more...</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3194.5" font-family="Helvetica,sans-Serif" font-size="10.00"># m_activeDraftBlock</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3181.75" font-family="Helvetica,sans-Serif" font-size="10.00"># m_DefaultLineColor</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3169" font-family="Helvetica,sans-Serif" font-size="10.00"># m_DefaultLineWeight</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3156.25" font-family="Helvetica,sans-Serif" font-size="10.00"># m_DefaultLineType</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3143.5" font-family="Helvetica,sans-Serif" font-size="10.00"># defaultBasePoint</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3130.75" font-family="Helvetica,sans-Serif" font-size="10.00"># lastSavedExportFormat</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3118" font-family="Helvetica,sans-Serif" font-size="10.00"># m_cursorId</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3105.25" font-family="Helvetica,sans-Serif" font-size="10.00"># toolsOnRemove</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3092.5" font-family="Helvetica,sans-Serif" font-size="10.00"># m_history</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3079.75" font-family="Helvetica,sans-Serif" font-size="10.00"># patternPieces</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3067" font-family="Helvetica,sans-Serif" font-size="10.00"># modified</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3054.25" font-family="Helvetica,sans-Serif" font-size="10.00"># patternLabelLines</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3041.5" font-family="Helvetica,sans-Serif" font-size="10.00"># patternLabelWasChanged</text>
-<polyline fill="none" stroke="#666666" points="260.25,-3034.25 459.25,-3034.25"/>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3020.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractPattern()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-3008" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractPattern()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2995.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ListMeasurements()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2982.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ListExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2969.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ listVariableExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2957" font-family="Helvetica,sans-Serif" font-size="10.00">+ listFinalMeasurementExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2944.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getFinalMeasurements()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2931.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setFinalMeasurements()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2918.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ isVariableUsed()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2906" font-family="Helvetica,sans-Serif" font-size="10.00">+ CreateEmptyFile()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2893.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 103 more...</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2880.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTool()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2867.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ AddTool()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2855" font-family="Helvetica,sans-Serif" font-size="10.00">+ RemoveTool()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2842.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceNodes()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2829.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceCSARecords()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2816.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceInternalPaths()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2804" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceAnchors()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2791.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ LiteParseTree()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2778.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ haveLiteChange()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2765.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ NeedFullParsing()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2753" font-family="Helvetica,sans-Serif" font-size="10.00">+ ClearScene()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2740.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ updatePieceList()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2727.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ selectedPiece()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2714.75" font-family="Helvetica,sans-Serif" font-size="10.00"># setActiveDraftBlock()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2702" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckTagExists()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2689.25" font-family="Helvetica,sans-Serif" font-size="10.00"># InsertTag()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2676.5" font-family="Helvetica,sans-Serif" font-size="10.00"># SetChildTag()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2663.75" font-family="Helvetica,sans-Serif" font-size="10.00"># getActiveDraftBlockIndex()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2651" font-family="Helvetica,sans-Serif" font-size="10.00"># getActiveDraftElement()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2638.25" font-family="Helvetica,sans-Serif" font-size="10.00"># hasGroupItem()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2625.5" font-family="Helvetica,sans-Serif" font-size="10.00"># ToolExists()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2612.75" font-family="Helvetica,sans-Serif" font-size="10.00"># ParsePathNodes()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2600" font-family="Helvetica,sans-Serif" font-size="10.00"># ParseSANode()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2587.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; listVariables()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2574.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPointExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2561.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListArcExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2549" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListElArcExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2536.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListSplineExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2523.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPathPointExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2510.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListOperationExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2498" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListNodesExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2485.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPathExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2472.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListGrainlineExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2459.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPieceExpressions()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2447" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsVariable()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2434.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsPostfixOperator()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2421.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsFunction()</text>
-<text xml:space="preserve" text-anchor="start" x="268.25" y="-2408.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ParseItemElement()</text>
+<polygon fill="white" stroke="#666666" points="263.25,-2401.5 263.25,-3369 462.25,-3369 462.25,-2401.5 263.25,-2401.5"/>
+<text xml:space="preserve" text-anchor="middle" x="362.75" y="-3355.5" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractPattern</text>
+<polyline fill="none" stroke="#666666" points="263.25,-3348.25 462.25,-3348.25"/>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3334.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagPattern</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3322" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagCalculation</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3309.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagModeling</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3296.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagPieces</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3283.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagPiece</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3271" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagDescription</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3258.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagImage</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3245.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagNotes</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3232.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagMeasurements</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3220" font-family="Helvetica,sans-Serif" font-size="10.00">+ TagVariables</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3207.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 153 more...</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3194.5" font-family="Helvetica,sans-Serif" font-size="10.00"># m_activeDraftBlock</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3181.75" font-family="Helvetica,sans-Serif" font-size="10.00"># m_DefaultLineColor</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3169" font-family="Helvetica,sans-Serif" font-size="10.00"># m_DefaultLineWeight</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3156.25" font-family="Helvetica,sans-Serif" font-size="10.00"># m_DefaultLineType</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3143.5" font-family="Helvetica,sans-Serif" font-size="10.00"># defaultBasePoint</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3130.75" font-family="Helvetica,sans-Serif" font-size="10.00"># lastSavedExportFormat</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3118" font-family="Helvetica,sans-Serif" font-size="10.00"># m_cursorId</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3105.25" font-family="Helvetica,sans-Serif" font-size="10.00"># toolsOnRemove</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3092.5" font-family="Helvetica,sans-Serif" font-size="10.00"># m_history</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3079.75" font-family="Helvetica,sans-Serif" font-size="10.00"># patternPieces</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3067" font-family="Helvetica,sans-Serif" font-size="10.00"># modified</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3054.25" font-family="Helvetica,sans-Serif" font-size="10.00"># patternLabelLines</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3041.5" font-family="Helvetica,sans-Serif" font-size="10.00"># patternLabelWasChanged</text>
+<polyline fill="none" stroke="#666666" points="263.25,-3034.25 462.25,-3034.25"/>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3020.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractPattern()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-3008" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractPattern()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2995.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ListMeasurements()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2982.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ListExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2969.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ listVariableExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2957" font-family="Helvetica,sans-Serif" font-size="10.00">+ listFinalMeasurementExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2944.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ getFinalMeasurements()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2931.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ setFinalMeasurements()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2918.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ isVariableUsed()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2906" font-family="Helvetica,sans-Serif" font-size="10.00">+ CreateEmptyFile()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2893.25" font-family="Helvetica,sans-Serif" font-size="10.00">and 103 more...</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2880.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getTool()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2867.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ AddTool()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2855" font-family="Helvetica,sans-Serif" font-size="10.00">+ RemoveTool()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2842.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceNodes()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2829.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceCSARecords()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2816.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceInternalPaths()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2804" font-family="Helvetica,sans-Serif" font-size="10.00">+ ParsePieceAnchors()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2791.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ LiteParseTree()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2778.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ haveLiteChange()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2765.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ NeedFullParsing()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2753" font-family="Helvetica,sans-Serif" font-size="10.00">+ ClearScene()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2740.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ updatePieceList()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2727.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ selectedPiece()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2714.75" font-family="Helvetica,sans-Serif" font-size="10.00"># setActiveDraftBlock()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2702" font-family="Helvetica,sans-Serif" font-size="10.00"># CheckTagExists()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2689.25" font-family="Helvetica,sans-Serif" font-size="10.00"># InsertTag()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2676.5" font-family="Helvetica,sans-Serif" font-size="10.00"># SetChildTag()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2663.75" font-family="Helvetica,sans-Serif" font-size="10.00"># getActiveDraftBlockIndex()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2651" font-family="Helvetica,sans-Serif" font-size="10.00"># getActiveDraftElement()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2638.25" font-family="Helvetica,sans-Serif" font-size="10.00"># hasGroupItem()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2625.5" font-family="Helvetica,sans-Serif" font-size="10.00"># ToolExists()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2612.75" font-family="Helvetica,sans-Serif" font-size="10.00"># ParsePathNodes()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2600" font-family="Helvetica,sans-Serif" font-size="10.00"># ParseSANode()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2587.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; listVariables()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2574.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPointExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2561.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListArcExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2549" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListElArcExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2536.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListSplineExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2523.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPathPointExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2510.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListOperationExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2498" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListNodesExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2485.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPathExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2472.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListGrainlineExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2459.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ListPieceExpressions()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2447" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsVariable()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2434.25" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsPostfixOperator()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2421.5" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; IsFunction()</text>
+<text xml:space="preserve" text-anchor="start" x="271.25" y="-2408.75" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; ParseItemElement()</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node8 -->
 <g id="edge9" class="edge">
 <title>Node7&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M217.67,-3643.07C224.08,-3590.5 236.08,-3497.42 249.75,-3418.25 252.94,-3399.78 256.29,-3380.97 259.77,-3361.98"/>
-<polygon fill="none" stroke="#63b8ff" points="214.23,-3642.42 216.5,-3652.77 221.18,-3643.26 214.23,-3642.42"/>
+<path fill="none" stroke="#63b8ff" d="M217.6,-3643.05C223.94,-3590.48 235.87,-3497.38 249.75,-3418.25 253.85,-3394.88 258.23,-3370.98 262.8,-3346.87"/>
+<polygon fill="none" stroke="#63b8ff" points="214.16,-3642.42 216.44,-3652.76 221.11,-3643.25 214.16,-3642.42"/>
 </g>
 <!-- Node8&#45;&gt;Node5 -->
 <g id="edge8" class="edge">
 <title>Node8&#45;&gt;Node5</title>
-<path fill="none" stroke="#404040" d="M259.76,-2412.64C256.33,-2396.47 252.93,-2380.44 249.59,-2364.67"/>
-<polygon fill="none" stroke="#404040" points="249.59,-2364.69 244.44,-2359.65 247.1,-2352.95 252.26,-2357.99 249.59,-2364.69"/>
-<text xml:space="preserve" text-anchor="middle" x="267.54" y="-2373.5" font-family="Helvetica,sans-Serif" font-size="10.00"> #doc</text>
+<path fill="none" stroke="#404040" d="M262.79,-2420.87C258.71,-2401.97 254.67,-2383.24 250.71,-2364.85"/>
+<polygon fill="none" stroke="#404040" points="250.69,-2364.78 245.52,-2359.76 248.16,-2353.05 253.34,-2358.07 250.69,-2364.78"/>
+<text xml:space="preserve" text-anchor="middle" x="268.68" y="-2373.5" font-family="Helvetica,sans-Serif" font-size="10.00"> #doc</text>
 </g>
 <!-- Node9 -->
 <g id="node9" class="node">
@@ -530,8 +530,8 @@ var sectionId = 'dynsection-1';
 <!-- Node9&#45;&gt;Node8 -->
 <g id="edge10" class="edge">
 <title>Node9&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M344.75,-3406.93C345.11,-3394.5 345.47,-3381.88 345.84,-3369.15"/>
-<polygon fill="none" stroke="#63b8ff" points="341.26,-3406.7 344.47,-3416.79 348.25,-3406.9 341.26,-3406.7"/>
+<path fill="none" stroke="#63b8ff" d="M345.8,-3406.93C346.2,-3394.5 346.61,-3381.88 347.03,-3369.15"/>
+<polygon fill="none" stroke="#63b8ff" points="342.3,-3406.68 345.47,-3416.79 349.3,-3406.91 342.3,-3406.68"/>
 </g>
 <!-- Node10 -->
 <g id="node10" class="node">
@@ -588,9 +588,9 @@ var sectionId = 'dynsection-1';
 <!-- Node12&#45;&gt;Node8 -->
 <g id="edge13" class="edge">
 <title>Node12&#45;&gt;Node8</title>
-<path fill="none" stroke="#404040" d="M509.83,-3654.42C500.09,-3604.59 479.49,-3499.13 456.58,-3381.88"/>
-<polygon fill="none" stroke="#404040" points="456.61,-3382.05 451.54,-3376.93 454.31,-3370.28 459.39,-3375.4 456.61,-3382.05"/>
-<text xml:space="preserve" text-anchor="middle" x="497.58" y="-3390.75" font-family="Helvetica,sans-Serif" font-size="10.00"> #m_imageMap</text>
+<path fill="none" stroke="#404040" d="M509.94,-3654.42C500.39,-3604.59 480.18,-3499.13 457.72,-3381.88"/>
+<polygon fill="none" stroke="#404040" points="457.75,-3382.06 452.69,-3376.92 455.49,-3370.28 460.55,-3375.42 457.75,-3382.06"/>
+<text xml:space="preserve" text-anchor="middle" x="498.68" y="-3390.75" font-family="Helvetica,sans-Serif" font-size="10.00"> #m_imageMap</text>
 </g>
 <!-- Node13 -->
 <g id="node13" class="node">
@@ -608,138 +608,179 @@ var sectionId = 'dynsection-1';
 <!-- Node13&#45;&gt;Node8 -->
 <g id="edge14" class="edge">
 <title>Node13&#45;&gt;Node8</title>
-<path fill="none" stroke="#404040" d="M698.76,-3654.47C691.93,-3600.55 670.59,-3487.1 607.75,-3418.25 585.66,-3394.05 571.66,-3398.35 540.75,-3387.5 509.63,-3376.57 491.8,-3393.09 468.75,-3369.5 468.55,-3369.3 468.36,-3369.1 468.16,-3368.89"/>
-<polygon fill="none" stroke="#404040" points="468.31,-3369.06 461.3,-3367.38 460.15,-3360.26 467.16,-3361.94 468.31,-3369.06"/>
-<text xml:space="preserve" text-anchor="middle" x="601.15" y="-3390.75" font-family="Helvetica,sans-Serif" font-size="10.00"> #tools</text>
+<path fill="none" stroke="#404040" d="M696.69,-3654.24C686.83,-3601.92 661.18,-3493.43 607.75,-3418.25 587.65,-3389.96 567.2,-3397.54 546.75,-3369.5 516.2,-3327.62 490.07,-3280.04 467.92,-3231.47"/>
+<polygon fill="none" stroke="#404040" points="467.95,-3231.54 461.85,-3227.71 463.04,-3220.6 469.15,-3224.43 467.95,-3231.54"/>
+<text xml:space="preserve" text-anchor="middle" x="605.98" y="-3390.75" font-family="Helvetica,sans-Serif" font-size="10.00"> #tools</text>
 </g>
 <!-- Node14 -->
 <g id="node14" class="node">
 <title>Node14</title>
-<g id="a_node14"><a xlink:href="../../de/d3b/classVPieceLabelData.html" target="_top" xlink:title="The VPieceLabelData class holds some information about a single piece like letter,...">
-<polygon fill="white" stroke="#666666" points="396,-1049.62 396,-1239.38 521.5,-1239.38 521.5,-1049.62 396,-1049.62"/>
-<text xml:space="preserve" text-anchor="middle" x="458.75" y="-1225.88" font-family="Helvetica,sans-Serif" font-size="10.00">VPieceLabelData</text>
-<polyline fill="none" stroke="#666666" points="396,-1218.62 521.5,-1218.62"/>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1205.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
-<polyline fill="none" stroke="#666666" points="396,-1197.88 521.5,-1197.88"/>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1184.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPieceLabelData()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1171.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPieceLabelData()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1158.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VPieceLabelData()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1146.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1133.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1120.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ Clear()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1107.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLetter()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1095.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLetter()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1082.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAnnotation()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1069.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAnnotation()</text>
-<text xml:space="preserve" text-anchor="start" x="404" y="-1056.88" font-family="Helvetica,sans-Serif" font-size="10.00">and 14 more...</text>
+<g id="a_node14"><a xlink:href="../../d5/d8b/structFoldLineSeamAllowance.html" target="_top" xlink:title="Seam allowance width formulas that the fold line replaced with 0, by node id.">
+<polygon fill="white" stroke="#666666" points="251.5,-1113.38 251.5,-1175.62 386,-1175.62 386,-1113.38 251.5,-1113.38"/>
+<text xml:space="preserve" text-anchor="middle" x="318.75" y="-1162.12" font-family="Helvetica,sans-Serif" font-size="10.00">FoldLineSeamAllowance</text>
+<polyline fill="none" stroke="#666666" points="251.5,-1154.88 386,-1154.88"/>
+<text xml:space="preserve" text-anchor="middle" x="318.75" y="-1141.38" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polyline fill="none" stroke="#666666" points="251.5,-1134.12 386,-1134.12"/>
+<text xml:space="preserve" text-anchor="middle" x="318.75" y="-1120.62" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 </a>
 </g>
 </g>
 <!-- Node14&#45;&gt;Node1 -->
 <g id="edge15" class="edge">
 <title>Node14&#45;&gt;Node1</title>
-<path fill="none" stroke="#404040" d="M446.8,-1049.2C435.47,-959.82 417.75,-819.96 401.01,-687.88"/>
-<polygon fill="none" stroke="#404040" points="401.02,-687.92 396.29,-682.47 399.51,-676.02 404.23,-681.47 401.02,-687.92"/>
-<text xml:space="preserve" text-anchor="middle" x="433.17" y="-696.5" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_oldData</text>
+<path fill="none" stroke="#404040" d="M316.84,-1113C312.8,-1040.03 305.5,-849.84 327.5,-693.25 327.75,-691.47 328.01,-689.69 328.27,-687.9"/>
+<polygon fill="none" stroke="#404040" points="328.27,-687.9 325.22,-681.37 330.09,-676.04 333.13,-682.58 328.27,-687.9"/>
+<text xml:space="preserve" text-anchor="middle" x="367.62" y="-696.5" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_fold_line_sa</text>
 </g>
 <!-- Node15 -->
 <g id="node15" class="node">
 <title>Node15</title>
-<g id="a_node15"><a xlink:href="../../df/da3/classVPatternLabelData.html" target="_top" xlink:title="The VPatternLabelData class holds the information about pattern info label geometry.">
-<polygon fill="white" stroke="#666666" points="391.88,-1977.12 391.88,-2166.88 525.62,-2166.88 525.62,-1977.12 391.88,-1977.12"/>
-<text xml:space="preserve" text-anchor="middle" x="458.75" y="-2153.38" font-family="Helvetica,sans-Serif" font-size="10.00">VPatternLabelData</text>
-<polyline fill="none" stroke="#666666" points="391.88,-2146.12 525.62,-2146.12"/>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2132.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
-<polyline fill="none" stroke="#666666" points="391.88,-2125.38 525.62,-2125.38"/>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2111.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPatternLabelData()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2099.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPatternLabelData()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2086.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VPatternLabelData()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2073.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2060.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2048.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLabelWidth()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2035.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLabelWidth()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2022.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLabelHeight()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-2009.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLabelHeight()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-1997.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getFontSize()</text>
-<text xml:space="preserve" text-anchor="start" x="399.88" y="-1984.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 9 more...</text>
+<g id="a_node15"><a xlink:href="../../d0/d4c/classQMap.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="280.88,-2040.88 280.88,-2103.12 426.62,-2103.12 426.62,-2040.88 280.88,-2040.88"/>
+<text xml:space="preserve" text-anchor="middle" x="353.75" y="-2089.62" font-family="Helvetica,sans-Serif" font-size="10.00">QMap&lt; quint32, QString &gt;</text>
+<polyline fill="none" stroke="#666666" points="280.88,-2082.38 426.62,-2082.38"/>
+<text xml:space="preserve" text-anchor="middle" x="353.75" y="-2068.88" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
+<polyline fill="none" stroke="#666666" points="280.88,-2061.62 426.62,-2061.62"/>
+<text xml:space="preserve" text-anchor="middle" x="353.75" y="-2048.12" font-family="Helvetica,sans-Serif" font-size="10.00"> </text>
 </a>
 </g>
-</g>
-<!-- Node15&#45;&gt;Node1 -->
-<g id="edge18" class="edge">
-<title>Node15&#45;&gt;Node1</title>
-<path fill="none" stroke="#404040" d="M424.99,-1976.96C390.86,-1876.51 340.42,-1711.88 320.75,-1565 281.39,-1271.11 295.48,-934.22 316.53,-687.99"/>
-<polygon fill="none" stroke="#404040" points="316.52,-688.08 313.06,-681.76 317.56,-676.13 321.03,-682.45 316.52,-688.08"/>
-<text xml:space="preserve" text-anchor="middle" x="353.75" y="-1141.38" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_oldGeom</text>
 </g>
 <!-- Node15&#45;&gt;Node14 -->
 <g id="edge16" class="edge">
 <title>Node15&#45;&gt;Node14</title>
-<path fill="none" stroke="#63b8ff" d="M458.75,-1965.29C458.75,-1783.3 458.75,-1413.63 458.75,-1239.82"/>
-<polygon fill="none" stroke="#63b8ff" points="455.25,-1965.22 458.75,-1975.22 462.25,-1965.22 455.25,-1965.22"/>
+<path fill="none" stroke="#404040" d="M352.6,-2040.47C347.43,-1903.94 326.45,-1349.06 320.39,-1188.94"/>
+<polygon fill="none" stroke="#404040" points="320.39,-1188.86 316.17,-1183.02 319.94,-1176.87 324.16,-1182.72 320.39,-1188.86"/>
+<text xml:space="preserve" text-anchor="middle" x="362.3" y="-1681.62" font-family="Helvetica,sans-Serif" font-size="10.00"> +after</text>
+<text xml:space="preserve" text-anchor="middle" x="362.3" y="-1668.88" font-family="Helvetica,sans-Serif" font-size="10.00">+before</text>
 </g>
 <!-- Node16 -->
 <g id="node16" class="node">
 <title>Node16</title>
-<g id="a_node16"><a xlink:href="../../d4/dc0/classVAbstractFloatItemData.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="477.75,-2803.12 477.75,-2967.38 637.75,-2967.38 637.75,-2803.12 477.75,-2803.12"/>
-<text xml:space="preserve" text-anchor="middle" x="557.75" y="-2953.88" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractFloatItemData</text>
-<polyline fill="none" stroke="#666666" points="477.75,-2946.62 637.75,-2946.62"/>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2933.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
-<polyline fill="none" stroke="#666666" points="477.75,-2925.88 637.75,-2925.88"/>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2912.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractFloatItemData()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2899.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractFloatItemData()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2886.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractFloatItemData()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2874.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2861.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2848.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetPos()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2835.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPos()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2823.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ IsVisible()</text>
-<text xml:space="preserve" text-anchor="start" x="485.75" y="-2810.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetVisible()</text>
+<g id="a_node16"><a xlink:href="../../de/d3b/classVPieceLabelData.html" target="_top" xlink:title="The VPieceLabelData class holds some information about a single piece like letter,...">
+<polygon fill="white" stroke="#666666" points="506,-1049.62 506,-1239.38 631.5,-1239.38 631.5,-1049.62 506,-1049.62"/>
+<text xml:space="preserve" text-anchor="middle" x="568.75" y="-1225.88" font-family="Helvetica,sans-Serif" font-size="10.00">VPieceLabelData</text>
+<polyline fill="none" stroke="#666666" points="506,-1218.62 631.5,-1218.62"/>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1205.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
+<polyline fill="none" stroke="#666666" points="506,-1197.88 631.5,-1197.88"/>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1184.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPieceLabelData()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1171.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPieceLabelData()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1158.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VPieceLabelData()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1146.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1133.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1120.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ Clear()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1107.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLetter()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1095.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLetter()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1082.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetAnnotation()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1069.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetAnnotation()</text>
+<text xml:space="preserve" text-anchor="start" x="514" y="-1056.88" font-family="Helvetica,sans-Serif" font-size="10.00">and 14 more...</text>
 </a>
 </g>
 </g>
-<!-- Node16&#45;&gt;Node15 -->
+<!-- Node16&#45;&gt;Node1 -->
 <g id="edge17" class="edge">
-<title>Node16&#45;&gt;Node15</title>
-<path fill="none" stroke="#63b8ff" d="M546.41,-2791.36C527.41,-2635.66 489.35,-2323.73 470.24,-2167.17"/>
-<polygon fill="none" stroke="#63b8ff" points="542.94,-2791.75 547.62,-2801.25 549.88,-2790.9 542.94,-2791.75"/>
+<title>Node16&#45;&gt;Node1</title>
+<path fill="none" stroke="#404040" d="M551.53,-1049.2C535.2,-959.82 509.66,-819.96 485.54,-687.88"/>
+<polygon fill="none" stroke="#404040" points="485.52,-687.81 480.51,-682.63 483.37,-676.01 488.38,-681.19 485.52,-687.81"/>
+<text xml:space="preserve" text-anchor="middle" x="518.64" y="-696.5" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_oldData</text>
 </g>
 <!-- Node17 -->
 <g id="node17" class="node">
 <title>Node17</title>
-<g id="a_node17"><a xlink:href="../../da/d7f/classVGrainlineData.html" target="_top" xlink:title="The VGrainlineData class holds information about a grainline like position, size, rotation and visibi...">
-<polygon fill="white" stroke="#666666" points="499.12,-1583.5 499.12,-1773.25 616.38,-1773.25 616.38,-1583.5 499.12,-1583.5"/>
-<text xml:space="preserve" text-anchor="middle" x="557.75" y="-1759.75" font-family="Helvetica,sans-Serif" font-size="10.00">VGrainlineData</text>
-<polyline fill="none" stroke="#666666" points="499.12,-1752.5 616.38,-1752.5"/>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1739" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
-<polyline fill="none" stroke="#666666" points="499.12,-1731.75 616.38,-1731.75"/>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1718.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ VGrainlineData()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1705.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ VGrainlineData()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1692.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VGrainlineData()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1680" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1667.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1654.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLength()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1641.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLength()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1629" font-family="Helvetica,sans-Serif" font-size="10.00">+ getRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1616.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRotation()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1603.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getArrowType()</text>
-<text xml:space="preserve" text-anchor="start" x="507.12" y="-1590.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 9 more...</text>
+<g id="a_node17"><a xlink:href="../../df/da3/classVPatternLabelData.html" target="_top" xlink:title="The VPatternLabelData class holds the information about pattern info label geometry.">
+<polygon fill="white" stroke="#666666" points="501.88,-1977.12 501.88,-2166.88 635.62,-2166.88 635.62,-1977.12 501.88,-1977.12"/>
+<text xml:space="preserve" text-anchor="middle" x="568.75" y="-2153.38" font-family="Helvetica,sans-Serif" font-size="10.00">VPatternLabelData</text>
+<polyline fill="none" stroke="#666666" points="501.88,-2146.12 635.62,-2146.12"/>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2132.62" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
+<polyline fill="none" stroke="#666666" points="501.88,-2125.38 635.62,-2125.38"/>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2111.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPatternLabelData()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2099.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ VPatternLabelData()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2086.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VPatternLabelData()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2073.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2060.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2048.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLabelWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2035.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLabelWidth()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2022.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetLabelHeight()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-2009.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetLabelHeight()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-1997.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ getFontSize()</text>
+<text xml:space="preserve" text-anchor="start" x="509.88" y="-1984.38" font-family="Helvetica,sans-Serif" font-size="10.00">and 9 more...</text>
 </a>
 </g>
 </g>
-<!-- Node16&#45;&gt;Node17 -->
-<g id="edge20" class="edge">
-<title>Node16&#45;&gt;Node17</title>
-<path fill="none" stroke="#63b8ff" d="M557.75,-2791.48C557.75,-2567.41 557.75,-1998.61 557.75,-1773.33"/>
-<polygon fill="none" stroke="#63b8ff" points="554.25,-2791.34 557.75,-2801.34 561.25,-2791.34 554.25,-2791.34"/>
-</g>
 <!-- Node17&#45;&gt;Node1 -->
-<g id="edge19" class="edge">
+<g id="edge20" class="edge">
 <title>Node17&#45;&gt;Node1</title>
-<path fill="none" stroke="#404040" d="M567.19,-1583.13C581.85,-1410.22 601.59,-1031.8 530.75,-724 515.63,-658.3 488.97,-590.15 460.99,-529.76"/>
-<polygon fill="none" stroke="#404040" points="461.04,-529.86 454.87,-526.13 455.95,-519 462.12,-522.73 461.04,-529.86"/>
-<text xml:space="preserve" text-anchor="middle" x="621.85" y="-1141.38" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_oldGrainline</text>
+<path fill="none" stroke="#404040" d="M535.2,-1976.93C501.25,-1876.46 450.96,-1711.81 430.75,-1565 408.34,-1402.22 409.68,-989.93 414.28,-688.17"/>
+<polygon fill="none" stroke="#404040" points="414.28,-688.14 410.37,-682.08 414.47,-676.14 418.37,-682.2 414.28,-688.14"/>
+<text xml:space="preserve" text-anchor="middle" x="463.75" y="-1141.38" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_oldGeom</text>
+</g>
+<!-- Node17&#45;&gt;Node16 -->
+<g id="edge18" class="edge">
+<title>Node17&#45;&gt;Node16</title>
+<path fill="none" stroke="#63b8ff" d="M568.75,-1965.29C568.75,-1783.3 568.75,-1413.63 568.75,-1239.82"/>
+<polygon fill="none" stroke="#63b8ff" points="565.25,-1965.22 568.75,-1975.22 572.25,-1965.22 565.25,-1965.22"/>
+</g>
+<!-- Node18 -->
+<g id="node18" class="node">
+<title>Node18</title>
+<g id="a_node18"><a xlink:href="../../d4/dc0/classVAbstractFloatItemData.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="555.75,-2803.12 555.75,-2967.38 715.75,-2967.38 715.75,-2803.12 555.75,-2803.12"/>
+<text xml:space="preserve" text-anchor="middle" x="635.75" y="-2953.88" font-family="Helvetica,sans-Serif" font-size="10.00">VAbstractFloatItemData</text>
+<polyline fill="none" stroke="#666666" points="555.75,-2946.62 715.75,-2946.62"/>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2933.12" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
+<polyline fill="none" stroke="#666666" points="555.75,-2925.88 715.75,-2925.88"/>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2912.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractFloatItemData()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2899.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ VAbstractFloatItemData()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2886.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VAbstractFloatItemData()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2874.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2861.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2848.62" font-family="Helvetica,sans-Serif" font-size="10.00">+ GetPos()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2835.88" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetPos()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2823.12" font-family="Helvetica,sans-Serif" font-size="10.00">+ IsVisible()</text>
+<text xml:space="preserve" text-anchor="start" x="563.75" y="-2810.38" font-family="Helvetica,sans-Serif" font-size="10.00">+ SetVisible()</text>
+</a>
+</g>
+</g>
+<!-- Node18&#45;&gt;Node17 -->
+<g id="edge19" class="edge">
+<title>Node18&#45;&gt;Node17</title>
+<path fill="none" stroke="#63b8ff" d="M628.08,-2791.36C615.22,-2635.66 589.46,-2323.73 576.53,-2167.17"/>
+<polygon fill="none" stroke="#63b8ff" points="624.58,-2791.56 628.89,-2801.24 631.56,-2790.99 624.58,-2791.56"/>
+</g>
+<!-- Node19 -->
+<g id="node19" class="node">
+<title>Node19</title>
+<g id="a_node19"><a xlink:href="../../da/d7f/classVGrainlineData.html" target="_top" xlink:title="The VGrainlineData class holds information about a grainline like position, size, rotation and visibi...">
+<polygon fill="white" stroke="#666666" points="608.12,-1583.5 608.12,-1773.25 725.38,-1773.25 725.38,-1583.5 608.12,-1583.5"/>
+<text xml:space="preserve" text-anchor="middle" x="666.75" y="-1759.75" font-family="Helvetica,sans-Serif" font-size="10.00">VGrainlineData</text>
+<polyline fill="none" stroke="#666666" points="608.12,-1752.5 725.38,-1752.5"/>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1739" font-family="Helvetica,sans-Serif" font-size="10.00">&#45; d</text>
+<polyline fill="none" stroke="#666666" points="608.12,-1731.75 725.38,-1731.75"/>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1718.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ VGrainlineData()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1705.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ VGrainlineData()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1692.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ ~VGrainlineData()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1680" font-family="Helvetica,sans-Serif" font-size="10.00">+ operator=()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1667.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ Swap()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1654.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getLength()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1641.75" font-family="Helvetica,sans-Serif" font-size="10.00">+ setLength()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1629" font-family="Helvetica,sans-Serif" font-size="10.00">+ getRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1616.25" font-family="Helvetica,sans-Serif" font-size="10.00">+ setRotation()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1603.5" font-family="Helvetica,sans-Serif" font-size="10.00">+ getArrowType()</text>
+<text xml:space="preserve" text-anchor="start" x="616.12" y="-1590.75" font-family="Helvetica,sans-Serif" font-size="10.00">and 9 more...</text>
+</a>
+</g>
+</g>
+<!-- Node18&#45;&gt;Node19 -->
+<g id="edge22" class="edge">
+<title>Node18&#45;&gt;Node19</title>
+<path fill="none" stroke="#63b8ff" d="M638.14,-2791.48C643.9,-2567.41 658.54,-1998.61 664.33,-1773.33"/>
+<polygon fill="none" stroke="#63b8ff" points="634.64,-2791.25 637.88,-2801.34 641.64,-2791.43 634.64,-2791.25"/>
+</g>
+<!-- Node19&#45;&gt;Node1 -->
+<g id="edge21" class="edge">
+<title>Node19&#45;&gt;Node1</title>
+<path fill="none" stroke="#404040" d="M679.01,-1583.12C698.37,-1409.39 725.72,-1028.63 640.75,-724 617.2,-639.57 571.25,-553.98 527.5,-484.97"/>
+<polygon fill="none" stroke="#404040" points="527.45,-484.91 520.85,-482.01 520.98,-474.8 527.59,-477.7 527.45,-484.91"/>
+<text xml:space="preserve" text-anchor="middle" x="739.6" y="-1141.38" font-family="Helvetica,sans-Serif" font-size="10.00"> &#45;m_oldGrainline</text>
 </g>
 </g>
 </svg>

@@ -98,6 +98,10 @@ $(document).ready(function(){initNavTree('d6/d2d/tst__vpiece_8cpp.html','../../'
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">tst_vpiece.cpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -106,17 +110,67 @@ $(document).ready(function(){initNavTree('d6/d2d/tst__vpiece_8cpp.html','../../'
 <code>#include &quot;../vpatterndb/vpiece.h&quot;</code><br />
 <code>#include &quot;../vpatterndb/vpiecenode.h&quot;</code><br />
 <code>#include &quot;../vpatterndb/vpiecepath.h&quot;</code><br />
+<code>#include &quot;../vpatterndb/fold_line_graphic.h&quot;</code><br />
+<code>#include &quot;../vpatterndb/floatItemData/vgrainlinedata.h&quot;</code><br />
+<code>#include &quot;../vpatterndb/floatItemData/vpatternlabeldata.h&quot;</code><br />
+<code>#include &quot;../vpatterndb/floatItemData/vpiecelabeldata.h&quot;</code><br />
+<code>#include &quot;../vgeometry/vgobject.h&quot;</code><br />
 <code>#include &quot;../vgeometry/vsplinepath.h&quot;</code><br />
+<code>#include &quot;../ifc/xml/vabstractpattern.h&quot;</code><br />
+<code>#include &quot;../ifc/xml/vpatternconverter.h&quot;</code><br />
+<code>#include &quot;../ifc/exception/vexception.h&quot;</code><br />
 <code>#include &quot;../vmisc/vabstractapplication.h&quot;</code><br />
 <code>#include &lt;QtTest&gt;</code><br />
+<code>#include &lt;QDomDocument&gt;</code><br />
+<code>#include &lt;QFile&gt;</code><br />
+<code>#include &lt;QTemporaryDir&gt;</code><br />
+<code>#include &lt;QFontMetricsF&gt;</code><br />
+<code>#include &lt;QTransform&gt;</code><br />
+<code>#include &lt;QtMath&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for tst_vpiece.cpp:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="../../d2/d27/tst__vpiece_8cpp__incl.svg" width="100%" height="455"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="../../d2/d27/tst__vpiece_8cpp__incl.svg" width="100%" height="468"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 </div>
 <p><a href="../../d6/d2d/tst__vpiece_8cpp_source.html">Go to the source code of this file.</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html">anonymous_namespace{tst_vpiece.cpp}</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:afc0907764ad9ff34b798613a7c5e2416"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/dab/classVPiece.html">VPiece</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#afc0907764ad9ff34b798613a7c5e2416">anonymous_namespace{tst_vpiece.cpp}::squarePiece</a> (<a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data)</td></tr>
+<tr class="memdesc:afc0907764ad9ff34b798613a7c5e2416"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a square piece with seam allowance: A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400, 400), A5 (0, 400).  <br /></td></tr>
+<tr class="separator:afc0907764ad9ff34b798613a7c5e2416"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e3533dd39aee6ec1f1677909ee34f34"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#a0e3533dd39aee6ec1f1677909ee34f34">anonymous_namespace{tst_vpiece.cpp}::samePoints</a> (const QVector&lt; QPointF &gt; &amp;actual, const QVector&lt; QPointF &gt; &amp;expected)</td></tr>
+<tr class="memdesc:a0e3533dd39aee6ec1f1677909ee34f34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns true when two point lists match point by point within 0.01.  <br /></td></tr>
+<tr class="separator:a0e3533dd39aee6ec1f1677909ee34f34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed17a8025d9cf8e06eec96c10453cf9e"><td class="memItemLeft" align="right" valign="top">QString&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#aed17a8025d9cf8e06eec96c10453cf9e">anonymous_namespace{tst_vpiece.cpp}::pointsText</a> (const QVector&lt; QPointF &gt; &amp;points)</td></tr>
+<tr class="memdesc:aed17a8025d9cf8e06eec96c10453cf9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns a point list as text for a failure message.  <br /></td></tr>
+<tr class="separator:aed17a8025d9cf8e06eec96c10453cf9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a532eda76feb17823996f89fdf20de037"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#a532eda76feb17823996f89fdf20de037">anonymous_namespace{tst_vpiece.cpp}::foldLineEndAt</a> (const QVector&lt; int &gt; &amp;fold_nodes, int index)</td></tr>
+<tr class="memdesc:a532eda76feb17823996f89fdf20de037"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the fold line mark of a main path node.  <br /></td></tr>
+<tr class="separator:a532eda76feb17823996f89fdf20de037"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3751c0a965c3d5782b9882a0723d85a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="../../d0/dab/classVPiece.html">VPiece</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#ac3751c0a965c3d5782b9882a0723d85a">anonymous_namespace{tst_vpiece.cpp}::squareFoldPiece</a> (<a class="el" href="../../d2/d83/classVContainer.html">VContainer</a> *data, const QVector&lt; int &gt; &amp;fold_nodes)</td></tr>
+<tr class="memdesc:ac3751c0a965c3d5782b9882a0723d85a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the <a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#afc0907764ad9ff34b798613a7c5e2416" title="Returns a square piece with seam allowance: A1 (0, 0), A2 (200, 0), A3 (400, 0), A4 (400,...">squarePiece()</a> square with fold line marks.  <br /></td></tr>
+<tr class="separator:ac3751c0a965c3d5782b9882a0723d85a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8fafdbff4e1c8923614505dd938e9846"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#a8fafdbff4e1c8923614505dd938e9846">anonymous_namespace{tst_vpiece.cpp}::headLength</a> (const QVector&lt; QPointF &gt; &amp;head)</td></tr>
+<tr class="memdesc:a8fafdbff4e1c8923614505dd938e9846"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the length of an arrow head, tip to the middle of its base.  <br /></td></tr>
+<tr class="separator:a8fafdbff4e1c8923614505dd938e9846"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac672cd285aac43306d71cfdfec27c975"><td class="memItemLeft" align="right" valign="top">qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#ac672cd285aac43306d71cfdfec27c975">anonymous_namespace{tst_vpiece.cpp}::headWidth</a> (const QVector&lt; QPointF &gt; &amp;head)</td></tr>
+<tr class="memdesc:ac672cd285aac43306d71cfdfec27c975"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the width of an arrow head across its base.  <br /></td></tr>
+<tr class="separator:ac672cd285aac43306d71cfdfec27c975"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:aec2f10fec30f375d2099c87bbf49228f"><td class="memItemLeft" align="right" valign="top">const qreal&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="../../d3/d07/namespaceanonymous__namespace_02tst__vpiece_8cpp_03.html#aec2f10fec30f375d2099c87bbf49228f">anonymous_namespace{tst_vpiece.cpp}::square_sa_width</a> = 10</td></tr>
+<tr class="memdesc:aec2f10fec30f375d2099c87bbf49228f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seam allowance width of the test square, in millimeters.  <br /></td></tr>
+<tr class="separator:aec2f10fec30f375d2099c87bbf49228f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

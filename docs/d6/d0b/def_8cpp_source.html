@@ -973,160 +973,196 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="line"><a id="l00870" name="l00870"></a><span class="lineno">  870</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#a5b666b3acf56b84f9f3fadeef9d571b4a0ecb7adb3485f25769712398fb73e770">NotchSubType::Straightforward</a>;</div>
 <div class="line"><a id="l00871" name="l00871"></a><span class="lineno">  871</span>}</div>
 <div class="line"><a id="l00872" name="l00872"></a><span class="lineno">  872</span> </div>
-<div class="line"><a id="l00873" name="l00873"></a><span class="lineno">  873</span> </div>
-<div class="line"><a id="l00874" name="l00874"></a><span class="lineno">  874</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span></div>
-<div class="line"><a id="l00875" name="l00875"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432">  875</a></span><a class="code hl_enumeration" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432">StrToUnits</a>(<span class="keyword">const</span> QString &amp;unit)</div>
-<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span>{</div>
-<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span>    <span class="keyword">const</span> QStringList units = QStringList() &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a4b5c5c4ec31a31da47f7aa6fe4231101">unitMM</a> &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a76bea8e4da8138da44cd242f8aa85a37">unitCM</a> &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ac99511a44618ea64c4927fe23f1a8832">unitINCH</a> &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ab7b5d272ddc9705ff0a78d42eb8060a1">unitPX</a>;</div>
-<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span>    <a class="code hl_enumeration" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a>;</div>
-<div class="line"><a id="l00879" name="l00879"></a><span class="lineno">  879</span>    <span class="keywordflow">switch</span> (units.indexOf(unit))</div>
-<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>    {</div>
-<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>        <span class="keywordflow">case</span> 0:<span class="comment">// mm</span></div>
-<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a07f07b623b4a00b57dc150ff2e59cb92">Unit::Mm</a>;</div>
-<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>        <span class="keywordflow">case</span> 2:<span class="comment">// inch</span></div>
-<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889abee12d309ba5730e1e121733b7b67956">Unit::Inch</a>;</div>
-<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>        <span class="keywordflow">case</span> 3:<span class="comment">// px</span></div>
-<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889ad7e2c9feaded425c8f73763ccf7397a2">Unit::Px</a>;</div>
-<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>        <span class="keywordflow">case</span> 1:<span class="comment">// cm</span></div>
-<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>        <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a>;</div>
-<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span>    }</div>
-<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00896" name="l00896"></a><span class="lineno">  896</span>}</div>
-<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span> </div>
-<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span><span class="comment"></span></div>
-<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span><span class="comment">/**</span></div>
-<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span><span class="comment"> * @brief UnitsToStr translate unit to string.</span></div>
-<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span><span class="comment"> *</span></div>
-<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span><span class="comment"> * This method used when need write unit in xml file and for showing unit in dialogs.</span></div>
-<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span><span class="comment"> * @param unit curent unit</span></div>
-<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span><span class="comment"> * @param translate true if need show translated name. Default value false.</span></div>
-<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span><span class="comment"> * @return string reprezantation for unit.</span></div>
-<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span><span class="comment"> */</span></div>
-<div class="line"><a id="l00907" name="l00907"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#aafc4aaa15256940018257a94e1740cd0">  907</a></span>QString <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#aafc4aaa15256940018257a94e1740cd0">UnitsToStr</a>(<span class="keyword">const</span> <a class="code hl_enumeration" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> &amp;unit, <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_define" href="../../d1/dca/command__line_8cpp.html#ab6a325bf2bc129783fe131d6f59d420b">translate</a>)</div>
-<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span>{</div>
-<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span>    QString result;</div>
-<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span>    <span class="keywordflow">switch</span> (unit)</div>
-<div class="line"><a id="l00911" name="l00911"></a><span class="lineno">  911</span>    {</div>
-<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a07f07b623b4a00b57dc150ff2e59cb92">Unit::Mm</a>:</div>
-<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>            result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a4b5c5c4ec31a31da47f7aa6fe4231101">unitMM</a>;</div>
-<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889abee12d309ba5730e1e121733b7b67956">Unit::Inch</a>:</div>
-<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>            <a class="code hl_define" href="../../d1/dca/command__line_8cpp.html#ab6a325bf2bc129783fe131d6f59d420b">translate</a> ? result = QObject::tr(<span class="stringliteral">&quot;inch&quot;</span>) : result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ac99511a44618ea64c4927fe23f1a8832">unitINCH</a>;</div>
-<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889ad7e2c9feaded425c8f73763ccf7397a2">Unit::Px</a>:</div>
-<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>            result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ab7b5d272ddc9705ff0a78d42eb8060a1">unitPX</a>;</div>
-<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a>:</div>
-<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>        <span class="keywordflow">default</span>:</div>
-<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>            result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a76bea8e4da8138da44cd242f8aa85a37">unitCM</a>;</div>
-<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>            <span class="keywordflow">break</span>;</div>
-<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>    }</div>
-<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>    <span class="keywordflow">return</span> result;</div>
-<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>}</div>
-<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span> </div>
-<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span></div>
-<div class="line"><a id="l00930" name="l00930"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#aaf08b4a7d0085a255e1dde1ce3b7206e">  930</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#aaf08b4a7d0085a255e1dde1ce3b7206e">InitLanguages</a>(QComboBox *combobox)</div>
-<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>{</div>
-<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>    <a class="code hl_define" href="../../d4/da4/def_8h.html#a0f58c1b57bda3c300da3e175201e543c">SCASSERT</a>(combobox != <span class="keyword">nullptr</span>)</div>
-<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span>    combobox-&gt;clear();</div>
-<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span> </div>
-<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span>    QStringList fileNames;</div>
-<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span>    QDirIterator it(<a class="code hl_define" href="../../d7/d61/application__2d_8h.html#af3bf03a2bf98820de7ae03bef13c7d07">qApp</a>-&gt;translationsPath(), QStringList(<span class="stringliteral">&quot;seamly2d_*.qm&quot;</span>), QDir::Files, QDirIterator::Subdirectories);</div>
-<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span>    <span class="keywordflow">while</span> (it.hasNext())</div>
-<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span>    {</div>
-<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span>        it.next();</div>
-<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span>        fileNames.append(it.fileName());</div>
-<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span>    }</div>
-<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span> </div>
-<div class="line"><a id="l00943" name="l00943"></a><span class="lineno">  943</span>    <span class="keywordtype">bool</span> englishUS = <span class="keyword">false</span>;</div>
-<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>    <span class="keyword">const</span> QString en_US = QStringLiteral(<span class="stringliteral">&quot;en_US&quot;</span>);</div>
-<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span> </div>
-<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; fileNames.size(); ++i)</div>
+<div class="line"><a id="l00873" name="l00873"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#aba9629404b356338ae3ec8ffadc37a7e">  873</a></span><span class="keyword">const</span> QString <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#aba9629404b356338ae3ec8ffadc37a7e">strFoldLineBegin</a> = QStringLiteral(<span class="stringliteral">&quot;begin&quot;</span>);</div>
+<div class="line"><a id="l00874" name="l00874"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#a6ec740c1881f59b3773aca2bba9b300a">  874</a></span><span class="keyword">const</span> QString <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a6ec740c1881f59b3773aca2bba9b300a">strFoldLineEnd</a>   = QStringLiteral(<span class="stringliteral">&quot;end&quot;</span>);</div>
+<div class="line"><a id="l00875" name="l00875"></a><span class="lineno">  875</span> </div>
+<div class="line"><a id="l00876" name="l00876"></a><span class="lineno">  876</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span><span class="comment"></span></div>
+<div class="line"><a id="l00877" name="l00877"></a><span class="lineno">  877</span><span class="comment">/// @brief Returns the pattern file value of a fold line mark.</span></div>
+<div class="line"><a id="l00878" name="l00878"></a><span class="lineno">  878</span><span class="comment">/// @return &quot;begin&quot; or &quot;end&quot;; empty for FoldLineEnd::None.</span></div>
+<div class="line"><a id="l00879" name="l00879"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#a101df7603ae0604e125083d99f3d4c12">  879</a></span><span class="comment"></span>QString <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#a101df7603ae0604e125083d99f3d4c12">foldLineEndToString</a>(<a class="code hl_enumeration" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a> end)</div>
+<div class="line"><a id="l00880" name="l00880"></a><span class="lineno">  880</span>{</div>
+<div class="line"><a id="l00881" name="l00881"></a><span class="lineno">  881</span>    <span class="keywordflow">switch</span> (end)</div>
+<div class="line"><a id="l00882" name="l00882"></a><span class="lineno">  882</span>    {</div>
+<div class="line"><a id="l00883" name="l00883"></a><span class="lineno">  883</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa1a06729125544cab7cee73195fc044f0">FoldLineEnd::Begin</a>:</div>
+<div class="line"><a id="l00884" name="l00884"></a><span class="lineno">  884</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#aba9629404b356338ae3ec8ffadc37a7e">strFoldLineBegin</a>;</div>
+<div class="line"><a id="l00885" name="l00885"></a><span class="lineno">  885</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa87557f11575c0ad78e4e28abedc13b6e">FoldLineEnd::End</a>:</div>
+<div class="line"><a id="l00886" name="l00886"></a><span class="lineno">  886</span>            <span class="keywordflow">return</span> <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a6ec740c1881f59b3773aca2bba9b300a">strFoldLineEnd</a>;</div>
+<div class="line"><a id="l00887" name="l00887"></a><span class="lineno">  887</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00888" name="l00888"></a><span class="lineno">  888</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00889" name="l00889"></a><span class="lineno">  889</span>    }</div>
+<div class="line"><a id="l00890" name="l00890"></a><span class="lineno">  890</span>    <span class="keywordflow">return</span> QString();</div>
+<div class="line"><a id="l00891" name="l00891"></a><span class="lineno">  891</span>}</div>
+<div class="line"><a id="l00892" name="l00892"></a><span class="lineno">  892</span> </div>
+<div class="line"><a id="l00893" name="l00893"></a><span class="lineno">  893</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span><span class="comment"></span></div>
+<div class="line"><a id="l00894" name="l00894"></a><span class="lineno">  894</span><span class="comment">/// @brief Returns the fold line mark of a pattern file value.</span></div>
+<div class="line"><a id="l00895" name="l00895"></a><span class="lineno">  895</span><span class="comment">/// @return FoldLineEnd::None for an empty or unknown value.</span></div>
+<div class="line"><a id="l00896" name="l00896"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#adf99d78bc3729033bea4dcacb60baae0">  896</a></span><span class="comment"></span><a class="code hl_enumeration" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a> <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#adf99d78bc3729033bea4dcacb60baae0">stringToFoldLineEnd</a>(<span class="keyword">const</span> QString&amp; value)</div>
+<div class="line"><a id="l00897" name="l00897"></a><span class="lineno">  897</span>{</div>
+<div class="line"><a id="l00898" name="l00898"></a><span class="lineno">  898</span>    <span class="keywordflow">if</span> (value == <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#aba9629404b356338ae3ec8ffadc37a7e">strFoldLineBegin</a>)</div>
+<div class="line"><a id="l00899" name="l00899"></a><span class="lineno">  899</span>    {</div>
+<div class="line"><a id="l00900" name="l00900"></a><span class="lineno">  900</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa1a06729125544cab7cee73195fc044f0">FoldLineEnd::Begin</a>;</div>
+<div class="line"><a id="l00901" name="l00901"></a><span class="lineno">  901</span>    }</div>
+<div class="line"><a id="l00902" name="l00902"></a><span class="lineno">  902</span>    <span class="keywordflow">if</span> (value == <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a6ec740c1881f59b3773aca2bba9b300a">strFoldLineEnd</a>)</div>
+<div class="line"><a id="l00903" name="l00903"></a><span class="lineno">  903</span>    {</div>
+<div class="line"><a id="l00904" name="l00904"></a><span class="lineno">  904</span>        <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa87557f11575c0ad78e4e28abedc13b6e">FoldLineEnd::End</a>;</div>
+<div class="line"><a id="l00905" name="l00905"></a><span class="lineno">  905</span>    }</div>
+<div class="line"><a id="l00906" name="l00906"></a><span class="lineno">  906</span>    <span class="keywordflow">return</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa6adf97f83acf6453d4a6a4b1070f3754">FoldLineEnd::None</a>;</div>
+<div class="line"><a id="l00907" name="l00907"></a><span class="lineno">  907</span>}</div>
+<div class="line"><a id="l00908" name="l00908"></a><span class="lineno">  908</span> </div>
+<div class="line"><a id="l00909" name="l00909"></a><span class="lineno">  909</span> </div>
+<div class="line"><a id="l00910" name="l00910"></a><span class="lineno">  910</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00911" name="l00911"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432">  911</a></span><a class="code hl_enumeration" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432">StrToUnits</a>(<span class="keyword">const</span> QString &amp;unit)</div>
+<div class="line"><a id="l00912" name="l00912"></a><span class="lineno">  912</span>{</div>
+<div class="line"><a id="l00913" name="l00913"></a><span class="lineno">  913</span>    <span class="keyword">const</span> QStringList units = QStringList() &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a4b5c5c4ec31a31da47f7aa6fe4231101">unitMM</a> &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a76bea8e4da8138da44cd242f8aa85a37">unitCM</a> &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ac99511a44618ea64c4927fe23f1a8832">unitINCH</a> &lt;&lt; <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ab7b5d272ddc9705ff0a78d42eb8060a1">unitPX</a>;</div>
+<div class="line"><a id="l00914" name="l00914"></a><span class="lineno">  914</span>    <a class="code hl_enumeration" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a>;</div>
+<div class="line"><a id="l00915" name="l00915"></a><span class="lineno">  915</span>    <span class="keywordflow">switch</span> (units.indexOf(unit))</div>
+<div class="line"><a id="l00916" name="l00916"></a><span class="lineno">  916</span>    {</div>
+<div class="line"><a id="l00917" name="l00917"></a><span class="lineno">  917</span>        <span class="keywordflow">case</span> 0:<span class="comment">// mm</span></div>
+<div class="line"><a id="l00918" name="l00918"></a><span class="lineno">  918</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a07f07b623b4a00b57dc150ff2e59cb92">Unit::Mm</a>;</div>
+<div class="line"><a id="l00919" name="l00919"></a><span class="lineno">  919</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00920" name="l00920"></a><span class="lineno">  920</span>        <span class="keywordflow">case</span> 2:<span class="comment">// inch</span></div>
+<div class="line"><a id="l00921" name="l00921"></a><span class="lineno">  921</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889abee12d309ba5730e1e121733b7b67956">Unit::Inch</a>;</div>
+<div class="line"><a id="l00922" name="l00922"></a><span class="lineno">  922</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00923" name="l00923"></a><span class="lineno">  923</span>        <span class="keywordflow">case</span> 3:<span class="comment">// px</span></div>
+<div class="line"><a id="l00924" name="l00924"></a><span class="lineno">  924</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889ad7e2c9feaded425c8f73763ccf7397a2">Unit::Px</a>;</div>
+<div class="line"><a id="l00925" name="l00925"></a><span class="lineno">  925</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00926" name="l00926"></a><span class="lineno">  926</span>        <span class="keywordflow">case</span> 1:<span class="comment">// cm</span></div>
+<div class="line"><a id="l00927" name="l00927"></a><span class="lineno">  927</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00928" name="l00928"></a><span class="lineno">  928</span>            result = <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a>;</div>
+<div class="line"><a id="l00929" name="l00929"></a><span class="lineno">  929</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00930" name="l00930"></a><span class="lineno">  930</span>    }</div>
+<div class="line"><a id="l00931" name="l00931"></a><span class="lineno">  931</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00932" name="l00932"></a><span class="lineno">  932</span>}</div>
+<div class="line"><a id="l00933" name="l00933"></a><span class="lineno">  933</span> </div>
+<div class="line"><a id="l00934" name="l00934"></a><span class="lineno">  934</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span><span class="comment"></span></div>
+<div class="line"><a id="l00935" name="l00935"></a><span class="lineno">  935</span><span class="comment">/**</span></div>
+<div class="line"><a id="l00936" name="l00936"></a><span class="lineno">  936</span><span class="comment"> * @brief UnitsToStr translate unit to string.</span></div>
+<div class="line"><a id="l00937" name="l00937"></a><span class="lineno">  937</span><span class="comment"> *</span></div>
+<div class="line"><a id="l00938" name="l00938"></a><span class="lineno">  938</span><span class="comment"> * This method used when need write unit in xml file and for showing unit in dialogs.</span></div>
+<div class="line"><a id="l00939" name="l00939"></a><span class="lineno">  939</span><span class="comment"> * @param unit curent unit</span></div>
+<div class="line"><a id="l00940" name="l00940"></a><span class="lineno">  940</span><span class="comment"> * @param translate true if need show translated name. Default value false.</span></div>
+<div class="line"><a id="l00941" name="l00941"></a><span class="lineno">  941</span><span class="comment"> * @return string reprezantation for unit.</span></div>
+<div class="line"><a id="l00942" name="l00942"></a><span class="lineno">  942</span><span class="comment"> */</span></div>
+<div class="line"><a id="l00943" name="l00943"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#aafc4aaa15256940018257a94e1740cd0">  943</a></span>QString <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#aafc4aaa15256940018257a94e1740cd0">UnitsToStr</a>(<span class="keyword">const</span> <a class="code hl_enumeration" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a> &amp;unit, <span class="keyword">const</span> <span class="keywordtype">bool</span> <a class="code hl_define" href="../../d1/dca/command__line_8cpp.html#ab6a325bf2bc129783fe131d6f59d420b">translate</a>)</div>
+<div class="line"><a id="l00944" name="l00944"></a><span class="lineno">  944</span>{</div>
+<div class="line"><a id="l00945" name="l00945"></a><span class="lineno">  945</span>    QString result;</div>
+<div class="line"><a id="l00946" name="l00946"></a><span class="lineno">  946</span>    <span class="keywordflow">switch</span> (unit)</div>
 <div class="line"><a id="l00947" name="l00947"></a><span class="lineno">  947</span>    {</div>
-<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>        <span class="comment">// get locale extracted by filename</span></div>
-<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>        QString locale;</div>
-<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>        locale = fileNames.at(i);                  <span class="comment">// &quot;seamly2d_de_De.qm&quot;</span></div>
-<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        locale.truncate(locale.lastIndexOf(<span class="charliteral">&#39;.&#39;</span>));  <span class="comment">// &quot;seamly2d_de_De&quot;</span></div>
-<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>        locale.remove(0, locale.indexOf(<span class="charliteral">&#39;_&#39;</span>) + 1); <span class="comment">// &quot;de_De&quot;</span></div>
-<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span> </div>
-<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>        <span class="keywordflow">if</span> (!englishUS)</div>
-<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>        {</div>
-<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>            englishUS = (locale == en_US);</div>
-<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>        }</div>
-<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span> </div>
-<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>        QLocale loc = QLocale(locale);</div>
-<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>        QString lang = loc.nativeLanguageName();</div>
-<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>        <span class="keywordflow">if</span> (!lang.isEmpty())</div>
-<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>        {</div>
-<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>            lang[0] = lang[0].toUpper();</div>
-<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span>        }</div>
-<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span> </div>
-<div class="line"><a id="l00966" name="l00966"></a><span class="lineno">  966</span>        QString country = QLocale::countryToString(loc.country());</div>
-<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>        <span class="keywordflow">if</span> (country == QLatin1String(<span class="stringliteral">&quot;Czechia&quot;</span>))</div>
-<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>        {</div>
-<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>            country = QLatin1String(<span class="stringliteral">&quot;CzechRepublic&quot;</span>);</div>
-<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span>        }</div>
-<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>        QIcon ico(QString(<span class="stringliteral">&quot;://flags/%1.png&quot;</span>).arg(country));</div>
-<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span> </div>
-<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>        combobox-&gt;addItem(ico, lang, locale);</div>
-<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>    }</div>
-<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span> </div>
-<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>    <span class="comment">// Sort items in the combobox</span></div>
-<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>    <span class="comment">// Create a standard item model that can hold icons and data</span></div>
-<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span>    QStandardItemModel *sourceModel = <span class="keyword">new</span> QStandardItemModel(combobox);</div>
-<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span> </div>
-<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>    <span class="comment">// Transfer text, icons, and user data from the combobox to the new model</span></div>
-<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; combobox-&gt;count(); ++i)</div>
-<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>    {</div>
-<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>        QStandardItem *item = <span class="keyword">new</span> QStandardItem();</div>
-<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span> </div>
-<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>        item-&gt;setText(combobox-&gt;itemText(i));</div>
-<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>        item-&gt;setIcon(combobox-&gt;itemIcon(i));</div>
-<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>        item-&gt;setData(combobox-&gt;itemData(i), Qt::UserRole); <span class="comment">// Preserves locale data</span></div>
-<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span> </div>
-<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span>        sourceModel-&gt;appendRow(item);</div>
-<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>    }</div>
-<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span> </div>
-<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>    <span class="comment">// Set up and sort the proxy model</span></div>
-<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>    QSortFilterProxyModel *proxyModel = <span class="keyword">new</span> QSortFilterProxyModel(combobox);</div>
-<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span>    proxyModel-&gt;setSourceModel(sourceModel);</div>
-<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>    proxyModel-&gt;setSortCaseSensitivity(Qt::CaseInsensitive);</div>
-<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>    proxyModel-&gt;sort(0, Qt::AscendingOrder);</div>
-<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span> </div>
-<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>    <span class="comment">// Assign the sorted proxy model to combobox</span></div>
-<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>    combobox-&gt;setModel(proxyModel);</div>
-<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span> </div>
-<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span>    <span class="keywordflow">if</span> (combobox-&gt;count() == 0 || !englishUS)</div>
-<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>    {</div>
-<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        <span class="comment">// English language is internal and doens&#39;t have own *.qm file.</span></div>
-<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>        QIcon ico(QString(<span class="stringliteral">&quot;:/flags/United States.png&quot;</span>));</div>
-<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>        QString lang = QLocale(en_US).nativeLanguageName();</div>
-<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        combobox-&gt;addItem(ico, lang, en_US);</div>
-<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>    }</div>
+<div class="line"><a id="l00948" name="l00948"></a><span class="lineno">  948</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a07f07b623b4a00b57dc150ff2e59cb92">Unit::Mm</a>:</div>
+<div class="line"><a id="l00949" name="l00949"></a><span class="lineno">  949</span>            result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a4b5c5c4ec31a31da47f7aa6fe4231101">unitMM</a>;</div>
+<div class="line"><a id="l00950" name="l00950"></a><span class="lineno">  950</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00951" name="l00951"></a><span class="lineno">  951</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889abee12d309ba5730e1e121733b7b67956">Unit::Inch</a>:</div>
+<div class="line"><a id="l00952" name="l00952"></a><span class="lineno">  952</span>            <a class="code hl_define" href="../../d1/dca/command__line_8cpp.html#ab6a325bf2bc129783fe131d6f59d420b">translate</a> ? result = QObject::tr(<span class="stringliteral">&quot;inch&quot;</span>) : result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ac99511a44618ea64c4927fe23f1a8832">unitINCH</a>;</div>
+<div class="line"><a id="l00953" name="l00953"></a><span class="lineno">  953</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00954" name="l00954"></a><span class="lineno">  954</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889ad7e2c9feaded425c8f73763ccf7397a2">Unit::Px</a>:</div>
+<div class="line"><a id="l00955" name="l00955"></a><span class="lineno">  955</span>            result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#ab7b5d272ddc9705ff0a78d42eb8060a1">unitPX</a>;</div>
+<div class="line"><a id="l00956" name="l00956"></a><span class="lineno">  956</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00957" name="l00957"></a><span class="lineno">  957</span>        <span class="keywordflow">case</span> <a class="code hl_enumvalue" href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a>:</div>
+<div class="line"><a id="l00958" name="l00958"></a><span class="lineno">  958</span>        <span class="keywordflow">default</span>:</div>
+<div class="line"><a id="l00959" name="l00959"></a><span class="lineno">  959</span>            result = <a class="code hl_variable" href="../../d6/d0b/def_8cpp.html#a76bea8e4da8138da44cd242f8aa85a37">unitCM</a>;</div>
+<div class="line"><a id="l00960" name="l00960"></a><span class="lineno">  960</span>            <span class="keywordflow">break</span>;</div>
+<div class="line"><a id="l00961" name="l00961"></a><span class="lineno">  961</span>    }</div>
+<div class="line"><a id="l00962" name="l00962"></a><span class="lineno">  962</span>    <span class="keywordflow">return</span> result;</div>
+<div class="line"><a id="l00963" name="l00963"></a><span class="lineno">  963</span>}</div>
+<div class="line"><a id="l00964" name="l00964"></a><span class="lineno">  964</span> </div>
+<div class="line"><a id="l00965" name="l00965"></a><span class="lineno">  965</span><span class="comment">//---------------------------------------------------------------------------------------------------------------------</span></div>
+<div class="line"><a id="l00966" name="l00966"></a><span class="lineno"><a class="line" href="../../d6/d0b/def_8cpp.html#aaf08b4a7d0085a255e1dde1ce3b7206e">  966</a></span><span class="keywordtype">void</span> <a class="code hl_function" href="../../d6/d0b/def_8cpp.html#aaf08b4a7d0085a255e1dde1ce3b7206e">InitLanguages</a>(QComboBox *combobox)</div>
+<div class="line"><a id="l00967" name="l00967"></a><span class="lineno">  967</span>{</div>
+<div class="line"><a id="l00968" name="l00968"></a><span class="lineno">  968</span>    <a class="code hl_define" href="../../d4/da4/def_8h.html#a0f58c1b57bda3c300da3e175201e543c">SCASSERT</a>(combobox != <span class="keyword">nullptr</span>)</div>
+<div class="line"><a id="l00969" name="l00969"></a><span class="lineno">  969</span>    combobox-&gt;clear();</div>
+<div class="line"><a id="l00970" name="l00970"></a><span class="lineno">  970</span> </div>
+<div class="line"><a id="l00971" name="l00971"></a><span class="lineno">  971</span>    QStringList fileNames;</div>
+<div class="line"><a id="l00972" name="l00972"></a><span class="lineno">  972</span>    QDirIterator it(<a class="code hl_define" href="../../d7/d61/application__2d_8h.html#af3bf03a2bf98820de7ae03bef13c7d07">qApp</a>-&gt;translationsPath(), QStringList(<span class="stringliteral">&quot;seamly2d_*.qm&quot;</span>), QDir::Files, QDirIterator::Subdirectories);</div>
+<div class="line"><a id="l00973" name="l00973"></a><span class="lineno">  973</span>    <span class="keywordflow">while</span> (it.hasNext())</div>
+<div class="line"><a id="l00974" name="l00974"></a><span class="lineno">  974</span>    {</div>
+<div class="line"><a id="l00975" name="l00975"></a><span class="lineno">  975</span>        it.next();</div>
+<div class="line"><a id="l00976" name="l00976"></a><span class="lineno">  976</span>        fileNames.append(it.fileName());</div>
+<div class="line"><a id="l00977" name="l00977"></a><span class="lineno">  977</span>    }</div>
+<div class="line"><a id="l00978" name="l00978"></a><span class="lineno">  978</span> </div>
+<div class="line"><a id="l00979" name="l00979"></a><span class="lineno">  979</span>    <span class="keywordtype">bool</span> englishUS = <span class="keyword">false</span>;</div>
+<div class="line"><a id="l00980" name="l00980"></a><span class="lineno">  980</span>    <span class="keyword">const</span> QString en_US = QStringLiteral(<span class="stringliteral">&quot;en_US&quot;</span>);</div>
+<div class="line"><a id="l00981" name="l00981"></a><span class="lineno">  981</span> </div>
+<div class="line"><a id="l00982" name="l00982"></a><span class="lineno">  982</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; fileNames.size(); ++i)</div>
+<div class="line"><a id="l00983" name="l00983"></a><span class="lineno">  983</span>    {</div>
+<div class="line"><a id="l00984" name="l00984"></a><span class="lineno">  984</span>        <span class="comment">// get locale extracted by filename</span></div>
+<div class="line"><a id="l00985" name="l00985"></a><span class="lineno">  985</span>        QString locale;</div>
+<div class="line"><a id="l00986" name="l00986"></a><span class="lineno">  986</span>        locale = fileNames.at(i);                  <span class="comment">// &quot;seamly2d_de_De.qm&quot;</span></div>
+<div class="line"><a id="l00987" name="l00987"></a><span class="lineno">  987</span>        locale.truncate(locale.lastIndexOf(<span class="charliteral">&#39;.&#39;</span>));  <span class="comment">// &quot;seamly2d_de_De&quot;</span></div>
+<div class="line"><a id="l00988" name="l00988"></a><span class="lineno">  988</span>        locale.remove(0, locale.indexOf(<span class="charliteral">&#39;_&#39;</span>) + 1); <span class="comment">// &quot;de_De&quot;</span></div>
+<div class="line"><a id="l00989" name="l00989"></a><span class="lineno">  989</span> </div>
+<div class="line"><a id="l00990" name="l00990"></a><span class="lineno">  990</span>        <span class="keywordflow">if</span> (!englishUS)</div>
+<div class="line"><a id="l00991" name="l00991"></a><span class="lineno">  991</span>        {</div>
+<div class="line"><a id="l00992" name="l00992"></a><span class="lineno">  992</span>            englishUS = (locale == en_US);</div>
+<div class="line"><a id="l00993" name="l00993"></a><span class="lineno">  993</span>        }</div>
+<div class="line"><a id="l00994" name="l00994"></a><span class="lineno">  994</span> </div>
+<div class="line"><a id="l00995" name="l00995"></a><span class="lineno">  995</span>        QLocale loc = QLocale(locale);</div>
+<div class="line"><a id="l00996" name="l00996"></a><span class="lineno">  996</span>        QString lang = loc.nativeLanguageName();</div>
+<div class="line"><a id="l00997" name="l00997"></a><span class="lineno">  997</span>        <span class="keywordflow">if</span> (!lang.isEmpty())</div>
+<div class="line"><a id="l00998" name="l00998"></a><span class="lineno">  998</span>        {</div>
+<div class="line"><a id="l00999" name="l00999"></a><span class="lineno">  999</span>            lang[0] = lang[0].toUpper();</div>
+<div class="line"><a id="l01000" name="l01000"></a><span class="lineno"> 1000</span>        }</div>
+<div class="line"><a id="l01001" name="l01001"></a><span class="lineno"> 1001</span> </div>
+<div class="line"><a id="l01002" name="l01002"></a><span class="lineno"> 1002</span>        QString country = QLocale::countryToString(loc.country());</div>
+<div class="line"><a id="l01003" name="l01003"></a><span class="lineno"> 1003</span>        <span class="keywordflow">if</span> (country == QLatin1String(<span class="stringliteral">&quot;Czechia&quot;</span>))</div>
+<div class="line"><a id="l01004" name="l01004"></a><span class="lineno"> 1004</span>        {</div>
+<div class="line"><a id="l01005" name="l01005"></a><span class="lineno"> 1005</span>            country = QLatin1String(<span class="stringliteral">&quot;CzechRepublic&quot;</span>);</div>
+<div class="line"><a id="l01006" name="l01006"></a><span class="lineno"> 1006</span>        }</div>
+<div class="line"><a id="l01007" name="l01007"></a><span class="lineno"> 1007</span>        QIcon ico(QString(<span class="stringliteral">&quot;://flags/%1.png&quot;</span>).arg(country));</div>
 <div class="line"><a id="l01008" name="l01008"></a><span class="lineno"> 1008</span> </div>
-<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>    <span class="comment">// Set default translators and language checked</span></div>
-<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    qint32 index = combobox-&gt;findData(<a class="code hl_define" href="../../d7/d61/application__2d_8h.html#af3bf03a2bf98820de7ae03bef13c7d07">qApp</a>-&gt;Settings()-&gt;getLocale());</div>
-<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span>    <span class="keywordflow">if</span> (index != -1)</div>
-<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>    {</div>
-<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>        combobox-&gt;setCurrentIndex(index);</div>
-<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>    }</div>
-<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span>    <span class="keywordflow">else</span></div>
-<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>    {</div>
-<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>        combobox-&gt;setCurrentIndex(combobox-&gt;findData(en_US));</div>
-<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>    }</div>
-<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>}</div>
+<div class="line"><a id="l01009" name="l01009"></a><span class="lineno"> 1009</span>        combobox-&gt;addItem(ico, lang, locale);</div>
+<div class="line"><a id="l01010" name="l01010"></a><span class="lineno"> 1010</span>    }</div>
+<div class="line"><a id="l01011" name="l01011"></a><span class="lineno"> 1011</span> </div>
+<div class="line"><a id="l01012" name="l01012"></a><span class="lineno"> 1012</span>    <span class="comment">// Sort items in the combobox</span></div>
+<div class="line"><a id="l01013" name="l01013"></a><span class="lineno"> 1013</span>    <span class="comment">// Create a standard item model that can hold icons and data</span></div>
+<div class="line"><a id="l01014" name="l01014"></a><span class="lineno"> 1014</span>    QStandardItemModel *sourceModel = <span class="keyword">new</span> QStandardItemModel(combobox);</div>
+<div class="line"><a id="l01015" name="l01015"></a><span class="lineno"> 1015</span> </div>
+<div class="line"><a id="l01016" name="l01016"></a><span class="lineno"> 1016</span>    <span class="comment">// Transfer text, icons, and user data from the combobox to the new model</span></div>
+<div class="line"><a id="l01017" name="l01017"></a><span class="lineno"> 1017</span>    <span class="keywordflow">for</span> (<span class="keywordtype">int</span> i = 0; i &lt; combobox-&gt;count(); ++i)</div>
+<div class="line"><a id="l01018" name="l01018"></a><span class="lineno"> 1018</span>    {</div>
+<div class="line"><a id="l01019" name="l01019"></a><span class="lineno"> 1019</span>        QStandardItem *item = <span class="keyword">new</span> QStandardItem();</div>
+<div class="line"><a id="l01020" name="l01020"></a><span class="lineno"> 1020</span> </div>
+<div class="line"><a id="l01021" name="l01021"></a><span class="lineno"> 1021</span>        item-&gt;setText(combobox-&gt;itemText(i));</div>
+<div class="line"><a id="l01022" name="l01022"></a><span class="lineno"> 1022</span>        item-&gt;setIcon(combobox-&gt;itemIcon(i));</div>
+<div class="line"><a id="l01023" name="l01023"></a><span class="lineno"> 1023</span>        item-&gt;setData(combobox-&gt;itemData(i), Qt::UserRole); <span class="comment">// Preserves locale data</span></div>
+<div class="line"><a id="l01024" name="l01024"></a><span class="lineno"> 1024</span> </div>
+<div class="line"><a id="l01025" name="l01025"></a><span class="lineno"> 1025</span>        sourceModel-&gt;appendRow(item);</div>
+<div class="line"><a id="l01026" name="l01026"></a><span class="lineno"> 1026</span>    }</div>
+<div class="line"><a id="l01027" name="l01027"></a><span class="lineno"> 1027</span> </div>
+<div class="line"><a id="l01028" name="l01028"></a><span class="lineno"> 1028</span>    <span class="comment">// Set up and sort the proxy model</span></div>
+<div class="line"><a id="l01029" name="l01029"></a><span class="lineno"> 1029</span>    QSortFilterProxyModel *proxyModel = <span class="keyword">new</span> QSortFilterProxyModel(combobox);</div>
+<div class="line"><a id="l01030" name="l01030"></a><span class="lineno"> 1030</span>    proxyModel-&gt;setSourceModel(sourceModel);</div>
+<div class="line"><a id="l01031" name="l01031"></a><span class="lineno"> 1031</span>    proxyModel-&gt;setSortCaseSensitivity(Qt::CaseInsensitive);</div>
+<div class="line"><a id="l01032" name="l01032"></a><span class="lineno"> 1032</span>    proxyModel-&gt;sort(0, Qt::AscendingOrder);</div>
+<div class="line"><a id="l01033" name="l01033"></a><span class="lineno"> 1033</span> </div>
+<div class="line"><a id="l01034" name="l01034"></a><span class="lineno"> 1034</span>    <span class="comment">// Assign the sorted proxy model to combobox</span></div>
+<div class="line"><a id="l01035" name="l01035"></a><span class="lineno"> 1035</span>    combobox-&gt;setModel(proxyModel);</div>
+<div class="line"><a id="l01036" name="l01036"></a><span class="lineno"> 1036</span> </div>
+<div class="line"><a id="l01037" name="l01037"></a><span class="lineno"> 1037</span>    <span class="keywordflow">if</span> (combobox-&gt;count() == 0 || !englishUS)</div>
+<div class="line"><a id="l01038" name="l01038"></a><span class="lineno"> 1038</span>    {</div>
+<div class="line"><a id="l01039" name="l01039"></a><span class="lineno"> 1039</span>        <span class="comment">// English language is internal and doens&#39;t have own *.qm file.</span></div>
+<div class="line"><a id="l01040" name="l01040"></a><span class="lineno"> 1040</span>        QIcon ico(QString(<span class="stringliteral">&quot;:/flags/United States.png&quot;</span>));</div>
+<div class="line"><a id="l01041" name="l01041"></a><span class="lineno"> 1041</span>        QString lang = QLocale(en_US).nativeLanguageName();</div>
+<div class="line"><a id="l01042" name="l01042"></a><span class="lineno"> 1042</span>        combobox-&gt;addItem(ico, lang, en_US);</div>
+<div class="line"><a id="l01043" name="l01043"></a><span class="lineno"> 1043</span>    }</div>
+<div class="line"><a id="l01044" name="l01044"></a><span class="lineno"> 1044</span> </div>
+<div class="line"><a id="l01045" name="l01045"></a><span class="lineno"> 1045</span>    <span class="comment">// Set default translators and language checked</span></div>
+<div class="line"><a id="l01046" name="l01046"></a><span class="lineno"> 1046</span>    qint32 index = combobox-&gt;findData(<a class="code hl_define" href="../../d7/d61/application__2d_8h.html#af3bf03a2bf98820de7ae03bef13c7d07">qApp</a>-&gt;Settings()-&gt;getLocale());</div>
+<div class="line"><a id="l01047" name="l01047"></a><span class="lineno"> 1047</span>    <span class="keywordflow">if</span> (index != -1)</div>
+<div class="line"><a id="l01048" name="l01048"></a><span class="lineno"> 1048</span>    {</div>
+<div class="line"><a id="l01049" name="l01049"></a><span class="lineno"> 1049</span>        combobox-&gt;setCurrentIndex(index);</div>
+<div class="line"><a id="l01050" name="l01050"></a><span class="lineno"> 1050</span>    }</div>
+<div class="line"><a id="l01051" name="l01051"></a><span class="lineno"> 1051</span>    <span class="keywordflow">else</span></div>
+<div class="line"><a id="l01052" name="l01052"></a><span class="lineno"> 1052</span>    {</div>
+<div class="line"><a id="l01053" name="l01053"></a><span class="lineno"> 1053</span>        combobox-&gt;setCurrentIndex(combobox-&gt;findData(en_US));</div>
+<div class="line"><a id="l01054" name="l01054"></a><span class="lineno"> 1054</span>    }</div>
+<div class="line"><a id="l01055" name="l01055"></a><span class="lineno"> 1055</span>}</div>
 <div class="ttc" id="aapplication__2d_8h_html_af3bf03a2bf98820de7ae03bef13c7d07"><div class="ttname"><a href="../../d7/d61/application__2d_8h.html#af3bf03a2bf98820de7ae03bef13c7d07">qApp</a></div><div class="ttdeci">#define qApp</div><div class="ttdef"><b>Definition:</b> <a href="../../d7/d61/application__2d_8h_source.html#l00066">application_2d.h:66</a></div></div>
 <div class="ttc" id="aclassQSharedPointer_html"><div class="ttname"><a href="../../dd/daa/classQSharedPointer.html">QSharedPointer</a></div><div class="ttdef"><b>Definition:</b> <a href="../../d4/da4/def_8h_source.html#l00051">def.h:51</a></div></div>
 <div class="ttc" id="acommand__line_8cpp_html_ab6a325bf2bc129783fe131d6f59d420b"><div class="ttname"><a href="../../d1/dca/command__line_8cpp.html#ab6a325bf2bc129783fe131d6f59d420b">translate</a></div><div class="ttdeci">#define translate(context, source)</div><div class="ttdef"><b>Definition:</b> <a href="../../d1/dca/command__line_8cpp_source.html#l00080">command_line.cpp:80</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a002c4f84a6530c008248951a9211dfd2"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a002c4f84a6530c008248951a9211dfd2">pl_size</a></div><div class="ttdeci">const QString pl_size</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00120">def.cpp:120</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a044d36af6892145441cb33fed7540e6a"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a044d36af6892145441cb33fed7540e6a">asinD_F</a></div><div class="ttdeci">const QString asinD_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00085">def.cpp:85</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a04c369e60fdf2488a7673979551ce03c"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a04c369e60fdf2488a7673979551ce03c">pl_customer</a></div><div class="ttdeci">const QString pl_customer</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00127">def.cpp:127</a></div></div>
-<div class="ttc" id="adef_8cpp_html_a066169b6c24aec89a790711c082e6432"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432">StrToUnits</a></div><div class="ttdeci">Unit StrToUnits(const QString &amp;unit)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00875">def.cpp:875</a></div></div>
+<div class="ttc" id="adef_8cpp_html_a066169b6c24aec89a790711c082e6432"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a066169b6c24aec89a790711c082e6432">StrToUnits</a></div><div class="ttdeci">Unit StrToUnits(const QString &amp;unit)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00911">def.cpp:911</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a0753dcf9b5b856c64988b254c3bcd8ba"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a0753dcf9b5b856c64988b254c3bcd8ba">valExt</a></div><div class="ttdeci">const QString valExt</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00190">def.cpp:190</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a0b0b924467b309d67220f93427c08add"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a0b0b924467b309d67220f93427c08add">log10_F</a></div><div class="ttdeci">const QString log10_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00089">def.cpp:89</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a0cf0990ac09b19ccd934f73725c877dd"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a0cf0990ac09b19ccd934f73725c877dd">strDiamond</a></div><div class="ttdeci">const QString strDiamond</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00776">def.cpp:776</a></div></div>
@@ -1134,6 +1170,7 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="ttc" id="adef_8cpp_html_a0ed43aa25e0c560ad126c4b1bf2dd9c7"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a0ed43aa25e0c560ad126c4b1bf2dd9c7">cursorImageOrigin</a></div><div class="ttdeci">const QString cursorImageOrigin</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00177">def.cpp:177</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a0f35c65ac737bad188895abceeadcf48"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a0f35c65ac737bad188895abceeadcf48">cursorArrowOpenHand</a></div><div class="ttdeci">const QString cursorArrowOpenHand</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00174">def.cpp:174</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a0f5ef2298723cb5f383b195f71422bc3"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a0f5ef2298723cb5f383b195f71422bc3">stringToDirection</a></div><div class="ttdeci">Direction stringToDirection(const QString &amp;value)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00753">def.cpp:753</a></div></div>
+<div class="ttc" id="adef_8cpp_html_a101df7603ae0604e125083d99f3d4c12"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a101df7603ae0604e125083d99f3d4c12">foldLineEndToString</a></div><div class="ttdeci">QString foldLineEndToString(FoldLineEnd end)</div><div class="ttdoc">Returns the pattern file value of a fold line mark.</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00879">def.cpp:879</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a1052d0e96bf77c0e3c55ac8e789e66e8"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a1052d0e96bf77c0e3c55ac8e789e66e8">builInFunctions</a></div><div class="ttdeci">const QStringList builInFunctions</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00103">def.cpp:103</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a111a179bb75b8fad27629488be1a1f8f"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a111a179bb75b8fad27629488be1a1f8f">strBackward</a></div><div class="ttdeci">const QString strBackward</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00737">def.cpp:737</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a12396836a60de634462f2ee54252d1f7"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a12396836a60de634462f2ee54252d1f7">cm_Oprt</a></div><div class="ttdeci">const QString cm_Oprt</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00112">def.cpp:112</a></div></div>
@@ -1177,6 +1214,7 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="ttc" id="adef_8cpp_html_a69e0550c0ce6585dad49008086eb8d16"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a69e0550c0ce6585dad49008086eb8d16">pl_pAnnotation</a></div><div class="ttdeci">const QString pl_pAnnotation</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00133">def.cpp:133</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a6e5401b1aa0800349bc4a045e46f1ed3"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a6e5401b1aa0800349bc4a045e46f1ed3">cosD_F</a></div><div class="ttdeci">const QString cosD_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00083">def.cpp:83</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a6eb0d4dad36bafd7d2a592086c560c6a"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a6eb0d4dad36bafd7d2a592086c560c6a">PreparePrinter</a></div><div class="ttdeci">QSharedPointer&lt; QPrinter &gt; PreparePrinter(const QPrinterInfo &amp;info, QPrinter::PrinterMode mode)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00611">def.cpp:611</a></div></div>
+<div class="ttc" id="adef_8cpp_html_a6ec740c1881f59b3773aca2bba9b300a"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a6ec740c1881f59b3773aca2bba9b300a">strFoldLineEnd</a></div><div class="ttdeci">const QString strFoldLineEnd</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00874">def.cpp:874</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a739ec234ec816160375873f8ef4b0da4"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a739ec234ec816160375873f8ef4b0da4">in_Oprt</a></div><div class="ttdeci">const QString in_Oprt</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00114">def.cpp:114</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a741f8fe695d3104406290d3a5d56066b"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a741f8fe695d3104406290d3a5d56066b">sinD_F</a></div><div class="ttdeci">const QString sinD_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00082">def.cpp:82</a></div></div>
 <div class="ttc" id="adef_8cpp_html_a7671961c3e8a2472598ac0cd42d1e4c4"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#a7671961c3e8a2472598ac0cd42d1e4c4">pl_pName</a></div><div class="ttdeci">const QString pl_pName</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00138">def.cpp:138</a></div></div>
@@ -1208,11 +1246,12 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="ttc" id="adef_8cpp_html_aa5fca30929e71e5e7100c6298b4d029f"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aa5fca30929e71e5e7100c6298b4d029f">sm2dExt</a></div><div class="ttdeci">const QString sm2dExt</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00193">def.cpp:193</a></div></div>
 <div class="ttc" id="adef_8cpp_html_aa69f921c63dbdff7a0b9e7521fd7ab2f"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aa69f921c63dbdff7a0b9e7521fd7ab2f">asinh_F</a></div><div class="ttdeci">const QString asinh_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00079">def.cpp:79</a></div></div>
 <div class="ttc" id="adef_8cpp_html_aa756c1d1c671d2f2c3fda105827aee22"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aa756c1d1c671d2f2c3fda105827aee22">fmod_F</a></div><div class="ttdeci">const QString fmod_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00101">def.cpp:101</a></div></div>
-<div class="ttc" id="adef_8cpp_html_aaf08b4a7d0085a255e1dde1ce3b7206e"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aaf08b4a7d0085a255e1dde1ce3b7206e">InitLanguages</a></div><div class="ttdeci">void InitLanguages(QComboBox *combobox)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00930">def.cpp:930</a></div></div>
+<div class="ttc" id="adef_8cpp_html_aaf08b4a7d0085a255e1dde1ce3b7206e"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aaf08b4a7d0085a255e1dde1ce3b7206e">InitLanguages</a></div><div class="ttdeci">void InitLanguages(QComboBox *combobox)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00966">def.cpp:966</a></div></div>
 <div class="ttc" id="adef_8cpp_html_aafc0b4336cc0203b8519f5f53a8cd060"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aafc0b4336cc0203b8519f5f53a8cd060">pl_pFileName</a></div><div class="ttdeci">const QString pl_pFileName</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00129">def.cpp:129</a></div></div>
-<div class="ttc" id="adef_8cpp_html_aafc4aaa15256940018257a94e1740cd0"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aafc4aaa15256940018257a94e1740cd0">UnitsToStr</a></div><div class="ttdeci">QString UnitsToStr(const Unit &amp;unit, const bool translate)</div><div class="ttdoc">UnitsToStr translate unit to string.</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00907">def.cpp:907</a></div></div>
+<div class="ttc" id="adef_8cpp_html_aafc4aaa15256940018257a94e1740cd0"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aafc4aaa15256940018257a94e1740cd0">UnitsToStr</a></div><div class="ttdeci">QString UnitsToStr(const Unit &amp;unit, const bool translate)</div><div class="ttdoc">UnitsToStr translate unit to string.</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00943">def.cpp:943</a></div></div>
 <div class="ttc" id="adef_8cpp_html_ab086d134c6a1009fa00962fa54d9e93e"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ab086d134c6a1009fa00962fa54d9e93e">cosh_F</a></div><div class="ttdeci">const QString cosh_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00077">def.cpp:77</a></div></div>
 <div class="ttc" id="adef_8cpp_html_ab7b5d272ddc9705ff0a78d42eb8060a1"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ab7b5d272ddc9705ff0a78d42eb8060a1">unitPX</a></div><div class="ttdeci">const QString unitPX</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00188">def.cpp:188</a></div></div>
+<div class="ttc" id="adef_8cpp_html_aba9629404b356338ae3ec8ffadc37a7e"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#aba9629404b356338ae3ec8ffadc37a7e">strFoldLineBegin</a></div><div class="ttdeci">const QString strFoldLineBegin</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00873">def.cpp:873</a></div></div>
 <div class="ttc" id="adef_8cpp_html_abcd3f7959815043120cf428698e3b6ed"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#abcd3f7959815043120cf428698e3b6ed">radTodeg_F</a></div><div class="ttdeci">const QString radTodeg_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00069">def.cpp:69</a></div></div>
 <div class="ttc" id="adef_8cpp_html_abe9046b960001e8ea9ee2246c391493e"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#abe9046b960001e8ea9ee2246c391493e">strTNotch</a></div><div class="ttdeci">const QString strTNotch</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00771">def.cpp:771</a></div></div>
 <div class="ttc" id="adef_8cpp_html_ac05089e33da08abbc68bbf5b98075918"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ac05089e33da08abbc68bbf5b98075918">abs_F</a></div><div class="ttdeci">const QString abs_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00096">def.cpp:96</a></div></div>
@@ -1238,6 +1277,7 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="ttc" id="adef_8cpp_html_ade9d3157f89470d2e21387fd88334fd9"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ade9d3157f89470d2e21387fd88334fd9">stringToNotchType</a></div><div class="ttdeci">NotchType stringToNotchType(const QString &amp;value)</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00805">def.cpp:805</a></div></div>
 <div class="ttc" id="adef_8cpp_html_adef42b0af47e8eca46f9e22b8d6f8bc3"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#adef42b0af47e8eca46f9e22b8d6f8bc3">pl_pTilt</a></div><div class="ttdeci">const QString pl_pTilt</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00136">def.cpp:136</a></div></div>
 <div class="ttc" id="adef_8cpp_html_adf93bf1b48556aab0d9b953f14fbf169"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#adf93bf1b48556aab0d9b953f14fbf169">lightPalette</a></div><div class="ttdeci">QPalette lightPalette()</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00396">def.cpp:396</a></div></div>
+<div class="ttc" id="adef_8cpp_html_adf99d78bc3729033bea4dcacb60baae0"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#adf99d78bc3729033bea4dcacb60baae0">stringToFoldLineEnd</a></div><div class="ttdeci">FoldLineEnd stringToFoldLineEnd(const QString &amp;value)</div><div class="ttdoc">Returns the fold line mark of a pattern file value.</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00896">def.cpp:896</a></div></div>
 <div class="ttc" id="adef_8cpp_html_ae1b46785711aac1f8d20005bbcf549c3"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ae1b46785711aac1f8d20005bbcf549c3">max_F</a></div><div class="ttdeci">const QString max_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00098">def.cpp:98</a></div></div>
 <div class="ttc" id="adef_8cpp_html_ae4fa6eb3ba78af5a547e5b7d27ec6366"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ae4fa6eb3ba78af5a547e5b7d27ec6366">cursorResizeArrow</a></div><div class="ttdeci">const QString cursorResizeArrow</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00176">def.cpp:176</a></div></div>
 <div class="ttc" id="adef_8cpp_html_ae67530a59f92381ca67213f3c044c1a8"><div class="ttname"><a href="../../d6/d0b/def_8cpp.html#ae67530a59f92381ca67213f3c044c1a8">exp_F</a></div><div class="ttdeci">const QString exp_F</div><div class="ttdef"><b>Definition:</b> <a href="../../d6/d0b/def_8cpp_source.html#l00092">def.cpp:92</a></div></div>
@@ -1260,7 +1300,7 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="ttc" id="adef_8h_html_a0caf9d3130a2202ad0e8c90233960a0cab212b1690f8ff3f0ea69e5265334c659"><div class="ttname"><a href="../../d4/da4/def_8h.html#a0caf9d3130a2202ad0e8c90233960a0cab212b1690f8ff3f0ea69e5265334c659">NotchType::TNotch</a></div><div class="ttdeci">@ TNotch</div></div>
 <div class="ttc" id="adef_8h_html_a0caf9d3130a2202ad0e8c90233960a0cadb33f96c3a91f62cc92e3c9fbfdcbfa7"><div class="ttname"><a href="../../d4/da4/def_8h.html#a0caf9d3130a2202ad0e8c90233960a0cadb33f96c3a91f62cc92e3c9fbfdcbfa7">NotchType::UNotch</a></div><div class="ttdeci">@ UNotch</div></div>
 <div class="ttc" id="adef_8h_html_a0caf9d3130a2202ad0e8c90233960a0caf41674a3bb1f1ffa7b87d2ae523ab603"><div class="ttname"><a href="../../d4/da4/def_8h.html#a0caf9d3130a2202ad0e8c90233960a0caf41674a3bb1f1ffa7b87d2ae523ab603">NotchType::VExternal</a></div><div class="ttdeci">@ VExternal</div></div>
-<div class="ttc" id="adef_8h_html_a0f58c1b57bda3c300da3e175201e543c"><div class="ttname"><a href="../../d4/da4/def_8h.html#a0f58c1b57bda3c300da3e175201e543c">SCASSERT</a></div><div class="ttdeci">#define SCASSERT(cond)</div><div class="ttdef"><b>Definition:</b> <a href="../../d4/da4/def_8h_source.html#l00447">def.h:447</a></div></div>
+<div class="ttc" id="adef_8h_html_a0f58c1b57bda3c300da3e175201e543c"><div class="ttname"><a href="../../d4/da4/def_8h.html#a0f58c1b57bda3c300da3e175201e543c">SCASSERT</a></div><div class="ttdeci">#define SCASSERT(cond)</div><div class="ttdef"><b>Definition:</b> <a href="../../d4/da4/def_8h_source.html#l00458">def.h:458</a></div></div>
 <div class="ttc" id="adef_8h_html_a1b2993a5d049d3ac565a9a8d0209084a"><div class="ttname"><a href="../../d4/da4/def_8h.html#a1b2993a5d049d3ac565a9a8d0209084a">Direction</a></div><div class="ttdeci">Direction</div><div class="ttdef"><b>Definition:</b> <a href="../../d4/da4/def_8h_source.html#l00240">def.h:241</a></div></div>
 <div class="ttc" id="adef_8h_html_a1b2993a5d049d3ac565a9a8d0209084aa67d2f6740a8eaebf4d5c6f79be8da481"><div class="ttname"><a href="../../d4/da4/def_8h.html#a1b2993a5d049d3ac565a9a8d0209084aa67d2f6740a8eaebf4d5c6f79be8da481">Direction::Forward</a></div><div class="ttdeci">@ Forward</div></div>
 <div class="ttc" id="adef_8h_html_a1b2993a5d049d3ac565a9a8d0209084aab3263eb38f8903efc271cc7a760da510"><div class="ttname"><a href="../../d4/da4/def_8h.html#a1b2993a5d049d3ac565a9a8d0209084aab3263eb38f8903efc271cc7a760da510">Direction::Backward</a></div><div class="ttdeci">@ Backward</div></div>
@@ -1268,6 +1308,10 @@ $(document).ready(function(){initNavTree('d6/d0b/def_8cpp_source.html','../../')
 <div class="ttc" id="adef_8h_html_a5b666b3acf56b84f9f3fadeef9d571b4a0ecb7adb3485f25769712398fb73e770"><div class="ttname"><a href="../../d4/da4/def_8h.html#a5b666b3acf56b84f9f3fadeef9d571b4a0ecb7adb3485f25769712398fb73e770">NotchSubType::Straightforward</a></div><div class="ttdeci">@ Straightforward</div></div>
 <div class="ttc" id="adef_8h_html_a5b666b3acf56b84f9f3fadeef9d571b4a4e3c3e18ebb64f7aaaa75ea75475ecf8"><div class="ttname"><a href="../../d4/da4/def_8h.html#a5b666b3acf56b84f9f3fadeef9d571b4a4e3c3e18ebb64f7aaaa75ea75475ecf8">NotchSubType::Bisector</a></div><div class="ttdeci">@ Bisector</div></div>
 <div class="ttc" id="adef_8h_html_a5b666b3acf56b84f9f3fadeef9d571b4aa06d31c2ee920b4d53e8c9c06d90ba24"><div class="ttname"><a href="../../d4/da4/def_8h.html#a5b666b3acf56b84f9f3fadeef9d571b4aa06d31c2ee920b4d53e8c9c06d90ba24">NotchSubType::Intersection</a></div><div class="ttdeci">@ Intersection</div></div>
+<div class="ttc" id="adef_8h_html_a82080b27b43bbd4308e5e5feaf908d9f"><div class="ttname"><a href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9f">FoldLineEnd</a></div><div class="ttdeci">FoldLineEnd</div><div class="ttdoc">Fold line mark of a main path node.</div><div class="ttdef"><b>Definition:</b> <a href="../../d4/da4/def_8h_source.html#l00274">def.h:275</a></div></div>
+<div class="ttc" id="adef_8h_html_a82080b27b43bbd4308e5e5feaf908d9fa1a06729125544cab7cee73195fc044f0"><div class="ttname"><a href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa1a06729125544cab7cee73195fc044f0">FoldLineEnd::Begin</a></div><div class="ttdeci">@ Begin</div></div>
+<div class="ttc" id="adef_8h_html_a82080b27b43bbd4308e5e5feaf908d9fa6adf97f83acf6453d4a6a4b1070f3754"><div class="ttname"><a href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa6adf97f83acf6453d4a6a4b1070f3754">FoldLineEnd::None</a></div><div class="ttdeci">@ None</div></div>
+<div class="ttc" id="adef_8h_html_a82080b27b43bbd4308e5e5feaf908d9fa87557f11575c0ad78e4e28abedc13b6e"><div class="ttname"><a href="../../d4/da4/def_8h.html#a82080b27b43bbd4308e5e5feaf908d9fa87557f11575c0ad78e4e28abedc13b6e">FoldLineEnd::End</a></div><div class="ttdeci">@ End</div></div>
 <div class="ttc" id="adef_8h_html_aa5a23406ae0e7d969b980e50c4e94889"><div class="ttname"><a href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889">Unit</a></div><div class="ttdeci">Unit</div><div class="ttdef"><b>Definition:</b> <a href="../../d4/da4/def_8h_source.html#l00177">def.h:177</a></div></div>
 <div class="ttc" id="adef_8h_html_aa5a23406ae0e7d969b980e50c4e94889a07f07b623b4a00b57dc150ff2e59cb92"><div class="ttname"><a href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a07f07b623b4a00b57dc150ff2e59cb92">Unit::Mm</a></div><div class="ttdeci">@ Mm</div></div>
 <div class="ttc" id="adef_8h_html_aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad"><div class="ttname"><a href="../../d4/da4/def_8h.html#aa5a23406ae0e7d969b980e50c4e94889a4d42fd7ad795178d64613eba2a2aa9ad">Unit::Cm</a></div><div class="ttdeci">@ Cm</div></div>

@@ -50,6 +50,7 @@ var classVPattern =
     [ "parsePatternPieces", "d4/d43/classVPattern.html#a70fd49f815f081c3ed98423ad3459712", null ],
     [ "ParsePieceDataTag", "d4/d43/classVPattern.html#a07788cda32b5f2bbe0573cc4809dc046", null ],
     [ "parsePieceElement", "d4/d43/classVPattern.html#a51ee49250452360fb6436188332516b2", null ],
+    [ "parsePieceFoldLine", "d4/d43/classVPattern.html#a038835e9a514c0aed6fd5178cce801a8", null ],
     [ "ParsePieceGrainline", "d4/d43/classVPattern.html#a8177c4c301f0e9f1febdfe8e545f6a27", null ],
     [ "parsePieceNode", "d4/d43/classVPattern.html#ab4b1fe68b5c69ef78cae172bb28b086b", null ],
     [ "parsePieceNodes", "d4/d43/classVPattern.html#afe3cb10fbcfb0ef0e97b16d96d07cfd0", null ],

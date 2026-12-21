@@ -9,6 +9,8 @@ var classVLayoutPieceData =
     [ "layoutAllowance", "d7/dcf/classVLayoutPieceData.html#af36ae32e2c15368c3d268eca26d5f565", null ],
     [ "layoutWidth", "d7/dcf/classVLayoutPieceData.html#a842b3bca7911d0f58292be3ca1776e4e", null ],
     [ "m_cutoutPaths", "d7/dcf/classVLayoutPieceData.html#a3e3548f81f0a787d22a31662d1820821", null ],
+    [ "m_fold_line", "d7/dcf/classVLayoutPieceData.html#a3ad7cc36ff1fef421841e9bf8d127bc7", null ],
+    [ "m_fold_line_graphic", "d7/dcf/classVLayoutPieceData.html#a0a8501ca668794dd1425f54fbb4492f2", null ],
     [ "m_internalPaths", "d7/dcf/classVLayoutPieceData.html#a19af223caf54e6cac1bc243e62216edf", null ],
     [ "m_tmPattern", "d7/dcf/classVLayoutPieceData.html#a3e6d662f5aa0ab129074cb19d04cb261", null ],
     [ "m_tmPiece", "d7/dcf/classVLayoutPieceData.html#a663d9c5180d765478d8bf504dc2f2dbc", null ],

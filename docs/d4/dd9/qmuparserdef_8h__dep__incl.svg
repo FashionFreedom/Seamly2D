@@ -46,7 +46,7 @@ if (edges && edges.length) {
         </defs>
 
 <script type="text/javascript">
-var viewWidth = 1489;
+var viewWidth = 1422;
 var viewHeight = 667;
 var sectionId = 'dynsection-1';
 </script>
@@ -58,9 +58,9 @@ var sectionId = 'dynsection-1';
 <g id="node1" class="node">
 <title>Node1</title>
 <g id="a_node1"><a xlink:title="This file contains standard definitions used by the parser.">
-<polygon fill="#999999" stroke="#666666" points="393,-659 287,-659 287,-625.5 393,-625.5 393,-659"/>
-<text xml:space="preserve" text-anchor="start" x="295" y="-645.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="340" y="-632.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserdef.h</text>
+<polygon fill="#999999" stroke="#666666" points="355,-659 249,-659 249,-625.5 355,-625.5 355,-659"/>
+<text xml:space="preserve" text-anchor="start" x="257" y="-645.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="302" y="-632.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserdef.h</text>
 </a>
 </g>
 </g>
@@ -68,597 +68,619 @@ var sectionId = 'dynsection-1';
 <g id="node2" class="node">
 <title>Node2</title>
 <g id="a_node2"><a xlink:href="../../da/d59/qmuparser_8cpp.html" target="_top" xlink:title="Implementation of the standard floating point QmuParser.">
-<polygon fill="white" stroke="#666666" points="1036,-242 930,-242 930,-208.5 1036,-208.5 1036,-242"/>
-<text xml:space="preserve" text-anchor="start" x="938" y="-228.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="983" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparser.cpp</text>
+<polygon fill="white" stroke="#666666" points="483,-242 377,-242 377,-208.5 483,-208.5 483,-242"/>
+<text xml:space="preserve" text-anchor="start" x="385" y="-228.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="430" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparser.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node2 -->
 <g id="edge1" class="edge">
 <title>Node1&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M404.63,-636.99C594.94,-623.58 1140,-578.69 1140,-504.25 1140,-504.25 1140,-504.25 1140,-432.75 1140,-346.28 1051.69,-273.36 1007.53,-242.3"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="404.66,-633.48 394.93,-637.66 405.15,-640.46 404.66,-633.48"/>
+<path fill="none" stroke="#63b8ff" d="M237.4,-639.56C148.69,-633.41 0,-607.67 0,-504.25 0,-504.25 0,-504.25 0,-363.25 0,-309.11 38.55,-302.15 87,-278 136.79,-253.18 293.35,-237.23 376.65,-230.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="237,-643.04 247.19,-640.17 237.43,-636.05 237,-643.04"/>
 </g>
 <!-- Node3 -->
 <g id="node3" class="node">
 <title>Node3</title>
 <g id="a_node3"><a xlink:href="../../df/d18/qmuparserbase_8h.html" target="_top" xlink:title="This file contains the class definition of the qmuparser engine.">
-<polygon fill="white" stroke="#666666" points="400,-381 294,-381 294,-347.5 400,-347.5 400,-381"/>
-<text xml:space="preserve" text-anchor="start" x="302" y="-367.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="347" y="-354.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbase.h</text>
+<polygon fill="white" stroke="#666666" points="377,-381 271,-381 271,-347.5 377,-347.5 377,-381"/>
+<text xml:space="preserve" text-anchor="start" x="279" y="-367.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="324" y="-354.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbase.h</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node3 -->
 <g id="edge2" class="edge">
 <title>Node1&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M340.69,-613.91C342.14,-556.89 345.44,-426.83 346.59,-381.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="337.2,-613.62 340.44,-623.71 344.2,-613.8 337.2,-613.62"/>
+<path fill="none" stroke="#63b8ff" d="M304.18,-613.91C308.72,-556.89 319.09,-426.83 322.72,-381.33"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="300.7,-613.46 303.4,-623.71 307.68,-614.02 300.7,-613.46"/>
 </g>
-<!-- Node19 -->
-<g id="node19" class="node">
-<title>Node19</title>
-<g id="a_node19"><a xlink:href="../../db/dfa/qmuparsertest_8h.html" target="_top" xlink:title="This file contains the parser test class.">
-<polygon fill="white" stroke="#666666" points="429,-242 323,-242 323,-208.5 429,-208.5 429,-242"/>
-<text xml:space="preserve" text-anchor="start" x="331" y="-228.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="376" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertest.h</text>
+<!-- Node20 -->
+<g id="node20" class="node">
+<title>Node20</title>
+<g id="a_node20"><a xlink:href="../../db/dfa/qmuparsertest_8h.html" target="_top" xlink:title="This file contains the parser test class.">
+<polygon fill="white" stroke="#666666" points="1165,-242 1059,-242 1059,-208.5 1165,-208.5 1165,-242"/>
+<text xml:space="preserve" text-anchor="start" x="1067" y="-228.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="1112" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertest.h</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node19 -->
-<g id="edge52" class="edge">
-<title>Node1&#45;&gt;Node19</title>
-<path fill="none" stroke="#63b8ff" d="M275.43,-638.97C220.91,-634.63 142.31,-622.56 82,-589.5 35.9,-564.23 0,-556.82 0,-504.25 0,-504.25 0,-504.25 0,-363.25 0,-302.45 51.77,-303.42 107,-278 177.2,-245.69 266.67,-233.54 322.65,-228.99"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="274.95,-642.44 285.17,-639.67 275.45,-635.46 274.95,-642.44"/>
+<!-- Node1&#45;&gt;Node20 -->
+<g id="edge54" class="edge">
+<title>Node1&#45;&gt;Node20</title>
+<path fill="none" stroke="#63b8ff" d="M366.61,-637.1C558.21,-623.94 1110,-579.5 1110,-504.25 1110,-504.25 1110,-504.25 1110,-363.25 1110,-319.48 1111.03,-267.86 1111.61,-242.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="366.58,-633.59 356.84,-637.76 367.05,-640.58 366.58,-633.59"/>
 </g>
-<!-- Node22 -->
-<g id="node22" class="node">
-<title>Node22</title>
-<g id="a_node22"><a xlink:href="../../dd/da6/qmuparserbytecode_8h.html" target="_top" xlink:title="Definition of the parser bytecode class.">
-<polygon fill="white" stroke="#666666" points="513.75,-450.5 388.25,-450.5 388.25,-417 513.75,-417 513.75,-450.5"/>
-<text xml:space="preserve" text-anchor="start" x="396.25" y="-437" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="451" y="-424.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbytecode.h</text>
+<!-- Node23 -->
+<g id="node23" class="node">
+<title>Node23</title>
+<g id="a_node23"><a xlink:href="../../dd/da6/qmuparserbytecode_8h.html" target="_top" xlink:title="Definition of the parser bytecode class.">
+<polygon fill="white" stroke="#666666" points="508.75,-450.5 383.25,-450.5 383.25,-417 508.75,-417 508.75,-450.5"/>
+<text xml:space="preserve" text-anchor="start" x="391.25" y="-437" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="446" y="-424.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbytecode.h</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node22 -->
-<g id="edge25" class="edge">
-<title>Node1&#45;&gt;Node22</title>
-<path fill="none" stroke="#63b8ff" d="M382.52,-619.48C417.29,-599.05 464.01,-564.92 485,-520 496.06,-496.33 479,-468 465.3,-450.69"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="380.88,-616.39 373.93,-624.38 384.35,-622.47 380.88,-616.39"/>
+<!-- Node1&#45;&gt;Node23 -->
+<g id="edge26" class="edge">
+<title>Node1&#45;&gt;Node23</title>
+<path fill="none" stroke="#63b8ff" d="M359.37,-620.65C402.53,-601.76 458.6,-569.17 485,-520 497.63,-496.48 478.07,-468.11 462.38,-450.76"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="358.22,-617.33 350.37,-624.45 360.95,-623.78 358.22,-617.33"/>
 </g>
-<!-- Node24 -->
-<g id="node24" class="node">
-<title>Node24</title>
-<g id="a_node24"><a xlink:href="../../db/d3a/qmuparsercallback_8h.html" target="_top" xlink:title="Definition of the parser callback class.">
-<polygon fill="white" stroke="#666666" points="311.5,-589.5 190.5,-589.5 190.5,-556 311.5,-556 311.5,-589.5"/>
-<text xml:space="preserve" text-anchor="start" x="198.5" y="-576" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="251" y="-563.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsercallback.h</text>
+<!-- Node25 -->
+<g id="node25" class="node">
+<title>Node25</title>
+<g id="a_node25"><a xlink:href="../../db/d3a/qmuparsercallback_8h.html" target="_top" xlink:title="Definition of the parser callback class.">
+<polygon fill="white" stroke="#666666" points="273.5,-589.5 152.5,-589.5 152.5,-556 273.5,-556 273.5,-589.5"/>
+<text xml:space="preserve" text-anchor="start" x="160.5" y="-576" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="213" y="-563.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsercallback.h</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node24 -->
-<g id="edge28" class="edge">
-<title>Node1&#45;&gt;Node24</title>
-<path fill="none" stroke="#63b8ff" d="M309.86,-618.39C297.5,-609.02 283.5,-598.4 272.25,-589.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="307.62,-621.08 317.7,-624.34 311.85,-615.51 307.62,-621.08"/>
-</g>
-<!-- Node27 -->
-<g id="node27" class="node">
-<title>Node27</title>
-<g id="a_node27"><a xlink:href="../../db/d1b/qmuparsertokenreader_8h.html" target="_top" xlink:title="This file contains the parser token reader definition.">
-<polygon fill="white" stroke="#666666" points="256.12,-450.5 117.88,-450.5 117.88,-417 256.12,-417 256.12,-450.5"/>
-<text xml:space="preserve" text-anchor="start" x="125.88" y="-437" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="187" y="-424.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertokenreader.h</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node27 -->
-<g id="edge53" class="edge">
-<title>Node1&#45;&gt;Node27</title>
-<path fill="none" stroke="#63b8ff" d="M275.42,-635.08C206.64,-624.57 101.66,-596.23 57,-520 49.47,-507.15 48.64,-498.82 57,-486.5 70.91,-465.99 94.37,-453.61 117.57,-446.14"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="274.66,-638.51 285.05,-636.46 275.65,-631.58 274.66,-638.51"/>
+<!-- Node1&#45;&gt;Node25 -->
+<g id="edge29" class="edge">
+<title>Node1&#45;&gt;Node25</title>
+<path fill="none" stroke="#63b8ff" d="M271.86,-618.39C259.5,-609.02 245.5,-598.4 234.25,-589.87"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="269.62,-621.08 279.7,-624.34 273.85,-615.51 269.62,-621.08"/>
 </g>
 <!-- Node28 -->
 <g id="node28" class="node">
 <title>Node28</title>
-<g id="a_node28"><a xlink:href="../../da/d49/qmuparsererror_8h.html" target="_top" xlink:title="This file defines the error class used by the parser.">
-<polygon fill="white" stroke="#666666" points="728,-589.5 622,-589.5 622,-556 728,-556 728,-589.5"/>
-<text xml:space="preserve" text-anchor="start" x="630" y="-576" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="675" y="-563.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsererror.h</text>
+<g id="a_node28"><a xlink:href="../../db/d1b/qmuparsertokenreader_8h.html" target="_top" xlink:title="This file contains the parser token reader definition.">
+<polygon fill="white" stroke="#666666" points="236.12,-450.5 97.88,-450.5 97.88,-417 236.12,-417 236.12,-450.5"/>
+<text xml:space="preserve" text-anchor="start" x="105.88" y="-437" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="167" y="-424.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertokenreader.h</text>
 </a>
 </g>
 </g>
 <!-- Node1&#45;&gt;Node28 -->
-<g id="edge38" class="edge">
+<g id="edge55" class="edge">
 <title>Node1&#45;&gt;Node28</title>
-<path fill="none" stroke="#63b8ff" d="M404.47,-628.26C467.63,-615.53 562.74,-596.37 621.74,-584.48"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="404.05,-624.77 394.94,-630.18 405.43,-631.64 404.05,-624.77"/>
+<path fill="none" stroke="#63b8ff" d="M237.52,-631.63C176.52,-618.5 89.59,-588.23 57,-520 50.58,-506.56 49.02,-499.07 57,-486.5 67.46,-470.02 84.72,-458.69 102.51,-450.94"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="236.61,-635.02 247.11,-633.58 238.01,-628.16 236.61,-635.02"/>
+</g>
+<!-- Node29 -->
+<g id="node29" class="node">
+<title>Node29</title>
+<g id="a_node29"><a xlink:href="../../da/d49/qmuparsererror_8h.html" target="_top" xlink:title="This file defines the error class used by the parser.">
+<polygon fill="white" stroke="#666666" points="747,-589.5 641,-589.5 641,-556 747,-556 747,-589.5"/>
+<text xml:space="preserve" text-anchor="start" x="649" y="-576" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="694" y="-563.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsererror.h</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node29 -->
+<g id="edge39" class="edge">
+<title>Node1&#45;&gt;Node29</title>
+<path fill="none" stroke="#63b8ff" d="M366.19,-630.2C442.68,-617.03 569.1,-595.26 640.53,-582.96"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="366.03,-626.67 356.77,-631.82 367.22,-633.57 366.03,-626.67"/>
 </g>
 <!-- Node4 -->
 <g id="node4" class="node">
 <title>Node4</title>
 <g id="a_node4"><a xlink:href="../../d6/dc3/qmuparser_8h.html" target="_top" xlink:title="Definition of the standard floating point parser.">
-<polygon fill="white" stroke="#666666" points="628,-311.5 522,-311.5 522,-278 628,-278 628,-311.5"/>
-<text xml:space="preserve" text-anchor="start" x="530" y="-298" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="575" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparser.h</text>
+<polygon fill="white" stroke="#666666" points="666,-311.5 560,-311.5 560,-278 666,-278 666,-311.5"/>
+<text xml:space="preserve" text-anchor="start" x="568" y="-298" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="613" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparser.h</text>
 </a>
 </g>
 </g>
 <!-- Node3&#45;&gt;Node4 -->
 <g id="edge3" class="edge">
 <title>Node3&#45;&gt;Node4</title>
-<path fill="none" stroke="#63b8ff" d="M411.49,-344.16C446.37,-333.83 488.93,-321.23 521.88,-311.48"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="410.5,-340.8 401.91,-346.99 412.49,-347.51 410.5,-340.8"/>
-</g>
-<!-- Node20 -->
-<g id="node20" class="node">
-<title>Node20</title>
-<g id="a_node20"><a xlink:href="../../d0/d70/qmuparserbase_8cpp.html" target="_top" xlink:title="This file contains the basic implementation of the muparser engine.">
-<polygon fill="white" stroke="#666666" points="404.5,-311.5 289.5,-311.5 289.5,-278 404.5,-278 404.5,-311.5"/>
-<text xml:space="preserve" text-anchor="start" x="297.5" y="-298" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="347" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbase.cpp</text>
-</a>
-</g>
-</g>
-<!-- Node3&#45;&gt;Node20 -->
-<g id="edge23" class="edge">
-<title>Node3&#45;&gt;Node20</title>
-<path fill="none" stroke="#63b8ff" d="M347,-335.81C347,-327.59 347,-318.84 347,-311.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="343.5,-335.74 347,-345.74 350.5,-335.74 343.5,-335.74"/>
+<path fill="none" stroke="#63b8ff" d="M388.37,-348.22C440,-336.16 511.6,-319.43 559.97,-308.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="387.76,-344.76 378.82,-350.45 389.35,-351.58 387.76,-344.76"/>
 </g>
 <!-- Node21 -->
 <g id="node21" class="node">
 <title>Node21</title>
-<g id="a_node21"><a xlink:href="../../df/d10/qmuparsertokenreader_8cpp.html" target="_top" xlink:title="This file contains the parser token reader implementation.">
-<polygon fill="white" stroke="#666666" points="265.75,-311.5 116.25,-311.5 116.25,-278 265.75,-278 265.75,-311.5"/>
-<text xml:space="preserve" text-anchor="start" x="124.25" y="-298" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="191" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertokenreader.cpp</text>
+<g id="a_node21"><a xlink:href="../../d0/d70/qmuparserbase_8cpp.html" target="_top" xlink:title="This file contains the basic implementation of the muparser engine.">
+<polygon fill="white" stroke="#666666" points="381.5,-311.5 266.5,-311.5 266.5,-278 381.5,-278 381.5,-311.5"/>
+<text xml:space="preserve" text-anchor="start" x="274.5" y="-298" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="324" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbase.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node3&#45;&gt;Node21 -->
 <g id="edge24" class="edge">
 <title>Node3&#45;&gt;Node21</title>
-<path fill="none" stroke="#63b8ff" d="M299.16,-342.55C276.39,-332.7 249.57,-321.09 228.33,-311.9"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="297.68,-345.72 308.25,-346.48 300.46,-339.3 297.68,-345.72"/>
+<path fill="none" stroke="#63b8ff" d="M324,-335.81C324,-327.59 324,-318.84 324,-311.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="320.5,-335.74 324,-345.74 327.5,-335.74 320.5,-335.74"/>
+</g>
+<!-- Node22 -->
+<g id="node22" class="node">
+<title>Node22</title>
+<g id="a_node22"><a xlink:href="../../df/d10/qmuparsertokenreader_8cpp.html" target="_top" xlink:title="This file contains the parser token reader implementation.">
+<polygon fill="white" stroke="#666666" points="245.75,-311.5 96.25,-311.5 96.25,-278 245.75,-278 245.75,-311.5"/>
+<text xml:space="preserve" text-anchor="start" x="104.25" y="-298" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="171" y="-285.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertokenreader.cpp</text>
+</a>
+</g>
+</g>
+<!-- Node3&#45;&gt;Node22 -->
+<g id="edge25" class="edge">
+<title>Node3&#45;&gt;Node22</title>
+<path fill="none" stroke="#63b8ff" d="M277.08,-342.55C254.75,-332.7 228.44,-321.09 207.61,-311.9"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="275.41,-345.64 285.97,-346.47 278.23,-339.23 275.41,-345.64"/>
 </g>
 <!-- Node4&#45;&gt;Node2 -->
-<g id="edge19" class="edge">
+<g id="edge20" class="edge">
 <title>Node4&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M639.27,-283.12C719.42,-269.86 854.96,-247.43 929.65,-235.08"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="639.13,-279.59 629.83,-284.68 640.27,-286.5 639.13,-279.59"/>
+<path fill="none" stroke="#63b8ff" d="M558.68,-273.72C531.6,-263.72 499.27,-251.8 473.79,-242.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="557.15,-276.88 567.75,-277.06 559.58,-270.31 557.15,-276.88"/>
 </g>
 <!-- Node5 -->
 <g id="node5" class="node">
 <title>Node5</title>
 <g id="a_node5"><a xlink:href="../../d7/da3/qmuformulabase_8h.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="665.62,-242 554.38,-242 554.38,-208.5 665.62,-208.5 665.62,-242"/>
-<text xml:space="preserve" text-anchor="start" x="562.38" y="-228.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="610" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuformulabase.h</text>
+<polygon fill="white" stroke="#666666" points="650.62,-242 539.38,-242 539.38,-208.5 650.62,-208.5 650.62,-242"/>
+<text xml:space="preserve" text-anchor="start" x="547.38" y="-228.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="595" y="-215.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuformulabase.h</text>
 </a>
 </g>
 </g>
 <!-- Node4&#45;&gt;Node5 -->
 <g id="edge4" class="edge">
 <title>Node4&#45;&gt;Node5</title>
-<path fill="none" stroke="#63b8ff" d="M588.49,-267.74C592.96,-259.11 597.81,-249.76 601.77,-242.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="585.49,-265.92 583.99,-276.41 591.7,-269.14 585.49,-265.92"/>
+<path fill="none" stroke="#63b8ff" d="M605.84,-266.89C603.6,-258.5 601.2,-249.51 599.24,-242.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="602.39,-267.53 608.34,-276.29 609.15,-265.73 602.39,-267.53"/>
 </g>
-<!-- Node18 -->
-<g id="node18" class="node">
-<title>Node18</title>
-<g id="a_node18"><a xlink:href="../../df/dbf/qmuparsertest_8cpp.html" target="_top" xlink:title="This file contains the implementation of parser test cases.">
-<polygon fill="white" stroke="#666666" points="400.25,-172.5 289.75,-172.5 289.75,-139 400.25,-139 400.25,-172.5"/>
-<text xml:space="preserve" text-anchor="start" x="297.75" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="345" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertest.cpp</text>
+<!-- Node19 -->
+<g id="node19" class="node">
+<title>Node19</title>
+<g id="a_node19"><a xlink:href="../../df/dbf/qmuparsertest_8cpp.html" target="_top" xlink:title="This file contains the implementation of parser test cases.">
+<polygon fill="white" stroke="#666666" points="1131.25,-172.5 1020.75,-172.5 1020.75,-139 1131.25,-139 1131.25,-172.5"/>
+<text xml:space="preserve" text-anchor="start" x="1028.75" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="1076" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertest.cpp</text>
 </a>
 </g>
-</g>
-<!-- Node4&#45;&gt;Node18 -->
-<g id="edge20" class="edge">
-<title>Node4&#45;&gt;Node18</title>
-<path fill="none" stroke="#63b8ff" d="M540.16,-271.41C512.64,-253.93 473.15,-229.2 438,-208.5 417.14,-196.22 393.28,-182.95 374.95,-172.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="538.13,-274.27 548.45,-276.69 541.89,-268.37 538.13,-274.27"/>
 </g>
 <!-- Node4&#45;&gt;Node19 -->
 <g id="edge21" class="edge">
 <title>Node4&#45;&gt;Node19</title>
-<path fill="none" stroke="#63b8ff" d="M516.72,-273.98C487.1,-263.94 451.57,-251.88 423.62,-242.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="515.31,-277.2 525.9,-277.1 517.56,-270.57 515.31,-277.2"/>
+<path fill="none" stroke="#63b8ff" d="M676.89,-274.85C768.41,-247.77 935.26,-198.39 1021.36,-172.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="676.16,-271.41 667.56,-277.6 678.15,-278.12 676.16,-271.41"/>
+</g>
+<!-- Node4&#45;&gt;Node20 -->
+<g id="edge22" class="edge">
+<title>Node4&#45;&gt;Node20</title>
+<path fill="none" stroke="#63b8ff" d="M677.8,-284.98C777.43,-271.51 966.35,-245.95 1058.61,-233.47"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="677.34,-281.51 667.9,-286.32 678.28,-288.45 677.34,-281.51"/>
 </g>
 <!-- Node6 -->
 <g id="node6" class="node">
 <title>Node6</title>
 <g id="a_node6"><a xlink:href="../../d4/d67/qmuformulabase_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="541.25,-172.5 418.75,-172.5 418.75,-139 541.25,-139 541.25,-172.5"/>
-<text xml:space="preserve" text-anchor="start" x="426.75" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="480" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuformulabase.cpp</text>
+<polygon fill="white" stroke="#666666" points="651.25,-172.5 528.75,-172.5 528.75,-139 651.25,-139 651.25,-172.5"/>
+<text xml:space="preserve" text-anchor="start" x="536.75" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="590" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuformulabase.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node5&#45;&gt;Node6 -->
 <g id="edge5" class="edge">
 <title>Node5&#45;&gt;Node6</title>
-<path fill="none" stroke="#63b8ff" d="M568.8,-202.86C550.04,-193.12 528.21,-181.78 510.88,-172.79"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="567.03,-205.88 577.52,-207.38 570.26,-199.67 567.03,-205.88"/>
+<path fill="none" stroke="#63b8ff" d="M592.97,-196.81C592.36,-188.59 591.71,-179.84 591.18,-172.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="589.47,-197.03 593.7,-206.74 596.45,-196.51 589.47,-197.03"/>
 </g>
 <!-- Node7 -->
 <g id="node7" class="node">
 <title>Node7</title>
 <g id="a_node7"><a xlink:href="../../db/d75/qmutokenparser_8h.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="666.38,-172.5 559.62,-172.5 559.62,-139 666.38,-139 666.38,-172.5"/>
-<text xml:space="preserve" text-anchor="start" x="567.62" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="613" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmutokenparser.h</text>
+<polygon fill="white" stroke="#666666" points="510.38,-172.5 403.62,-172.5 403.62,-139 510.38,-139 510.38,-172.5"/>
+<text xml:space="preserve" text-anchor="start" x="411.62" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="457" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/qmutokenparser.h</text>
 </a>
 </g>
 </g>
 <!-- Node5&#45;&gt;Node7 -->
 <g id="edge6" class="edge">
 <title>Node5&#45;&gt;Node7</title>
-<path fill="none" stroke="#63b8ff" d="M611.22,-196.81C611.58,-188.59 611.97,-179.84 612.29,-172.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="607.73,-196.6 610.78,-206.74 614.72,-196.91 607.73,-196.6"/>
+<path fill="none" stroke="#63b8ff" d="M551.82,-203.13C531.78,-193.33 508.34,-181.86 489.78,-172.79"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="550.07,-206.17 560.59,-207.42 553.14,-199.88 550.07,-206.17"/>
 </g>
 <!-- Node13 -->
 <g id="node13" class="node">
 <title>Node13</title>
 <g id="a_node13"><a xlink:href="../../db/db8/vpatterndb_2calculator_8h.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1036.38,-172.5 929.62,-172.5 929.62,-139 1036.38,-139 1036.38,-172.5"/>
-<text xml:space="preserve" text-anchor="start" x="937.62" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
-<text xml:space="preserve" text-anchor="middle" x="983" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/calculator.h</text>
+<polygon fill="white" stroke="#666666" points="889.38,-172.5 782.62,-172.5 782.62,-139 889.38,-139 889.38,-172.5"/>
+<text xml:space="preserve" text-anchor="start" x="790.62" y="-159" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
+<text xml:space="preserve" text-anchor="middle" x="836" y="-146.25" font-family="Helvetica,sans-Serif" font-size="10.00">/calculator.h</text>
 </a>
 </g>
 </g>
 <!-- Node5&#45;&gt;Node13 -->
 <g id="edge13" class="edge">
 <title>Node5&#45;&gt;Node13</title>
-<path fill="none" stroke="#63b8ff" d="M677.06,-212.11C749.24,-199.05 862.62,-178.53 929.2,-166.49"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="676.55,-208.65 667.33,-213.88 677.79,-215.54 676.55,-208.65"/>
+<path fill="none" stroke="#63b8ff" d="M661.88,-205.52C699.91,-194.87 746.9,-181.7 782.48,-171.74"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="661.04,-202.12 652.35,-208.19 662.93,-208.86 661.04,-202.12"/>
 </g>
 <!-- Node8 -->
 <g id="node8" class="node">
 <title>Node8</title>
 <g id="a_node8"><a xlink:href="../../dd/d20/qmutokenparser_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="704,-103 586,-103 586,-69.5 704,-69.5 704,-103"/>
-<text xml:space="preserve" text-anchor="start" x="594" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="645" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmutokenparser.cpp</text>
+<polygon fill="white" stroke="#666666" points="222,-103 104,-103 104,-69.5 222,-69.5 222,-103"/>
+<text xml:space="preserve" text-anchor="start" x="112" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="163" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmutokenparser.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node8 -->
 <g id="edge7" class="edge">
 <title>Node7&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M625.46,-128.46C629.52,-119.91 633.89,-110.68 637.47,-103.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="622.35,-126.85 621.23,-137.39 628.68,-129.85 622.35,-126.85"/>
+<path fill="none" stroke="#63b8ff" d="M392.44,-139.56C391.62,-139.37 390.81,-139.19 390,-139 319.4,-122.71 301.63,-119.17 231,-103 228.17,-102.35 225.26,-101.68 222.33,-101.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="391.25,-142.88 401.78,-141.73 392.83,-136.06 391.25,-142.88"/>
 </g>
 <!-- Node9 -->
 <g id="node9" class="node">
 <title>Node9</title>
 <g id="a_node9"><a xlink:href="../../d9/de3/measurements_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="911.62,-96.62 722.38,-96.62 722.38,-75.88 911.62,-75.88 911.62,-96.62"/>
-<text xml:space="preserve" text-anchor="middle" x="817" y="-83.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vformat/measurements.cpp</text>
+<polygon fill="white" stroke="#666666" points="719.62,-96.62 530.38,-96.62 530.38,-75.88 719.62,-75.88 719.62,-96.62"/>
+<text xml:space="preserve" text-anchor="middle" x="625" y="-83.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vformat/measurements.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node9 -->
 <g id="edge8" class="edge">
 <title>Node7&#45;&gt;Node9</title>
-<path fill="none" stroke="#63b8ff" d="M672.7,-135C710.31,-122.55 757.24,-107.02 787.17,-97.12"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="671.69,-131.64 663.3,-138.11 673.89,-138.29 671.69,-131.64"/>
+<path fill="none" stroke="#63b8ff" d="M507.8,-134.34C538.59,-121.97 576.47,-106.75 600.68,-97.02"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="506.62,-131.04 498.64,-138.02 509.23,-137.54 506.62,-131.04"/>
 </g>
 <!-- Node10 -->
 <g id="node10" class="node">
 <title>Node10</title>
 <g id="a_node10"><a xlink:href="../../d5/d81/vsplinepoint_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="399.38,-33.5 292.62,-33.5 292.62,0 399.38,0 399.38,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="300.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vgeometry</text>
-<text xml:space="preserve" text-anchor="middle" x="346" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vsplinepoint.cpp</text>
+<polygon fill="white" stroke="#666666" points="386.38,-33.5 279.62,-33.5 279.62,0 386.38,0 386.38,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="287.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vgeometry</text>
+<text xml:space="preserve" text-anchor="middle" x="333" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">/vsplinepoint.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node10 -->
 <g id="edge9" class="edge">
 <title>Node7&#45;&gt;Node10</title>
-<path fill="none" stroke="#63b8ff" d="M548.25,-139.13C484.06,-130.16 355.93,-139.27 325,-103 308.29,-83.4 322.79,-52.52 334.58,-33.8"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="547.52,-142.56 557.96,-140.78 548.69,-135.65 547.52,-142.56"/>
+<path fill="none" stroke="#63b8ff" d="M424.96,-131.69C414.24,-123.25 402.59,-113.25 393,-103 372.48,-81.06 353.34,-51.73 342.42,-33.82"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="422.8,-134.44 432.87,-137.75 427.06,-128.89 422.8,-134.44"/>
 </g>
 <!-- Node11 -->
 <g id="node11" class="node">
 <title>Node11</title>
 <g id="a_node11"><a xlink:href="../../da/db2/vsplinepoint__p_8h.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="440.38,-103 333.62,-103 333.62,-69.5 440.38,-69.5 440.38,-103"/>
-<text xml:space="preserve" text-anchor="start" x="341.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vgeometry</text>
-<text xml:space="preserve" text-anchor="middle" x="387" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vsplinepoint_p.h</text>
+<polygon fill="white" stroke="#666666" points="346.38,-103 239.62,-103 239.62,-69.5 346.38,-69.5 346.38,-103"/>
+<text xml:space="preserve" text-anchor="start" x="247.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vgeometry</text>
+<text xml:space="preserve" text-anchor="middle" x="293" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vsplinepoint_p.h</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node11 -->
 <g id="edge10" class="edge">
 <title>Node7&#45;&gt;Node11</title>
-<path fill="none" stroke="#63b8ff" d="M548.38,-135.45C514.35,-125.29 473.1,-112.97 440.82,-103.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="547.12,-138.73 557.7,-138.23 549.12,-132.02 547.12,-138.73"/>
+<path fill="none" stroke="#63b8ff" d="M407.35,-134.32C383.28,-124.41 354.77,-112.68 332.25,-103.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="405.74,-137.44 416.32,-138.01 408.4,-130.96 405.74,-137.44"/>
 </g>
 <!-- Node12 -->
 <g id="node12" class="node">
 <title>Node12</title>
 <g id="a_node12"><a xlink:href="../../de/d3e/vtranslatevars_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="567.88,-103 458.12,-103 458.12,-69.5 567.88,-69.5 567.88,-103"/>
-<text xml:space="preserve" text-anchor="start" x="466.12" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
-<text xml:space="preserve" text-anchor="middle" x="513" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vtranslatevars.cpp</text>
+<polygon fill="white" stroke="#666666" points="511.88,-103 402.12,-103 402.12,-69.5 511.88,-69.5 511.88,-103"/>
+<text xml:space="preserve" text-anchor="start" x="410.12" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
+<text xml:space="preserve" text-anchor="middle" x="457" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vtranslatevars.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node7&#45;&gt;Node12 -->
 <g id="edge12" class="edge">
 <title>Node7&#45;&gt;Node12</title>
-<path fill="none" stroke="#63b8ff" d="M579.7,-132.27C565.64,-122.78 549.59,-111.95 536.76,-103.29"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="577.55,-135.04 587.79,-137.74 581.46,-129.24 577.55,-135.04"/>
+<path fill="none" stroke="#63b8ff" d="M457,-127.31C457,-119.09 457,-110.34 457,-103.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="453.5,-127.24 457,-137.24 460.5,-127.24 453.5,-127.24"/>
 </g>
 <!-- Node11&#45;&gt;Node10 -->
 <g id="edge11" class="edge">
 <title>Node11&#45;&gt;Node10</title>
-<path fill="none" stroke="#63b8ff" d="M371.38,-59.53C366.08,-50.82 360.33,-41.35 355.65,-33.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="368.31,-61.23 376.5,-67.96 374.3,-57.6 368.31,-61.23"/>
+<path fill="none" stroke="#63b8ff" d="M308.24,-59.53C313.41,-50.82 319.02,-41.35 323.59,-33.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="305.34,-57.56 303.25,-67.95 311.36,-61.13 305.34,-57.56"/>
 </g>
 <!-- Node13&#45;&gt;Node9 -->
 <g id="edge14" class="edge">
 <title>Node13&#45;&gt;Node9</title>
-<path fill="none" stroke="#63b8ff" d="M932.8,-134.34C902.38,-121.97 864.95,-106.75 841.03,-97.02"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="931.25,-137.49 941.84,-138.01 933.89,-131 931.25,-137.49"/>
+<path fill="none" stroke="#63b8ff" d="M774.5,-135.08C735.56,-122.62 686.88,-107.04 655.85,-97.12"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="773.43,-138.41 784.02,-138.12 775.56,-131.74 773.43,-138.41"/>
 </g>
 <!-- Node14 -->
 <g id="node14" class="node">
 <title>Node14</title>
 <g id="a_node14"><a xlink:href="../../dd/d70/vlayoutpiece_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1231.25,-96.62 1054.75,-96.62 1054.75,-75.88 1231.25,-75.88 1231.25,-96.62"/>
-<text xml:space="preserve" text-anchor="middle" x="1143" y="-83.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vlayout/vlayoutpiece.cpp</text>
+<polygon fill="white" stroke="#666666" points="914.25,-96.62 737.75,-96.62 737.75,-75.88 914.25,-75.88 914.25,-96.62"/>
+<text xml:space="preserve" text-anchor="middle" x="826" y="-83.12" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vlayout/vlayoutpiece.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node13&#45;&gt;Node14 -->
 <g id="edge15" class="edge">
 <title>Node13&#45;&gt;Node14</title>
-<path fill="none" stroke="#63b8ff" d="M1031.77,-134.18C1061.02,-121.83 1096.89,-106.7 1119.84,-97.02"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1030.57,-130.88 1022.72,-137.99 1033.29,-137.33 1030.57,-130.88"/>
+<path fill="none" stroke="#63b8ff" d="M831.98,-127.63C830.38,-116.83 828.64,-105.1 827.46,-97.07"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="828.48,-127.88 833.41,-137.26 835.4,-126.85 828.48,-127.88"/>
 </g>
 <!-- Node15 -->
 <g id="node15" class="node">
 <title>Node15</title>
 <g id="a_node15"><a xlink:href="../../db/d8e/vpatterndb_2calculator_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1356.38,-103 1249.62,-103 1249.62,-69.5 1356.38,-69.5 1356.38,-103"/>
-<text xml:space="preserve" text-anchor="start" x="1257.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
-<text xml:space="preserve" text-anchor="middle" x="1303" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/calculator.cpp</text>
+<polygon fill="white" stroke="#666666" points="1289.38,-103 1182.62,-103 1182.62,-69.5 1289.38,-69.5 1289.38,-103"/>
+<text xml:space="preserve" text-anchor="start" x="1190.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
+<text xml:space="preserve" text-anchor="middle" x="1236" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/calculator.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node13&#45;&gt;Node15 -->
 <g id="edge16" class="edge">
 <title>Node13&#45;&gt;Node15</title>
-<path fill="none" stroke="#63b8ff" d="M1047.55,-139.52C1048.37,-139.35 1049.19,-139.17 1050,-139 1134.08,-121.16 1156.05,-121.43 1240,-103 1243.08,-102.32 1246.25,-101.61 1249.43,-100.87"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1047.2,-136.02 1038.19,-141.58 1048.71,-142.85 1047.2,-136.02"/>
+<path fill="none" stroke="#63b8ff" d="M900.74,-144.97C994.86,-130.72 1159.79,-105.66 1173,-103 1176.09,-102.38 1179.27,-101.7 1182.46,-100.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="900.48,-141.47 891.12,-146.42 901.53,-148.39 900.48,-141.47"/>
 </g>
 <!-- Node16 -->
 <g id="node16" class="node">
 <title>Node16</title>
 <g id="a_node16"><a xlink:href="../../db/d11/vformula_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1481.38,-103 1374.62,-103 1374.62,-69.5 1481.38,-69.5 1481.38,-103"/>
-<text xml:space="preserve" text-anchor="start" x="1382.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
-<text xml:space="preserve" text-anchor="middle" x="1428" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vformula.cpp</text>
+<polygon fill="white" stroke="#666666" points="1414.38,-103 1307.62,-103 1307.62,-69.5 1414.38,-69.5 1414.38,-103"/>
+<text xml:space="preserve" text-anchor="start" x="1315.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
+<text xml:space="preserve" text-anchor="middle" x="1361" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vformula.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node13&#45;&gt;Node16 -->
 <g id="edge17" class="edge">
 <title>Node13&#45;&gt;Node16</title>
-<path fill="none" stroke="#63b8ff" d="M1048.08,-148.15C1124.39,-139.89 1254.51,-124.23 1365,-103 1367.99,-102.43 1371.05,-101.8 1374.13,-101.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1047.84,-144.65 1038.27,-149.2 1048.58,-151.61 1047.84,-144.65"/>
+<path fill="none" stroke="#63b8ff" d="M900.71,-147.61C1025.56,-133.83 1288.32,-104.74 1298,-103 1301,-102.46 1304.06,-101.86 1307.15,-101.22"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="900.49,-144.12 890.93,-148.69 901.26,-151.07 900.49,-144.12"/>
 </g>
 <!-- Node17 -->
 <g id="node17" class="node">
 <title>Node17</title>
-<g id="a_node17"><a xlink:href="../../d8/dba/vpiecenode_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1036.38,-103 929.62,-103 929.62,-69.5 1036.38,-69.5 1036.38,-103"/>
-<text xml:space="preserve" text-anchor="start" x="937.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
-<text xml:space="preserve" text-anchor="middle" x="983" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vpiecenode.cpp</text>
+<g id="a_node17"><a xlink:href="../../df/d7a/vpiece_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1164.38,-103 1057.62,-103 1057.62,-69.5 1164.38,-69.5 1164.38,-103"/>
+<text xml:space="preserve" text-anchor="start" x="1065.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
+<text xml:space="preserve" text-anchor="middle" x="1111" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vpiece.cpp</text>
 </a>
 </g>
 </g>
 <!-- Node13&#45;&gt;Node17 -->
 <g id="edge18" class="edge">
 <title>Node13&#45;&gt;Node17</title>
-<path fill="none" stroke="#63b8ff" d="M983,-127.31C983,-119.09 983,-110.34 983,-103.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="979.5,-127.24 983,-137.24 986.5,-127.24 979.5,-127.24"/>
+<path fill="none" stroke="#63b8ff" d="M900.79,-139.03C942.78,-128.82 998.64,-115.19 1048,-103 1051.06,-102.24 1054.21,-101.46 1057.39,-100.67"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="899.97,-135.63 891.08,-141.39 901.62,-142.43 899.97,-135.63"/>
 </g>
-<!-- Node19&#45;&gt;Node18 -->
-<g id="edge22" class="edge">
-<title>Node19&#45;&gt;Node18</title>
-<path fill="none" stroke="#63b8ff" d="M363.92,-197.96C360,-189.41 355.76,-180.18 352.29,-172.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="360.67,-199.25 368.02,-206.88 367.03,-196.33 360.67,-199.25"/>
-</g>
-<!-- Node22&#45;&gt;Node3 -->
-<g id="edge26" class="edge">
-<title>Node22&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M416.79,-410.54C402.06,-400.99 385.18,-390.03 371.71,-381.29"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="414.53,-413.25 424.82,-415.76 418.34,-407.38 414.53,-413.25"/>
-</g>
-<!-- Node23 -->
-<g id="node23" class="node">
-<title>Node23</title>
-<g id="a_node23"><a xlink:href="../../d1/d4b/qmuparserbytecode_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="556.38,-381 419.62,-381 419.62,-347.5 556.38,-347.5 556.38,-381"/>
-<text xml:space="preserve" text-anchor="start" x="427.62" y="-367.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="488" y="-354.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbytecode.cpp</text>
+<!-- Node18 -->
+<g id="node18" class="node">
+<title>Node18</title>
+<g id="a_node18"><a xlink:href="../../d8/dba/vpiecenode_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="1039.38,-103 932.62,-103 932.62,-69.5 1039.38,-69.5 1039.38,-103"/>
+<text xml:space="preserve" text-anchor="start" x="940.62" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/vpatterndb</text>
+<text xml:space="preserve" text-anchor="middle" x="986" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">/vpiecenode.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node23 -->
+<!-- Node13&#45;&gt;Node18 -->
+<g id="edge19" class="edge">
+<title>Node13&#45;&gt;Node18</title>
+<path fill="none" stroke="#63b8ff" d="M882.3,-133.92C904.13,-124.09 929.78,-112.55 950.1,-103.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="880.99,-130.67 873.31,-137.96 883.86,-137.05 880.99,-130.67"/>
+</g>
+<!-- Node20&#45;&gt;Node19 -->
+<g id="edge23" class="edge">
+<title>Node20&#45;&gt;Node19</title>
+<path fill="none" stroke="#63b8ff" d="M1098.13,-198.24C1093.53,-189.61 1088.54,-180.26 1084.47,-172.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1094.96,-199.74 1102.76,-206.92 1101.14,-196.45 1094.96,-199.74"/>
+</g>
+<!-- Node23&#45;&gt;Node3 -->
 <g id="edge27" class="edge">
-<title>Node22&#45;&gt;Node23</title>
-<path fill="none" stroke="#63b8ff" d="M465.26,-406.74C469.99,-398.11 475.11,-388.76 479.29,-381.13"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="462.23,-404.97 460.5,-415.43 468.37,-408.34 462.23,-404.97"/>
+<title>Node23&#45;&gt;Node3</title>
+<path fill="none" stroke="#63b8ff" d="M406.85,-411.09C389.35,-401.41 369.09,-390.2 352.98,-381.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="405.01,-414.07 415.45,-415.85 408.4,-407.95 405.01,-414.07"/>
 </g>
-<!-- Node24&#45;&gt;Node3 -->
-<g id="edge29" class="edge">
-<title>Node24&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M258.33,-544.7C267.52,-512.98 284.9,-459.35 308,-417 315,-404.16 324.95,-391.02 333.05,-381.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="254.98,-543.69 255.63,-554.26 261.72,-545.59 254.98,-543.69"/>
+<!-- Node24 -->
+<g id="node24" class="node">
+<title>Node24</title>
+<g id="a_node24"><a xlink:href="../../d1/d4b/qmuparserbytecode_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="546.38,-381 409.62,-381 409.62,-347.5 546.38,-347.5 546.38,-381"/>
+<text xml:space="preserve" text-anchor="start" x="417.62" y="-367.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="478" y="-354.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparserbytecode.cpp</text>
+</a>
 </g>
-<!-- Node25 -->
-<g id="node25" class="node">
-<title>Node25</title>
-<g id="a_node25"><a xlink:href="../../db/d3d/qmuparsercallback_8cpp.html" target="_top" xlink:title="Implementation of the parser callback class.">
+</g>
+<!-- Node23&#45;&gt;Node24 -->
+<g id="edge28" class="edge">
+<title>Node23&#45;&gt;Node24</title>
+<path fill="none" stroke="#63b8ff" d="M458.46,-406.46C462.52,-397.91 466.89,-388.68 470.47,-381.13"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="455.35,-404.85 454.23,-415.39 461.68,-407.85 455.35,-404.85"/>
+</g>
+<!-- Node25&#45;&gt;Node3 -->
+<g id="edge30" class="edge">
+<title>Node25&#45;&gt;Node3</title>
+<path fill="none" stroke="#63b8ff" d="M224.43,-544.99C238.19,-513.61 262.61,-460.37 288,-417 295.3,-404.53 304.64,-391.16 311.98,-381.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="221.24,-543.55 220.47,-554.12 227.66,-546.34 221.24,-543.55"/>
+</g>
+<!-- Node26 -->
+<g id="node26" class="node">
+<title>Node26</title>
+<g id="a_node26"><a xlink:href="../../db/d3d/qmuparsercallback_8cpp.html" target="_top" xlink:title="Implementation of the parser callback class.">
 <polygon fill="white" stroke="#666666" points="198.12,-520 65.88,-520 65.88,-486.5 198.12,-486.5 198.12,-520"/>
 <text xml:space="preserve" text-anchor="start" x="73.88" y="-506.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
 <text xml:space="preserve" text-anchor="middle" x="132" y="-493.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsercallback.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node24&#45;&gt;Node25 -->
-<g id="edge30" class="edge">
-<title>Node24&#45;&gt;Node25</title>
-<path fill="none" stroke="#63b8ff" d="M212.81,-550.09C195.74,-540.41 175.98,-529.2 160.27,-520.29"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="210.76,-552.95 221.18,-554.84 214.21,-546.86 210.76,-552.95"/>
+<!-- Node25&#45;&gt;Node26 -->
+<g id="edge31" class="edge">
+<title>Node25&#45;&gt;Node26</title>
+<path fill="none" stroke="#63b8ff" d="M185.24,-548.61C174.07,-539.31 161.48,-528.81 151.34,-520.37"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="182.72,-551.07 192.64,-554.78 187.2,-545.69 182.72,-551.07"/>
 </g>
-<!-- Node26 -->
-<g id="node26" class="node">
-<title>Node26</title>
-<g id="a_node26"><a xlink:href="../../d7/ddf/qmuparsertoken_8h.html" target="_top" xlink:title="This file contains the parser token definition.">
+<!-- Node27 -->
+<g id="node27" class="node">
+<title>Node27</title>
+<g id="a_node27"><a xlink:href="../../d7/ddf/qmuparsertoken_8h.html" target="_top" xlink:title="This file contains the parser token definition.">
 <polygon fill="white" stroke="#666666" points="475.75,-520 368.25,-520 368.25,-486.5 475.75,-486.5 475.75,-520"/>
 <text xml:space="preserve" text-anchor="start" x="376.25" y="-506.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
 <text xml:space="preserve" text-anchor="middle" x="422" y="-493.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsertoken.h</text>
 </a>
 </g>
 </g>
-<!-- Node24&#45;&gt;Node26 -->
-<g id="edge31" class="edge">
-<title>Node24&#45;&gt;Node26</title>
-<path fill="none" stroke="#63b8ff" d="M302.43,-551.45C327.6,-541.51 357.48,-529.72 381.08,-520.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="301.38,-548.1 293.37,-555.03 303.95,-554.61 301.38,-548.1"/>
-</g>
-<!-- Node24&#45;&gt;Node27 -->
-<g id="edge37" class="edge">
-<title>Node24&#45;&gt;Node27</title>
-<path fill="none" stroke="#63b8ff" d="M238.74,-545.5C225.63,-517.44 205.28,-473.88 194.42,-450.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="235.49,-546.82 242.89,-554.39 241.83,-543.85 235.49,-546.82"/>
-</g>
-<!-- Node26&#45;&gt;Node3 -->
+<!-- Node25&#45;&gt;Node27 -->
 <g id="edge32" class="edge">
-<title>Node26&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M398.54,-477.45C391.62,-469.29 384.46,-459.89 379,-450.5 365.9,-427.94 356.39,-399.05 351.29,-381.36"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="395.89,-479.75 405.13,-484.94 401.15,-475.12 395.89,-479.75"/>
+<title>Node25&#45;&gt;Node27</title>
+<path fill="none" stroke="#63b8ff" d="M273.8,-552.11C304.99,-542.04 342.5,-529.92 371.99,-520.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="272.94,-548.71 264.5,-555.12 275.09,-555.37 272.94,-548.71"/>
 </g>
-<!-- Node26&#45;&gt;Node22 -->
-<g id="edge33" class="edge">
-<title>Node26&#45;&gt;Node22</title>
-<path fill="none" stroke="#63b8ff" d="M433.3,-475.96C436.97,-467.41 440.93,-458.18 444.18,-450.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="430.2,-474.29 429.47,-484.86 436.63,-477.06 430.2,-474.29"/>
-</g>
-<!-- Node26&#45;&gt;Node27 -->
-<g id="edge34" class="edge">
-<title>Node26&#45;&gt;Node27</title>
-<path fill="none" stroke="#63b8ff" d="M357.01,-483.58C321.36,-473.34 277.59,-460.77 243.39,-450.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="355.76,-486.86 366.34,-486.26 357.69,-480.14 355.76,-486.86"/>
+<!-- Node25&#45;&gt;Node28 -->
+<g id="edge38" class="edge">
+<title>Node25&#45;&gt;Node28</title>
+<path fill="none" stroke="#63b8ff" d="M215.04,-544.3C215.37,-527.15 214.02,-504.91 207,-486.5 201.9,-473.13 192.13,-460.39 183.53,-450.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="211.55,-544.12 214.63,-554.25 218.54,-544.41 211.55,-544.12"/>
 </g>
 <!-- Node27&#45;&gt;Node3 -->
-<g id="edge35" class="edge">
+<g id="edge33" class="edge">
 <title>Node27&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M235.75,-412.18C259.17,-402.3 286.83,-390.63 308.71,-381.4"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="234.57,-408.88 226.72,-415.99 237.29,-415.33 234.57,-408.88"/>
+<path fill="none" stroke="#63b8ff" d="M397.53,-478.07C389.61,-469.68 381.05,-459.99 374,-450.5 357.11,-427.78 341.22,-398.93 332.06,-381.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="394.95,-480.43 404.42,-485.19 399.98,-475.56 394.95,-480.43"/>
 </g>
-<!-- Node27&#45;&gt;Node21 -->
-<g id="edge36" class="edge">
-<title>Node27&#45;&gt;Node21</title>
-<path fill="none" stroke="#63b8ff" d="M187.8,-405.37C188.62,-377.29 189.87,-334.57 190.54,-311.63"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="184.3,-405.16 187.51,-415.25 191.3,-405.36 184.3,-405.16"/>
+<!-- Node27&#45;&gt;Node23 -->
+<g id="edge34" class="edge">
+<title>Node27&#45;&gt;Node23</title>
+<path fill="none" stroke="#63b8ff" d="M431.45,-475.67C434.46,-467.2 437.7,-458.1 440.35,-450.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="428.25,-474.23 428.19,-484.83 434.84,-476.58 428.25,-474.23"/>
 </g>
-<!-- Node28&#45;&gt;Node2 -->
-<g id="edge39" class="edge">
-<title>Node28&#45;&gt;Node2</title>
-<path fill="none" stroke="#63b8ff" d="M739.66,-564.05C801.28,-555.63 888.61,-540.55 916,-520 950.44,-494.16 962,-477.8 962,-434.75 962,-434.75 962,-434.75 962,-363.25 962,-318.97 972.85,-267.57 978.95,-242.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="739.42,-560.55 729.97,-565.34 740.35,-567.49 739.42,-560.55"/>
+<!-- Node27&#45;&gt;Node28 -->
+<g id="edge35" class="edge">
+<title>Node27&#45;&gt;Node28</title>
+<path fill="none" stroke="#63b8ff" d="M356.79,-484.99C317.2,-474.51 266.99,-461.22 228.16,-450.94"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="355.9,-488.37 366.46,-487.55 357.69,-481.61 355.9,-488.37"/>
 </g>
 <!-- Node28&#45;&gt;Node3 -->
-<g id="edge40" class="edge">
+<g id="edge36" class="edge">
 <title>Node28&#45;&gt;Node3</title>
-<path fill="none" stroke="#63b8ff" d="M624.82,-550.7C609.53,-542.65 593.49,-532.37 581,-520 543.67,-483.03 564.12,-449.71 523,-417 513.15,-409.17 448.42,-391.29 400.3,-378.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="622.86,-553.63 633.36,-554.99 626,-547.37 622.86,-553.63"/>
+<path fill="none" stroke="#63b8ff" d="M215.15,-412.05C238.06,-402.2 265.06,-390.59 286.43,-381.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="213.8,-408.82 206,-415.98 216.57,-415.25 213.8,-408.82"/>
 </g>
-<!-- Node28&#45;&gt;Node8 -->
-<g id="edge47" class="edge">
-<title>Node28&#45;&gt;Node8</title>
-<path fill="none" stroke="#63b8ff" d="M693.27,-546.37C698.56,-538.23 703.97,-528.99 708,-520 724.09,-484.08 732,-474.11 732,-434.75 732,-434.75 732,-434.75 732,-224.25 732,-184.89 729.53,-171.95 708,-139 698.63,-124.66 684.04,-112.32 671.27,-103.28"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="690.54,-544.17 687.85,-554.41 696.34,-548.08 690.54,-544.17"/>
+<!-- Node28&#45;&gt;Node22 -->
+<g id="edge37" class="edge">
+<title>Node28&#45;&gt;Node22</title>
+<path fill="none" stroke="#63b8ff" d="M167.8,-405.37C168.62,-377.29 169.87,-334.57 170.54,-311.63"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="164.3,-405.16 167.51,-415.25 171.3,-405.36 164.3,-405.16"/>
 </g>
-<!-- Node28&#45;&gt;Node9 -->
-<g id="edge48" class="edge">
-<title>Node28&#45;&gt;Node9</title>
-<path fill="none" stroke="#63b8ff" d="M739.15,-563.27C792.61,-554.9 863.11,-540.39 883,-520 910.11,-492.22 902,-473.57 902,-434.75 902,-434.75 902,-434.75 902,-224.25 902,-169.11 851.66,-117.7 828.46,-96.94"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="738.88,-559.77 729.52,-564.74 739.93,-566.69 738.88,-559.77"/>
+<!-- Node29&#45;&gt;Node2 -->
+<g id="edge40" class="edge">
+<title>Node29&#45;&gt;Node2</title>
+<path fill="none" stroke="#63b8ff" d="M666.66,-547.78C658.14,-539.5 649.12,-529.82 642,-520 591.59,-450.49 605.86,-416.69 555,-347.5 554.45,-346.75 480.72,-275.35 446.77,-242.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="664.14,-550.21 673.83,-554.51 668.94,-545.11 664.14,-550.21"/>
 </g>
-<!-- Node28&#45;&gt;Node12 -->
-<g id="edge51" class="edge">
-<title>Node28&#45;&gt;Node12</title>
-<path fill="none" stroke="#63b8ff" d="M680.98,-544.76C686.55,-517.23 694,-473.24 694,-434.75 694,-434.75 694,-434.75 694,-224.25 694,-185.43 701.19,-167.65 675,-139 667.46,-130.75 612.1,-114.14 568.17,-101.95"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="677.6,-543.83 678.97,-554.34 684.45,-545.27 677.6,-543.83"/>
-</g>
-<!-- Node28&#45;&gt;Node15 -->
-<g id="edge49" class="edge">
-<title>Node28&#45;&gt;Node15</title>
-<path fill="none" stroke="#63b8ff" d="M739.71,-567.48C796.35,-561.89 879.84,-549.1 947,-520 1006.04,-494.42 1064,-499.09 1064,-434.75 1064,-434.75 1064,-434.75 1064,-224.25 1064,-171.99 1100.82,-166.93 1145,-139 1162.63,-127.86 1210.7,-112.8 1249.22,-101.81"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="739.54,-563.98 729.91,-568.39 740.19,-570.95 739.54,-563.98"/>
-</g>
-<!-- Node28&#45;&gt;Node16 -->
-<g id="edge50" class="edge">
-<title>Node28&#45;&gt;Node16</title>
-<path fill="none" stroke="#63b8ff" d="M739.75,-566.34C822.51,-558.63 960.5,-542.82 1006,-520 1213.3,-416.02 1377.18,-169.06 1418.12,-103.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="739.61,-562.84 729.97,-567.24 740.24,-569.81 739.61,-562.84"/>
-</g>
-<!-- Node28&#45;&gt;Node18 -->
-<g id="edge43" class="edge">
-<title>Node28&#45;&gt;Node18</title>
-<path fill="none" stroke="#63b8ff" d="M669.02,-544.76C663.45,-517.23 656,-473.24 656,-434.75 656,-434.75 656,-434.75 656,-363.25 656,-324.43 662.26,-307.48 637,-278 608.43,-244.66 585.07,-259.96 545,-242 514.98,-228.55 509.05,-221.89 479,-208.5 449.96,-195.56 416.6,-182.67 390.44,-173"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="665.55,-545.27 671.03,-554.34 672.4,-543.83 665.55,-545.27"/>
-</g>
-<!-- Node28&#45;&gt;Node19 -->
-<g id="edge44" class="edge">
-<title>Node28&#45;&gt;Node19</title>
-<path fill="none" stroke="#63b8ff" d="M657.76,-546.36C652.44,-538.11 646.74,-528.81 642,-520 602.21,-446.07 619.73,-411.16 565,-347.5 558.81,-340.29 452.39,-273.71 402.02,-242.39"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="654.72,-548.11 663.13,-554.54 660.56,-544.26 654.72,-548.11"/>
-</g>
-<!-- Node28&#45;&gt;Node23 -->
+<!-- Node29&#45;&gt;Node3 -->
 <g id="edge41" class="edge">
-<title>Node28&#45;&gt;Node23</title>
-<path fill="none" stroke="#63b8ff" d="M636.83,-549.25C625.24,-541.1 613.16,-531.13 604,-520 571.91,-481 587.69,-456.33 556,-417 544.64,-402.91 528.67,-390.49 515.06,-381.36"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="634.86,-552.14 645.12,-554.8 638.76,-546.33 634.86,-552.14"/>
+<title>Node29&#45;&gt;Node3</title>
+<path fill="none" stroke="#63b8ff" d="M630.96,-551.17C613.15,-543.33 594.65,-533.05 580,-520 540.1,-484.47 560.7,-449.12 518,-417 506.61,-408.44 430.64,-389.7 377.22,-377.28"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="629.35,-554.3 639.93,-554.93 632.06,-547.84 629.35,-554.3"/>
 </g>
-<!-- Node28&#45;&gt;Node26 -->
+<!-- Node29&#45;&gt;Node8 -->
+<g id="edge48" class="edge">
+<title>Node29&#45;&gt;Node8</title>
+<path fill="none" stroke="#63b8ff" d="M682.68,-545.2C663.87,-502.21 623.88,-415.33 580,-347.5 568.84,-330.25 562.59,-328.47 551,-311.5 521.25,-267.93 532.29,-242.56 492,-208.5 491.28,-207.89 296.35,-136.24 206.92,-103.38"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="679.41,-546.46 686.6,-554.24 685.83,-543.68 679.41,-546.46"/>
+</g>
+<!-- Node29&#45;&gt;Node9 -->
+<g id="edge49" class="edge">
+<title>Node29&#45;&gt;Node9</title>
+<path fill="none" stroke="#63b8ff" d="M702.31,-545.12C722.93,-473.74 769.44,-274.42 693,-139 682.28,-120.01 661.45,-105.76 645.65,-97.08"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="699.06,-543.78 699.57,-554.36 705.77,-545.77 699.06,-543.78"/>
+</g>
+<!-- Node29&#45;&gt;Node12 -->
+<g id="edge53" class="edge">
+<title>Node29&#45;&gt;Node12</title>
+<path fill="none" stroke="#63b8ff" d="M694,-544.23C694,-516.57 694,-472.7 694,-434.75 694,-434.75 694,-434.75 694,-363.25 694,-262.44 727.66,-213.72 660,-139 658.72,-137.59 571.95,-115.81 512.28,-100.96"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="690.5,-544.21 694,-554.21 697.5,-544.21 690.5,-544.21"/>
+</g>
+<!-- Node29&#45;&gt;Node15 -->
+<g id="edge50" class="edge">
+<title>Node29&#45;&gt;Node15</title>
+<path fill="none" stroke="#63b8ff" d="M758.74,-563.78C816.94,-555.42 896.89,-540.63 921,-520 951.99,-493.48 955,-475.54 955,-434.75 955,-434.75 955,-434.75 955,-224.25 955,-184.89 949.93,-165.54 979,-139 1043.76,-79.87 1087.31,-121.64 1173,-103 1176.08,-102.33 1179.25,-101.62 1182.44,-100.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="758.32,-560.3 748.91,-565.15 759.29,-567.23 758.32,-560.3"/>
+</g>
+<!-- Node29&#45;&gt;Node16 -->
+<g id="edge51" class="edge">
+<title>Node29&#45;&gt;Node16</title>
+<path fill="none" stroke="#63b8ff" d="M758.63,-564.93C823.74,-556.95 918.65,-541.99 948,-520 982.29,-494.31 993,-477.59 993,-434.75 993,-434.75 993,-434.75 993,-224.25 993,-185.43 983.29,-165.13 1012,-139 1059.37,-95.88 1235.04,-114.79 1298,-103 1300.99,-102.44 1304.05,-101.82 1307.14,-101.17"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="758.26,-561.44 748.75,-566.11 759.09,-568.4 758.26,-561.44"/>
+</g>
+<!-- Node29&#45;&gt;Node17 -->
+<g id="edge52" class="edge">
+<title>Node29&#45;&gt;Node17</title>
+<path fill="none" stroke="#63b8ff" d="M758.7,-562.83C810.91,-554.31 878.73,-539.84 898,-520 925.05,-492.15 917,-473.57 917,-434.75 917,-434.75 917,-434.75 917,-224.25 917,-184.89 913.46,-167.12 941,-139 949.42,-130.4 1010.7,-113.07 1057.3,-100.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="758.31,-559.35 748.98,-564.37 759.4,-566.26 758.31,-559.35"/>
+</g>
+<!-- Node29&#45;&gt;Node19 -->
+<g id="edge44" class="edge">
+<title>Node29&#45;&gt;Node19</title>
+<path fill="none" stroke="#63b8ff" d="M758.36,-569.08C839.07,-564.42 971.23,-552.01 1007,-520 1036.33,-493.75 1031,-474.11 1031,-434.75 1031,-434.75 1031,-434.75 1031,-293.75 1031,-254.93 1036.97,-245.06 1050,-208.5 1054.46,-196 1061.23,-182.63 1066.75,-172.61"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="758.63,-565.56 748.84,-569.61 759.02,-572.55 758.63,-565.56"/>
+</g>
+<!-- Node29&#45;&gt;Node20 -->
 <g id="edge45" class="edge">
-<title>Node28&#45;&gt;Node26</title>
-<path fill="none" stroke="#63b8ff" d="M610.54,-554.55C568.97,-543.46 515.51,-529.2 476.14,-518.7"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="609.63,-557.93 620.19,-557.13 611.43,-551.17 609.63,-557.93"/>
+<title>Node29&#45;&gt;Node20</title>
+<path fill="none" stroke="#63b8ff" d="M758.6,-570.29C848,-566.95 1003.18,-555.99 1045,-520 1075.03,-494.16 1071,-474.36 1071,-434.75 1071,-434.75 1071,-434.75 1071,-363.25 1071,-317.82 1091.95,-267.33 1103.9,-242.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="758.62,-566.79 748.75,-570.63 758.87,-573.78 758.62,-566.79"/>
 </g>
-<!-- Node28&#45;&gt;Node27 -->
+<!-- Node29&#45;&gt;Node24 -->
+<g id="edge42" class="edge">
+<title>Node29&#45;&gt;Node24</title>
+<path fill="none" stroke="#63b8ff" d="M644.61,-550.45C630.19,-542.47 615.29,-532.3 604,-520 569.85,-482.79 588.94,-455.28 556,-417 543.49,-402.46 525.94,-390.33 510.66,-381.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="642.65,-553.37 653.13,-554.92 645.9,-547.17 642.65,-553.37"/>
+</g>
+<!-- Node29&#45;&gt;Node27 -->
 <g id="edge46" class="edge">
-<title>Node28&#45;&gt;Node27</title>
-<path fill="none" stroke="#63b8ff" d="M610.33,-566.83C545.51,-560.59 443.5,-547.18 359,-520 304.75,-502.55 246.23,-470.37 213.35,-450.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="609.8,-570.29 620.08,-567.74 610.45,-563.32 609.8,-570.29"/>
+<title>Node29&#45;&gt;Node27</title>
+<path fill="none" stroke="#63b8ff" d="M629.67,-555.79C582.95,-544.19 520.42,-528.67 476.22,-517.71"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="628.57,-559.12 639.12,-558.13 630.25,-552.32 628.57,-559.12"/>
 </g>
-<!-- Node29 -->
-<g id="node29" class="node">
-<title>Node29</title>
-<g id="a_node29"><a xlink:href="../../dd/d4f/qmuparsererror_8cpp.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="874.12,-520 759.88,-520 759.88,-486.5 874.12,-486.5 874.12,-520"/>
-<text xml:space="preserve" text-anchor="start" x="767.88" y="-506.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
-<text xml:space="preserve" text-anchor="middle" x="817" y="-493.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsererror.cpp</text>
+<!-- Node29&#45;&gt;Node28 -->
+<g id="edge47" class="edge">
+<title>Node29&#45;&gt;Node28</title>
+<path fill="none" stroke="#63b8ff" d="M629.12,-566.85C560.81,-560.51 450.68,-546.92 359,-520 299.16,-502.43 233.6,-470.3 196.65,-450.89"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="628.76,-570.33 639.04,-567.74 629.39,-563.36 628.76,-570.33"/>
+</g>
+<!-- Node30 -->
+<g id="node30" class="node">
+<title>Node30</title>
+<g id="a_node30"><a xlink:href="../../dd/d4f/qmuparsererror_8cpp.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="889.12,-520 774.88,-520 774.88,-486.5 889.12,-486.5 889.12,-520"/>
+<text xml:space="preserve" text-anchor="start" x="782.88" y="-506.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/libs/qmuparser</text>
+<text xml:space="preserve" text-anchor="middle" x="832" y="-493.75" font-family="Helvetica,sans-Serif" font-size="10.00">/qmuparsererror.cpp</text>
 </a>
 </g>
 </g>
-<!-- Node28&#45;&gt;Node29 -->
-<g id="edge42" class="edge">
-<title>Node28&#45;&gt;Node29</title>
-<path fill="none" stroke="#63b8ff" d="M719.15,-550.76C739.83,-540.93 764.08,-529.41 783.26,-520.29"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="717.91,-547.48 710.38,-554.93 720.91,-553.8 717.91,-547.48"/>
+<!-- Node29&#45;&gt;Node30 -->
+<g id="edge43" class="edge">
+<title>Node29&#45;&gt;Node30</title>
+<path fill="none" stroke="#63b8ff" d="M737.18,-550.63C757.22,-540.83 780.66,-529.36 799.22,-520.29"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="735.86,-547.38 728.41,-554.92 738.93,-553.67 735.86,-547.38"/>
 </g>
 </g>
 </svg>
