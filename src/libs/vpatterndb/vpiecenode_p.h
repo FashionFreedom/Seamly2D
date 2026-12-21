@@ -72,6 +72,7 @@ public:
         , m_typeTool(Tool::NodePoint)
         , m_reverse(false)
         , m_excluded(false)
+        , m_fold_line_end(FoldLineEnd::None)
         , m_isNotch(false)
         , m_isMainPathNode(true)
         , m_beforeWidthFormula(currentSeamAllowance)
@@ -92,6 +93,7 @@ public:
         , m_typeTool(typeTool)
         , m_reverse(reverse)
         , m_excluded(false)
+        , m_fold_line_end(FoldLineEnd::None)
         , m_isNotch(false)
         , m_isMainPathNode(true)
         , m_beforeWidthFormula(currentSeamAllowance)
@@ -118,6 +120,7 @@ public:
         , m_typeTool(node.m_typeTool)
         , m_reverse(node.m_reverse)
         , m_excluded(node.m_excluded)
+        , m_fold_line_end(node.m_fold_line_end)
         , m_isNotch(node.m_isNotch)
         , m_isMainPathNode(node.m_isMainPathNode)
         , m_beforeWidthFormula(node.m_beforeWidthFormula)
@@ -144,6 +147,7 @@ public:
     bool           m_excluded;        //! @brief m_excluded true if item excluded from main path. Excluded item is
                                       //! not visible and also will not has affect on main path. Also include to exist
                                       //! path items automatically setted excluded. */
+    FoldLineEnd    m_fold_line_end;   ///< Fold line begin or end mark; none for other nodes.
     bool           m_isNotch;         //! @brief m_isNotch has sense only for points. If true to seam allowance should
                                       //! a notch should be added.
     bool           m_isMainPathNode;  //! @brief m_isMainPathNode need fin know if allowed for this notch to be double.
@@ -185,7 +189,8 @@ QDataStream &operator<<(QDataStream &out, const VPieceNodeData &p)
         << p.m_notchLength
         << p.m_notchWidth
         << p.m_notchAngle
-        << p.m_notchCount;
+        << p.m_notchCount
+        << static_cast<int>(p.m_fold_line_end);
     return out;
 }
 
@@ -196,6 +201,7 @@ QDataStream &operator>>(QDataStream &in, VPieceNodeData &p)
     int angleType    = 0;
     int notchType    = 0;
     int notchSubType = 0;
+    int fold_line_end = 0;
 
     in >> p.m_id
        >> typeTool
@@ -212,12 +218,14 @@ QDataStream &operator>>(QDataStream &in, VPieceNodeData &p)
        >> p.m_notchLength
        >> p.m_notchWidth
        >> p.m_notchAngle
-       >> p.m_notchCount;
+       >> p.m_notchCount
+       >> fold_line_end;
 
     p.m_typeTool     = static_cast<Tool>(typeTool);
     p.m_angleType    = static_cast<PieceNodeAngle>(angleType);
     p.m_notchType    = static_cast<NotchType>(notchType);
     p.m_notchSubType = static_cast<NotchSubType>(notchSubType);
+    p.m_fold_line_end = static_cast<FoldLineEnd>(fold_line_end);
 
     return in;
 }

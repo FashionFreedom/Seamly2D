@@ -119,6 +119,7 @@ const QString VAbstractPattern::TagCustomerName         = QStringLiteral("custom
 const QString VAbstractPattern::TagCompanyName          = QStringLiteral("company");
 const QString VAbstractPattern::TagPatternLabel         = QStringLiteral("patternLabel");
 const QString VAbstractPattern::TagGrainline            = QStringLiteral("grainline");
+const QString VAbstractPattern::TagFoldLine             = QStringLiteral("foldLine");
 const QString VAbstractPattern::TagPath                 = QStringLiteral("path");
 const QString VAbstractPattern::TagNodes                = QStringLiteral("nodes");
 const QString VAbstractPattern::TagNode                 = QStringLiteral("node");
@@ -164,8 +165,10 @@ const QString VAbstractPattern::AttrDateFormat          = QStringLiteral("dateFo
 const QString VAbstractPattern::AttrTimeFormat          = QStringLiteral("timeFormat");
 const QString VAbstractPattern::AttrArrows              = QStringLiteral("arrows");
 const QString VAbstractPattern::AttrArrowLength         = QStringLiteral("arrowLength");
+const QString VAbstractPattern::AttrArrowWidth          = QStringLiteral("arrowWidth");
 const QString VAbstractPattern::AttrNodeReverse         = QStringLiteral("reverse");
 const QString VAbstractPattern::AttrNodeExcluded        = QStringLiteral("excluded");
+const QString VAbstractPattern::AttrNodeFoldLine        = QStringLiteral("foldLine");
 const QString VAbstractPattern::AttrNodeIsNotch         = QStringLiteral("notch");
 const QString VAbstractPattern::AttrNodeNotchType       = QStringLiteral("notchType");
 const QString VAbstractPattern::AttrNodeNotchSubType    = QStringLiteral("notchSubtype");
@@ -783,6 +786,8 @@ VPieceNode VAbstractPattern::ParseSANode(const QDomElement &domElement)
     const quint32 id = VDomDocument::GetParametrUInt(domElement, AttrIdObject, NULL_ID_STR);
     const bool reverse = VDomDocument::GetParametrUInt(domElement, VAbstractPattern::AttrNodeReverse, "0");
     const bool excluded = VDomDocument::getParameterBool(domElement, VAbstractPattern::AttrNodeExcluded, falseStr);
+    const FoldLineEnd fold_line_end = stringToFoldLineEnd(VDomDocument::GetParametrEmptyString(domElement,
+                                                                    VAbstractPattern::AttrNodeFoldLine));
     const QString saBefore = VDomDocument::GetParametrString(domElement, VAbstractPattern::AttrSABefore,
                                                              currentSeamAllowance);
     const QString saAfter = VDomDocument::GetParametrString(domElement, VAbstractPattern::AttrSAAfter,
@@ -842,6 +847,7 @@ VPieceNode VAbstractPattern::ParseSANode(const QDomElement &domElement)
     node.setAfterSAFormula(saAfter);
     node.SetAngleType(angle);
     node.SetExcluded(excluded);
+    node.setFoldLineEnd(fold_line_end);
     node.setNotch(notch);
     node.setNotchType(notchType);
     node.setNotchSubType(notchSubType);
@@ -2265,6 +2271,16 @@ QVector<VFormulaField> VAbstractPattern::ListPieceExpressions() const
 
         expressions << ListNodesExpressions(dom.firstChildElement(TagNodes));
         expressions << ListGrainlineExpressions(dom.firstChildElement(TagGrainline));
+
+        // Fold line: arrow line length and width, arrow head length and width.
+        const QDomElement fold_line = dom.firstChildElement(TagFoldLine);
+        if (!fold_line.isNull())
+        {
+            ReadExpressionAttribute(expressions, fold_line, AttrLength);
+            ReadExpressionAttribute(expressions, fold_line, AttrWidth);
+            ReadExpressionAttribute(expressions, fold_line, AttrArrowLength);
+            ReadExpressionAttribute(expressions, fold_line, AttrArrowWidth);
+        }
     }
 
     return expressions;

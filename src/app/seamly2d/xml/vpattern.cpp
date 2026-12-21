@@ -897,7 +897,8 @@ void VPattern::parsePieceElement(QDomElement &domElement, const Document &parse)
                                                << TagGrainline
                                                << PatternPieceTool::TagCSA
                                                << PatternPieceTool::TagIPaths
-                                               << PatternPieceTool::TagAnchors;
+                                               << PatternPieceTool::TagAnchors
+                                               << TagFoldLine;
 
         const QDomNodeList nodeList = domElement.childNodes();
         for (qint32 i = 0; i < nodeList.size(); ++i)
@@ -939,6 +940,9 @@ void VPattern::parsePieceElement(QDomElement &domElement, const Document &parse)
                         break;
                     case 6:// PatternPieceTool::TagAnchors
                         piece.setAnchors(ParsePieceAnchors(element));
+                        break;
+                    case 7:// TagFoldLine
+                        parsePieceFoldLine(element, piece);
                         break;
                     default:
                         break;
@@ -1084,6 +1088,17 @@ void VPattern::ParsePieceGrainline(const QDomElement &domElement, VPiece &piece)
     gGeometry.setCenterAnchorPoint(GetParametrUInt(domElement, PatternPieceTool::AttrCenterAnchor, NULL_ID_STR));
     gGeometry.setTopAnchorPoint(GetParametrUInt(domElement, PatternPieceTool::AttrTopAnchorPoint, NULL_ID_STR));
     gGeometry.setBottomAnchorPoint(GetParametrUInt(domElement, PatternPieceTool::AttrBottomAnchorPoint, NULL_ID_STR));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Reads the fold line formulas: arrow line length and width, arrow head length and width. A missing
+/// attribute gives the default.
+void VPattern::parsePieceFoldLine(const QDomElement& dom_element, VPiece& piece) const
+{
+    piece.setFoldLineLength(GetParametrEmptyString(dom_element, AttrLength));
+    piece.setFoldLineWidth(GetParametrEmptyString(dom_element, AttrWidth));
+    piece.setFoldLineArrowLength(GetParametrEmptyString(dom_element, AttrArrowLength));
+    piece.setFoldLineArrowWidth(GetParametrEmptyString(dom_element, AttrArrowWidth));
 }
 
 //---------------------------------------------------------------------------------------------------------------------

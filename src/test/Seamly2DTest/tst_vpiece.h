@@ -63,6 +63,40 @@ public:
 private slots:
     void ClearLoop();
     void Issue620();
+    void FoldLineEndStrings_data() const;
+    void FoldLineEndStrings() const;
+    void FoldLineNodeIndexes_data() const;
+    void FoldLineNodeIndexes() const;
+    void CurveBetweenFoldLineEnds_data() const;
+    void CurveBetweenFoldLineEnds() const;
+    void FoldLineSetsSeamAllowanceToZero() const;
+    void FoldLineHasNoSeamAllowance() const;
+    void FoldLineThroughPointHasNoSeamAllowance() const;
+    void FoldLineRunsBeginToEnd_data() const;
+    void FoldLineRunsBeginToEnd() const;
+    void SwappedFoldLineMarksMakeNoFoldLine_data() const;
+    void SwappedFoldLineMarksMakeNoFoldLine() const;
+    void FoldLineNodeAttributeIsRead() const;
+    void FoldLineNodeAttributeSchema_data() const;
+    void FoldLineNodeAttributeSchema() const;
+    void FoldLineOnCutLine_data() const;
+    void FoldLineOnCutLine() const;
+    void FoldLineOnCutLineKeepsFoldLineWithoutRun() const;
+    void CutLineOpensAtFoldLine_data() const;
+    void CutLineOpensAtFoldLine() const;
+    void OpenAtFoldLineKeepsLineWithoutRun() const;
+    void OpenAtFoldLineRemovesLongestRun() const;
+    void FoldLineGraphicPlacesArrowAndLabel_data() const;
+    void FoldLineGraphicPlacesArrowAndLabel() const;
+    void FoldLineGraphicNeedsFoldLineAndOutline() const;
+    void FoldLineArrowHeadSize_data() const;
+    void FoldLineArrowHeadSize() const;
+    void FoldLineGraphicMapsUpright() const;
+    void FoldLineGraphicUsesFormulas() const;
+    void FoldLineLabelReadsBottomToTop_data() const;
+    void FoldLineLabelReadsBottomToTop() const;
+    void FlippedFoldLineLabelMovesOnly() const;
+    void FoldLineLabelFitsRoom() const;
 
 private:
     Q_DISABLE_COPY(TST_VPiece)
