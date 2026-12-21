@@ -1,21 +1,8 @@
 name: CI
 
-# For a description, see README_WORKFLOWS.md in this folder
+# Run the Windows signing test from its protected environment.
 
-on:
-  schedule:
-    - cron: '30 1 * * MON'
-  workflow_dispatch:
-    inputs:
-      publish_release:
-        description: Publish the release after CI passes
-        type: boolean
-        default: false
-  push:
-    branches:
-    - develop
-    - 'feat-*'
-  pull_request:
+on: workflow_dispatch
 
 permissions:
   contents: read
@@ -40,170 +27,10 @@ jobs:
           read -r ymd hhmm <<< "$(date '+%Y.%-m.%-d %H%M')"
           echo "version_number=${ymd}.$((10#${hhmm}))" >> $GITHUB_OUTPUT
 
-  linux-test:
-    if: github.event_name == 'pull_request'
-    name: 'Linux: Run unit tests'
-    runs-on: ubuntu-22.04
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          cache: true
-          modules: qtmultimedia
-
-      - name: install build dependencies
-        run: |
-          sudo apt update && sudo apt install -y libxerces-c-dev
-
-      - name: build Seamly2D & SeamlyMe for tests
-        run: |
-          qmake Seamly2D.pro
-          make -j$(nproc)
-
-      - name: install test dependencies
-        # xvfb use to test built application within a framebuffer
-        run: |
-          sudo apt update
-          sudo apt install -y xvfb gstreamer1.0-plugins-base libgstreamer-plugins-base1.0-0
-
-      - name: run Seamly2D tests
-        run: |
-          xvfb-run -a make check
-
-  linux:
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'weblate'
-    name: 'Linux: Build AppImage'
-    runs-on: ubuntu-22.04
-    needs: version
-    env:
-      VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: install appimage dependencies
-        run: |
-          sudo apt update && sudo apt install -y libfuse2
-          sudo wget -q https://github.com/linuxdeploy/linuxdeploy/releases/download/continuous/linuxdeploy-x86_64.AppImage -O /usr/local/bin/linuxdeploy-x86_64.AppImage
-          sudo chmod +x /usr/local/bin/linuxdeploy-x86_64.AppImage
-          sudo wget -q https://github.com/linuxdeploy/linuxdeploy-plugin-qt/releases/download/continuous/linuxdeploy-plugin-qt-x86_64.AppImage -O /usr/local/bin/linuxdeploy-plugin-qt-x86_64.AppImage
-          sudo chmod +x /usr/local/bin/linuxdeploy-plugin-qt-x86_64.AppImage
-
-      - name: install build dependencies
-        run: |
-          sudo apt update
-          # install poppler-utils for pdftops, gstreamer1.0-plugins-base for QtMultimedia
-          # install libxerces for xml manipulation
-          sudo apt install -y poppler-utils gstreamer1.0-plugins-base libxerces-c-dev
-
-      - uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          cache: true
-          modules: qtmultimedia
-
-      - name: update version
-        run: |
-          ./scripts/version.sh ${VERSION_NUMBER}
-
-      - name: build Seamly2D appimage
-        env:
-          OUTPUT: Seamly2D-x86_64.AppImage  # linuxdeploy-x86_64.AppImage uses this env var as name for AppImage
-        run: |
-          qmake -config release CONFIG+=noTests
-          make -j$(nproc)
-          make INSTALL_ROOT=`pwd`/AppDir install
-
-          cp /usr/bin/pdftops AppDir/usr/bin
-          mkdir -p AppDir/usr/share/X11/xkb
-          cp -r /usr/share/X11/xkb/* AppDir/usr/share/X11/xkb
-          linuxdeploy-x86_64.AppImage --appdir AppDir --desktop-file=dist/seamly2d.desktop --plugin qt --output appimage
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Seamly2D-x86_64.AppImage
-          path: Seamly2D-x86_64.AppImage
-          if-no-files-found: error
-
-
-  macos:
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'weblate'
-    name: 'macOS: Build'
-    runs-on: macos-26
-    needs: version
-    env:
-      VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
-
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - name: install build dependencies
-        run: |
-          brew install xerces-c
-
-      - uses: jurplel/install-qt-action@v4
-        with:
-          version: ${{ env.QT_VERSION }}
-          cache: true
-          modules: qtmultimedia
-
-      - name: update version
-        run: |
-          ./scripts/version.sh ${VERSION_NUMBER}
-
-      - name: setup signing and notarization
-        env:
-          KEYCHAIN_FILE: ~/seamly2d.keychain
-          APPLE_SIGN_IDENTITY: ${{ secrets.apple_sign_identity }}
-        if: ${{ env.APPLE_SIGN_IDENTITY }}
-        run: |
-          security create-keychain -p ${{ secrets.apple_keychain_password }} $KEYCHAIN_FILE
-          security unlock-keychain -p ${{ secrets.apple_keychain_password }} $KEYCHAIN_FILE
-          security set-keychain-settings $KEYCHAIN_FILE
-          security list-keychains -d user -s $KEYCHAIN_FILE
-          echo '${{ secrets.apple_sign_certificate }}' | base64 -d -o ~/seamly2d.p12
-          security import ~/seamly2d.p12 -k $KEYCHAIN_FILE -T /usr/bin/codesign -P ${{ secrets.apple_sign_certificate_password }}
-          security set-key-partition-list -S apple-tool:,apple: -s -k ${{ secrets.apple_keychain_password }} $KEYCHAIN_FILE
-          echo "APPLE_SIGN_IDENTITY=${{ secrets.apple_sign_identity }}" >> $GITHUB_ENV
-
-          mkdir -p ~/private_keys/
-          echo '${{ secrets.apple_notarize_key_content }}' > ~/private_keys/AuthKey_${{ secrets.apple_notarize_key_id }}.p8
-          echo "APPLE_NOTARIZE_KEY=~/private_keys/AuthKey_${{ secrets.apple_notarize_key_id }}.p8" >> $GITHUB_ENV
-          echo "APPLE_NOTARIZE_KEY_ID=${{ secrets.apple_notarize_key_id }}" >> $GITHUB_ENV
-          echo "APPLE_NOTARIZE_ISSUER_ID=${{ secrets.apple_notarize_issuer_id }}" >> $GITHUB_ENV
-
-      - name: make Seamly2D for macos
-        env:
-          APPLE_SIGN_IDENTITY: ${{ secrets.apple_sign_identity }}
-        run: |
-          # see https://github.com/actions/runner-images/issues/7522
-          echo killing XProtect...; sudo pkill -9 XProtect >/dev/null || true;
-          # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-          if [ -n "$APPLE_SIGN_IDENTITY" ] ; then
-            qmake Seamly2D.pro -config release CONFIG+=noTests CONFIG+=macSign
-          else
-            qmake Seamly2D.pro -config release CONFIG+=noTests
-          fi
-          make -j$(sysctl -n hw.logicalcpu)
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: Seamly2D-macos.zip
-          path: out/Seamly2D-macos.zip
-          if-no-files-found: error
-
   windows:
-    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'weblate'
+    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/codex/test-azure-artifact-signing'
     name: 'Windows Build'
+    environment: azure-signing-test
     runs-on: windows-2022
     permissions:
       contents: read
@@ -211,8 +38,7 @@ jobs:
     needs: version
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
-      # Use Public Trust for release builds and manual tests on develop.
-      SIGN_WINDOWS_WITH_AZURE: ${{ github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') }}
+      SIGN_WINDOWS_WITH_AZURE: 'true'
     strategy:
       matrix:
         include:
@@ -352,58 +178,3 @@ jobs:
           name: ${{ matrix.release-file }}
           path: windows-build/${{ matrix.release-file }}
           if-no-files-found: error
-
-  publish:
-    permissions:
-      contents: write
-    # Keep publishing off until both Azure-signed installers pass review.
-    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && vars.AZURE_SIGNING_RELEASES_ENABLED == 'true' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true'))
-    runs-on: ubuntu-latest
-    needs: [version, linux, macos, windows]
-    env:
-      VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
-
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: Seamly2D-x86_64.AppImage
-      - uses: actions/download-artifact@v8
-        with:
-          name: Seamly2D-macos.zip
-      - uses: actions/download-artifact@v8
-        with:
-          name: Seamly2D-windows.zip
-      - uses: actions/download-artifact@v8
-        with:
-          name: Seamly2D-win-arm64.zip
-      - uses: softprops/action-gh-release@v3
-        with:
-          tag_name: v${{ env.VERSION_NUMBER }}
-          name: ${{ env.VERSION_NUMBER }}
-          generate_release_notes: true
-          fail_on_unmatched_files: true
-          prerelease: false
-          files: |
-            Seamly2D-x86_64.AppImage
-            Seamly2D-macos.zip
-            Seamly2D-windows.zip
-            Seamly2D-win-arm64.zip
-
-  document:
-    permissions:
-      contents: write
-    # Deploy documentation for releases and pre-releases.
-    if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true' && github.ref == 'refs/heads/develop' && vars.AZURE_SIGNING_RELEASES_ENABLED == 'true')
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Doxygen GitHub Pages Deploy Action
-        uses: DenverCoder1/doxygen-github-pages-action@a5ce84b4f3636592e0c101064b66136851c1605b
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages
-          # folder where docs are built, must match OUTPUT_DIRECTORY in Doxyfile + html
-          folder: docs/html
-          config_file: Doxyfile
-          # target_folder must match pages config in https://github.com/FashionFreedom/Seamly2D/settings/pages
-          target_folder: docs/
