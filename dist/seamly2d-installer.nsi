@@ -2,10 +2,6 @@ Name "Seamly2D installer"
 
 OutFile "Seamly2D-installer.exe"
 
-!ifdef SEAMLY_SIGN_UNINSTALLER
-  !uninstfinalize '$%SEAMLY_NSIS_UNINSTALLER_COMMAND% -Path "%1"' = 0
-!endif
-
 ; Request application privileges for Windows Vista
 RequestExecutionLevel admin
 
