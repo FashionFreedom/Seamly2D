@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: '30 1 * * MON'
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: Publish the release after CI passes
+        type: boolean
+        default: false
   push:
     branches:
     - develop
@@ -200,6 +205,8 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'weblate'
     name: 'Windows Build'
     runs-on: windows-2022
+    permissions:
+      contents: read
     needs: version
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
@@ -254,81 +261,44 @@ jobs:
           ${{ matrix.qmake }} Seamly2D.pro -config release CONFIG+=noTests
           nmake
 
-      - name: install NSIS
-        run: choco install nsis -y
-
-      - name: create seamly2d-installer.exe
-        # copy seamly2d and seamlyme directory trees prepared by windeployqt and create installer
-        # uses parameters in seamly2d-installer.nsi to create the installer exe
+      - name: Stage Windows build files
         run: |
-          mkdir windows-build
+          New-Item -ItemType Directory -Path windows-build
           Copy-Item -Path 'src\app\seamly2d\bin\*' -Destination windows-build -Recurse
           Copy-Item -Path 'src\app\seamlyme\bin\*' -Destination windows-build -Recurse -Force
-          Copy-Item -Path dist\seamly2d-installer.nsi -Destination windows-build
-          cd windows-build
-          & 'C:\Program Files (x86)\NSIS\makensis.exe' seamly2d-installer.nsi
 
-      - name: Authenticate to Google Cloud (for signing)
-        uses: google-github-actions/auth@v3
-        env:
-          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
+      - name: Upload Windows build files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          credentials_json: ${{ secrets.SEAMLY_SIGNING_SA_KEY }}
-          project_id: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-
-      - name: Setup Google Cloud CLI (for signing)
-        uses: google-github-actions/setup-gcloud@v3
-        env:
-          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
-
-      - name: Set up Java (for signing)
-        uses: actions/setup-java@v5
-        with:
-          java-version: 17
-          distribution: 'temurin'
-
-      - name: Sign executables
-        env:
-          SEAMLY_SIGNING_PROJECT_ID: ${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}
-        # run signing part if secrets are available (main builds), otherwise (3rd party PRs etc) skip
-        if: ${{ env.SEAMLY_SIGNING_PROJECT_ID }}
-        shell: bash
-        run: |
-          java -jar .github/workflows/signing/jsign.jar \
-          --storetype GOOGLECLOUD \
-          --storepass "$(gcloud auth print-access-token)" \
-          --keystore "projects/${{ secrets.SEAMLY_SIGNING_PROJECT_ID }}/locations/${{ secrets.SEAMLY_SIGNING_LOCATION }}/keyRings/${{ secrets.SEAMLY_SIGNING_KEYRING_NAME }}" \
-          --alias "${{ secrets.SEAMLY_SIGNING_KEY_NAME }}" \
-          --certfile .github/workflows/signing/codesign-chain.pem \
-          --tsaurl http://timestamp.sectigo.com \
-          windows-build/Seamly2D-installer.exe
-
-      - name: Print installer signature
-        run: |
-          Get-AuthenticodeSignature windows-build\Seamly2D-installer.exe
-
-      - name: pack installer file into .zip
-        run: |
-          cd windows-build
-          C:\"Program Files"\7-Zip\7z.exe a ${{ matrix.release-file }} Seamly2D-installer.exe
-
-      - name: Upload windows artifacts
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.release-file }}
-          path: windows-build/${{ matrix.release-file }}
+          name: windows-stage-${{ matrix.release-file }}
+          path: windows-build/
           if-no-files-found: error
+
+  windows-test-package:
+    if: ${{ !(github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')) }}
+    needs: windows
+    permissions:
+      contents: read
+    uses: ./.github/workflows/package-windows.yml
+    with:
+      use-azure: false
+
+  windows-sign:
+    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    needs: windows
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/package-windows.yml
+    with:
+      use-azure: true
 
   publish:
     permissions:
       contents: write
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && github.ref_name == 'develop'
+    if: github.repository == 'FashionFreedom/Seamly2D' && github.ref == 'refs/heads/develop' && (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true'))
     runs-on: ubuntu-latest
-    needs: [version, linux, macos, windows]
+    needs: [version, linux, macos, windows-sign]
     env:
       VERSION_NUMBER: ${{ needs.version.outputs.version_number }}
 
@@ -361,8 +331,8 @@ jobs:
   document:
     permissions:
       contents: write
-    # Deploy Doxygen documentation for scheduled releases (schedule) and manual releases (workflow_dispatch) and pre-releases (push)
-    if: (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push')
+    # Deploy documentation for releases and pre-releases.
+    if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.publish_release == 'true' && github.ref == 'refs/heads/develop')
     runs-on: ubuntu-latest
 
     steps:
