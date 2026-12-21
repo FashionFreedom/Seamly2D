@@ -1,15 +1,23 @@
 Name "Seamly2D installer"
 
-OutFile "Seamly2D-installer.exe"
+!ifndef SEAMLY_INSTALLER_STAGE
+  !define SEAMLY_INSTALLER_STAGE "."
+!endif
 
-!ifdef SEAMLY_SIGN_UNINSTALLER
-  !uninstfinalize '$%SEAMLY_NSIS_UNINSTALLER_COMMAND% -Path "%1"' = 0
+OutFile "${SEAMLY_INSTALLER_STAGE}\Seamly2D-installer.exe"
+
+!ifdef SEAMLY_CAPTURE_UNINSTALLER
+  !uninstfinalize '$%SEAMLY_NSIS_UNINSTALLER_COMMAND%' = 0
 !endif
 
 ; Request application privileges for Windows Vista
 RequestExecutionLevel admin
 
 Unicode True
+
+!ifdef SEAMLY_NSIS_PLUGIN_DIR
+  !addplugindir "${SEAMLY_NSIS_PLUGIN_DIR}"
+!endif
 
 InstallDir $PROGRAMFILES\Seamly2D
 
@@ -32,8 +40,8 @@ Section "Seamly2D"
 
   SetOutPath $INSTDIR
 
-  File /nonfatal "vc_redist.x64.exe"
-  File /nonfatal "vc_redist.arm64.exe"
+  File /nonfatal "${SEAMLY_INSTALLER_STAGE}\vc_redist.x64.exe"
+  File /nonfatal "${SEAMLY_INSTALLER_STAGE}\vc_redist.arm64.exe"
 
   IfFileExists $INSTDIR\vc_redist.x64.exe 0 vc_redist_arm64
   ExecWait '"$INSTDIR\vc_redist.x64.exe" /quiet /norestart'
@@ -43,8 +51,8 @@ Section "Seamly2D"
   ExecWait '"$INSTDIR\vc_redist.arm64.exe" /quiet /norestart'
   after_vc_redist:
 
-  ; relative to the location of this .nsi file, copy all the files/directories recursively
-  File /r *
+  ; Copy the staged files into the installer.
+  File /r "${SEAMLY_INSTALLER_STAGE}\*"
 
   WriteRegStr HKLM SOFTWARE\NSIS_Seamly2D "Install_Dir" "$INSTDIR"
 

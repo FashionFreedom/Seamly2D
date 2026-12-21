@@ -1,0 +1,121 @@
+name: Package Windows
+
+on:
+  workflow_call:
+    inputs:
+      use-azure:
+        type: boolean
+        required: true
+
+jobs:
+  package:
+    name: Windows installer
+    runs-on: windows-2022
+    environment: azure-signing-test
+    env:
+      SIGN_WINDOWS_WITH_AZURE: ${{ inputs.use-azure }}
+    strategy:
+      matrix:
+        release-file:
+          - Seamly2D-windows.zip
+
+    steps:
+      - name: Checkout packaging scripts
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check Windows signing configuration
+        if: inputs.use-azure
+        env:
+          AZURE_SIGNING_TENANT_ID: ${{ vars.AZURE_SIGNING_TENANT_ID }}
+          AZURE_SIGNING_CLIENT_ID: ${{ vars.AZURE_SIGNING_CLIENT_ID }}
+          AZURE_SIGNING_SUBSCRIPTION_ID: ${{ vars.AZURE_SIGNING_SUBSCRIPTION_ID }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+        run: |
+          foreach ($name in ('TENANT_ID', 'CLIENT_ID', 'SUBSCRIPTION_ID', 'ENDPOINT', 'ACCOUNT', 'PROFILE')) {
+            $name = "AZURE_SIGNING_$name"
+            if ([string]::IsNullOrWhiteSpace([Environment]::GetEnvironmentVariable($name))) {
+              throw "Set the repository variable $name for Azure Artifact Signing."
+            }
+          }
+          if ($env:AZURE_SIGNING_ENDPOINT -notmatch '^https://[a-z0-9]+\.codesigning\.azure\.net/?$') {
+            throw 'Set AZURE_SIGNING_ENDPOINT to the regional HTTPS endpoint for the signing account.'
+          }
+
+      # Keep build artifacts outside the checkout.
+      - name: Download Windows build files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: windows-stage-${{ matrix.release-file }}
+          path: ${{ runner.temp }}/windows-build
+          github-token: ${{ github.token }}
+          run-id: '50723954484'
+
+      - name: Sign in to Azure with OIDC
+        if: inputs.use-azure
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          tenant-id: ${{ vars.AZURE_SIGNING_TENANT_ID }}
+          client-id: ${{ vars.AZURE_SIGNING_CLIENT_ID }}
+          subscription-id: ${{ vars.AZURE_SIGNING_SUBSCRIPTION_ID }}
+
+      - name: Build and verify the Windows installer
+        env:
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+          RELEASE_FILE: ${{ matrix.release-file }}
+        run: |
+          $tools = New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'windows-signing-tools')
+
+          function Get-SigningTool($url, $name, $sha256) {
+            $path = Join-Path $tools.FullName $name
+            Invoke-WebRequest $url -OutFile $path
+            if ((Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash -ne $sha256) {
+              throw "The $name download failed the SHA-256 check."
+            }
+            $path
+          }
+
+          $nsis = Get-SigningTool 'https://github.com/tauri-apps/binary-releases/releases/download/nsis-3.11/nsis-3.11.zip' 'nsis.zip' 'c7d27f780ddb6cffb4730138cd1591e841f4b7edb155856901cdf5f214394fa1'
+          $sevenZipSetup = Get-SigningTool 'https://github.com/ip7z/7zip/releases/download/26.05/7z2605-x64.exe' '7z2605-x64.exe' 'fd99e86f57d8f429ef5ed045bf98315af962e2309b0f1ba87a147a44c71647d0'
+          Expand-Archive -LiteralPath $nsis -DestinationPath $tools.FullName
+          & 'C:\Program Files\7-Zip\7z.exe' x -y "-o$($tools.FullName)" $sevenZipSetup 7z.exe 7z.dll
+          if ($LASTEXITCODE -ne 0) { throw 'Could not unpack the pinned 7-Zip tools.' }
+
+          $stage = Join-Path $env:RUNNER_TEMP 'windows-build'
+          $sevenZip = Join-Path $tools.FullName '7z.exe'
+          $buildParameters = @{
+            Stage = $stage
+            InstallerScript = 'dist/seamly2d-installer.nsi'
+            MakeNsis = Join-Path $tools.FullName 'nsis-3.11\makensis.exe'
+            SevenZip = $sevenZip
+          }
+          if ($env:SIGN_WINDOWS_WITH_AZURE -eq 'true') {
+            $buildParameters.JsignJar = Get-SigningTool 'https://github.com/ebourg/jsign/releases/download/7.6/jsign-7.6.jar' 'jsign-7.6.jar' '6cf58aa080e7ff82656f320cff8d4a3bff30408df8766806dcba3740dd839fa5'
+            $java = Get-SigningTool 'https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_windows_hotspot_17.0.21.1_2.zip' 'java.zip' '739d8f2fd286dc2736d55cc8c9260980baefd275ad48cda242335bb0f08e0795'
+            Expand-Archive -LiteralPath $java -DestinationPath $tools.FullName
+            $buildParameters.Java = Join-Path $tools.FullName 'jdk-17.0.21.1+2-jre\bin\java.exe'
+            # Keep the access token in this step.
+            $env:AZURE_SIGNING_ACCESS_TOKEN = az account get-access-token --resource https://codesigning.azure.net --query accessToken --output tsv
+            if ($LASTEXITCODE -ne 0 -or -not $env:AZURE_SIGNING_ACCESS_TOKEN) {
+              throw 'Azure CLI could not get an Artifact Signing access token.'
+            }
+            Write-Output "::add-mask::$env:AZURE_SIGNING_ACCESS_TOKEN"
+          }
+          & ./.github/workflows/signing/build-windows-installer.ps1 @buildParameters
+
+          $archive = Join-Path $env:RUNNER_TEMP $env:RELEASE_FILE
+          $installer = Join-Path $stage 'Seamly2D-installer.exe'
+          & $sevenZip a $archive $installer
+          if ($LASTEXITCODE -ne 0) { throw 'Could not create the installer ZIP.' }
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ${{ matrix.release-file }}
+          path: ${{ runner.temp }}/${{ matrix.release-file }}
+          if-no-files-found: error
