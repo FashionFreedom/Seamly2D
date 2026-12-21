@@ -3,15 +3,12 @@ param(
     [string]$Stage,
     [Parameter(Mandatory)]
     [string]$InstallerScript,
-    [Parameter(Mandatory)]
     [string]$Java,
-    [Parameter(Mandatory)]
     [string]$JsignJar,
     [Parameter(Mandatory)]
     [string]$MakeNsis,
     [Parameter(Mandatory)]
-    [string]$SevenZip,
-    [string]$SelfSignedVerifier
+    [string]$SevenZip
 )
 
 $ErrorActionPreference = 'Stop'
@@ -20,6 +17,7 @@ $installerScriptPath = (Resolve-Path -LiteralPath $InstallerScript).Path
 $makeNsisPath = (Resolve-Path -LiteralPath $MakeNsis).Path
 $installer = Join-Path $stageDirectory 'Seamly2D-installer.exe'
 $signer = Join-Path $PSScriptRoot 'sign-windows.ps1'
+$useAzure = $env:SIGN_WINDOWS_WITH_AZURE -eq 'true'
 foreach ($name in 'Seamly2D-installer.exe', 'uninstall.exe', '$PLUGINSDIR') {
     if (Test-Path -LiteralPath (Join-Path $stageDirectory $name)) {
         throw "The Windows payload contains a reserved installer path: $name"
@@ -32,37 +30,6 @@ if ((Split-Path -Parent $scratchPath) -ne [IO.Path]::GetTempPath().TrimEnd('\', 
 }
 
 try {
-    $signingParameters = @{
-        Java = (Resolve-Path -LiteralPath $Java).Path
-        JsignJar = (Resolve-Path -LiteralPath $JsignJar).Path
-    }
-    if ($env:SIGN_WINDOWS_WITH_AZURE -ne 'true') {
-        $signingParameters.SelfSignedVerifier = (Resolve-Path -LiteralPath $SelfSignedVerifier).Path
-        $rsa = [Security.Cryptography.RSA]::Create(3072)
-        $request = [Security.Cryptography.X509Certificates.CertificateRequest]::new(
-            'CN=Seamly Windows Temporary Signing', $rsa, 'SHA256',
-            [Security.Cryptography.RSASignaturePadding]::Pkcs1)
-        $usages = [Security.Cryptography.OidCollection]::new()
-        [void]$usages.Add([Security.Cryptography.Oid]::new('1.3.6.1.5.5.7.3.3'))
-        $request.CertificateExtensions.Add(
-            [Security.Cryptography.X509Certificates.X509EnhancedKeyUsageExtension]::new($usages, $false))
-        $request.CertificateExtensions.Add(
-            [Security.Cryptography.X509Certificates.X509KeyUsageExtension]::new('DigitalSignature', $true))
-        $now = [DateTimeOffset]::UtcNow
-        $certificate = $request.CreateSelfSigned($now.AddDays(-1), $now.AddYears(1))
-        try {
-            $env:SEAMLY_TEMP_SIGNING_PASSWORD = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(24))
-            $signingParameters.SelfSignedPfx = Join-Path $scratchPath 'temporary-signing.pfx'
-            $signingParameters.CertificateChain = Join-Path $scratchPath 'temporary-signing.pem'
-            [IO.File]::WriteAllBytes($signingParameters.SelfSignedPfx,
-                $certificate.Export('Pkcs12', $env:SEAMLY_TEMP_SIGNING_PASSWORD))
-            Set-Content -LiteralPath $signingParameters.CertificateChain -Value $certificate.ExportCertificatePem() -Encoding ascii
-        } finally {
-            $certificate.Dispose()
-            $rsa.Dispose()
-        }
-    }
-
     $payload = @(Get-ChildItem -LiteralPath $stageDirectory -Recurse -File |
         Where-Object { $_.Extension -in '.exe', '.dll' })
     $payloadNames = $payload.Name
@@ -71,40 +38,54 @@ try {
         throw 'The payload must include Seamly2D, SeamlyMe, and the Xerces DLL.'
     }
 
-    & $signer -Path $stageDirectory @signingParameters
+    if ($useAzure) {
+        $signingParameters = @{
+            Java = (Resolve-Path -LiteralPath $Java).Path
+            JsignJar = (Resolve-Path -LiteralPath $JsignJar).Path
+        }
+        & $signer -Path $stageDirectory @signingParameters
+    }
     $hashes = @{}
     foreach ($file in $payload) {
         $relativePath = [IO.Path]::GetRelativePath($stageDirectory, $file.FullName)
         $hashes[$relativePath] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
     }
 
-    # Use a signed copy of the NSIS plug-in.
-    $pluginDirectory = (New-Item -ItemType Directory -Path (Join-Path $scratchPath 'plugins')).FullName
+    $pluginDirectory = Join-Path (Split-Path -Parent $makeNsisPath) 'Plugins\x86-unicode'
     $systemPlugin = Join-Path $pluginDirectory 'System.dll'
-    $stockSystemPlugin = Join-Path (Split-Path -Parent $makeNsisPath) 'Plugins\x86-unicode\System.dll'
-    Copy-Item -LiteralPath $stockSystemPlugin -Destination $systemPlugin
-    & $signer -Path $systemPlugin @signingParameters
+    if ($useAzure) {
+        # Keep the signing copy outside the NSIS tool directory.
+        $pluginDirectory = (New-Item -ItemType Directory -Path (Join-Path $scratchPath 'plugins')).FullName
+        Copy-Item -LiteralPath $systemPlugin -Destination $pluginDirectory
+        $systemPlugin = Join-Path $pluginDirectory 'System.dll'
+        & $signer -Path $systemPlugin @signingParameters
+    }
     $hashes['$PLUGINSDIR\System.dll'] = (Get-FileHash -LiteralPath $systemPlugin -Algorithm SHA256).Hash
 
-    # Keep a verified copy of the uninstaller for the hash check.
-    $signedUninstaller = Join-Path $scratchPath 'uninstall.exe'
-    $powerShell = Join-Path $PSHOME 'pwsh.exe'
-    $command = 'call "{0}" -NoProfile -NonInteractive -File "{1}" -SignedCopy "{2}"' -f $powerShell, $signer, $signedUninstaller
-    foreach ($parameter in $signingParameters.GetEnumerator()) {
-        $command += ' -{0} "{1}"' -f $parameter.Key, $parameter.Value
+    # Save the generated uninstaller for the hash check.
+    $generatedUninstaller = Join-Path $scratchPath 'uninstall.exe'
+    $command = 'copy /B /Y "%1" "{0}"' -f $generatedUninstaller
+    if ($useAzure) {
+        $powerShell = Join-Path $PSHOME 'pwsh.exe'
+        $command = 'call "{0}" -NoProfile -NonInteractive -File "{1}" -Path "%1" -SignedCopy "{2}"' -f $powerShell, $signer, $generatedUninstaller
+        foreach ($parameter in $signingParameters.GetEnumerator()) {
+            $command += ' -{0} "{1}"' -f $parameter.Key, $parameter.Value
+        }
     }
     $env:SEAMLY_NSIS_UNINSTALLER_COMMAND = $command
     Push-Location $scratchPath
     try {
-        & $makeNsisPath '/NOCONFIG' '/NOCD' '/DSEAMLY_SIGN_UNINSTALLER' `
+        & $makeNsisPath '/NOCONFIG' '/NOCD' '/DSEAMLY_CAPTURE_UNINSTALLER' `
             "/DSEAMLY_INSTALLER_STAGE=$stageDirectory" "/DSEAMLY_NSIS_PLUGIN_DIR=$pluginDirectory" $installerScriptPath
         if ($LASTEXITCODE -ne 0) { throw "NSIS failed with exit code $LASTEXITCODE." }
     } finally {
         Pop-Location
         Remove-Item -LiteralPath Env:SEAMLY_NSIS_UNINSTALLER_COMMAND
     }
-    $hashes['uninstall.exe'] = (Get-FileHash -LiteralPath $signedUninstaller -Algorithm SHA256).Hash
-    & $signer -Path $installer @signingParameters
+    $hashes['uninstall.exe'] = (Get-FileHash -LiteralPath $generatedUninstaller -Algorithm SHA256).Hash
+    if ($useAzure) {
+        & $signer -Path $installer @signingParameters
+    }
 
     $extracted = Join-Path $scratchPath 'extracted'
     $extraction = & $SevenZip x -y -tNsis "-o$extracted" $installer
@@ -115,11 +96,10 @@ try {
             $file = Join-Path (Join-Path $extracted '$INSTDIR') $relativePath
         }
         if ((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne $hashes[$relativePath]) {
-            throw "Installer payload differs from the signed file: $relativePath"
+            throw "Installer payload differs from the input file: $relativePath"
         }
     }
-    Write-Output "Verified $($hashes.Count) signed payload files, including both apps, Xerces, System.dll, and the uninstaller."
+    Write-Output "Verified $($hashes.Count) payload files, including both apps, Xerces, System.dll, and the uninstaller."
 } finally {
-    Remove-Item -LiteralPath Env:SEAMLY_TEMP_SIGNING_PASSWORD -ErrorAction SilentlyContinue
     Remove-Item -LiteralPath $scratchPath -Recurse -Force
 }

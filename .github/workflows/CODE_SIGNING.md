@@ -57,4 +57,6 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 
 On `develop`, scheduled CI signs both Windows installers with Azure and publishes the weekly release after all builds pass. To publish a manual release, select **Publish the release after CI passes**.
 
-CI builds the Windows files in a job without access to Azure. Only the separate release signing job can request an Azure token. The packaging job signs both apps, the DLLs, the NSIS System.dll plug-in, and the generated uninstaller. It signs the installer and verifies that the extracted files match the signed files. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.
+CI builds the Windows files in a job without access to Azure. Only the separate signing job can request an Azure token. Scheduled and manual runs on `develop` sign both apps, the DLLs, the NSIS System.dll plug-in, and the generated uninstaller. CI also signs the installer. A signing error or file mismatch blocks publication.
+
+Pull requests and branch builds package unsigned installers. CI verifies that the extracted files match the input files. Existing vendor signatures stay in the installer.
