@@ -1665,7 +1665,7 @@ p, li { spasi: pra-bungkus; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are larger than the paper size you selected for creating the Layout Image. Create a larger Layout Image then export to a tiled PDF file or other format for printing or other usage.</source>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
