@@ -221,7 +221,7 @@ bool MainWindowsNoGUI::LayoutSettings(VLayoutGenerator& lGenerator)
                 QApplication::alert(this);
             }
             break;
-        case LayoutErrors::ProcessStoped:
+        case LayoutErrors::ProcessStopped:
         case LayoutErrors::PrepareLayoutError:
         case LayoutErrors::EmptyPaperError:
             if (Application2D::isGUIMode())
@@ -255,7 +255,7 @@ void MainWindowsNoGUI::ErrorConsoleMode(const LayoutErrors &state)
                       "a custom size. Then use --format <formatnumber> to export the Layout Image "
                       "to a tiled PDF file or other file format for printing or other usage.");
             break;
-        case LayoutErrors::ProcessStoped:
+        case LayoutErrors::ProcessStopped:
         default:
             break;
     }

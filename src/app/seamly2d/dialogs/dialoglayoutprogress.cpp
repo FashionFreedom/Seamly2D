@@ -118,7 +118,7 @@ void DialogLayoutProgress::Error(const LayoutErrors &state)
                               "for creating the Layout Image. Create a larger Layout Image then export to "
                               "a tiled PDF file or other format for printing or other usage.");
             break;
-        case LayoutErrors::ProcessStoped:
+        case LayoutErrors::ProcessStopped:
         default:
             break;
     }
