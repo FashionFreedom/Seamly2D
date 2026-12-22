@@ -53,6 +53,7 @@
 
 #include <QtGlobal>
 #include <QLineF>
+#include <QMap>
 #include <QSharedDataPointer>
 #include <QSharedPointer>
 
@@ -73,6 +74,13 @@ struct NotchData
     bool         showSeamline {};
 };
 
+/// Seam allowance width formulas that the fold line replaced with 0, by node id.
+struct FoldLineSeamAllowance
+{
+    QMap<quint32, QString> before {}; ///< Before widths.
+    QMap<quint32, QString> after {};  ///< After widths.
+};
+
 class VPieceData;
 class VPieceNode;
 // template <class T> class QVector;
@@ -84,6 +92,11 @@ class VGrainlineData;
 class VContainer;
 class QPainterPath;
 class VPointF;
+
+namespace pattern_piece
+{
+class FoldLineGraphic;
+}
 
 class VPiece : public VAbstractPiece
 {
@@ -107,6 +120,27 @@ public:
 
     QVector<QPointF>         mainPathPoints(const VContainer *data) const;
     QVector<VPointF>         mainPathNodePoints(const VContainer *data, bool showExcluded = false) const;
+    static QVector<int>      foldLineNodeIndexes(const QVector<VPieceNode>& nodes, const VContainer* data);
+    static bool              isCurveBetweenFoldLineEnds(const QVector<VPieceNode>& nodes);
+    static bool              setFoldLineSeamAllowance(QVector<VPieceNode>& nodes, const VContainer* data,
+                                                      FoldLineSeamAllowance& replaced);
+    bool                     hasFoldLine(const VContainer* data) const;
+    QLineF                   foldLine(const VContainer* data) const;
+    QString                  foldLineLength() const;
+    void                     setFoldLineLength(const QString& formula);
+    QString                  foldLineWidth() const;
+    void                     setFoldLineWidth(const QString& formula);
+    QString                  foldLineArrowLength() const;
+    void                     setFoldLineArrowLength(const QString& formula);
+    QString                  foldLineArrowWidth() const;
+    void                     setFoldLineArrowWidth(const QString& formula);
+    static QString           defaultFoldLineLength(Unit unit);
+    static QString           defaultFoldLineWidth(Unit unit);
+    static QString           defaultFoldLineArrowLength(Unit unit);
+    static QString           defaultFoldLineArrowWidth(Unit unit);
+    pattern_piece::FoldLineGraphic foldLineGraphic(const VContainer* data) const;
+    static QLineF            foldLineOnCutLine(const QVector<QPointF>& cut_line, const QLineF& fold);
+    static QVector<QPointF>  openAtFoldLine(const QVector<QPointF>& points, const QLineF& fold);
     QVector<QPointF>         seamAllowancePoints(const VContainer *data) const;
     QVector<QPointF>         cutPathPoints(const VContainer *data) const;
     qreal                    seamlineLength(const VContainer* data) const;

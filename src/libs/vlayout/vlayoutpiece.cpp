@@ -55,6 +55,7 @@
 #include <QFont>
 #include <QFontMetrics>
 #include <QGraphicsPathItem>
+#include <QGraphicsSimpleTextItem>
 #include <QList>
 #include <QTransform>
 #include <QMessageLogger>
@@ -466,6 +467,8 @@ VLayoutPiece VLayoutPiece::Create(const VPiece &piece, const VContainer *pattern
         layoutPiece.setGrainline(grainlineGeom, pattern);
     }
 
+    layoutPiece.setFoldLine(piece.foldLine(pattern), piece.foldLineGraphic(pattern));
+
     layoutPiece.SetSAWidth(qApp->toPixel(piece.GetSAWidth()));
     layoutPiece.SetForbidFlipping(piece.IsForbidFlipping());
 
@@ -682,6 +685,46 @@ void VLayoutPiece::setGrainline(const VGrainlineData& data, const VContainer* pa
 QVector<QPointF> VLayoutPiece::getGrainline() const
 {
     return Map(d->grainlinePoints);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Sets the fold line and its arrow and label, in piece coordinates.
+/// @param fold_line fold line, node to node; a null line for a piece without one.
+/// @param graphic arrow and label; a null graphic draws only the fold line.
+void VLayoutPiece::setFoldLine(const QLineF& fold_line, const pattern_piece::FoldLineGraphic& graphic)
+{
+    d->m_fold_line = fold_line;
+    d->m_fold_line_graphic = graphic;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line, node to node, in layout coordinates; a null line for a piece without one.
+QLineF VLayoutPiece::getFoldLine() const
+{
+    return d->m_fold_line.isNull() ? QLineF() : d->transform.map(d->m_fold_line);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line out to the cut line, in layout coordinates.
+///
+/// The fold line has no seam allowance, so the cut line meets it past both nodes. A piece without a cut line gives
+/// getFoldLine().
+QLineF VLayoutPiece::getFoldLineOnCutLine() const
+{
+    if (d->m_fold_line.isNull() || !hasSeamAllowance() || hasSeamAllowanceBuiltIn() || d->seamAllowance.isEmpty())
+    {
+        return getFoldLine();
+    }
+    return d->transform.map(VPiece::foldLineOnCutLine(d->seamAllowance, d->m_fold_line));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns the fold line arrow and label in layout coordinates.
+///
+/// A mirrored piece moves the label to the mirrored place; the label text still reads upright.
+pattern_piece::FoldLineGraphic VLayoutPiece::getFoldLineGraphic() const
+{
+    return d->m_fold_line_graphic.mapped(d->transform);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -974,6 +1017,12 @@ QPainterPath VLayoutPiece::createMainPath() const
     // contour
     QVector<QPointF> points = getContourPoints();
 
+    if (!d->m_fold_line.isNull() && (!isHideSeamLine() || !hasSeamAllowance() || hasSeamAllowanceBuiltIn()))
+    {
+        // The fold line closes the outline.
+        return openAtFoldLine(d->contour);
+    }
+
     if (!isHideSeamLine() || not hasSeamAllowance() || hasSeamAllowanceBuiltIn())
     {
         path.moveTo(points.at(0));
@@ -994,7 +1043,12 @@ QPainterPath VLayoutPiece::createAllowancePath() const
     // seam allowance
     if (hasSeamAllowance())
     {
-        if (!hasSeamAllowanceBuiltIn())
+        if (!hasSeamAllowanceBuiltIn() && !d->m_fold_line.isNull())
+        {
+            // The fold line closes the cut line.
+            path.addPath(openAtFoldLine(d->seamAllowance));
+        }
+        else if (!hasSeamAllowanceBuiltIn())
         {
             // Draw seam allowance
             QVector<QPointF>points = getSeamAllowancePoints();
@@ -1103,6 +1157,7 @@ QGraphicsItem *VLayoutPiece::GetItem(bool textAsPaths) const
     createLabelItem(item, d->pieceLabel, d->m_tmPiece, textAsPaths);
     createLabelItem(item, d->patternInfo, d->m_tmPattern, textAsPaths);
     createGrainlineItem(item, textAsPaths);
+    createFoldLineItem(item, textAsPaths);
 
     return item;
 }
@@ -1230,6 +1285,90 @@ void VLayoutPiece::createGrainlineItem(QGraphicsItem *parent, bool textAsPaths) 
         path.lineTo(gPoints.at(i));
     }
     item->setPath(path);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Draws the fold line, its arrow and its label in the Preferences fold line style.
+/// @param parent piece item.
+/// @param text_as_paths true draws the label and the arrow heads as outlines, as the labels and the grainline.
+void VLayoutPiece::createFoldLineItem(QGraphicsItem* parent, bool text_as_paths) const
+{
+    SCASSERT(parent != nullptr)
+    if (d->m_fold_line.isNull())
+    {
+        return;
+    }
+
+    const QColor color(qApp->Settings()->getDefaultFoldLineColor());
+    const qreal line_weight = ToPixel(qApp->Settings()->getDefaultFoldLineLineweight(), Unit::Mm);
+    const Qt::PenStyle line_type = lineTypeToPenStyle(qApp->Settings()->getDefaultFoldLineLinetype());
+
+    // The fold line goes out to the cut line when the cut line shows.
+    const QLineF fold = qApp->Settings()->showSeamAllowances() ? getFoldLineOnCutLine() : getFoldLine();
+    QPainterPath fold_path;
+    fold_path.moveTo(fold.p1());
+    fold_path.lineTo(fold.p2());
+    QGraphicsPathItem* fold_item = new QGraphicsPathItem(parent);
+    fold_item->setData(ObjectName, QStringLiteral("foldLine"));
+    fold_item->setPath(fold_path);
+    fold_item->setPen(QPen(color, line_weight, line_type, Qt::FlatCap, Qt::RoundJoin));
+
+    const pattern_piece::FoldLineGraphic graphic = getFoldLineGraphic();
+    if (graphic.isNull())
+    {
+        return;
+    }
+
+    QPainterPath arrow_path;
+    arrow_path.addPolygon(QPolygonF(graphic.arrowLine()));
+    QGraphicsPathItem* arrow_item = new QGraphicsPathItem(parent);
+    arrow_item->setData(ObjectName, QStringLiteral("foldLineArrow"));
+    arrow_item->setPath(arrow_path);
+    arrow_item->setPen(QPen(color, line_weight, line_type, Qt::FlatCap, Qt::MiterJoin));
+
+    QPainterPath heads_path;
+    heads_path.addPolygon(QPolygonF(graphic.startArrowHead()));
+    heads_path.closeSubpath();
+    heads_path.addPolygon(QPolygonF(graphic.endArrowHead()));
+    heads_path.closeSubpath();
+    VGraphicsFillItem* heads_item = new VGraphicsFillItem(color, text_as_paths, parent);
+    heads_item->setData(ObjectName, QStringLiteral("foldLineArrow"));
+    heads_item->setPath(heads_path);
+
+    const QFont font = qApp->Settings()->getLabelFont();
+    if (text_as_paths)
+    {
+        QGraphicsPathItem* label_item = new QGraphicsPathItem(parent);
+        label_item->setData(ObjectName, QStringLiteral("foldLineLabel"));
+        label_item->setPath(graphic.labelPath(font));
+        label_item->setPen(QPen(color, widthHairLine));
+        label_item->setBrush(QBrush(Qt::NoBrush));
+        return;
+    }
+
+    // Pen and brush as the piece labels have them.
+    QGraphicsSimpleTextItem* label_item = new QGraphicsSimpleTextItem(parent);
+    label_item->setData(ObjectName, QStringLiteral("foldLineLabel"));
+    label_item->setFont(graphic.labelFont(font));
+    label_item->setText(pattern_piece::FoldLineGraphic::labelText());
+    label_item->setPen(QPen(color));
+    label_item->setBrush(QBrush(color));
+    label_item->setTransform(graphic.labelTransform(label_item->boundingRect().size()));
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+/// @brief Returns a closed line without its edges on the fold line, in layout coordinates.
+/// @param points closed line in piece coordinates.
+QPainterPath VLayoutPiece::openAtFoldLine(const QVector<QPointF>& points) const
+{
+    const QVector<QPointF> open = VPiece::openAtFoldLine(points, d->m_fold_line);
+    QPainterPath path;
+    for (int i = 0; i < open.size(); ++i)
+    {
+        const QPointF point = d->transform.map(open.at(i));
+        i == 0 ? path.moveTo(point) : path.lineTo(point);
+    }
+    return path;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

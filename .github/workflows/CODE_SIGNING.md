@@ -28,6 +28,8 @@ See Microsoft’s [Artifact Signing quickstart](https://learn.microsoft.com/en-u
 | Audience | `api://AzureADTokenExchange` |
 | Subject | `repo:FashionFreedom/Seamly2D:ref:refs/heads/develop` |
 
+Match the subject from the Azure sign-in log exactly. The Seamly2D repository currently sends the name-based subject in the table.
+
 Grant **Artifact Signing Certificate Profile Signer** to the app’s service principal. Scope the role to the Public Trust certificate profile.
 
 See Microsoft’s [GitHub OIDC setup](https://github.com/Azure/artifact-signing-action/blob/main/docs/OIDC.md) and [profile role assignments](https://learn.microsoft.com/en-us/azure/artifact-signing/tutorial-assign-roles).
@@ -47,9 +49,14 @@ Open **Settings → Secrets and variables → Actions → Variables**.
 
 ## Test before publishing
 
-1. Dispatch **CI** on `develop`. Clear **Publish the release after CI passes**.
-2. Confirm that both Windows jobs sign and verify their artifacts.
-3. Install the x64 artifact on Windows 11 with Smart App Control enabled.
-4. Launch Seamly2D and SeamlyMe. Confirm that both apps open.
+1. Dispatch **CI** on `develop`. Leave **Publish the release after CI passes** clear.
+2. Confirm that both Windows jobs pass Azure sign-in, signing, and installer verification.
+3. Confirm that GitHub skips the **publish** job.
+4. Download `Seamly2D-windows.zip` for x64 and `Seamly2D-win-arm64.zip` for ARM64.
+5. Test each installer on Windows 11 with Smart App Control enabled. Launch Seamly2D and SeamlyMe, then run the uninstaller.
 
-CI signs and verifies both apps and the bundled DLLs before NSIS packages them. NSIS signs the generated uninstaller before it adds it to the installer. CI signs the installer, extracts it, and checks the payload and uninstaller against the signed files. A signing error or file mismatch blocks publication. Pull requests and feature-branch test builds use temporary self-signing.
+On `develop`, scheduled CI signs both Windows installers with Azure and publishes the weekly release after all builds pass. To publish a manual release, select **Publish the release after CI passes**.
+
+CI builds the Windows files in a job without access to Azure. Only the separate signing job can request an Azure token. Scheduled and manual runs on `develop` sign both apps, the DLLs, the NSIS System.dll plug-in, and the generated uninstaller. CI also signs the installer. A signing error or file mismatch blocks publication.
+
+Pull requests and branch builds package unsigned installers. CI verifies that the extracted files match the input files. Existing vendor signatures stay in the installer.
