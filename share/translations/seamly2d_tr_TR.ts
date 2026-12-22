@@ -1653,10 +1653,6 @@ p, li { boşluk: ön sarma; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Yaratılış düzeni için veriler hazırlanamadı</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>Bir Düzen Oluştur</translation>
     </message>
@@ -1665,12 +1661,16 @@ p, li { boşluk: ön sarma; }
         <translation>Düzenlenen iş parçaları: %1&apos;den %2&apos;ye</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;İş parçaları için en iyi pozisyonu buluyorum. Lütfen bekleyin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Bir veya daha fazla desen parçası seçtiğiniz kağıt formatından daha büyük. Lütfen daha büyük bir kağıt formatı seçin.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for creating the Layout Image. Create a larger Layout Image then export to a tiled PDF file or other format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;İş parçaları için en iyi pozisyonu buluyorum. Lütfen bekleyin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7384,16 +7384,20 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Düzen, son desen değişikliğinden bu yana güncellenmedi. Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Yaratılış düzeni için veriler hazırlanamadı</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>Yazıcı %1 açılamıyor</translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>Çok sayfalı belgenin önizlemesi için tüm sayfaların aynı boyutta olması gerekir.</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7410,10 +7414,6 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Bir yol oluşturulamıyor</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Bir veya daha fazla desen parçası seçtiğiniz kağıt formatından daha büyük. Lütfen daha büyük bir kağıt formatı seçin.</translation>
     </message>
 </context>
 <context>

@@ -243,13 +243,17 @@ void MainWindowsNoGUI::ErrorConsoleMode(const LayoutErrors &state)
         case LayoutErrors::NoError:
             return;
         case LayoutErrors::PrepareLayoutError:
-            qCritical() << tr("Couldn't prepare data for creation layout");
+            qCritical() << tr("Could not prepare data for creating the Layout Image.");
             break;
         case LayoutErrors::EmptyPaperError:
-            qCritical() << tr("One or more pattern pieces are bigger than the paper format you selected. "
-                              "Return to the Layout dialog and select a larger paper size, such as a wide paper roll "
-                              "or a custom size, to create a Layout Image large enough to hold all pattern pieces. "
-                              "Then export the Layout Image as a tiled PDF for printing.");
+            qCritical().noquote()
+                << tr("One or more pattern pieces are larger than the paper size you selected "
+                      "for the Layout Image. To create a Layout Image large enough to contain "
+                      "all pattern pieces, select a larger paper size: "
+                      "Use --pageformat <papersize> to select a larger standard size, "
+                      "or use --pagew <width> --pageh <height> --pageunits <unit> to define "
+                      "a custom size. Then use --format <formatnumber> to export the Layout Image "
+                      "to a tiled PDF file or other file format for printing or other usage.");
             break;
         case LayoutErrors::ProcessStoped:
         default:

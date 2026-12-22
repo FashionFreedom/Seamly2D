@@ -1653,10 +1653,6 @@ p, li { 空白:预换行； }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>无法为创建排版准备数据</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>创建排版</translation>
     </message>
@@ -1665,12 +1661,16 @@ p, li { 空白:预换行； }
         <translation>已排列的裁片:%1 来自 %2</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;寻找裁片的最佳位置。请稍等。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>一个或多个裁片大于您选择的纸张格式。请选择更大的纸张格式.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for creating the Layout Image. Create a larger Layout Image then export to a tiled PDF file or other format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;寻找裁片的最佳位置。请稍等。&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7382,16 +7382,20 @@ Press enter to temporarily add it to the list.</source>
         <translation>自上次裁片修改以来，排版未更新。您想继续吗?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>无法为创建排版准备数据</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>无法打开打印机 %1</translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>为了预览多页文档，所有工作表应具有相同的尺寸.</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7408,10 +7412,6 @@ Press enter to temporarily add it to the list.</source>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>无法创建路径</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>一个或多个样板大于您选择的纸张格式。请选择更大的纸张格式.</translation>
     </message>
 </context>
 <context>

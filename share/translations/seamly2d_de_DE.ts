@@ -1638,10 +1638,6 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Daten für die Erstellung des Layouts konnten nicht vorbereitet werden</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>Ein Layout erstellen</translation>
     </message>
@@ -1650,12 +1646,16 @@ p, li { white-space: pre-wrap; }
         <translation>Angeordnete Schnittteile: %1 von %2</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Suche beste Position für Schnittteile. Bitte warten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Ein oder mehrere Schnittteile sind größer als das ausgewählte Papierformat. Bitte ein größeres Papierformat wählen.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for creating the Layout Image. Create a larger Layout Image then export to a tiled PDF file or other format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Suche beste Position für Schnittteile. Bitte warten.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7367,16 +7367,20 @@ Drücken Sie die Eingabetaste, um ihn vorübergehend in die Liste aufzunehmen.</
         <translation>Das Layout wurde seit der letzten Schnitteiländerung nicht aktualisiert. Möchtest Du fortfahren?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Daten für die Erstellung des Layouts konnten nicht vorbereitet werden</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>Drucker %1 kann nicht geöffnet werden</translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>Für die Vorschau eines mehrseitigen Dokuments sollten alle Blätter die gleiche Größe haben.</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7393,10 +7397,6 @@ Drücken Sie die Eingabetaste, um ihn vorübergehend in die Liste aufzunehmen.</
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Ein Verzeichnis kann nicht erstellt werden</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Ein oder mehrere Schnittteile sind größer als das ausgewählte Papierformat. Wähle ein größeres.</translation>
     </message>
 </context>
 <context>

@@ -1653,10 +1653,6 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Nu s-au putut pregăti datele pentru crearea unei schițe</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>Creează un aspect</translation>
     </message>
@@ -1665,12 +1661,16 @@ p, li { white-space: pre-wrap; }
         <translation>Piese de lucru aranjate: %1 din %2</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se caută cea mai bună poziție pentru piesele de lucru. Vă rugăm să așteptați.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Una sau mai multe piese de model sunt mai mari decât formatul de hârtie selectat. Vă rugăm să selectați un format de hârtie mai mare.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for creating the Layout Image. Create a larger Layout Image then export to a tiled PDF file or other format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Se caută cea mai bună poziție pentru piesele de lucru. Vă rugăm să așteptați.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7387,16 +7387,20 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
         <translation>Aspectul nu a fost actualizat de la ultima modificare a modelului. Doriți să continuați?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Nu s-au putut pregăti datele pentru crearea unei schițe</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>Nu se poate deschide imprimanta %1</translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>Pentru previzualizarea documentelor cu mai multe pagini, toate foile trebuie să aibă aceeași dimensiune.</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7413,10 +7417,6 @@ Apăsați Enter pentru a-l adăuga temporar la listă.</translation>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Nu se poate crea o cale</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Una sau mai multe piese de model sunt mai mari decât formatul de hârtie selectat. Vă rugăm să selectați un format de hârtie mai mare.</translation>
     </message>
 </context>
 <context>

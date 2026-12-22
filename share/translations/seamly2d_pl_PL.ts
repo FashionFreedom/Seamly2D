@@ -1665,12 +1665,12 @@ p, li { white-space: pre-wrap; }
         <translation>Uporządkowane elementy obrabiane: %1 z %2</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Nie można przygotować danych do układu tworzenia</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Jeden lub więcej elementów wzoru jest większych niż wybrany format papieru. Proszę wybrać większy format papieru.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for creating the Layout Image. Create a larger Layout Image then export to a tiled PDF file or other format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7354,12 +7354,12 @@ Czy chcesz zapisać zmiany?</translation>
 <context>
     <name>MainWindowsNoGUI</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Nie można przygotować danych do układu tworzenia</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Jeden lub więcej elementów wzoru jest większych niż wybrany format papieru. Proszę wybrać większy format papieru.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Can&apos;t create a path</source>
