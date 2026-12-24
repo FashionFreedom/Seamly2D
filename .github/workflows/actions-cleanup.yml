@@ -1,0 +1,68 @@
+name: Actions Storage Cleanup
+
+# Each week, this workflow deletes workflow runs, with their logs and artifacts, older than 90 days.
+# For a description, see README_WORKFLOWS.md in this folder.
+
+on:
+  schedule:
+    # 00:00 UTC each Sunday
+    - cron: '0 0 * * 0'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: actions-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Delete old workflow runs
+    # Forks do not run this job.
+    if: github.repository == 'fashionfreedom/seamly2d'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      REPO: ${{ github.repository }}
+      RETENTION_DAYS: 90
+      # GITHUB_TOKEN allows 1000 API requests per hour. The next run deletes the rest.
+      MAX_DELETES: 900
+    steps:
+      - name: Delete workflow runs older than 90 days
+        run: |
+          cutoff=$(date -u -d "$RETENTION_DAYS days ago" +%Y-%m-%dT%H:%M:%SZ)
+          echo "Cutoff: $cutoff"
+
+          # Read the full list before the first delete.
+          # A delete during pagination moves runs between pages, and the loop skips them.
+          # %3C is "<". The API returns at most 1000 runs for a "created" query.
+          gh api --paginate \
+            "repos/$REPO/actions/runs?status=completed&per_page=100&created=%3C$cutoff" \
+            --jq '.workflow_runs[].id' > run-ids.txt
+
+          found=$(wc -l < run-ids.txt)
+          deleted=0
+          failed=0
+          for id in $(head -n "$MAX_DELETES" run-ids.txt); do
+            if gh api -X DELETE "repos/$REPO/actions/runs/$id" --silent; then
+              deleted=$((deleted + 1))
+            else
+              failed=$((failed + 1))
+              echo "::warning::Could not delete run $id"
+            fi
+          done
+
+          {
+            echo "### Actions storage cleanup"
+            echo "- Cutoff: $cutoff"
+            echo "- Runs found: $found"
+            echo "- Runs deleted: $deleted"
+            echo "- Deletes failed: $failed"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Found $found, deleted $deleted, failed $failed."
+
+          if [ "$failed" -gt 0 ]; then
+            exit 1
+          fi
