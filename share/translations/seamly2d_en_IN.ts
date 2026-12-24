@@ -9,15 +9,15 @@
     </message>
     <message>
         <source>Left to right</source>
-        <translation type="unfinished"></translation>
+        <translation>Left to right</translation>
     </message>
     <message>
         <source>Right to left</source>
-        <translation type="unfinished"></translation>
+        <translation>Right to left</translation>
     </message>
     <message>
         <source>Automatic</source>
-        <translation type="unfinished">Automatic</translation>
+        <translation>Automatic</translation>
     </message>
     <message>
         <source>Built on %1 at %2</source>
@@ -25,103 +25,103 @@
     </message>
     <message>
         <source>About</source>
-        <translation type="unfinished"></translation>
+        <translation>About</translation>
     </message>
     <message>
         <source>Copy build data to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy build data to clipboard</translation>
     </message>
     <message>
         <source>Seamly 2D</source>
-        <translation type="unfinished"></translation>
+        <translation>Seamly 2D</translation>
     </message>
     <message>
         <source>Version</source>
-        <translation type="unfinished"></translation>
+        <translation>Version</translation>
     </message>
     <message>
         <source>Build date:</source>
-        <translation type="unfinished"></translation>
+        <translation>Build date:</translation>
     </message>
     <message>
         <source>Qt Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Qt Version:</translation>
     </message>
     <message>
         <source>Compiler:</source>
-        <translation type="unfinished"></translation>
+        <translation>Compiler:</translation>
     </message>
     <message>
         <source>System</source>
-        <translation type="unfinished"></translation>
+        <translation>System</translation>
     </message>
     <message>
         <source>Revision:</source>
-        <translation type="unfinished"></translation>
+        <translation>Revision:</translation>
     </message>
     <message>
         <source>Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>Version:</translation>
     </message>
     <message>
         <source>Architecture</source>
-        <translation type="unfinished"></translation>
+        <translation>Architecture</translation>
     </message>
     <message>
         <source>OS Version:</source>
-        <translation type="unfinished"></translation>
+        <translation>OS Version:</translation>
     </message>
     <message>
         <source>Locale</source>
-        <translation type="unfinished"></translation>
+        <translation>Locale</translation>
     </message>
     <message>
         <source>Country:</source>
-        <translation type="unfinished"></translation>
+        <translation>Country:</translation>
     </message>
     <message>
         <source>Decimal point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal point:</translation>
     </message>
     <message>
         <source>Script name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Script name:</translation>
     </message>
     <message>
         <source>System codec:</source>
-        <translation type="unfinished"></translation>
+        <translation>System codec:</translation>
     </message>
     <message>
         <source>Language:</source>
-        <translation type="unfinished"></translation>
+        <translation>Language:</translation>
     </message>
     <message>
         <source>Text direction:</source>
-        <translation type="unfinished"></translation>
+        <translation>Text direction:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Positive sign:</source>
-        <translation type="unfinished"></translation>
+        <translation>Positive sign:</translation>
     </message>
     <message>
         <source>Negative sign:</source>
-        <translation type="unfinished"></translation>
+        <translation>Negative sign:</translation>
     </message>
     <message>
         <source>Application</source>
-        <translation type="unfinished"></translation>
+        <translation>Application</translation>
     </message>
     <message>
         <source>Arguments:</source>
-        <translation type="unfinished"></translation>
+        <translation>Arguments:</translation>
     </message>
     <message>
         <source>Contributors</source>
-        <translation type="unfinished"></translation>
+        <translation>Contributors</translation>
     </message>
     <message>
         <source>Check For Updates</source>
@@ -129,22 +129,22 @@
     </message>
     <message>
         <source>Downloading installer %p% complete</source>
-        <translation type="unfinished"></translation>
+        <translation>Downloading installer %p% complete</translation>
     </message>
     <message>
         <source>unknown</source>
-        <translation type="unfinished">unknown</translation>
+        <translation>unknown</translation>
     </message>
     <message>
         <source>Website:</source>
-        <translation type="unfinished"></translation>
+        <translation>Website:</translation>
     </message>
 </context>
 <context>
     <name>AddDraftBlock</name>
     <message>
         <source>add draft block %1</source>
-        <translation type="unfinished"></translation>
+        <translation>add draft block %1</translation>
     </message>
 </context>
 <context>
@@ -158,21 +158,21 @@
     <name>AddGroupItem</name>
     <message>
         <source>Add item to group</source>
-        <translation type="unfinished"></translation>
+        <translation>Add item to group</translation>
     </message>
 </context>
 <context>
     <name>AddImage</name>
     <message>
         <source>add image</source>
-        <translation type="unfinished"></translation>
+        <translation>add image</translation>
     </message>
 </context>
 <context>
     <name>AddPiece</name>
     <message>
         <source>add piece</source>
-        <translation type="unfinished"></translation>
+        <translation>add piece</translation>
     </message>
 </context>
 <context>
@@ -186,49 +186,49 @@
     <name>AddToGroupDialog</name>
     <message>
         <source>Add to Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Add to Group</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Add a new group to the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a new group to the list</translation>
     </message>
     <message>
         <source>Name Exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Name Exists</translation>
     </message>
     <message>
         <source>The action can&apos;t be completed because the group name already exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>The action can&apos;t be completed because the group name already exists.</translation>
     </message>
 </context>
 <context>
     <name>AnchorPointDialog</name>
     <message>
         <source>Anchor Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Anchor Point</translation>
     </message>
     <message>
         <source>Anchor Point tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Anchor Point tool</translation>
     </message>
     <message>
         <source>Point:</source>
-        <translation type="unfinished">Point:</translation>
+        <translation>Point:</translation>
     </message>
     <message>
         <source>Piece:</source>
-        <translation type="unfinished">Piece:</translation>
+        <translation>Piece:</translation>
     </message>
 </context>
 <context>
     <name>AnchorPointTool</name>
     <message>
         <source>add anchor point</source>
-        <translation type="unfinished"></translation>
+        <translation>add anchor point</translation>
     </message>
 </context>
 <context>
@@ -377,71 +377,71 @@
     </message>
     <message>
         <source>Base Point</source>
-        <translation type="unfinished">Base Point</translation>
+        <translation>Base Point</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>X coordinate:</source>
-        <translation type="unfinished"></translation>
+        <translation>X coordinate:</translation>
     </message>
     <message>
         <source>Y coordinate:</source>
-        <translation type="unfinished"></translation>
+        <translation>Y coordinate:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
     <name>BasePointTool</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>CalculatorDialog</name>
     <message>
         <source>Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculator</translation>
     </message>
 </context>
 <context>
     <name>CalculatorUtil</name>
     <message>
         <source>Backspace</source>
-        <translation type="unfinished"></translation>
+        <translation>Backspace</translation>
     </message>
     <message>
         <source>Clear</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear</translation>
     </message>
     <message>
         <source>Clear All</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear All</translation>
     </message>
     <message>
         <source>Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculator</translation>
     </message>
 </context>
 <context>
     <name>DecimalChartDialog</name>
     <message>
         <source>Decimal Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Chart</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -456,7 +456,18 @@ p, li { white-space: pre-wrap; }
 &lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;11/16 = .6875&lt;/span&gt;&lt;/p&gt;
 &lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;13/16 = .8125&lt;/span&gt;&lt;/p&gt;
 &lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;15/16 = .9375&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt; 1/16 = .0625&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt; 3/16 = .1875&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt; 5/16 = .3125&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt; 7/16 = .4375&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt; 9/16 = .5625&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;11/16 = .6875&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;13/16 = .8125&lt;/span&gt;&lt;/p&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;15/16 = .9375&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -464,7 +475,11 @@ p, li { white-space: pre-wrap; }
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;  font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p align=&quot;center&quot; style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;1/8 = .125&lt;br /&gt;2/8 = .250&lt;br /&gt;3/8 = .375&lt;br /&gt;4/8 = .500&lt;br /&gt;5/8 = .625&lt;br /&gt;6/8 = .750&lt;br /&gt;7/8 = .875&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;  font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:12px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt;&quot;&gt;1/8 = .125&lt;br /&gt;2/8 = .250&lt;br /&gt;3/8 = .375&lt;br /&gt;4/8 = .500&lt;br /&gt;5/8 = .625&lt;br /&gt;6/8 = .750&lt;br /&gt;7/8 = .875&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -485,7 +500,7 @@ p, li { white-space: pre-wrap; }
     <name>DeleteDraftBlock</name>
     <message>
         <source>delete draft block %1</source>
-        <translation type="unfinished"></translation>
+        <translation>delete draft block %1</translation>
     </message>
 </context>
 <context>
@@ -499,43 +514,43 @@ p, li { white-space: pre-wrap; }
     <name>DialogAboutSeamlyMe</name>
     <message>
         <source>About SeamlyMe</source>
-        <translation type="unfinished">About SeamlyMe</translation>
+        <translation>About SeamlyMe</translation>
     </message>
     <message>
         <source>SeamlyMe version</source>
-        <translation type="unfinished">SeamlyMe version</translation>
+        <translation>SeamlyMe version</translation>
     </message>
     <message>
         <source>Build revision: %1</source>
-        <translation type="unfinished">Build revision: %1</translation>
+        <translation>Build revision: %1</translation>
     </message>
     <message>
         <source>This program is part of Seamly2D project.</source>
-        <translation type="unfinished">This program is part of Seamly2D project.</translation>
+        <translation>This program is part of Seamly2D project.</translation>
     </message>
     <message>
         <source>Downloading installer %p% complete</source>
-        <translation type="unfinished"></translation>
+        <translation>Downloading installer %p% complete</translation>
     </message>
     <message>
         <source>Check For Updates</source>
-        <translation type="unfinished">Check For Updates</translation>
+        <translation>Check For Updates</translation>
     </message>
     <message>
         <source>Cannot open your default browser</source>
-        <translation type="unfinished">Cannot open your default browser</translation>
+        <translation>Cannot open your default browser</translation>
     </message>
     <message>
         <source>Built on %1 at %2</source>
-        <translation type="unfinished">Built on %1 at %2</translation>
+        <translation>Built on %1 at %2</translation>
     </message>
     <message>
         <source>Web site : %1</source>
-        <translation type="unfinished">Web site : %1</translation>
+        <translation>Web site : %1</translation>
     </message>
     <message>
         <source>unknown</source>
-        <translation type="unfinished">unknown</translation>
+        <translation>unknown</translation>
     </message>
 </context>
 <context>
@@ -582,43 +597,43 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Point - On Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Line</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -685,31 +700,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Arc - Radius and Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Angles</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -772,31 +787,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Arc - Radius and Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Length</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -843,43 +858,43 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Point - On Bisector</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Bisector</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -926,83 +941,83 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Curve - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Fixed</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished">Options</translation>
+        <translation>Options</translation>
     </message>
     <message>
         <source>Smooth curve:</source>
-        <translation type="unfinished"></translation>
+        <translation>Smooth curve:</translation>
     </message>
     <message>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>No</translation>
     </message>
     <message>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Yes</translation>
     </message>
     <message>
         <source>Adjust length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjust length:</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Off</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>End</translation>
     </message>
     <message>
         <source>Both</source>
-        <translation type="unfinished">Both</translation>
+        <translation>Both</translation>
     </message>
     <message>
         <source>Curve length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve length:</translation>
     </message>
     <message>
         <source>Formula wizard</source>
-        <translation type="unfinished">Formula wizard</translation>
+        <translation>Formula wizard</translation>
     </message>
     <message>
         <source>Curve arc length formula (applied if filled)</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve arc length formula (applied if filled)</translation>
     </message>
     <message>
         <source>Edit curve length</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit curve length</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Length can&apos;t be negative</source>
-        <translation type="unfinished">Length can&apos;t be negative</translation>
+        <translation>Length can&apos;t be negative</translation>
     </message>
 </context>
 <context>
@@ -1029,27 +1044,27 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Spline - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Fixed</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Path:</source>
-        <translation type="unfinished">Path:</translation>
+        <translation>Path:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
 </context>
 <context>
@@ -1084,43 +1099,43 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Intersect - Curve and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect - Curve and Axis</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -1151,47 +1166,47 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - On Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Arc</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Direction :</source>
-        <translation type="unfinished"></translation>
+        <translation>Direction :</translation>
     </message>
     <message>
         <source>Forward (from start point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Forward (from start point)</translation>
     </message>
     <message>
         <source>Backward (from end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Backward (from end point)</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
 </context>
 <context>
@@ -1222,47 +1237,47 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - On Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Curve</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Direction :</source>
-        <translation type="unfinished"></translation>
+        <translation>Direction :</translation>
     </message>
     <message>
         <source>Forward (from start point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Forward (from start point)</translation>
     </message>
     <message>
         <source>Backward (from end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Backward (from end point)</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
 </context>
 <context>
@@ -1293,66 +1308,66 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - On Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Spline</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Direction :</source>
-        <translation type="unfinished"></translation>
+        <translation>Direction :</translation>
     </message>
     <message>
         <source>Forward (from start point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Forward (from start point)</translation>
     </message>
     <message>
         <source>Backward (from end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Backward (from end point)</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
 </context>
 <context>
     <name>DialogDateTimeFormats</name>
     <message>
         <source>Label date time editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Label date time editor</translation>
     </message>
     <message>
         <source>Format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Format:</translation>
     </message>
     <message>
         <source>Insert a format</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert a format</translation>
     </message>
     <message>
         <source>&lt;empty&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;empty&gt;</translation>
     </message>
 </context>
 <context>
@@ -1435,31 +1450,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Arc - Elliptical</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Elliptical</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -1498,43 +1513,43 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Point - Length and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Length and Angle</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -1592,47 +1607,47 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Point - Intersect Line and Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Line and Perpendicular</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>First point:</source>
-        <translation type="unfinished">First point:</translation>
+        <translation>First point:</translation>
     </message>
     <message>
         <source>Second point:</source>
-        <translation type="unfinished">Second point:</translation>
+        <translation>Second point:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -1674,51 +1689,51 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Line - Between Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Line - Between Points</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished">Length:</translation>
+        <translation>Length:</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Angle:</source>
-        <translation type="unfinished">Angle:</translation>
+        <translation>Angle:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Line_</source>
-        <translation type="unfinished">Line_</translation>
+        <translation>Line_</translation>
     </message>
 </context>
 <context>
@@ -1753,23 +1768,23 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - Intersect Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Lines</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -1816,51 +1831,51 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Intersect - Line and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect - Line and Axis</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>First point:</source>
-        <translation type="unfinished">First point:</translation>
+        <translation>First point:</translation>
     </message>
     <message>
         <source>Second point:</source>
-        <translation type="unfinished">Second point:</translation>
+        <translation>Second point:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -1871,93 +1886,93 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>ME Database - Add known measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>ME Database - Add known measurement</translation>
     </message>
     <message>
         <source>Find:</source>
-        <translation type="unfinished">Find:</translation>
+        <translation>Find:</translation>
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished">Search</translation>
+        <translation>Search</translation>
     </message>
 </context>
 <context>
     <name>DialogMirrorByAxis</name>
     <message>
         <source>Mirror by Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Axis</translation>
     </message>
     <message>
         <source>Axis point:</source>
-        <translation type="unfinished">Axis point:</translation>
+        <translation>Axis point:</translation>
     </message>
     <message>
         <source>Suffix:</source>
-        <translation type="unfinished">Suffix:</translation>
+        <translation>Suffix:</translation>
     </message>
     <message>
         <source>Axis type:</source>
-        <translation type="unfinished">Axis type:</translation>
+        <translation>Axis type:</translation>
     </message>
     <message>
         <source>Select axis rotation point</source>
-        <translation type="unfinished"></translation>
+        <translation>Select axis rotation point</translation>
     </message>
     <message>
         <source>Select axis rotation point that is not part of the list of objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Select axis rotation point that is not part of the list of objects</translation>
     </message>
     <message>
         <source>Vertical axis</source>
-        <translation type="unfinished">Vertical axis</translation>
+        <translation>Vertical axis</translation>
     </message>
     <message>
         <source>Horizontal axis</source>
-        <translation type="unfinished">Horizontal axis</translation>
+        <translation>Horizontal axis</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
 </context>
 <context>
     <name>DialogMirrorByLine</name>
     <message>
         <source>Mirror by Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Line</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>First line point:</source>
-        <translation type="unfinished">First line point:</translation>
+        <translation>First line point:</translation>
     </message>
     <message>
         <source>Second line point:</source>
-        <translation type="unfinished">Second line point:</translation>
+        <translation>Second line point:</translation>
     </message>
     <message>
         <source>Suffix:</source>
-        <translation type="unfinished">Suffix:</translation>
+        <translation>Suffix:</translation>
     </message>
     <message>
         <source>Select first mirror line point</source>
-        <translation type="unfinished"></translation>
+        <translation>Select first mirror line point</translation>
     </message>
     <message>
         <source>Select first mirror line point that is not part of the list of objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Select first mirror line point that is not part of the list of objects</translation>
     </message>
     <message>
         <source>Select second mirror line point</source>
-        <translation type="unfinished"></translation>
+        <translation>Select second mirror line point</translation>
     </message>
     <message>
         <source>Select second mirror line point that is not part of the list of objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Select second mirror line point that is not part of the list of objects</translation>
     </message>
 </context>
 <context>
@@ -2000,27 +2015,27 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Origin Point:</source>
-        <translation type="unfinished">Origin Point:</translation>
+        <translation>Origin Point:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Rotation:</source>
-        <translation type="unfinished">Rotation:</translation>
+        <translation>Rotation:</translation>
     </message>
     <message>
         <source>Center point</source>
-        <translation type="unfinished">Center point</translation>
+        <translation>Center point</translation>
     </message>
     <message>
         <source>Edit rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit rotation</translation>
     </message>
 </context>
 <context>
@@ -2051,11 +2066,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation>Millimeters</translation>
     </message>
     <message>
         <source>Draft block name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft block name:</translation>
     </message>
 </context>
 <context>
@@ -2094,47 +2109,47 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Point - On Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Perpendicular</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Rotation:</source>
-        <translation type="unfinished">Rotation:</translation>
+        <translation>Rotation:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -2257,51 +2272,51 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>From multisize measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>From multisize measurements</translation>
     </message>
     <message>
         <source>Pattern</source>
-        <translation type="unfinished">Pattern</translation>
+        <translation>Pattern</translation>
     </message>
     <message>
         <source>For technical notes</source>
-        <translation type="unfinished"></translation>
+        <translation>For technical notes</translation>
     </message>
     <message>
         <source>Label data</source>
-        <translation type="unfinished"></translation>
+        <translation>Label data</translation>
     </message>
     <message>
         <source>Label template:</source>
-        <translation type="unfinished"></translation>
+        <translation>Label template:</translation>
     </message>
     <message>
         <source>Edit pattern label</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit pattern label</translation>
     </message>
     <message>
         <source>Edit template</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit template</translation>
     </message>
     <message>
         <source>Date format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Date format:</translation>
     </message>
     <message>
         <source>Time format:</source>
-        <translation type="unfinished"></translation>
+        <translation>Time format:</translation>
     </message>
     <message>
         <source>Save label data.</source>
-        <translation type="unfinished"></translation>
+        <translation>Save label data.</translation>
     </message>
     <message>
         <source>Label data were changed. Do you want to save them before editing label template?</source>
-        <translation type="unfinished"></translation>
+        <translation>Label data were changed. Do you want to save them before editing label template?</translation>
     </message>
     <message>
         <source>Pattern preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern preferences</translation>
     </message>
 </context>
 <context>
@@ -2324,23 +2339,23 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - Intersect Arc and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Tangent</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -2363,23 +2378,23 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arcs</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -2398,31 +2413,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Curves</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Vertical take:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertical take:</translation>
     </message>
     <message>
         <source>Horizontal take:</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontal take:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -2433,19 +2448,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Application Preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>Application Preferences</translation>
     </message>
     <message>
         <source>General</source>
-        <translation type="unfinished">General</translation>
+        <translation>General</translation>
     </message>
     <message>
         <source>File Paths</source>
-        <translation type="unfinished"></translation>
+        <translation>File Paths</translation>
     </message>
     <message>
         <source>Graphics</source>
-        <translation type="unfinished"></translation>
+        <translation>Graphics</translation>
     </message>
 </context>
 <context>
@@ -2476,38 +2491,38 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Rotation pt:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation pt:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Select rotation point</source>
-        <translation type="unfinished"></translation>
+        <translation>Select rotation point</translation>
     </message>
     <message>
         <source>Select rotation point that is not part of the list of objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Select rotation point that is not part of the list of objects</translation>
     </message>
 </context>
 <context>
     <name>DialogSeamlyMePreferences</name>
     <message>
         <source>Preferences</source>
-        <translation type="unfinished">Preferences</translation>
+        <translation>Preferences</translation>
     </message>
     <message>
         <source>Configuration</source>
-        <translation type="unfinished">Configuration</translation>
+        <translation>Configuration</translation>
     </message>
     <message>
         <source>File Paths</source>
-        <translation type="unfinished"></translation>
+        <translation>File Paths</translation>
     </message>
 </context>
 <context>
@@ -2554,43 +2569,43 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Point - Length to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Length to Line</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -2673,75 +2688,75 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Curve - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Interactive</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished">Options</translation>
+        <translation>Options</translation>
     </message>
     <message>
         <source>Smooth curve:</source>
-        <translation type="unfinished"></translation>
+        <translation>Smooth curve:</translation>
     </message>
     <message>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>No</translation>
     </message>
     <message>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Yes</translation>
     </message>
     <message>
         <source>Adjust length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjust length:</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Off</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>End</translation>
     </message>
     <message>
         <source>Both</source>
-        <translation type="unfinished">Both</translation>
+        <translation>Both</translation>
     </message>
     <message>
         <source>Curve length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve length:</translation>
     </message>
     <message>
         <source>Curve arc length formula (applied if filled)</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve arc length formula (applied if filled)</translation>
     </message>
     <message>
         <source>Edit curve length</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit curve length</translation>
     </message>
 </context>
 <context>
@@ -2828,35 +2843,35 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Spline - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Interactive</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Path:</source>
-        <translation type="unfinished">Path:</translation>
+        <translation>Path:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Result value</source>
-        <translation type="unfinished"></translation>
+        <translation>Result value</translation>
     </message>
 </context>
 <context>
@@ -2903,11 +2918,11 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>(Foldline Begin)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Foldline Begin)</translation>
     </message>
     <message>
         <source>(Foldline End)</source>
-        <translation type="unfinished"></translation>
+        <translation>(Foldline End)</translation>
     </message>
     <message>
         <source>by length</source>
@@ -2943,15 +2958,15 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Result Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Result Value</translation>
     </message>
     <message>
         <source>Angle Calculation</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle Calculation</translation>
     </message>
     <message>
         <source>Angles are specified in degrees, i.e. a full circle equals 360 deg. Positive values for an  angle means counter-clockwise while a negative value means the clockwise direction. Zero degrees is at the 3 o&apos;clock position.</source>
-        <translation type="unfinished"></translation>
+        <translation>Angles are specified in degrees, i.e. a full circle equals 360 deg. Positive values for an  angle means counter-clockwise while a negative value means the clockwise direction. Zero degrees is at the 3 o&apos;clock position.</translation>
     </message>
 </context>
 <context>
@@ -2978,31 +2993,31 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Point - Intersect Axis and Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Axis and Triangle</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>1st axis point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st axis point:</translation>
     </message>
     <message>
         <source>2nd axis point:</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd axis point:</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -3025,47 +3040,47 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>1st base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st base point:</translation>
     </message>
     <message>
         <source>2nd base point:</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd base point:</translation>
     </message>
     <message>
         <source>1st dart point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st dart point:</translation>
     </message>
     <message>
         <source>2nd dart point:</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd dart point:</translation>
     </message>
     <message>
         <source>3rd dart point:</source>
-        <translation type="unfinished"></translation>
+        <translation>3rd dart point:</translation>
     </message>
     <message>
         <source>True Darts</source>
-        <translation type="unfinished"></translation>
+        <translation>True Darts</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Point name 1:</source>
-        <translation type="unfinished"></translation>
+        <translation>Point name 1:</translation>
     </message>
     <message>
         <source>Point name 2:</source>
-        <translation type="unfinished"></translation>
+        <translation>Point name 2:</translation>
     </message>
 </context>
 <context>
@@ -3085,708 +3100,710 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Seamly2D encountered an error while computing a formula.
 Please try to undo the latest operation or fix the broken formula.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seamly2D encountered an error while computing a formula.
+Please try to undo the latest operation or fix the broken formula.</translation>
     </message>
 </context>
 <context>
     <name>DoubleLinePointTool</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Tool</source>
-        <translation type="unfinished">Tool</translation>
+        <translation>Tool</translation>
     </message>
 </context>
 <context>
     <name>EditFormulaDialog</name>
     <message>
         <source>Edit formula</source>
-        <translation type="unfinished">Edit formula</translation>
+        <translation>Edit formula</translation>
     </message>
     <message>
         <source>Measurements</source>
-        <translation type="unfinished">Measurements</translation>
+        <translation>Measurements</translation>
     </message>
     <message>
         <source>Custom Variables</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom Variables</translation>
     </message>
     <message>
         <source>Line Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Line Lengths</translation>
     </message>
     <message>
         <source>Line Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Line Angles</translation>
     </message>
     <message>
         <source>Curve Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Lengths</translation>
     </message>
     <message>
         <source>Curve Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Angles</translation>
     </message>
     <message>
         <source> Control Point Lengths</source>
-        <translation type="unfinished"></translation>
+        <translation> Control Point Lengths</translation>
     </message>
     <message>
         <source>Arc Radii</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc Radii</translation>
     </message>
     <message>
         <source>Functions</source>
-        <translation type="unfinished">Functions</translation>
+        <translation>Functions</translation>
     </message>
     <message>
         <source>Formula:</source>
-        <translation type="unfinished">Formula:</translation>
+        <translation>Formula:</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Calculation</source>
-        <translation type="unfinished">Calculation</translation>
+        <translation>Calculation</translation>
     </message>
     <message>
         <source>Clear formula</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear formula</translation>
     </message>
     <message>
         <source>Reset to original formula</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset to original formula</translation>
     </message>
     <message>
         <source>Insert variable into formula</source>
-        <translation type="unfinished">Insert variable into formula</translation>
+        <translation>Insert variable into formula</translation>
     </message>
     <message>
         <source>Hides measurement variables that have no value</source>
-        <translation type="unfinished"></translation>
+        <translation>Hides measurement variables that have no value</translation>
     </message>
     <message>
         <source>Hide empty measurements</source>
-        <translation type="unfinished">Hide empty measurements</translation>
+        <translation>Hide empty measurements</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Full name</source>
-        <translation type="unfinished">Full name</translation>
+        <translation>Full name</translation>
     </message>
     <message>
         <source>Filter variable list by keyword</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter variable list by keyword</translation>
     </message>
     <message>
         <source>Filter list by keyword</source>
-        <translation type="unfinished">Filter list by keyword</translation>
+        <translation>Filter list by keyword</translation>
     </message>
     <message>
         <source>Measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>Measurement</translation>
     </message>
     <message>
         <source>Custom Variable</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom Variable</translation>
     </message>
     <message>
         <source>Line length</source>
-        <translation type="unfinished">Line length</translation>
+        <translation>Line length</translation>
     </message>
     <message>
         <source>Curve length</source>
-        <translation type="unfinished">Curve length</translation>
+        <translation>Curve length</translation>
     </message>
     <message>
         <source>Line Angle</source>
-        <translation type="unfinished">Line Angle</translation>
+        <translation>Line Angle</translation>
     </message>
     <message>
         <source>Arc radius</source>
-        <translation type="unfinished">Arc radius</translation>
+        <translation>Arc radius</translation>
     </message>
     <message>
         <source>Curve angle</source>
-        <translation type="unfinished">Curve angle</translation>
+        <translation>Curve angle</translation>
     </message>
     <message>
         <source>Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Number</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished">Custom</translation>
+        <translation>Custom</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Description</translation>
+        <translation>Description</translation>
     </message>
     <message>
         <source>Full Name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Full Name:</translation>
     </message>
     <message>
         <source>Description:</source>
-        <translation type="unfinished">Description:</translation>
+        <translation>Description:</translation>
     </message>
 </context>
 <context>
     <name>EditGroupDialog</name>
     <message>
         <source>Add Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Group</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Unique pattern piece name</source>
-        <translation type="unfinished">Unique pattern piece name</translation>
+        <translation>Unique pattern piece name</translation>
     </message>
     <message>
         <source>Unique group name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique group name</translation>
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Group</translation>
     </message>
 </context>
 <context>
     <name>EditLabelTemplateDialog</name>
     <message>
         <source>Edit label template</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit label template</translation>
     </message>
     <message>
         <source>Clear current and begin new label</source>
-        <translation type="unfinished"></translation>
+        <translation>Clear current and begin new label</translation>
     </message>
     <message>
         <source>Import from label template</source>
-        <translation type="unfinished"></translation>
+        <translation>Import from label template</translation>
     </message>
     <message>
         <source>Export label as template</source>
-        <translation type="unfinished"></translation>
+        <translation>Export label as template</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edit</translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <source>Bold</source>
         <comment>Font formatting</comment>
-        <translation type="unfinished"></translation>
+        <translation>Bold</translation>
     </message>
     <message>
         <source>Italic</source>
         <comment>Font formatting</comment>
-        <translation type="unfinished"></translation>
+        <translation>Italic</translation>
     </message>
     <message>
         <source>Aligns with the left edge</source>
-        <translation type="unfinished"></translation>
+        <translation>Aligns with the left edge</translation>
     </message>
     <message>
         <source>Centers horizontally in the available space</source>
-        <translation type="unfinished"></translation>
+        <translation>Centers horizontally in the available space</translation>
     </message>
     <message>
         <source>Aligns with the right edge</source>
-        <translation type="unfinished"></translation>
+        <translation>Aligns with the right edge</translation>
     </message>
     <message>
         <source>Additional font size. Use to make a line bigger.</source>
-        <translation type="unfinished"></translation>
+        <translation>Additional font size. Use to make a line bigger.</translation>
     </message>
     <message>
         <source>Text:</source>
-        <translation type="unfinished"></translation>
+        <translation>Text:</translation>
     </message>
     <message>
         <source>Line of text</source>
-        <translation type="unfinished"></translation>
+        <translation>Line of text</translation>
     </message>
     <message>
         <source>Insert placeholders</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert placeholders</translation>
     </message>
     <message>
         <source>Insert...</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert...</translation>
     </message>
     <message>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Preview</translation>
     </message>
     <message>
         <source>&lt;empty&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;empty&gt;</translation>
     </message>
     <message>
         <source>Create new template</source>
-        <translation type="unfinished"></translation>
+        <translation>Create new template</translation>
     </message>
     <message>
         <source>Creating new template will overwrite the current, do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Creating new template will overwrite the current, do you want to continue?</translation>
     </message>
     <message>
         <source>Label template</source>
-        <translation type="unfinished"></translation>
+        <translation>Label template</translation>
     </message>
     <message>
         <source>Export label template</source>
-        <translation type="unfinished"></translation>
+        <translation>Export label template</translation>
     </message>
     <message>
         <source>template</source>
-        <translation type="unfinished"></translation>
+        <translation>template</translation>
     </message>
     <message>
         <source>Could not save file</source>
-        <translation type="unfinished">Could not save file</translation>
+        <translation>Could not save file</translation>
     </message>
     <message>
         <source>Import template</source>
-        <translation type="unfinished"></translation>
+        <translation>Import template</translation>
     </message>
     <message>
         <source>Import template will overwrite the current, do you want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Import template will overwrite the current, do you want to continue?</translation>
     </message>
     <message>
         <source>File error.</source>
-        <translation type="unfinished">File error.</translation>
+        <translation>File error.</translation>
     </message>
     <message>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>Date</translation>
     </message>
     <message>
         <source>Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Time</translation>
     </message>
     <message>
         <source>Pattern name</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern name</translation>
     </message>
     <message>
         <source>Pattern number</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern number</translation>
     </message>
     <message>
         <source>Company name or designer name</source>
-        <translation type="unfinished"></translation>
+        <translation>Company name or designer name</translation>
     </message>
     <message>
         <source>Customer name</source>
-        <translation type="unfinished"></translation>
+        <translation>Customer name</translation>
     </message>
     <message>
         <source>Pattern file extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern file extension</translation>
     </message>
     <message>
         <source>Pattern file name</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern file name</translation>
     </message>
     <message>
         <source>Measurements file name</source>
-        <translation type="unfinished"></translation>
+        <translation>Measurements file name</translation>
     </message>
     <message>
         <source>Size</source>
-        <translation type="unfinished">Size</translation>
+        <translation>Size</translation>
     </message>
     <message>
         <source>Height</source>
-        <translation type="unfinished">Height</translation>
+        <translation>Height</translation>
     </message>
     <message>
         <source>Measurements file extension</source>
-        <translation type="unfinished"></translation>
+        <translation>Measurements file extension</translation>
     </message>
     <message>
         <source>Piece letter</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece letter</translation>
     </message>
     <message>
         <source>Piece annotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece annotation</translation>
     </message>
     <message>
         <source>Piece orientation</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece orientation</translation>
     </message>
     <message>
         <source>Piece rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece rotation</translation>
     </message>
     <message>
         <source>Piece tilt</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece tilt</translation>
     </message>
     <message>
         <source>Piece fold position</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece fold position</translation>
     </message>
     <message>
         <source>Piece name</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece name</translation>
     </message>
     <message>
         <source>Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation>Quantity</translation>
     </message>
     <message>
         <source>Material: Fabric</source>
-        <translation type="unfinished"></translation>
+        <translation>Material: Fabric</translation>
     </message>
     <message>
         <source>Fabric</source>
-        <translation type="unfinished">Fabric</translation>
+        <translation>Fabric</translation>
     </message>
     <message>
         <source>Material: Lining</source>
-        <translation type="unfinished"></translation>
+        <translation>Material: Lining</translation>
     </message>
     <message>
         <source>Lining</source>
-        <translation type="unfinished">Lining</translation>
+        <translation>Lining</translation>
     </message>
     <message>
         <source>Material: Interfacing</source>
-        <translation type="unfinished"></translation>
+        <translation>Material: Interfacing</translation>
     </message>
     <message>
         <source>Interfacing</source>
-        <translation type="unfinished">Interfacing</translation>
+        <translation>Interfacing</translation>
     </message>
     <message>
         <source>Material: Interlining</source>
-        <translation type="unfinished"></translation>
+        <translation>Material: Interlining</translation>
     </message>
     <message>
         <source>Interlining</source>
-        <translation type="unfinished">Interlining</translation>
+        <translation>Interlining</translation>
     </message>
     <message>
         <source>Word: Cut</source>
-        <translation type="unfinished"></translation>
+        <translation>Word: Cut</translation>
     </message>
     <message>
         <source>Cut</source>
-        <translation type="unfinished">Cut</translation>
+        <translation>Cut</translation>
     </message>
     <message>
         <source>Word: on fold</source>
-        <translation type="unfinished"></translation>
+        <translation>Word: on fold</translation>
     </message>
     <message>
         <source>on fold</source>
-        <translation type="unfinished">on fold</translation>
+        <translation>on fold</translation>
     </message>
 </context>
 <context>
     <name>ErrorMessageDialog</name>
     <message>
         <source>Save error message</source>
-        <translation type="unfinished"></translation>
+        <translation>Save error message</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation type="unfinished"></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>Text files</source>
-        <translation type="unfinished"></translation>
+        <translation>Text files</translation>
     </message>
     <message>
         <source>Can not save the file %1.
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Can not save the file %1.
+%2</translation>
     </message>
 </context>
 <context>
     <name>ExportFormatCombobox</name>
     <message>
         <source>(flat) files</source>
-        <translation type="unfinished"></translation>
+        <translation>(flat) files</translation>
     </message>
     <message>
         <source>files</source>
-        <translation type="unfinished"></translation>
+        <translation>files</translation>
     </message>
 </context>
 <context>
     <name>ExportLayoutDialog</name>
     <message>
         <source>Export Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Layout</translation>
     </message>
     <message>
         <source>Binary form</source>
-        <translation type="unfinished"></translation>
+        <translation>Binary form</translation>
     </message>
     <message>
         <source>Text as paths</source>
-        <translation type="unfinished"></translation>
+        <translation>Text as paths</translation>
     </message>
     <message>
         <source>Path:</source>
-        <translation type="unfinished">Path:</translation>
+        <translation>Path:</translation>
     </message>
     <message>
         <source>Destination folder</source>
-        <translation type="unfinished">Destination folder</translation>
+        <translation>Destination folder</translation>
     </message>
     <message>
         <source>Path to destination folder</source>
-        <translation type="unfinished">Path to destination folder</translation>
+        <translation>Path to destination folder</translation>
     </message>
     <message>
         <source>Select path to destination folder</source>
-        <translation type="unfinished">Select path to destination folder</translation>
+        <translation>Select path to destination folder</translation>
     </message>
     <message>
         <source>Browse...</source>
-        <translation type="unfinished">Browse...</translation>
+        <translation>Browse...</translation>
     </message>
     <message>
         <source>File format:</source>
-        <translation type="unfinished">File format:</translation>
+        <translation>File format:</translation>
     </message>
     <message>
         <source>File name:</source>
-        <translation type="unfinished">File name:</translation>
+        <translation>File name:</translation>
     </message>
     <message>
         <source>File base name</source>
-        <translation type="unfinished">File base name</translation>
+        <translation>File base name</translation>
     </message>
     <message>
         <source>Quality (0-100):</source>
-        <translation type="unfinished"></translation>
+        <translation>Quality (0-100):</translation>
     </message>
     <message>
         <source>Right:</source>
-        <translation type="unfinished">Right:</translation>
+        <translation>Right:</translation>
     </message>
     <message>
         <source>Left:</source>
-        <translation type="unfinished">Left:</translation>
+        <translation>Left:</translation>
     </message>
     <message>
         <source>Top:</source>
-        <translation type="unfinished">Top:</translation>
+        <translation>Top:</translation>
     </message>
     <message>
         <source>Bottom:</source>
-        <translation type="unfinished">Bottom:</translation>
+        <translation>Bottom:</translation>
     </message>
     <message>
         <source>Templates: </source>
-        <translation type="unfinished"></translation>
+        <translation>Templates: </translation>
     </message>
     <message>
         <source>Orientation: </source>
-        <translation type="unfinished"></translation>
+        <translation>Orientation: </translation>
     </message>
     <message>
         <source>The base filename does not match a regular expression.</source>
-        <translation type="unfinished">The base filename does not match a regular expression.</translation>
+        <translation>The base filename does not match a regular expression.</translation>
     </message>
     <message>
         <source>Select folder</source>
-        <translation type="unfinished">Select folder</translation>
+        <translation>Select folder</translation>
     </message>
     <message>
         <source>Tried to use out of range format number.</source>
-        <translation type="unfinished">Tried to use out of range format number.</translation>
+        <translation>Tried to use out of range format number.</translation>
     </message>
     <message>
         <source>Selected not present format.</source>
-        <translation type="unfinished">Selected not present format.</translation>
+        <translation>Selected not present format.</translation>
     </message>
     <message>
         <source>The destination directory doesn&apos;t exist or is not readable.</source>
-        <translation type="unfinished"></translation>
+        <translation>The destination directory doesn&apos;t exist or is not readable.</translation>
     </message>
     <message>
         <source>%1 already exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 already exists.</translation>
     </message>
     <message>
         <source>Do you want to replace it?</source>
-        <translation type="unfinished"></translation>
+        <translation>Do you want to replace it?</translation>
     </message>
     <message>
         <source>%1 files with basename %2 already exist.</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 files with basename %2 already exist.</translation>
     </message>
     <message>
         <source>Do you want to replace them?</source>
-        <translation type="unfinished"></translation>
+        <translation>Do you want to replace them?</translation>
     </message>
     <message>
         <source>Confirm Export</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm Export</translation>
     </message>
     <message>
         <source>Export files:</source>
-        <translation type="unfinished"></translation>
+        <translation>Export files:</translation>
     </message>
     <message>
         <source>Margins (tiled PDF only)</source>
-        <translation type="unfinished"></translation>
+        <translation>Margins (tiled PDF only)</translation>
     </message>
     <message>
         <source>Paper format (tiled PDF only)</source>
-        <translation type="unfinished"></translation>
+        <translation>Paper format (tiled PDF only)</translation>
     </message>
     <message>
         <source>Export Selected Sizes</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Selected Sizes</translation>
     </message>
     <message>
         <source>Select All</source>
-        <translation type="unfinished"></translation>
+        <translation>Select All</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">Export</translation>
+        <translation>Export</translation>
     </message>
 </context>
 <context>
     <name>ExportProgressDialog</name>
     <message>
         <source>Exporting files...</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting files...</translation>
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">File</translation>
+        <translation>File</translation>
     </message>
     <message>
         <source>Status</source>
-        <translation type="unfinished"></translation>
+        <translation>Status</translation>
     </message>
     <message>
         <source>Pending</source>
-        <translation type="unfinished"></translation>
+        <translation>Pending</translation>
     </message>
     <message>
         <source>Completed</source>
-        <translation type="unfinished"></translation>
+        <translation>Completed</translation>
     </message>
     <message>
         <source>Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Failed</translation>
     </message>
 </context>
 <context>
     <name>FinalMeasurementsDialog</name>
     <message>
         <source>Final measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Final measurements</translation>
     </message>
     <message>
         <source>Filter:</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter:</translation>
     </message>
     <message>
         <source>Filter list by keyword</source>
-        <translation type="unfinished">Filter list by keyword</translation>
+        <translation>Filter list by keyword</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Description</translation>
+        <translation>Description</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished">Formula</translation>
+        <translation>Formula</translation>
     </message>
     <message>
         <source>Move final measurement up</source>
-        <translation type="unfinished"></translation>
+        <translation>Move final measurement up</translation>
     </message>
     <message>
         <source>Move final measurement down</source>
-        <translation type="unfinished"></translation>
+        <translation>Move final measurement down</translation>
     </message>
     <message>
         <source>Add final measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>Add final measurement</translation>
     </message>
     <message>
         <source>Remove final measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove final measurement</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">Details</translation>
+        <translation>Details</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Unique final measurement name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique final measurement name</translation>
     </message>
     <message>
         <source>Value:</source>
-        <translation type="unfinished">Value:</translation>
+        <translation>Value:</translation>
     </message>
     <message>
         <source>Formula:</source>
-        <translation type="unfinished">Formula:</translation>
+        <translation>Formula:</translation>
     </message>
     <message>
         <source>Description:</source>
-        <translation type="unfinished">Description:</translation>
+        <translation>Description:</translation>
     </message>
 </context>
 <context>
     <name>FoldLineGraphic</name>
     <message>
         <source>Place On Fold</source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold</translation>
     </message>
 </context>
 <context>
@@ -3795,1095 +3812,1100 @@ Please try to undo the latest operation or fix the broken formula.</source>
         <source>Unable to open file
 %1
 for writing</source>
-        <translation type="unfinished"></translation>
+        <translation>Unable to open file
+%1
+for writing</translation>
     </message>
     <message>
         <source>Unable to get exclusive access to file
 %1
 Possibly the file is already being downloaded.</source>
-        <translation type="unfinished"></translation>
+        <translation>Unable to get exclusive access to file
+%1
+Possibly the file is already being downloaded.</translation>
     </message>
     <message>
         <source>File download failed: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>File download failed: %1.</translation>
     </message>
     <message>
         <source>Download has started, the installer will open once it&apos;s finished downloading</source>
-        <translation type="unfinished"></translation>
+        <translation>Download has started, the installer will open once it&apos;s finished downloading</translation>
     </message>
     <message>
         <source>Feed download failed: %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>Feed download failed: %1.</translation>
     </message>
     <message>
         <source>No new releases available.</source>
-        <translation type="unfinished"></translation>
+        <translation>No new releases available.</translation>
     </message>
     <message>
         <source>A new release %1 is available.
 Do you want to download it?</source>
-        <translation type="unfinished"></translation>
+        <translation>A new release %1 is available.
+Do you want to download it?</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Information</source>
-        <translation type="unfinished">Information</translation>
+        <translation>Information</translation>
     </message>
 </context>
 <context>
     <name>GroupsWidget</name>
     <message>
         <source>Group Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Group Manager</translation>
     </message>
     <message>
         <source>Show All Groups</source>
-        <translation type="unfinished"></translation>
+        <translation>Show All Groups</translation>
     </message>
     <message>
         <source>Hide all groups</source>
-        <translation type="unfinished"></translation>
+        <translation>Hide all groups</translation>
     </message>
     <message>
         <source>Lock all groups</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock all groups</translation>
     </message>
     <message>
         <source>Unlock all groups</source>
-        <translation type="unfinished"></translation>
+        <translation>Unlock all groups</translation>
     </message>
     <message>
         <source>Add a new group to the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Add a new group to the list</translation>
     </message>
     <message>
         <source>Delete active group from the list</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete active group from the list</translation>
     </message>
     <message>
         <source>Edit group properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit group properties</translation>
     </message>
     <message>
         <source>Groups</source>
-        <translation type="unfinished">Groups</translation>
+        <translation>Groups</translation>
     </message>
     <message>
         <source>Group list</source>
-        <translation type="unfinished"></translation>
+        <translation>Group list</translation>
     </message>
     <message>
         <source>Group object list</source>
-        <translation type="unfinished"></translation>
+        <translation>Group object list</translation>
     </message>
     <message>
         <source>Objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Objects</translation>
     </message>
     <message>
         <source>Double clicking zooms to object.</source>
-        <translation type="unfinished"></translation>
+        <translation>Double clicking zooms to object.</translation>
     </message>
     <message>
         <source>Name Exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Name Exists</translation>
     </message>
     <message>
         <source>The action can&apos;t be completed because the group name already exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>The action can&apos;t be completed because the group name already exists.</translation>
     </message>
     <message>
         <source>Edit Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit Group</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Show which groups in the list are visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Show which groups in the list are visible</translation>
     </message>
     <message>
         <source>Show which groups in the list are locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Show which groups in the list are locked</translation>
     </message>
     <message>
         <source>Show which groups contain objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Show which groups contain objects</translation>
     </message>
     <message>
         <source>Unknown Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Unknown Object</translation>
     </message>
     <message>
         <source>%1 - Base point</source>
-        <translation type="unfinished">%1 - Base point</translation>
+        <translation>%1 - Base point</translation>
     </message>
     <message>
         <source>%1 - Point Length and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Length and Angle</translation>
     </message>
     <message>
         <source>Line %1_%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Line %1_%2</translation>
     </message>
     <message>
         <source>%1 - Point On Line</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point On Line</translation>
     </message>
     <message>
         <source>%1 - Point Length to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Length to Line</translation>
     </message>
     <message>
         <source>%1 - Point On Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point On Perpendicular</translation>
     </message>
     <message>
         <source>%1 - Point On Bisector</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point On Bisector</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Lines</translation>
     </message>
     <message>
         <source>%1 - Curve Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Curve Interactive</translation>
     </message>
     <message>
         <source>Spl_</source>
-        <translation type="unfinished">Spl_</translation>
+        <translation>Spl_</translation>
     </message>
     <message>
         <source>%1 - Curve Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Curve Fixed</translation>
     </message>
     <message>
         <source>%1 - Arc Radius &amp; Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Arc Radius &amp; Angles</translation>
     </message>
     <message>
         <source>Arc_</source>
-        <translation type="unfinished">Arc_</translation>
+        <translation>Arc_</translation>
     </message>
     <message>
         <source>%1 - Arc Radius &amp; Length</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Arc Radius &amp; Length</translation>
     </message>
     <message>
         <source>%1 - Spline Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Spline Interactive</translation>
     </message>
     <message>
         <source>SplPath_</source>
-        <translation type="unfinished"></translation>
+        <translation>SplPath_</translation>
     </message>
     <message>
         <source>%1 - Spline Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Spline Fixed</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Arc &amp; Line</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Arc &amp; Line</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Line &amp; Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Line &amp; Perpendicular</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Axis &amp; Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Axis &amp; Triangle</translation>
     </message>
     <message>
         <source>%1 - Point Intersect XY</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect XY</translation>
     </message>
     <message>
         <source>%1 - Point On Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point On Arc</translation>
     </message>
     <message>
         <source>%1 - Point On Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point On Curve</translation>
     </message>
     <message>
         <source>%1 - Point On Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point On Spline</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Line &amp; Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Line &amp; Axis</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Curve &amp; Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Curve &amp; Axis</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Arcs</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Circles</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Curves</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Circle &amp; Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Circle &amp; Tangent</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Arc &amp; Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Arc &amp; Tangent</translation>
     </message>
     <message>
         <source>%1 - True Dart %2_%3_%4</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - True Dart %2_%3_%4</translation>
     </message>
     <message>
         <source>%1 - Arc Elliptical</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Arc Elliptical</translation>
     </message>
     <message>
         <source>ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>ElArc_</translation>
     </message>
     <message>
         <source>%1 - Rotation</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Rotation</translation>
     </message>
     <message>
         <source>%1 - Move</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Move</translation>
     </message>
     <message>
         <source>%1 - Mirror by Line</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Mirror by Line</translation>
     </message>
     <message>
         <source>%1 - Mirror by Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Mirror by Axis</translation>
     </message>
     <message>
         <source>Move Group Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Move Group Object</translation>
     </message>
     <message>
         <source>Remove Group Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Group Object</translation>
     </message>
     <message>
         <source>Group color</source>
-        <translation type="unfinished"></translation>
+        <translation>Group color</translation>
     </message>
     <message>
         <source>Group name</source>
-        <translation type="unfinished"></translation>
+        <translation>Group name</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edit</translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <source>Visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Visible</translation>
     </message>
     <message>
         <source>Group is visible</source>
-        <translation type="unfinished"></translation>
+        <translation>Group is visible</translation>
     </message>
     <message>
         <source>Locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Locked</translation>
     </message>
     <message>
         <source>Group is locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Group is locked</translation>
     </message>
     <message>
         <source>Group has objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Group has objects</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Color</translation>
     </message>
 </context>
 <context>
     <name>HistoryDialog</name>
     <message>
         <source>History</source>
-        <translation type="unfinished">History</translation>
+        <translation>History</translation>
     </message>
     <message>
         <source>Find:</source>
-        <translation type="unfinished">Find:</translation>
+        <translation>Find:</translation>
     </message>
     <message>
         <source>Search text</source>
-        <translation type="unfinished"></translation>
+        <translation>Search text</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation>Id</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Base Point</source>
-        <translation type="unfinished">Base Point</translation>
+        <translation>Base Point</translation>
     </message>
     <message>
         <source>Line_%1_%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Line_%1_%2</translation>
     </message>
     <message>
         <source>Line from %1 to %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Line from %1 to %2</translation>
     </message>
     <message>
         <source>Point On Line %1_%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Point On Line %1_%2</translation>
     </message>
     <message>
         <source>Point Length to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Length to Line</translation>
     </message>
     <message>
         <source>Point On Perpendicular %1_%2</source>
-        <translation type="unfinished"></translation>
+        <translation>Point On Perpendicular %1_%2</translation>
     </message>
     <message>
         <source>Point On Bisector %1_%2_%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Point On Bisector %1_%2_%3</translation>
     </message>
     <message>
         <source>Point Intersect Lines %1_%2 and %3_%4</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Lines %1_%2 and %3_%4</translation>
     </message>
     <message>
         <source>Curve Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Interactive</translation>
     </message>
     <message>
         <source>Curve Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Fixed</translation>
     </message>
     <message>
         <source>Arc Radius &amp; Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc Radius &amp; Angles</translation>
     </message>
     <message>
         <source>Spline Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline Interactive</translation>
     </message>
     <message>
         <source>Spline Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline Fixed</translation>
     </message>
     <message>
         <source>Point Intersect Arc with center %1 &amp; Line %2_%3</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Arc with center %1 &amp; Line %2_%3</translation>
     </message>
     <message>
         <source>Point Intersect Line %1_%2 &amp; Perpendicular %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Line %1_%2 &amp; Perpendicular %3</translation>
     </message>
     <message>
         <source>Point Intersect Axis %1_%2 &amp; Triangle points %3 and %4</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Axis %1_%2 &amp; Triangle points %3 and %4</translation>
     </message>
     <message>
         <source>Point Intersect XY of points %1 and %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect XY of points %1 and %2</translation>
     </message>
     <message>
         <source>Point On Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Point On Arc</translation>
     </message>
     <message>
         <source>Point On Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Point On Curve</translation>
     </message>
     <message>
         <source>Point On Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Point On Spline</translation>
     </message>
     <message>
         <source>%Point Intersect Line &amp; %1_%2 and Axis through point %3</source>
-        <translation type="unfinished"></translation>
+        <translation>%Point Intersect Line &amp; %1_%2 and Axis through point %3</translation>
     </message>
     <message>
         <source>Point Intersect Curve &amp; Axis through point %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Curve &amp; Axis through point %1</translation>
     </message>
     <message>
         <source>Point Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Arcs</translation>
     </message>
     <message>
         <source>%1 - Point Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 - Point Intersect Circles</translation>
     </message>
     <message>
         <source>Point Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Curves</translation>
     </message>
     <message>
         <source>Point Intersect Circle &amp; Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Circle &amp; Tangent</translation>
     </message>
     <message>
         <source>Point Intersect Arc &amp; Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Arc &amp; Tangent</translation>
     </message>
     <message>
         <source>True Dart %1_%2_%3</source>
-        <translation type="unfinished"></translation>
+        <translation>True Dart %1_%2_%3</translation>
     </message>
     <message>
         <source>ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>ElArc_</translation>
     </message>
     <message>
         <source>Arc Elliptical with length %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc Elliptical with length %1</translation>
     </message>
     <message>
         <source>Rotation around point %1. Suffix %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation around point %1. Suffix %2</translation>
     </message>
     <message>
         <source>Mirror by Line %1_%2. Suffix %3</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Line %1_%2. Suffix %3</translation>
     </message>
     <message>
         <source>Mirror by Axis through %1 point. Suffix %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Axis through %1 point. Suffix %2</translation>
     </message>
     <message>
         <source>Move - rotate around point %1. Suffix %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Move - rotate around point %1. Suffix %2</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Description</translation>
+        <translation>Description</translation>
     </message>
     <message>
         <source>Point Length and Angle from point %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Length and Angle from point %1</translation>
     </message>
     <message>
         <source>Can&apos;t create record.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t create record.</translation>
     </message>
     <message>
         <source>Find previous</source>
-        <translation type="unfinished"></translation>
+        <translation>Find previous</translation>
     </message>
     <message>
         <source>Find next</source>
-        <translation type="unfinished"></translation>
+        <translation>Find next</translation>
     </message>
     <message>
         <source>Case sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Case sensitive</translation>
     </message>
     <message>
         <source>Search by full word</source>
-        <translation type="unfinished"></translation>
+        <translation>Search by full word</translation>
     </message>
     <message>
         <source>Seach by regular expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Seach by regular expression</translation>
     </message>
     <message>
         <source>Draft Block:</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft Block:</translation>
     </message>
     <message>
         <source>block</source>
-        <translation type="unfinished"></translation>
+        <translation>block</translation>
     </message>
     <message>
         <source>Radius / Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius / Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Arc with Radius, Length, and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc with Radius, Length, and Angle</translation>
     </message>
     <message>
         <source>Center point</source>
-        <translation type="unfinished">Center point</translation>
+        <translation>Center point</translation>
     </message>
 </context>
 <context>
     <name>ImageDialog</name>
     <message>
         <source>Image Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Image Properties</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Id:</source>
-        <translation type="unfinished"></translation>
+        <translation>Id:</translation>
     </message>
     <message>
         <source>Id</source>
-        <translation type="unfinished"></translation>
+        <translation>Id</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Lock Image:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock Image:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Switch between px and pattern units</source>
-        <translation type="unfinished"></translation>
+        <translation>Switch between px and pattern units</translation>
     </message>
     <message>
         <source>Unit:</source>
-        <translation type="unfinished">Unit:</translation>
+        <translation>Unit:</translation>
     </message>
     <message>
         <source>X Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>X Position:</translation>
     </message>
     <message>
         <source>Y Position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Y Position:</translation>
     </message>
     <message>
         <source>Lock aspect ratio</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock aspect ratio</translation>
     </message>
     <message>
         <source>Lock Aspect:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock Aspect:</translation>
     </message>
     <message>
         <source>Width:</source>
-        <translation type="unfinished">Width:</translation>
+        <translation>Width:</translation>
     </message>
     <message>
         <source>Height:</source>
-        <translation type="unfinished">Height:</translation>
+        <translation>Height:</translation>
     </message>
     <message>
         <source>X Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>X Scale:</translation>
     </message>
     <message>
         <source>Y Scale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Y Scale:</translation>
     </message>
     <message>
         <source>Rotation:</source>
-        <translation type="unfinished">Rotation:</translation>
+        <translation>Rotation:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Opacity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Opacity:</translation>
     </message>
 </context>
 <context>
     <name>ImageItem</name>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Properties</translation>
     </message>
     <message>
         <source>Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock</translation>
     </message>
     <message>
         <source>Order</source>
-        <translation type="unfinished"></translation>
+        <translation>Order</translation>
     </message>
     <message>
         <source>Bring to top</source>
-        <translation type="unfinished"></translation>
+        <translation>Bring to top</translation>
     </message>
     <message>
         <source>Move up</source>
-        <translation type="unfinished"></translation>
+        <translation>Move up</translation>
     </message>
     <message>
         <source>Move down</source>
-        <translation type="unfinished"></translation>
+        <translation>Move down</translation>
     </message>
     <message>
         <source>Send to bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Send to bottom</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>&lt;b&gt;Image (%7)&lt;/b&gt;: Size(%2%1, %3%1); Pos(%4%1, %5%1); Rot(%6°)%8</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Image (%7)&lt;/b&gt;: Size(%2%1, %3%1); Pos(%4%1, %5%1); Rot(%6°)%8</translation>
     </message>
     <message>
         <source> - &lt;b&gt;Aspect ratio locked&lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation> - &lt;b&gt;Aspect ratio locked&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Move Origin</source>
-        <translation type="unfinished"></translation>
+        <translation>Move Origin</translation>
     </message>
 </context>
 <context>
     <name>ImageTool</name>
     <message>
         <source>Import Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Import Image</translation>
     </message>
     <message>
         <source>Could not load the image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not load the image.</translation>
     </message>
     <message>
         <source>Could not read the image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not read the image.</translation>
     </message>
     <message>
         <source>File may be corrupted...</source>
-        <translation type="unfinished"></translation>
+        <translation>File may be corrupted...</translation>
     </message>
     <message>
         <source>Confirm deletion</source>
-        <translation type="unfinished">Confirm deletion</translation>
+        <translation>Confirm deletion</translation>
     </message>
     <message>
         <source>Do you really want to delete?</source>
-        <translation type="unfinished">Do you really want to delete?</translation>
+        <translation>Do you really want to delete?</translation>
     </message>
     <message>
         <source>The image &lt;br/&gt;&lt;br/&gt; &lt;b&gt;%1&lt;/b&gt; &lt;br/&gt;&lt;br/&gt; could not be found. Do you want to update the file location?</source>
-        <translation type="unfinished"></translation>
+        <translation>The image &lt;br/&gt;&lt;br/&gt; &lt;b&gt;%1&lt;/b&gt; &lt;br/&gt;&lt;br/&gt; could not be found. Do you want to update the file location?</translation>
     </message>
     <message>
         <source>Loading image</source>
-        <translation type="unfinished"></translation>
+        <translation>Loading image</translation>
     </message>
     <message>
         <source>No image was selected...</source>
-        <translation type="unfinished"></translation>
+        <translation>No image was selected...</translation>
     </message>
 </context>
 <context>
     <name>InsertNodesDialog</name>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Piece:</source>
-        <translation type="unfinished">Piece:</translation>
+        <translation>Piece:</translation>
     </message>
     <message>
         <source>Nodes:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nodes:</translation>
     </message>
     <message>
         <source>Status:</source>
-        <translation type="unfinished"></translation>
+        <translation>Status:</translation>
     </message>
     <message>
         <source>msg</source>
-        <translation type="unfinished"></translation>
+        <translation>msg</translation>
     </message>
     <message>
         <source>Reverse</source>
-        <translation type="unfinished">Reverse</translation>
+        <translation>Reverse</translation>
     </message>
     <message>
         <source>Notch</source>
-        <translation type="unfinished">Notch</translation>
+        <translation>Notch</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">None</translation>
+        <translation>None</translation>
     </message>
     <message>
         <source>Slit</source>
-        <translation type="unfinished"></translation>
+        <translation>Slit</translation>
     </message>
     <message>
         <source>TNotch</source>
-        <translation type="unfinished"></translation>
+        <translation>TNotch</translation>
     </message>
     <message>
         <source>UNotch</source>
-        <translation type="unfinished"></translation>
+        <translation>UNotch</translation>
     </message>
     <message>
         <source>VInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>VInternal</translation>
     </message>
     <message>
         <source>VExternal</source>
-        <translation type="unfinished"></translation>
+        <translation>VExternal</translation>
     </message>
     <message>
         <source>Castle</source>
-        <translation type="unfinished"></translation>
+        <translation>Castle</translation>
     </message>
     <message>
         <source>Diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>Diamond</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>No nodes selected. Press Cancel to continue</source>
-        <translation type="unfinished"></translation>
+        <translation>No nodes selected. Press Cancel to continue</translation>
     </message>
     <message>
         <source> was auto reversed.</source>
-        <translation type="unfinished"></translation>
+        <translation> was auto reversed.</translation>
     </message>
     <message>
         <source> may need to be manually reversed.</source>
-        <translation type="unfinished"></translation>
+        <translation> may need to be manually reversed.</translation>
     </message>
     <message>
         <source>Insert Nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Nodes</translation>
     </message>
 </context>
 <context>
     <name>InternalPathDialog</name>
     <message>
         <source>Internal Path Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Internal Path Tool</translation>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished">Path</translation>
+        <translation>Path</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Unnamed path</source>
-        <translation type="unfinished">Unnamed path</translation>
+        <translation>Unnamed path</translation>
     </message>
     <message>
         <source>Create name for your path</source>
-        <translation type="unfinished">Create name for your path</translation>
+        <translation>Create name for your path</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation type="unfinished">Type:</translation>
+        <translation>Type:</translation>
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Piece:</source>
-        <translation type="unfinished">Piece:</translation>
+        <translation>Piece:</translation>
     </message>
     <message>
         <source>Move row to top of list</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row to top of list</translation>
     </message>
     <message>
         <source>Move row up one row</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row up one row</translation>
     </message>
     <message>
         <source>Move row down one row</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row down one row</translation>
     </message>
     <message>
         <source>Move row to bottom of list</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row to bottom of list</translation>
     </message>
     <message>
         <source>The path is a cut contour</source>
-        <translation type="unfinished"></translation>
+        <translation>The path is a cut contour</translation>
     </message>
     <message>
         <source>Cut on fabric</source>
-        <translation type="unfinished"></translation>
+        <translation>Cut on fabric</translation>
     </message>
     <message>
         <source>Status:</source>
-        <translation type="unfinished"></translation>
+        <translation>Status:</translation>
     </message>
     <message>
         <source>Ready!</source>
-        <translation type="unfinished">Ready!</translation>
+        <translation>Ready!</translation>
     </message>
     <message>
         <source>Seam allowance</source>
-        <translation type="unfinished">Seam allowance</translation>
+        <translation>Seam allowance</translation>
     </message>
     <message>
         <source>Width:</source>
-        <translation type="unfinished">Width:</translation>
+        <translation>Width:</translation>
     </message>
     <message>
         <source>Formula wizard</source>
-        <translation type="unfinished">Formula wizard</translation>
+        <translation>Formula wizard</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Calculation</source>
-        <translation type="unfinished">Calculation</translation>
+        <translation>Calculation</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show full calculation in message box&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show full calculation in message box&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Show full calculation in message box&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Nodes</source>
-        <translation type="unfinished">Nodes</translation>
+        <translation>Nodes</translation>
     </message>
     <message>
         <source>Node:</source>
-        <translation type="unfinished">Node:</translation>
+        <translation>Node:</translation>
     </message>
     <message>
         <source>Before:</source>
-        <translation type="unfinished">Before:</translation>
+        <translation>Before:</translation>
     </message>
     <message>
         <source>Return to default width</source>
-        <translation type="unfinished">Return to default width</translation>
+        <translation>Return to default width</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>After:</source>
-        <translation type="unfinished">After:</translation>
+        <translation>After:</translation>
     </message>
     <message>
         <source>Angle:</source>
-        <translation type="unfinished">Angle:</translation>
+        <translation>Angle:</translation>
     </message>
     <message>
         <source>Notches</source>
-        <translation type="unfinished">Notches</translation>
+        <translation>Notches</translation>
     </message>
     <message>
         <source>Notch:</source>
-        <translation type="unfinished">Notch:</translation>
+        <translation>Notch:</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Slit</source>
-        <translation type="unfinished"></translation>
+        <translation>Slit</translation>
     </message>
     <message>
         <source>T Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>T Notch</translation>
     </message>
     <message>
         <source>U Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>U Notch</translation>
     </message>
     <message>
         <source>V Internal</source>
-        <translation type="unfinished"></translation>
+        <translation>V Internal</translation>
     </message>
     <message>
         <source>V External</source>
-        <translation type="unfinished"></translation>
+        <translation>V External</translation>
     </message>
     <message>
         <source>Castle</source>
-        <translation type="unfinished"></translation>
+        <translation>Castle</translation>
     </message>
     <message>
         <source>Diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>Diamond</translation>
     </message>
     <message>
         <source>Sub Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Sub Type</translation>
     </message>
     <message>
         <source>Straightforward</source>
-        <translation type="unfinished">Straightforward</translation>
+        <translation>Straightforward</translation>
     </message>
     <message>
         <source>Bisector</source>
-        <translation type="unfinished">Bisector</translation>
+        <translation>Bisector</translation>
     </message>
     <message>
         <source>Select to designate the corner point as a notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Select to designate the corner point as a notch</translation>
     </message>
     <message>
         <source>Intersection</source>
-        <translation type="unfinished">Intersection</translation>
+        <translation>Intersection</translation>
     </message>
     <message>
         <source>Geomtery</source>
-        <translation type="unfinished"></translation>
+        <translation>Geomtery</translation>
     </message>
     <message>
         <source>Reset notch angle to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset notch angle to default.</translation>
     </message>
     <message>
         <source>Count:</source>
-        <translation type="unfinished"></translation>
+        <translation>Count:</translation>
     </message>
     <message>
         <source>Reset notch with to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset notch with to default.</translation>
     </message>
     <message>
         <source>This option has effect only if the second notch on seam line is enabled in global preferences. The option helps disable the second notch for this notch only.</source>
-        <translation type="unfinished"></translation>
+        <translation>This option has effect only if the second notch on seam line is enabled in global preferences. The option helps disable the second notch for this notch only.</translation>
     </message>
     <message>
         <source>Show second notch on seam line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show second notch on seam line</translation>
     </message>
     <message>
         <source>Reset notch length to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset notch length to default.</translation>
     </message>
     <message>
         <source> Width:</source>
-        <translation type="unfinished"></translation>
+        <translation> Width:</translation>
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished">Length:</translation>
+        <translation>Length:</translation>
     </message>
     <message>
         <source>Select main path objects, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, Press &lt;b&gt;ENTER&lt;/b&gt; to finish path creation </source>
-        <translation type="unfinished"></translation>
+        <translation>Select main path objects, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, Press &lt;b&gt;ENTER&lt;/b&gt; to finish path creation </translation>
     </message>
     <message>
         <source>Reverse</source>
-        <translation type="unfinished">Reverse</translation>
+        <translation>Reverse</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Current seam allowance</source>
-        <translation type="unfinished">Current seam allowance</translation>
+        <translation>Current seam allowance</translation>
     </message>
     <message>
         <source>Edit seam allowance width</source>
-        <translation type="unfinished">Edit seam allowance width</translation>
+        <translation>Edit seam allowance width</translation>
     </message>
     <message>
         <source>Edit seam allowance width before</source>
-        <translation type="unfinished">Edit seam allowance width before</translation>
+        <translation>Edit seam allowance width before</translation>
     </message>
     <message>
         <source>Edit seam allowance width after</source>
-        <translation type="unfinished">Edit seam allowance width after</translation>
+        <translation>Edit seam allowance width after</translation>
     </message>
     <message>
         <source>Internal path</source>
-        <translation type="unfinished">Internal path</translation>
+        <translation>Internal path</translation>
     </message>
     <message>
         <source>Custom seam allowance</source>
-        <translation type="unfinished">Custom seam allowance</translation>
+        <translation>Custom seam allowance</translation>
     </message>
     <message>
         <source>You need more points!</source>
-        <translation type="unfinished">You need more points!</translation>
+        <translation>You need more points!</translation>
     </message>
     <message>
         <source>First point of &lt;b&gt;custom seam allowance&lt;/b&gt; cannot be equal to the last point!</source>
-        <translation type="unfinished">First point of &lt;b&gt;custom seam allowance&lt;/b&gt; cannot be equal to the last point!</translation>
+        <translation>First point of &lt;b&gt;custom seam allowance&lt;/b&gt; cannot be equal to the last point!</translation>
     </message>
     <message>
         <source>You have double points!</source>
-        <translation type="unfinished">You have double points!</translation>
+        <translation>You have double points!</translation>
     </message>
     <message>
         <source>Each point in the &lt;b&gt;custom seam allowance&lt;/b&gt; path must be unique!</source>
-        <translation type="unfinished">Each point in the &lt;b&gt;custom seam allowance&lt;/b&gt; path must be unique!</translation>
+        <translation>Each point in the &lt;b&gt;custom seam allowance&lt;/b&gt; path must be unique!</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Extend end point</source>
-        <translation type="unfinished"></translation>
+        <translation>Extend end point</translation>
     </message>
     <message>
         <source>Extend start point</source>
-        <translation type="unfinished"></translation>
+        <translation>Extend start point</translation>
     </message>
     <message>
         <source>List of pieces is empty!</source>
-        <translation type="unfinished"></translation>
+        <translation>List of pieces is empty!</translation>
     </message>
     <message>
         <source>Please, select a piece to insert into!</source>
-        <translation type="unfinished"></translation>
+        <translation>Please, select a piece to insert into!</translation>
     </message>
 </context>
 <context>
@@ -4904,7 +4926,17 @@ All brand or product names are trademarks or registered trademarks of their resp
 Portions of this software © 2008-2026 The Qt Company Ltd.
 
 The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seamly2D is an application for computer-aided design of garment patterns.
+
+Seamly2D is a free (open source) software.
+
+All brand or product names are trademarks or registered trademarks of their respective holders.
+
+© 2017-2026 Seamly2D Project.
+
+Portions of this software © 2008-2026 The Qt Company Ltd.
+
+The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRANTY OF DESIGN, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.</translation>
     </message>
 </context>
 <context>
@@ -4943,218 +4975,218 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
     <message>
         <source>Point - Intersect Arc and Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Line</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>1st line point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st line point:</translation>
     </message>
     <message>
         <source>2nd line point</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd line point</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
     <name>IntersectArcLineTool</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>IntersectCircleTangentDialog</name>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Take:</source>
-        <translation type="unfinished">Take:</translation>
+        <translation>Take:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Center point:</source>
-        <translation type="unfinished">Center point:</translation>
+        <translation>Center point:</translation>
     </message>
     <message>
         <source>Tangent point:</source>
-        <translation type="unfinished">Tangent point:</translation>
+        <translation>Tangent point:</translation>
     </message>
     <message>
         <source>Radius:</source>
-        <translation type="unfinished">Radius:</translation>
+        <translation>Radius:</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Calculation</source>
-        <translation type="unfinished">Calculation</translation>
+        <translation>Calculation</translation>
     </message>
     <message>
         <source>Select a circle center</source>
-        <translation type="unfinished">Select a circle center</translation>
+        <translation>Select a circle center</translation>
     </message>
     <message>
         <source>Edit radius</source>
-        <translation type="unfinished">Edit radius</translation>
+        <translation>Edit radius</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Radius can&apos;t be negative</source>
-        <translation type="unfinished">Radius can&apos;t be negative</translation>
+        <translation>Radius can&apos;t be negative</translation>
     </message>
     <message>
         <source>Point - Intersect Circle and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circle and Tangent</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
     <name>IntersectCircleTangentTool</name>
     <message>
         <source>Intersect Circle and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Circle and Tangent</translation>
     </message>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;Circle and Tangent&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;Circle and Tangent&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
 </context>
 <context>
     <name>IntersectCirclesDialog</name>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Take:</source>
-        <translation type="unfinished">Take:</translation>
+        <translation>Take:</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Circle 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Circle 1</translation>
     </message>
     <message>
         <source>Center:</source>
-        <translation type="unfinished"></translation>
+        <translation>Center:</translation>
     </message>
     <message>
         <source>Radius:</source>
-        <translation type="unfinished">Radius:</translation>
+        <translation>Radius:</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Formula wizard</source>
-        <translation type="unfinished">Formula wizard</translation>
+        <translation>Formula wizard</translation>
     </message>
     <message>
         <source>Calculation</source>
-        <translation type="unfinished">Calculation</translation>
+        <translation>Calculation</translation>
     </message>
     <message>
         <source>Circle 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Circle 2</translation>
     </message>
     <message>
         <source>Select second circle center</source>
-        <translation type="unfinished">Select second circle center</translation>
+        <translation>Select second circle center</translation>
     </message>
     <message>
         <source>Edit first circle radius</source>
-        <translation type="unfinished">Edit first circle radius</translation>
+        <translation>Edit first circle radius</translation>
     </message>
     <message>
         <source>Edit second circle radius</source>
-        <translation type="unfinished">Edit second circle radius</translation>
+        <translation>Edit second circle radius</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Radius can&apos;t be negative</source>
-        <translation type="unfinished">Radius can&apos;t be negative</translation>
+        <translation>Radius can&apos;t be negative</translation>
     </message>
     <message>
         <source>Point - Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circles</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
     <name>IntersectCirclesTool</name>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of Circles&lt;/big&gt;&lt;/b&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of Circles&lt;/big&gt;&lt;/b&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
     <message>
         <source>Point Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Circles</translation>
     </message>
 </context>
 <context>
@@ -5296,125 +5328,125 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
     <message>
         <source>Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Text</translation>
     </message>
     <message>
         <source>Text will be converted to paths</source>
-        <translation type="unfinished"></translation>
+        <translation>Text will be converted to paths</translation>
     </message>
     <message>
         <source>Export text as paths</source>
-        <translation type="unfinished"></translation>
+        <translation>Export text as paths</translation>
     </message>
     <message>
         <source>Margins</source>
-        <translation type="unfinished"></translation>
+        <translation>Margins</translation>
     </message>
     <message>
         <source>Ignore margins</source>
-        <translation type="unfinished"></translation>
+        <translation>Ignore margins</translation>
     </message>
     <message>
         <source>Layout print settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout print settings</translation>
     </message>
     <message>
         <source>Millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation>Millimeters</translation>
     </message>
     <message>
         <source>Margins go beyond printing. Apply settings anyway?</source>
-        <translation type="unfinished"></translation>
+        <translation>Margins go beyond printing. Apply settings anyway?</translation>
     </message>
 </context>
 <context>
     <name>LineTypeComboBox</name>
     <message>
         <source>No Pen</source>
-        <translation type="unfinished"></translation>
+        <translation>No Pen</translation>
     </message>
     <message>
         <source>Solidline</source>
-        <translation type="unfinished"></translation>
+        <translation>Solidline</translation>
     </message>
     <message>
         <source>Dash</source>
-        <translation type="unfinished"></translation>
+        <translation>Dash</translation>
     </message>
     <message>
         <source>Dot</source>
-        <translation type="unfinished"></translation>
+        <translation>Dot</translation>
     </message>
     <message>
         <source>Dash Dot</source>
-        <translation type="unfinished"></translation>
+        <translation>Dash Dot</translation>
     </message>
     <message>
         <source>Dash Dot Dot</source>
-        <translation type="unfinished"></translation>
+        <translation>Dash Dot Dot</translation>
     </message>
 </context>
 <context>
     <name>LogViewerDialog</name>
     <message>
         <source>Application Log Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>Application Log Viewer</translation>
     </message>
     <message>
         <source>File Name</source>
-        <translation type="unfinished"></translation>
+        <translation>File Name</translation>
     </message>
     <message>
         <source>Date Modified</source>
-        <translation type="unfinished"></translation>
+        <translation>Date Modified</translation>
     </message>
     <message>
         <source>Copy to Clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy to Clipboard</translation>
     </message>
     <message>
         <source>Save Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Save Log</translation>
     </message>
     <message>
         <source>Delete Log</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Log</translation>
     </message>
     <message>
         <source>Delete All Old Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete All Old Logs</translation>
     </message>
     <message>
         <source>Open Log Folder</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Log Folder</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Current Session</source>
-        <translation type="unfinished"></translation>
+        <translation>Current Session</translation>
     </message>
     <message>
         <source>Last Day (24 Hours)</source>
-        <translation type="unfinished"></translation>
+        <translation>Last Day (24 Hours)</translation>
     </message>
     <message>
         <source>Last 2 Days</source>
-        <translation type="unfinished"></translation>
+        <translation>Last 2 Days</translation>
     </message>
     <message>
         <source>All Log Files</source>
-        <translation type="unfinished"></translation>
+        <translation>All Log Files</translation>
     </message>
     <message>
         <source>Unable to open file: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Unable to open file: %1</translation>
     </message>
     <message>
         <source>Delete Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Log File</translation>
     </message>
     <message>
         <source>Are you sure you want to move &apos;%1&apos; to the trash?</source>
@@ -5426,11 +5458,11 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
     <message>
         <source>No Old Logs</source>
-        <translation type="unfinished"></translation>
+        <translation>No Old Logs</translation>
     </message>
     <message>
         <source>There are no inactive log files to delete.</source>
-        <translation type="unfinished"></translation>
+        <translation>There are no inactive log files to delete.</translation>
     </message>
     <message numerus="yes">
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
@@ -5441,7 +5473,7 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
     <message>
         <source>Delete Incomplete</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Incomplete</translation>
     </message>
     <message numerus="yes">
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
@@ -5452,24 +5484,25 @@ The program is provided AS IS with NO WARRANTY OF ANY KIND, INCLUDING THE WARRAN
     </message>
     <message>
         <source>Save Log File</source>
-        <translation type="unfinished"></translation>
+        <translation>Save Log File</translation>
     </message>
     <message>
         <source>Log Files (*.log);;Text Files (*.txt);;All Files (*)</source>
-        <translation type="unfinished"></translation>
+        <translation>Log Files (*.log);;Text Files (*.txt);;All Files (*)</translation>
     </message>
     <message>
         <source>Save Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Save Failed</translation>
     </message>
     <message>
         <source>Could not save log file to &apos;%1&apos;:
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not save log file to &apos;%1&apos;:
+%2</translation>
     </message>
     <message>
         <source>Delete Failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Failed</translation>
     </message>
 </context>
 <context>
@@ -5746,7 +5779,7 @@ Do you want to save your changes?</translation>
     </message>
     <message>
         <source>Pattern Piece Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece Info</translation>
     </message>
     <message>
         <source>Couldn&apos;t update measurements.</source>
@@ -5986,1348 +6019,1349 @@ Do you want to save your changes?</translation>
     </message>
     <message>
         <source>Application doesn&apos;t support multisize table with inches.</source>
-        <translation type="unfinished"></translation>
+        <translation>Application doesn&apos;t support multisize table with inches.</translation>
     </message>
     <message>
         <source>Couldn&apos;t set size. Need a file with multisize measurements.</source>
-        <translation type="unfinished"></translation>
+        <translation>Couldn&apos;t set size. Need a file with multisize measurements.</translation>
     </message>
     <message>
         <source>Couldn&apos;t set height. Need a file with multisize measurements.</source>
-        <translation type="unfinished"></translation>
+        <translation>Couldn&apos;t set height. Need a file with multisize measurements.</translation>
     </message>
     <message>
         <source>Preview</source>
-        <translation type="unfinished"></translation>
+        <translation>Preview</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>View</translation>
     </message>
     <message>
         <source>Point Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Names</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edit</translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tools</translation>
     </message>
     <message>
         <source>&amp;Operations</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Operations</translation>
     </message>
     <message>
         <source>Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece</translation>
     </message>
     <message>
         <source>Utilities</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilities</translation>
     </message>
     <message>
         <source>File Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>File Toolbar</translation>
     </message>
     <message>
         <source>Mode ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Mode ToolBar</translation>
     </message>
     <message>
         <source>Pattern Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Toolbar</translation>
     </message>
     <message>
         <source>Edit Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit Toolbar</translation>
     </message>
     <message>
         <source>Property Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Property Editor</translation>
     </message>
     <message>
         <source>Layout Pages</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout Pages</translation>
     </message>
     <message>
         <source>Group Manager</source>
-        <translation type="unfinished"></translation>
+        <translation>Group Manager</translation>
     </message>
     <message>
         <source>Zoom ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom ToolBar</translation>
     </message>
     <message>
         <source>Toolbox ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Toolbox ToolBar</translation>
     </message>
     <message>
         <source>Points Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Points Toolbar</translation>
     </message>
     <message>
         <source>Lines ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Lines ToolBar</translation>
     </message>
     <message>
         <source>Curves ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Curves ToolBar</translation>
     </message>
     <message>
         <source>Arcs ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Arcs ToolBar</translation>
     </message>
     <message>
         <source>Operations ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Operations ToolBar</translation>
     </message>
     <message>
         <source>Piece ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece ToolBar</translation>
     </message>
     <message>
         <source>Details ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Details ToolBar</translation>
     </message>
     <message>
         <source>Layout ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout ToolBar</translation>
     </message>
     <message>
         <source>Point Name ToolBar</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Name ToolBar</translation>
     </message>
     <message>
         <source>Toolbox</source>
-        <translation type="unfinished"></translation>
+        <translation>Toolbox</translation>
     </message>
     <message>
         <source>Line between 2 Points (Alt+L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Line between 2 Points (Alt+L)</translation>
     </message>
     <message>
         <source>Tools for performing operations on objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Tools for performing operations on objects</translation>
     </message>
     <message>
         <source>Rotate Selected Objects (R)</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotate Selected Objects (R)</translation>
     </message>
     <message>
         <source>Export Draft Blocks (E, D)</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Draft Blocks (E, D)</translation>
     </message>
     <message>
         <source>Tools for adding pattern pieces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tools for adding pattern pieces.</translation>
     </message>
     <message>
         <source>Add Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Details</translation>
     </message>
     <message>
         <source>Tools for adding details to pattern pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Tools for adding details to pattern pieces</translation>
     </message>
     <message>
         <source>Unite 2 Pieces (U)</source>
-        <translation type="unfinished"></translation>
+        <translation>Unite 2 Pieces (U)</translation>
     </message>
     <message>
         <source>View Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>View Toolbar</translation>
     </message>
     <message>
         <source>Draft</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mode for working with draft blocks. These draft blocks are the base for going to the next stage &amp;quot;Piece mode&amp;quot;. Before you will be able to enable the &amp;quot;Piece mode&amp;quot; you need to create at least one pattern piece.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mode for working with draft blocks. These draft blocks are the base for going to the next stage &amp;quot;Piece mode&amp;quot;. Before you will be able to enable the &amp;quot;Piece mode&amp;quot; you need to create at least one pattern piece.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mode for working with pattern pieces. Before you will be able to enable the &amp;quot;Piece mode&amp;quot; you need to create at least one pattern piece on the stage &amp;quot;Draft mode&amp;quot;. Pattern pieces created on this stage will be used for creating a layout. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mode for working with pattern pieces. Before you will be able to enable the &amp;quot;Piece mode&amp;quot; you need to create at least one pattern piece on the stage &amp;quot;Draft mode&amp;quot;. Pattern pieces created on this stage will be used for creating a layout. &lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>New Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>New Draft Block</translation>
     </message>
     <message>
         <source>Add new draft block (Ctrl+Shift+N)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add new draft block (Ctrl+Shift+N)</translation>
     </message>
     <message>
         <source>Rename Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Draft Block</translation>
     </message>
     <message>
         <source>Change the name of the draft block</source>
-        <translation type="unfinished"></translation>
+        <translation>Change the name of the draft block</translation>
     </message>
     <message>
         <source>Variables table</source>
-        <translation type="unfinished"></translation>
+        <translation>Variables table</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mode for creating a layout of pattern pieces. This mode is available if at least one pattern piece was created in &amp;quot;Piece mode&amp;quot;. The layout can be exported to your preferred file format and saved.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Mode for creating a layout of pattern pieces. This mode is available if at least one pattern piece was created in &amp;quot;Piece mode&amp;quot;. The layout can be exported to your preferred file format and saved.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Rotation</source>
-        <translation type="unfinished">Rotation</translation>
+        <translation>Rotation</translation>
     </message>
     <message>
         <source>Mirror by Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Line</translation>
     </message>
     <message>
         <source>Mirror by Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Axis</translation>
     </message>
     <message>
         <source>Move</source>
-        <translation type="unfinished">Move</translation>
+        <translation>Move</translation>
     </message>
     <message>
         <source>True Darts</source>
-        <translation type="unfinished"></translation>
+        <translation>True Darts</translation>
     </message>
     <message>
         <source>Midpoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Midpoint</translation>
     </message>
     <message>
         <source>Intersect XY</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect XY</translation>
     </message>
     <message>
         <source>Alt+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+C</translation>
     </message>
     <message>
         <source>Alt+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+S</translation>
     </message>
     <message>
         <source>Alt+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+A</translation>
     </message>
     <message>
         <source>Tools for inserting or modifying images.</source>
-        <translation type="unfinished"></translation>
+        <translation>Tools for inserting or modifying images.</translation>
     </message>
     <message>
         <source>Pattern Piece Info (P, I)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece Info (P, I)</translation>
     </message>
     <message>
         <source>Final measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>Final measurements</translation>
     </message>
     <message>
         <source>List and edit final measurements</source>
-        <translation type="unfinished"></translation>
+        <translation>List and edit final measurements</translation>
     </message>
     <message>
         <source>Point on Curve (O, C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point on Curve (O, C)</translation>
     </message>
     <message>
         <source>Exit the Application</source>
-        <translation type="unfinished"></translation>
+        <translation>Exit the Application</translation>
     </message>
     <message>
         <source>Application Preferences...</source>
-        <translation type="unfinished"></translation>
+        <translation>Application Preferences...</translation>
     </message>
     <message>
         <source>Pattern Preferences...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Preferences...</translation>
     </message>
     <message>
         <source>Zoom In</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom In</translation>
     </message>
     <message>
         <source>In</source>
-        <translation type="unfinished"></translation>
+        <translation>In</translation>
     </message>
     <message>
         <source>Zoom In (Ctrl++)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom In (Ctrl++)</translation>
     </message>
     <message>
         <source>Zoom Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom Out</translation>
     </message>
     <message>
         <source>Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Out</translation>
     </message>
     <message>
         <source>Zoom Out (Ctrl+-)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom Out (Ctrl+-)</translation>
     </message>
     <message>
         <source>Fit All</source>
-        <translation type="unfinished"></translation>
+        <translation>Fit All</translation>
     </message>
     <message>
         <source>Fit</source>
-        <translation type="unfinished"></translation>
+        <translation>Fit</translation>
     </message>
     <message>
         <source>Report bug...</source>
-        <translation type="unfinished"></translation>
+        <translation>Report bug...</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Shortcuts</translation>
     </message>
     <message>
         <source>Last tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Last tool</translation>
     </message>
     <message>
         <source>Curve Control Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Control Points</translation>
     </message>
     <message>
         <source>Toggle Control Points and Curve Direction (V, C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Control Points and Curve Direction (V, C)</translation>
     </message>
     <message>
         <source>Load multisize</source>
-        <translation type="unfinished"></translation>
+        <translation>Load multisize</translation>
     </message>
     <message>
         <source>Open SeamlyMe measurements app (Ctrl+M)</source>
-        <translation type="unfinished"></translation>
+        <translation>Open SeamlyMe measurements app (Ctrl+M)</translation>
     </message>
     <message>
         <source>Export Variables to CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Variables to CSV</translation>
     </message>
     <message>
         <source>Export Final Measurements to CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Final Measurements to CSV</translation>
     </message>
     <message>
         <source>Selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Selected</translation>
     </message>
     <message>
         <source>Label Template Editor...</source>
-        <translation type="unfinished"></translation>
+        <translation>Label Template Editor...</translation>
     </message>
     <message>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous</translation>
     </message>
     <message>
         <source>Zoom to Previous (Ctrl+Left)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to Previous (Ctrl+Left)</translation>
     </message>
     <message>
         <source>Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area</translation>
     </message>
     <message>
         <source>Pan</source>
-        <translation type="unfinished"></translation>
+        <translation>Pan</translation>
     </message>
     <message>
         <source>Zoom to 100 percent (Ctrl+0)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to 100 percent (Ctrl+0)</translation>
     </message>
     <message>
         <source>Point Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Tools</translation>
     </message>
     <message>
         <source>Line Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Line Tools</translation>
     </message>
     <message>
         <source>Alt+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+L</translation>
     </message>
     <message>
         <source>Curve Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Tools</translation>
     </message>
     <message>
         <source>Arc Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc Tools</translation>
     </message>
     <message>
         <source>Operations Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Operations Tools</translation>
     </message>
     <message>
         <source>Layout Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout Tools</translation>
     </message>
     <message>
         <source>Piece tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece tools</translation>
     </message>
     <message>
         <source>New Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>New Pattern Piece</translation>
     </message>
     <message>
         <source>New Print Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>New Print Layout</translation>
     </message>
     <message>
         <source>Export Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Layout</translation>
     </message>
     <message>
         <source>Anchor Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Anchor Point</translation>
     </message>
     <message>
         <source>Internal Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Internal Path</translation>
     </message>
     <message>
         <source>Insert Nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Nodes</translation>
     </message>
     <message>
         <source>Unite Pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Unite Pieces</translation>
     </message>
     <message>
         <source>Export Pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Pieces</translation>
     </message>
     <message>
         <source>Pattern Piece Info...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece Info...</translation>
     </message>
     <message>
         <source>Detail tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Detail tools</translation>
     </message>
     <message>
         <source>Point Name Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Name Text</translation>
     </message>
     <message>
         <source>Increase Text Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Increase Text Size</translation>
     </message>
     <message>
         <source>Increase Text Size (Ctrl+])</source>
-        <translation type="unfinished"></translation>
+        <translation>Increase Text Size (Ctrl+])</translation>
     </message>
     <message>
         <source>Decrease Text Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Decrease Text Size</translation>
     </message>
     <message>
         <source>Decrease Text Size (Ctrl+[)</source>
-        <translation type="unfinished"></translation>
+        <translation>Decrease Text Size (Ctrl+[)</translation>
     </message>
     <message>
         <source>Use Tool Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Use Tool Color</translation>
     </message>
     <message>
         <source>Use Tool Color (T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Use Tool Color (T)</translation>
     </message>
     <message>
         <source>Axis Origin </source>
-        <translation type="unfinished"></translation>
+        <translation>Axis Origin </translation>
     </message>
     <message>
         <source>Toggle Axis Origin (V, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Axis Origin (V, A)</translation>
     </message>
     <message>
         <source>Wireframe Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Wireframe Mode</translation>
     </message>
     <message>
         <source>Toggle Wireframe Mode (V, W)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Wireframe Mode (V, W)</translation>
     </message>
     <message>
         <source>Grainlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Grainlines</translation>
     </message>
     <message>
         <source>Toggle Grainlines (V, G)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Grainlines (V, G)</translation>
     </message>
     <message>
         <source>Labels</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Toggle Labels (V, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Labels (V, L)</translation>
     </message>
     <message>
         <source>Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculator</translation>
     </message>
     <message>
         <source>Decimal Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Chart</translation>
     </message>
     <message>
         <source>Export Draft Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Draft Blocks</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">Export</translation>
+        <translation>Export</translation>
     </message>
     <message>
         <source>Seam Allowance</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Allowance</translation>
     </message>
     <message>
         <source>Document Info...</source>
-        <translation type="unfinished"></translation>
+        <translation>Document Info...</translation>
     </message>
     <message>
         <source>Document Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Document Info</translation>
     </message>
     <message>
         <source>Display document Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Display document Info</translation>
     </message>
     <message>
         <source>Duplicate Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate Pattern Piece</translation>
     </message>
     <message>
         <source>Duplicate selected pattern piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate selected pattern piece</translation>
     </message>
     <message>
         <source>Log File Viewer</source>
-        <translation type="unfinished"></translation>
+        <translation>Log File Viewer</translation>
     </message>
     <message>
         <source>Measurement file doesn&apos;t include all the required measurements.</source>
-        <translation type="unfinished"></translation>
+        <translation>Measurement file doesn&apos;t include all the required measurements.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - On Curve:&lt;/b&gt; Select curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - On Curve:&lt;/b&gt; Select curve</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Create Group:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to finish group creation </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Create Group:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to finish group creation </translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Rotation:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Line:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Mirror by Axis:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - Move:&lt;/b&gt; Select one or more objects - click selected object to deselect it, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Operations - TrueDarts:&lt;/b&gt; Select the first base line point</translation>
     </message>
     <message>
         <source>Could not load the image.</source>
-        <translation type="unfinished"></translation>
+        <translation>Could not load the image.</translation>
     </message>
     <message>
         <source>Draft Block:</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft Block:</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Description</translation>
+        <translation>Description</translation>
     </message>
     <message>
         <source>Object:</source>
-        <translation type="unfinished"></translation>
+        <translation>Object:</translation>
     </message>
     <message>
         <source>Rotate</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotate</translation>
     </message>
     <message>
         <source>Add AnchorPoint</source>
-        <translation type="unfinished"></translation>
+        <translation>Add AnchorPoint</translation>
     </message>
     <message>
         <source>Create Internal Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Create Internal Path</translation>
     </message>
     <message>
         <source>Insert Nodes in Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Nodes in Path</translation>
     </message>
     <message>
         <source>Union Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Union Tool</translation>
     </message>
     <message>
         <source>Export Pattern Pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Pattern Pieces</translation>
     </message>
     <message>
         <source>Import Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Import Image</translation>
     </message>
     <message>
         <source>Piece mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece mode</translation>
     </message>
     <message>
         <source>You can&apos;t use Piece mode yet. Please, create at least one pattern piece.</source>
-        <translation type="unfinished"></translation>
+        <translation>You can&apos;t use Piece mode yet. Please, create at least one pattern piece.</translation>
     </message>
     <message>
         <source>Pattern Pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Pieces</translation>
     </message>
     <message>
         <source>You can&apos;t use Layout mode yet. Please, create at least one pattern piece.</source>
-        <translation type="unfinished"></translation>
+        <translation>You can&apos;t use Layout mode yet. Please, create at least one pattern piece.</translation>
     </message>
     <message>
         <source>You can&apos;t use Layout mode yet. Please, include at least one pattern piece in layout.</source>
-        <translation type="unfinished"></translation>
+        <translation>You can&apos;t use Layout mode yet. Please, include at least one pattern piece in layout.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Draft block.</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft block.</translation>
     </message>
     <message>
         <source>Name Exists</source>
-        <translation type="unfinished"></translation>
+        <translation>Name Exists</translation>
     </message>
     <message>
         <source>The action can&apos;t be completed because the Draft Block name already exists.</source>
-        <translation type="unfinished"></translation>
+        <translation>The action can&apos;t be completed because the Draft Block name already exists.</translation>
     </message>
     <message>
         <source>You don&apos;t have any pieces to export. Please, include at least one piece in layout.</source>
-        <translation type="unfinished"></translation>
+        <translation>You don&apos;t have any pieces to export. Please, include at least one piece in layout.</translation>
     </message>
     <message>
         <source>Export pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Export pieces</translation>
     </message>
     <message>
         <source>Can&apos;t export pieces.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t export pieces.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Piece - Add New Pattern Piece:&lt;/b&gt; Select main path of objects clockwise.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Piece - Add New Pattern Piece:&lt;/b&gt; Select main path of objects clockwise.</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Piece - Add Anchor Point:&lt;/b&gt; Select anchor point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Piece - Add Anchor Point:&lt;/b&gt; Select anchor point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Piece - Internal Path:&lt;/b&gt; Select path objects, use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Piece - Internal Path:&lt;/b&gt; Select path objects, use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Piece - Insert Nodes:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Piece - Insert Nodes:&lt;/b&gt; Select one or more objects - Hold &lt;b&gt;%1&lt;/b&gt; for multiple selection, Press &lt;b&gt;ENTER&lt;/b&gt; to confirm selection</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Details - Union:&lt;/b&gt; Select pattern piece</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Details - Union:&lt;/b&gt; Select pattern piece</translation>
     </message>
     <message>
         <source>Draft block %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft block %1</translation>
     </message>
     <message>
         <source>Draft Block %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft Block %1</translation>
     </message>
     <message>
         <source>Point - On Bisector (O, B)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Bisector (O, B)</translation>
     </message>
     <message>
         <source>Point - Length to Line (P, S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Length to Line (P, S)</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Line (A, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Line (A, L)</translation>
     </message>
     <message>
         <source>Point - Intersect Axis and Triangle (X, T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Axis and Triangle (X, T)</translation>
     </message>
     <message>
         <source>Point - Intersect XY (X, Y)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect XY (X, Y)</translation>
     </message>
     <message>
         <source>Point - Intersect Line and Perpendicular (L, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Line and Perpendicular (L, P)</translation>
     </message>
     <message>
         <source>Point - Intersect Line and Axis (L, X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Line and Axis (L, X)</translation>
     </message>
     <message>
         <source>Point - On Perpendicular (O, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Perpendicular (O, P)</translation>
     </message>
     <message>
         <source>Point - Length and Angle (L, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Length and Angle (L, A)</translation>
     </message>
     <message>
         <source>Point - On Line (O, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Line (O, L)</translation>
     </message>
     <message>
         <source>Point - Midpoint on Line (Shift+O, Shift+L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Midpoint on Line (Shift+O, Shift+L)</translation>
     </message>
     <message>
         <source>Point - Intersect Lines (I, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Lines (I, L)</translation>
     </message>
     <message>
         <source>Curve - Interactive (Alt+C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Interactive (Alt+C)</translation>
     </message>
     <message>
         <source>Spline - Interactive (Alt+S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Interactive (Alt+S)</translation>
     </message>
     <message>
         <source>Curve - Fixed (Alt+Shift+C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Fixed (Alt+Shift+C)</translation>
     </message>
     <message>
         <source>Spline - Fixed (Alt+Shift+S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Fixed (Alt+Shift+S)</translation>
     </message>
     <message>
         <source>Point - On Spline (O, S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Spline (O, S)</translation>
     </message>
     <message>
         <source>Point - Intersect Curves (I, C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Curves (I, C)</translation>
     </message>
     <message>
         <source>Point - Intersect Curve and Axis (C, X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Curve and Axis (C, X)</translation>
     </message>
     <message>
         <source>Point - On Curve (O, C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Curve (O, C)</translation>
     </message>
     <message>
         <source>Arc - Radius and Angles (Alt+A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Angles (Alt+A)</translation>
     </message>
     <message>
         <source>Point - On Arc (O, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Arc (O, A)</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Axis (A, X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Axis (A, X)</translation>
     </message>
     <message>
         <source>Point - Intersect Arcs (I, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arcs (I, A)</translation>
     </message>
     <message>
         <source>Point - Intersect Circles (Shift+I, Shift+C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circles (Shift+I, Shift+C)</translation>
     </message>
     <message>
         <source>Point - Intersect Circle and Tangent (C, T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circle and Tangent (C, T)</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Tangent (A, T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Tangent (A, T)</translation>
     </message>
     <message>
         <source>Arc - Radius and Length (Alt+Shift+A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Length (Alt+Shift+A)</translation>
     </message>
     <message>
         <source>Arc - Elliptical (Alt+E)</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Elliptical (Alt+E)</translation>
     </message>
     <message>
         <source>Mirror Objects by Line (M, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror Objects by Line (M, L)</translation>
     </message>
     <message>
         <source>Mirror Objects by Axis (M, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror Objects by Axis (M, A)</translation>
     </message>
     <message>
         <source>Move Objects (Alt+M)</source>
-        <translation type="unfinished"></translation>
+        <translation>Move Objects (Alt+M)</translation>
     </message>
     <message>
         <source>True Darts (T, D)</source>
-        <translation type="unfinished"></translation>
+        <translation>True Darts (T, D)</translation>
     </message>
     <message>
         <source>Add New Pattern Piece (N, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add New Pattern Piece (N, P)</translation>
     </message>
     <message>
         <source>Add Anchor Point (A, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Anchor Point (A, P)</translation>
     </message>
     <message>
         <source>Insert Nodes (I, N)</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Nodes (I, N)</translation>
     </message>
     <message>
         <source>Add Internal Path (I, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Internal Path (I, P)</translation>
     </message>
     <message>
         <source>Import Image (Alt + I)</source>
-        <translation type="unfinished"></translation>
+        <translation>Import Image (Alt + I)</translation>
     </message>
     <message>
         <source>Export Pieces (E, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Pieces (E, P)</translation>
     </message>
     <message>
         <source>New Print Layout (N, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>New Print Layout (N, L)</translation>
     </message>
     <message>
         <source>Export Layout (E, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Layout (E, L)</translation>
     </message>
     <message>
         <source>Contains information about custom and internal variables</source>
-        <translation type="unfinished"></translation>
+        <translation>Contains information about custom and internal variables</translation>
     </message>
     <message>
         <source>Alt+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+M</translation>
     </message>
     <message>
         <source>Elliptical</source>
-        <translation type="unfinished"></translation>
+        <translation>Elliptical</translation>
     </message>
     <message>
         <source>Arc - Elliptical</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Elliptical</translation>
     </message>
     <message>
         <source>Alt+E</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+E</translation>
     </message>
     <message>
         <source>Midpoint on Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Midpoint on Line</translation>
     </message>
     <message>
         <source>Shift+O, Shift+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+O, Shift+L</translation>
     </message>
     <message>
         <source>On Line</source>
-        <translation type="unfinished"></translation>
+        <translation>On Line</translation>
     </message>
     <message>
         <source>Length and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Length and Angle</translation>
     </message>
     <message>
         <source>On Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>On Perpendicular</translation>
     </message>
     <message>
         <source>On Bisector</source>
-        <translation type="unfinished"></translation>
+        <translation>On Bisector</translation>
     </message>
     <message>
         <source>Length to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Length to Line</translation>
     </message>
     <message>
         <source>Intersect  Arc and Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect  Arc and Line</translation>
     </message>
     <message>
         <source>Intersect Axis and Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Axis and Triangle</translation>
     </message>
     <message>
         <source>Intersect Line and Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Line and Perpendicular</translation>
     </message>
     <message>
         <source>Intersect Line and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Line and Axis</translation>
     </message>
     <message>
         <source>Intersect Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Lines</translation>
     </message>
     <message>
         <source>Curve - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Interactive</translation>
     </message>
     <message>
         <source>Point on Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Point on Curve</translation>
     </message>
     <message>
         <source>Curve - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Fixed</translation>
     </message>
     <message>
         <source>Alt+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Shift+C</translation>
     </message>
     <message>
         <source>Spline - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Interactive</translation>
     </message>
     <message>
         <source>Point on Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Point on Spline</translation>
     </message>
     <message>
         <source>Point on Spline (O, S)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point on Spline (O, S)</translation>
     </message>
     <message>
         <source>Spline - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Fixed</translation>
     </message>
     <message>
         <source>Alt+Shift+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Shift+S</translation>
     </message>
     <message>
         <source>Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Curves</translation>
     </message>
     <message>
         <source>Intersect Curve and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Curve and Axis</translation>
     </message>
     <message>
         <source>Radius and Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius and Angles</translation>
     </message>
     <message>
         <source>Arc - Radius and Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Angles</translation>
     </message>
     <message>
         <source>Point on Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Point on Arc</translation>
     </message>
     <message>
         <source>Point on Arc (O, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Point on Arc (O, A)</translation>
     </message>
     <message>
         <source>Intersect Arc and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Axis</translation>
     </message>
     <message>
         <source>Intersect Arc and Axis (A, X)</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Axis (A, X)</translation>
     </message>
     <message>
         <source>Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arcs</translation>
     </message>
     <message>
         <source>Intersect Arcs (I, A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arcs (I, A)</translation>
     </message>
     <message>
         <source>Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Circles</translation>
     </message>
     <message>
         <source>Intersect Circles (Shift+I, Shift+C)</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Circles (Shift+I, Shift+C)</translation>
     </message>
     <message>
         <source>Shift+I, Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+I, Shift+C</translation>
     </message>
     <message>
         <source>Intersect Circle and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Circle and Tangent</translation>
     </message>
     <message>
         <source>Intersect Circle and Tangent (C, T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Circle and Tangent (C, T)</translation>
     </message>
     <message>
         <source>Intersect Arc and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Tangent</translation>
     </message>
     <message>
         <source>Intersect Arc and Tangent (A, T)</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Tangent (A, T)</translation>
     </message>
     <message>
         <source>Radius and Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius and Length</translation>
     </message>
     <message>
         <source>Arc - Radius and Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Length</translation>
     </message>
     <message>
         <source>Alt+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Shift+A</translation>
     </message>
     <message>
         <source>Activate last used tool (Ctrl+Shift+L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Activate last used tool (Ctrl+Shift+L)</translation>
     </message>
     <message>
         <source>Zoom to Selected (Ctrl+Right)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to Selected (Ctrl+Right)</translation>
     </message>
     <message>
         <source>Zoom to selected Area (Ctrl+A)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to selected Area (Ctrl+A)</translation>
     </message>
     <message>
         <source>Pan Work Area (Z, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pan Work Area (Z, P)</translation>
     </message>
     <message>
         <source>Create New Print Layout (N, L)</source>
-        <translation type="unfinished"></translation>
+        <translation>Create New Print Layout (N, L)</translation>
     </message>
     <message>
         <source>Toggle Point Name Text (V, P)</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Point Name Text (V, P)</translation>
     </message>
     <message>
         <source>Images tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Images tools</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Align</source>
-        <translation type="unfinished"></translation>
+        <translation>Align</translation>
     </message>
     <message>
         <source>Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock</translation>
     </message>
     <message>
         <source>Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Object</translation>
     </message>
     <message>
         <source>Zoom to Object (Ctrl + Alt + O)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to Object (Ctrl + Alt + O)</translation>
     </message>
     <message>
         <source>Please provide additional measurements: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Please provide additional measurements: %1</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Midpoint on Line&lt;/b&gt;: Select first point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Midpoint on Line&lt;/b&gt;: Select first point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Length and Angle&lt;/b&gt;: Select point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Length and Angle&lt;/b&gt;: Select point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - On Line:&lt;/b&gt; Select first point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - On Line:&lt;/b&gt; Select first point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - On Perpendicular:&lt;/b&gt; Select first point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - On Perpendicular:&lt;/b&gt; Select first point of line</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - On Bisector:&lt;/b&gt; Select first point of angle</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - On Bisector:&lt;/b&gt; Select first point of angle</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Length to Line:&lt;/b&gt; Select point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Length to Line:&lt;/b&gt; Select point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Arc and Line:&lt;/b&gt; Select first point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Arc and Line:&lt;/b&gt; Select first point of line</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Axis and Triangle:&lt;/b&gt; Select first point of axis</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Axis and Triangle:&lt;/b&gt; Select first point of axis</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect XY&lt;/b&gt; Select point for X value (vertical)</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect XY&lt;/b&gt; Select point for X value (vertical)</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Line and Perpendicular:&lt;/b&gt; Select base point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Line and Perpendicular:&lt;/b&gt; Select base point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Line and Axis:&lt;/b&gt; Select first point of line</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Line and Axis:&lt;/b&gt; Select first point of line</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Line:&lt;/b&gt;:Select first point</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Line:&lt;/b&gt;:Select first point</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Lines:&lt;/b&gt; Select first point of first line</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Lines:&lt;/b&gt; Select first point of first line</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Curve - Interactive:&lt;/b&gt; Select start point of curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Curve - Interactive:&lt;/b&gt; Select start point of curve</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Spline - Interactive:&lt;/b&gt; Select start point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Spline - Interactive:&lt;/b&gt; Select start point of spline</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Curve - Fixed:&lt;/b&gt; Select first point of curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Curve - Fixed:&lt;/b&gt; Select first point of curve</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Spline - Fixed:&lt;/b&gt; Select first point of spline</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Spline - Fixed:&lt;/b&gt; Select first point of spline</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - On Spline:&lt;/b&gt; Select spline</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - On Spline:&lt;/b&gt; Select spline</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Curves:&lt;/b&gt; Select first curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Curves:&lt;/b&gt; Select first curve</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Curve and Axis:&lt;/b&gt; Select curve</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Curve and Axis:&lt;/b&gt; Select curve</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Arc - Radius and Angles:&lt;/b&gt; Select point of center of arc</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Arc - Radius and Angles:&lt;/b&gt; Select point of center of arc</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - On Arc:&lt;/b&gt; Select arc</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - On Arc:&lt;/b&gt; Select arc</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Arc and Axis:&lt;/b&gt; Select arc</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Arc and Axis:&lt;/b&gt; Select arc</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Arcs:&lt;/b&gt; Select first an arc</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Arcs:&lt;/b&gt; Select first an arc</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Circles:&lt;/b&gt; Select first circle center</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Circles:&lt;/b&gt; Select first circle center</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Circle and Tangent:&lt;/b&gt; Select point on tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Circle and Tangent:&lt;/b&gt; Select point on tangent</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Point - Intersect Arc and Tangent:&lt;/b&gt; Select point on tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Point - Intersect Arc and Tangent:&lt;/b&gt; Select point on tangent</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Arc - Radius and Length:&lt;/b&gt; Select point of the center of the arc</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Arc - Radius and Length:&lt;/b&gt; Select point of the center of the arc</translation>
     </message>
     <message>
         <source>&lt;b&gt;Tool::Arc - Elliptical:&lt;/b&gt; Select point of center of elliptical arc</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Tool::Arc - Elliptical:&lt;/b&gt; Select point of center of elliptical arc</translation>
     </message>
     <message>
         <source>Images</source>
-        <translation type="unfinished">Images</translation>
+        <translation>Images</translation>
     </message>
     <message>
         <source>Zoom to Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to Object</translation>
     </message>
     <message>
         <source>Intersect Arc and Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Line</translation>
     </message>
     <message>
         <source>Intersect Curve &amp; Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Curve &amp; Axis</translation>
     </message>
     <message>
         <source>Add Objects to Group (G)</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Objects to Group (G)</translation>
     </message>
     <message>
         <source>Add Objects to Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Objects to Group</translation>
     </message>
     <message>
         <source>Add Group Objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Group Objects</translation>
     </message>
     <message>
         <source>Group is Locked. Unlock to add objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Group is Locked. Unlock to add objects</translation>
     </message>
     <message>
         <source>Can not save file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can not save file.</translation>
     </message>
     <message>
         <source>Pattern is read only.</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern is read only.</translation>
     </message>
     <message>
         <source>Failed to lock. File with this name is opened in another window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Failed to lock. File with this name is opened in another window.</translation>
     </message>
     <message>
         <source>untitled</source>
-        <translation type="unfinished">untitled</translation>
+        <translation>untitled</translation>
     </message>
     <message>
         <source>Failed to lock. This file already opened in another window. Expect collisions when running 2 copies of the program.</source>
-        <translation type="unfinished"></translation>
+        <translation>Failed to lock. This file already opened in another window. Expect collisions when running 2 copies of the program.</translation>
     </message>
     <message>
         <source>Pen Toolbar</source>
-        <translation type="unfinished"></translation>
+        <translation>Pen Toolbar</translation>
     </message>
     <message>
         <source>Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Toolbars</translation>
     </message>
     <message>
         <source>File exception.</source>
-        <translation type="unfinished"></translation>
+        <translation>File exception.</translation>
     </message>
     <message>
         <source>Export exception.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export exception.</translation>
     </message>
     <message>
         <source>pattern</source>
-        <translation type="unfinished"></translation>
+        <translation>pattern</translation>
     </message>
     <message>
         <source>Base name used for new points.
 Press enter to temporarily add it to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Base name used for new points.
+Press enter to temporarily add it to the list.</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>Zoom to Fit All(Ctrl+9)</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to Fit All(Ctrl+9)</translation>
     </message>
     <message>
         <source>Zoom 100%</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom 100%</translation>
     </message>
     <message>
         <source>Previous Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Draft Block</translation>
     </message>
     <message>
         <source>Next Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Draft Block</translation>
     </message>
     <message>
         <source>Exporting...</source>
-        <translation type="unfinished"></translation>
+        <translation>Exporting...</translation>
     </message>
     <message>
         <source>Error creating a backup copy: %1.</source>
-        <translation type="unfinished">Error creating a backup copy: %1.</translation>
+        <translation>Error creating a backup copy: %1.</translation>
     </message>
     <message>
         <source>Delete Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Draft Block</translation>
     </message>
     <message>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <source>Confirm Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm Delete</translation>
     </message>
     <message>
         <source>Are you sure you want to delete basepoint and current draft block?</source>
-        <translation type="unfinished"></translation>
+        <translation>Are you sure you want to delete basepoint and current draft block?</translation>
     </message>
 </context>
 <context>
@@ -7342,7 +7376,7 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Cannot export AAMA DXF &apos;%1&apos;: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Cannot export AAMA DXF &apos;%1&apos;: %2</translation>
     </message>
     <message>
         <source>Print error</source>
@@ -7394,226 +7428,226 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Can&apos;t create a path</source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t create a path</translation>
     </message>
 </context>
 <context>
     <name>MeShortcutsDialog</name>
     <message>
         <source>Copy shortcuts to the clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy shortcuts to the clipboard</translation>
     </message>
     <message>
         <source>Export shortcuts as a PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export shortcuts as a PDF</translation>
     </message>
     <message>
         <source>Send shortcuts to the printer</source>
-        <translation type="unfinished"></translation>
+        <translation>Send shortcuts to the printer</translation>
     </message>
     <message>
         <source>Export PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export PDF</translation>
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">File</translation>
+        <translation>File</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">New</translation>
+        <translation>New</translation>
     </message>
     <message>
         <source>Ctrl+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <source>Open Individual</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Individual</translation>
     </message>
     <message>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <source>Open Multisize</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Multisize</translation>
     </message>
     <message>
         <source>Ctrl+Shift+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+O</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished">Print</translation>
+        <translation>Print</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+P</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Save</translation>
+        <translation>Save</translation>
     </message>
     <message>
         <source>Ctrl+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+S</translation>
     </message>
     <message>
         <source>Save as</source>
-        <translation type="unfinished">Save as</translation>
+        <translation>Save as</translation>
     </message>
     <message>
         <source>Ctrl+Shift+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
         <source>Export to CSV</source>
-        <translation type="unfinished">Export to CSV</translation>
+        <translation>Export to CSV</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+E</translation>
     </message>
     <message>
         <source>Exit</source>
-        <translation type="unfinished"></translation>
+        <translation>Exit</translation>
     </message>
     <message>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished">Help</translation>
+        <translation>Help</translation>
     </message>
     <message>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Keyboard Shortcuts</translation>
     </message>
     <message>
         <source>SeamlyMe Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>SeamlyMe Shortcuts</translation>
     </message>
     <message>
         <source>Find previous</source>
-        <translation type="unfinished"></translation>
+        <translation>Find previous</translation>
     </message>
     <message>
         <source>Ctrl+Shift+G</source>
-        <translation type="unfinished">Ctrl+Shift+G</translation>
+        <translation>Ctrl+Shift+G</translation>
     </message>
     <message>
         <source>Find next</source>
-        <translation type="unfinished"></translation>
+        <translation>Find next</translation>
     </message>
     <message>
         <source>Ctrl+G</source>
-        <translation type="unfinished">Ctrl+G</translation>
+        <translation>Ctrl+G</translation>
     </message>
 </context>
 <context>
     <name>MeasurementDatabaseDialog</name>
     <message>
         <source>Collapse All</source>
-        <translation type="unfinished">Collapse All</translation>
+        <translation>Collapse All</translation>
     </message>
     <message>
         <source>Expand All</source>
-        <translation type="unfinished">Expand All</translation>
+        <translation>Expand All</translation>
     </message>
     <message>
         <source>Check all</source>
-        <translation type="unfinished">Check all</translation>
+        <translation>Check all</translation>
     </message>
     <message>
         <source>Uncheck all</source>
-        <translation type="unfinished">Uncheck all</translation>
+        <translation>Uncheck all</translation>
     </message>
     <message>
         <source>Direct Height</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Direct Height</translation>
+        <translation>Direct Height</translation>
     </message>
     <message>
         <source>Direct Width</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Direct Width</translation>
+        <translation>Direct Width</translation>
     </message>
     <message>
         <source>Indentation</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Indentation</translation>
+        <translation>Indentation</translation>
     </message>
     <message>
         <source>Hand</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Hand</translation>
+        <translation>Hand</translation>
     </message>
     <message>
         <source>Foot</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Foot</translation>
+        <translation>Foot</translation>
     </message>
     <message>
         <source>Head</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Head</translation>
+        <translation>Head</translation>
     </message>
     <message>
         <source>Circumference and Arc</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Circumference and Arc</translation>
+        <translation>Circumference and Arc</translation>
     </message>
     <message>
         <source>Vertical</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Vertical</translation>
+        <translation>Vertical</translation>
     </message>
     <message>
         <source>Horizontal</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Horizontal</translation>
+        <translation>Horizontal</translation>
     </message>
     <message>
         <source>Bust</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Bust</translation>
+        <translation>Bust</translation>
     </message>
     <message>
         <source>Balance</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Balance</translation>
+        <translation>Balance</translation>
     </message>
     <message>
         <source>Arm</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Arm</translation>
+        <translation>Arm</translation>
     </message>
     <message>
         <source>Leg</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Leg</translation>
+        <translation>Leg</translation>
     </message>
     <message>
         <source>Crotch and Rise</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Crotch and Rise</translation>
+        <translation>Crotch and Rise</translation>
     </message>
     <message>
         <source>Men &amp; Tailoring</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Men &amp; Tailoring</translation>
+        <translation>Men &amp; Tailoring</translation>
     </message>
     <message>
         <source>Historical &amp; Specialty</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Historical &amp; Specialty</translation>
+        <translation>Historical &amp; Specialty</translation>
     </message>
     <message>
         <source>Patternmaking measurements</source>
         <comment>Measurement section</comment>
-        <translation type="unfinished">Patternmaking measurements</translation>
+        <translation>Patternmaking measurements</translation>
     </message>
 </context>
 <context>
@@ -7631,31 +7665,31 @@ Press enter to temporarily add it to the list.</source>
     <name>MouseCoordinates</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source> XPos:</source>
-        <translation type="unfinished"></translation>
+        <translation> XPos:</translation>
     </message>
     <message>
         <source>xpos</source>
-        <translation type="unfinished"></translation>
+        <translation>xpos</translation>
     </message>
     <message>
         <source>YPos:</source>
-        <translation type="unfinished"></translation>
+        <translation>YPos:</translation>
     </message>
     <message>
         <source>ypos</source>
-        <translation type="unfinished"></translation>
+        <translation>ypos</translation>
     </message>
     <message>
         <source>Units:</source>
-        <translation type="unfinished">Units:</translation>
+        <translation>Units:</translation>
     </message>
     <message>
         <source>units</source>
-        <translation type="unfinished"></translation>
+        <translation>units</translation>
     </message>
 </context>
 <context>
@@ -7673,7 +7707,7 @@ Press enter to temporarily add it to the list.</source>
     <name>MoveGroupItem</name>
     <message>
         <source>Move group item</source>
-        <translation type="unfinished"></translation>
+        <translation>Move group item</translation>
     </message>
 </context>
 <context>
@@ -7687,7 +7721,7 @@ Press enter to temporarily add it to the list.</source>
     <name>MoveOperationLabel</name>
     <message>
         <source>move point label</source>
-        <translation type="unfinished">move point label</translation>
+        <translation>move point label</translation>
     </message>
 </context>
 <context>
@@ -7747,984 +7781,984 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Multisize</source>
-        <translation type="unfinished"></translation>
+        <translation>Multisize</translation>
     </message>
     <message>
         <source>Millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation>Millimeters</translation>
     </message>
 </context>
 <context>
     <name>PageFormatCombobox</name>
     <message>
         <source>Letter</source>
-        <translation type="unfinished">Letter</translation>
+        <translation>Letter</translation>
     </message>
     <message>
         <source>Legal</source>
-        <translation type="unfinished">Legal</translation>
+        <translation>Legal</translation>
     </message>
     <message>
         <source>Tabloid</source>
-        <translation type="unfinished"></translation>
+        <translation>Tabloid</translation>
     </message>
     <message>
         <source>ANSI C</source>
-        <translation type="unfinished"></translation>
+        <translation>ANSI C</translation>
     </message>
     <message>
         <source>ANSI D</source>
-        <translation type="unfinished"></translation>
+        <translation>ANSI D</translation>
     </message>
     <message>
         <source>ANSI E</source>
-        <translation type="unfinished"></translation>
+        <translation>ANSI E</translation>
     </message>
     <message>
         <source>Roll 24in</source>
-        <translation type="unfinished">Roll 24in</translation>
+        <translation>Roll 24in</translation>
     </message>
     <message>
         <source>Roll 30in</source>
-        <translation type="unfinished">Roll 30in</translation>
+        <translation>Roll 30in</translation>
     </message>
     <message>
         <source>Roll 36in</source>
-        <translation type="unfinished">Roll 36in</translation>
+        <translation>Roll 36in</translation>
     </message>
     <message>
         <source>Roll 42in</source>
-        <translation type="unfinished">Roll 42in</translation>
+        <translation>Roll 42in</translation>
     </message>
     <message>
         <source>Roll 44in</source>
-        <translation type="unfinished">Roll 44in</translation>
+        <translation>Roll 44in</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished">Custom</translation>
+        <translation>Custom</translation>
     </message>
 </context>
 <context>
     <name>PatternPieceDialog</name>
     <message>
         <source>Pattern Piece Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece Tool</translation>
     </message>
     <message>
         <source>Properties </source>
-        <translation type="unfinished"></translation>
+        <translation>Properties </translation>
     </message>
     <message>
         <source>Paths </source>
-        <translation type="unfinished"></translation>
+        <translation>Paths </translation>
     </message>
     <message>
         <source>Seam Allowance </source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Allowance </translation>
     </message>
     <message>
         <source>Labels </source>
-        <translation type="unfinished"></translation>
+        <translation>Labels </translation>
     </message>
     <message>
         <source>Anchors </source>
-        <translation type="unfinished"></translation>
+        <translation>Anchors </translation>
     </message>
     <message>
         <source>Grainline </source>
-        <translation type="unfinished"></translation>
+        <translation>Grainline </translation>
     </message>
     <message>
         <source>Notches </source>
-        <translation type="unfinished"></translation>
+        <translation>Notches </translation>
     </message>
     <message>
         <source>Place On Fold </source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold </translation>
     </message>
     <message>
         <source>Piece name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece name:</translation>
     </message>
     <message>
         <source>PatternPiece</source>
-        <translation type="unfinished"></translation>
+        <translation>PatternPiece</translation>
     </message>
     <message>
         <source>Name can&apos;t be empty</source>
-        <translation type="unfinished">Name can&apos;t be empty</translation>
+        <translation>Name can&apos;t be empty</translation>
     </message>
     <message>
         <source>Letter:</source>
-        <translation type="unfinished">Letter:</translation>
+        <translation>Letter:</translation>
     </message>
     <message>
         <source>Letter of pattern piece</source>
-        <translation type="unfinished">Letter of pattern piece</translation>
+        <translation>Letter of pattern piece</translation>
     </message>
     <message>
         <source>Quantity:</source>
-        <translation type="unfinished"></translation>
+        <translation>Quantity:</translation>
     </message>
     <message>
         <source>Placement:</source>
-        <translation type="unfinished">Placement:</translation>
+        <translation>Placement:</translation>
     </message>
     <message>
         <source>on fold</source>
-        <translation type="unfinished">on fold</translation>
+        <translation>on fold</translation>
     </message>
     <message>
         <source>Fold position:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fold position:</translation>
     </message>
     <message>
         <source>Undefined</source>
-        <translation type="unfinished"></translation>
+        <translation>Undefined</translation>
     </message>
     <message>
         <source>Up/Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Up/Down</translation>
     </message>
     <message>
         <source>Left/Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Left/Right</translation>
     </message>
     <message>
         <source>Orientation:</source>
-        <translation type="unfinished"></translation>
+        <translation>Orientation:</translation>
     </message>
     <message>
         <source>Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Left</translation>
     </message>
     <message>
         <source>Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Right</translation>
     </message>
     <message>
         <source>Rotation:</source>
-        <translation type="unfinished">Rotation:</translation>
+        <translation>Rotation:</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">None</translation>
+        <translation>None</translation>
     </message>
     <message>
         <source>1-Way</source>
-        <translation type="unfinished"></translation>
+        <translation>1-Way</translation>
     </message>
     <message>
         <source>2-Way</source>
-        <translation type="unfinished"></translation>
+        <translation>2-Way</translation>
     </message>
     <message>
         <source>4-Way</source>
-        <translation type="unfinished"></translation>
+        <translation>4-Way</translation>
     </message>
     <message>
         <source>Any</source>
-        <translation type="unfinished"></translation>
+        <translation>Any</translation>
     </message>
     <message>
         <source>Tilt:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tilt:</translation>
     </message>
     <message>
         <source>Annotation:</source>
-        <translation type="unfinished"></translation>
+        <translation>Annotation:</translation>
     </message>
     <message>
         <source>A text field to add comments</source>
-        <translation type="unfinished"></translation>
+        <translation>A text field to add comments</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Forbid piece be mirrored in a layout.</source>
-        <translation type="unfinished">Forbid piece be mirrored in a layout.</translation>
+        <translation>Forbid piece be mirrored in a layout.</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>hex Value</source>
-        <translation type="unfinished"></translation>
+        <translation>hex Value</translation>
     </message>
     <message>
         <source>Fill:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fill:</translation>
     </message>
     <message>
         <source>Main path</source>
-        <translation type="unfinished">Main path</translation>
+        <translation>Main path</translation>
     </message>
     <message>
         <source>All objects in path should follow in clockwise direction.</source>
-        <translation type="unfinished">All objects in path should follow in clockwise direction.</translation>
+        <translation>All objects in path should follow in clockwise direction.</translation>
     </message>
     <message>
         <source>Move row to top of list</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row to top of list</translation>
     </message>
     <message>
         <source>Move row up one row</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row up one row</translation>
     </message>
     <message>
         <source>Move row down one row</source>
-        <translation type="unfinished"></translation>
+        <translation>Move row down one row</translation>
     </message>
     <message>
         <source>Molve row to botton of list</source>
-        <translation type="unfinished"></translation>
+        <translation>Molve row to botton of list</translation>
     </message>
     <message>
         <source>Status:</source>
-        <translation type="unfinished"></translation>
+        <translation>Status:</translation>
     </message>
     <message>
         <source>Ready!</source>
-        <translation type="unfinished">Ready!</translation>
+        <translation>Ready!</translation>
     </message>
     <message>
         <source>Internal paths</source>
-        <translation type="unfinished">Internal paths</translation>
+        <translation>Internal paths</translation>
     </message>
     <message>
         <source>The seam allowance is part of main path</source>
-        <translation type="unfinished">The seam allowance is part of main path</translation>
+        <translation>The seam allowance is part of main path</translation>
     </message>
     <message>
         <source>Built in</source>
-        <translation type="unfinished">Built in</translation>
+        <translation>Built in</translation>
     </message>
     <message>
         <source>Hide the main path if the seam allowance is enabled</source>
-        <translation type="unfinished">Hide the main path if the seam allowance is enabled</translation>
+        <translation>Hide the main path if the seam allowance is enabled</translation>
     </message>
     <message>
         <source>Automatic</source>
-        <translation type="unfinished">Automatic</translation>
+        <translation>Automatic</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>Width:</source>
-        <translation type="unfinished">Width:</translation>
+        <translation>Width:</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Formula wizard</source>
-        <translation type="unfinished">Formula wizard</translation>
+        <translation>Formula wizard</translation>
     </message>
     <message>
         <source>Calculation</source>
-        <translation type="unfinished">Calculation</translation>
+        <translation>Calculation</translation>
     </message>
     <message>
         <source>Nodes</source>
-        <translation type="unfinished">Nodes</translation>
+        <translation>Nodes</translation>
     </message>
     <message>
         <source>Node:</source>
-        <translation type="unfinished">Node:</translation>
+        <translation>Node:</translation>
     </message>
     <message>
         <source>Before:</source>
-        <translation type="unfinished">Before:</translation>
+        <translation>Before:</translation>
     </message>
     <message>
         <source>Return to default width</source>
-        <translation type="unfinished">Return to default width</translation>
+        <translation>Return to default width</translation>
     </message>
     <message>
         <source>Use Default</source>
-        <translation type="unfinished"></translation>
+        <translation>Use Default</translation>
     </message>
     <message>
         <source>After:</source>
-        <translation type="unfinished">After:</translation>
+        <translation>After:</translation>
     </message>
     <message>
         <source>Angle:</source>
-        <translation type="unfinished">Angle:</translation>
+        <translation>Angle:</translation>
     </message>
     <message>
         <source>Custom</source>
-        <translation type="unfinished">Custom</translation>
+        <translation>Custom</translation>
     </message>
     <message>
         <source>Start point:</source>
-        <translation type="unfinished">Start point:</translation>
+        <translation>Start point:</translation>
     </message>
     <message>
         <source>End point:</source>
-        <translation type="unfinished">End point:</translation>
+        <translation>End point:</translation>
     </message>
     <message>
         <source>Include as:</source>
-        <translation type="unfinished">Include as:</translation>
+        <translation>Include as:</translation>
     </message>
     <message>
         <source>Piece label</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece label</translation>
     </message>
     <message>
         <source>Edit pattern label</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit pattern label</translation>
     </message>
     <message>
         <source>Edit template</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit template</translation>
     </message>
     <message>
         <source>Show piece label</source>
-        <translation type="unfinished"></translation>
+        <translation>Show piece label</translation>
     </message>
     <message>
         <source>Height:</source>
-        <translation type="unfinished">Height:</translation>
+        <translation>Height:</translation>
     </message>
     <message>
         <source>Anchor points</source>
-        <translation type="unfinished"></translation>
+        <translation>Anchor points</translation>
     </message>
     <message>
         <source>Pattern label</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern label</translation>
     </message>
     <message>
         <source>Show pattern label</source>
-        <translation type="unfinished"></translation>
+        <translation>Show pattern label</translation>
     </message>
     <message>
         <source>Show grainline</source>
-        <translation type="unfinished"></translation>
+        <translation>Show grainline</translation>
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished">Length:</translation>
+        <translation>Length:</translation>
     </message>
     <message>
         <source>Arrows</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrows</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation type="unfinished">Type:</translation>
+        <translation>Type:</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Notch:</source>
-        <translation type="unfinished">Notch:</translation>
+        <translation>Notch:</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Slit</source>
-        <translation type="unfinished"></translation>
+        <translation>Slit</translation>
     </message>
     <message>
         <source>T Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>T Notch</translation>
     </message>
     <message>
         <source>U Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>U Notch</translation>
     </message>
     <message>
         <source>V Internal </source>
-        <translation type="unfinished"></translation>
+        <translation>V Internal </translation>
     </message>
     <message>
         <source>V External</source>
-        <translation type="unfinished"></translation>
+        <translation>V External</translation>
     </message>
     <message>
         <source>Castle</source>
-        <translation type="unfinished"></translation>
+        <translation>Castle</translation>
     </message>
     <message>
         <source>Diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>Diamond</translation>
     </message>
     <message>
         <source>Subtype</source>
-        <translation type="unfinished"></translation>
+        <translation>Subtype</translation>
     </message>
     <message>
         <source>Straightforward</source>
-        <translation type="unfinished">Straightforward</translation>
+        <translation>Straightforward</translation>
     </message>
     <message>
         <source>Bisector</source>
-        <translation type="unfinished">Bisector</translation>
+        <translation>Bisector</translation>
     </message>
     <message>
         <source>Select to designate a corner point as a notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Select to designate a corner point as a notch</translation>
     </message>
     <message>
         <source>Intersection</source>
-        <translation type="unfinished">Intersection</translation>
+        <translation>Intersection</translation>
     </message>
     <message>
         <source>Foldline</source>
-        <translation type="unfinished"></translation>
+        <translation>Foldline</translation>
     </message>
     <message>
         <source>First point of the fold line. The fold line runs clockwise from it to the End point.</source>
-        <translation type="unfinished"></translation>
+        <translation>First point of the fold line. The fold line runs clockwise from it to the End point.</translation>
     </message>
     <message>
         <source>Begin point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Begin point:</translation>
     </message>
     <message>
         <source>Last point of the fold line</source>
-        <translation type="unfinished"></translation>
+        <translation>Last point of the fold line</translation>
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished">Line</translation>
+        <translation>Line</translation>
     </message>
     <message>
         <source>Distance between the fold line and the arrow line. It also sizes the label.</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance between the fold line and the arrow line. It also sizes the label.</translation>
     </message>
     <message>
         <source>Arrow</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrow</translation>
     </message>
     <message>
         <source>Arrow head length, from its tip to its base. The line width limits it.</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrow head length, from its tip to its base. The line width limits it.</translation>
     </message>
     <message>
         <source>Arrow head width across its base</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrow head width across its base</translation>
     </message>
     <message>
         <source>Distance between the arrow tips along the fold line</source>
-        <translation type="unfinished"></translation>
+        <translation>Distance between the arrow tips along the fold line</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source> Width:</source>
-        <translation type="unfinished"></translation>
+        <translation> Width:</translation>
     </message>
     <message>
         <source>Reset notch length to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset notch length to default.</translation>
     </message>
     <message>
         <source>Reset notch with to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset notch with to default.</translation>
     </message>
     <message>
         <source>Reset notch angle to default.</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset notch angle to default.</translation>
     </message>
     <message>
         <source>Count:</source>
-        <translation type="unfinished"></translation>
+        <translation>Count:</translation>
     </message>
     <message>
         <source>Press OK to create pattern piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Press OK to create pattern piece</translation>
     </message>
     <message>
         <source>Reverse</source>
-        <translation type="unfinished">Reverse</translation>
+        <translation>Reverse</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate</translation>
     </message>
     <message>
         <source>TNotch</source>
-        <translation type="unfinished"></translation>
+        <translation>TNotch</translation>
     </message>
     <message>
         <source>UNotch</source>
-        <translation type="unfinished"></translation>
+        <translation>UNotch</translation>
     </message>
     <message>
         <source>VInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>VInternal</translation>
     </message>
     <message>
         <source>VExternal</source>
-        <translation type="unfinished"></translation>
+        <translation>VExternal</translation>
     </message>
     <message>
         <source>Place On Fold</source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold</translation>
     </message>
     <message>
         <source>Begin</source>
-        <translation type="unfinished"></translation>
+        <translation>Begin</translation>
     </message>
     <message>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>End</translation>
     </message>
     <message>
         <source>Excluded</source>
-        <translation type="unfinished">Excluded</translation>
+        <translation>Excluded</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished">Options</translation>
+        <translation>Options</translation>
     </message>
     <message>
         <source>Error. Can&apos;t save piece path.</source>
-        <translation type="unfinished">Error. Can&apos;t save piece path.</translation>
+        <translation>Error. Can&apos;t save piece path.</translation>
     </message>
     <message>
         <source>Infinite/undefined result</source>
-        <translation type="unfinished">Infinite/undefined result</translation>
+        <translation>Infinite/undefined result</translation>
     </message>
     <message>
         <source>Length should be positive</source>
-        <translation type="unfinished">Length should be positive</translation>
+        <translation>Length should be positive</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Parser error: %1</source>
-        <translation type="unfinished">Parser error: %1</translation>
+        <translation>Parser error: %1</translation>
     </message>
     <message>
         <source>Edit length</source>
-        <translation type="unfinished">Edit length</translation>
+        <translation>Edit length</translation>
     </message>
     <message>
         <source>Edit angle</source>
-        <translation type="unfinished">Edit angle</translation>
+        <translation>Edit angle</translation>
     </message>
     <message>
         <source>Edit height</source>
-        <translation type="unfinished">Edit height</translation>
+        <translation>Edit height</translation>
     </message>
     <message>
         <source>Edit width</source>
-        <translation type="unfinished">Edit width</translation>
+        <translation>Edit width</translation>
     </message>
     <message>
         <source>Current seam allowance</source>
-        <translation type="unfinished">Current seam allowance</translation>
+        <translation>Current seam allowance</translation>
     </message>
     <message>
         <source>Edit seam allowance width</source>
-        <translation type="unfinished">Edit seam allowance width</translation>
+        <translation>Edit seam allowance width</translation>
     </message>
     <message>
         <source>Edit seam allowance width before</source>
-        <translation type="unfinished">Edit seam allowance width before</translation>
+        <translation>Edit seam allowance width before</translation>
     </message>
     <message>
         <source>Edit seam allowance width after</source>
-        <translation type="unfinished">Edit seam allowance width after</translation>
+        <translation>Edit seam allowance width after</translation>
     </message>
     <message>
         <source>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</source>
-        <translation type="unfinished"></translation>
+        <translation>No curves or arcs can exist between the Place On Fold Begin and End points, going clockwise. Choose other Begin and End points.</translation>
     </message>
     <message>
         <source>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold needs only points on a line, going clockwise from its Begin point to its End point!</translation>
     </message>
     <message>
         <source>Edit arrow length</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit arrow length</translation>
     </message>
     <message>
         <source>Edit arrow width</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit arrow width</translation>
     </message>
     <message>
         <source>Grainline</source>
-        <translation type="unfinished">Grainline</translation>
+        <translation>Grainline</translation>
     </message>
     <message>
         <source>You need more points!</source>
-        <translation type="unfinished">You need more points!</translation>
+        <translation>You need more points!</translation>
     </message>
     <message>
         <source>You must choose points in a clockwise direction!</source>
-        <translation type="unfinished"></translation>
+        <translation>You must choose points in a clockwise direction!</translation>
     </message>
     <message>
         <source>First point cannot be same as last point!</source>
-        <translation type="unfinished"></translation>
+        <translation>First point cannot be same as last point!</translation>
     </message>
     <message>
         <source>You have double points!</source>
-        <translation type="unfinished">You have double points!</translation>
+        <translation>You have double points!</translation>
     </message>
     <message>
         <source>Each point in the path must be unique!</source>
-        <translation type="unfinished">Each point in the path must be unique!</translation>
+        <translation>Each point in the path must be unique!</translation>
     </message>
     <message>
         <source>Place On Fold needs different Begin and End points!</source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold needs different Begin and End points!</translation>
     </message>
     <message>
         <source>Place On Fold needs one Begin point and one End point!</source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold needs one Begin point and one End point!</translation>
     </message>
     <message>
         <source>Empty</source>
-        <translation type="unfinished">Empty</translation>
+        <translation>Empty</translation>
     </message>
     <message>
         <source>main path</source>
-        <translation type="unfinished">main path</translation>
+        <translation>main path</translation>
     </message>
     <message>
         <source>custom seam allowance</source>
-        <translation type="unfinished">custom seam allowance</translation>
+        <translation>custom seam allowance</translation>
     </message>
     <message>
         <source>Both</source>
-        <translation type="unfinished">Both</translation>
+        <translation>Both</translation>
     </message>
     <message>
         <source>Just front</source>
-        <translation type="unfinished">Just front</translation>
+        <translation>Just front</translation>
     </message>
     <message>
         <source>Just rear</source>
-        <translation type="unfinished">Just rear</translation>
+        <translation>Just rear</translation>
     </message>
     <message>
         <source>Show notch on the cut line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on the cut line.</translation>
     </message>
     <message>
         <source>Show notch on Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on Cut Line</translation>
     </message>
     <message>
         <source>Show notch on the seam line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on the seam line.</translation>
     </message>
     <message>
         <source>Show notch on Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on Seam Line</translation>
     </message>
     <message>
         <source>Show Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Cut Line</translation>
     </message>
     <message>
         <source>Hide Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Hide Seam Line</translation>
     </message>
     <message>
         <source>Seam Allowance</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Allowance</translation>
     </message>
     <message>
         <source>Paths</source>
-        <translation type="unfinished">Paths</translation>
+        <translation>Paths</translation>
     </message>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Properties</translation>
     </message>
     <message>
         <source>Labels</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Select Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Select Color</translation>
     </message>
     <message>
         <source>Flipping:</source>
-        <translation type="unfinished"></translation>
+        <translation>Flipping:</translation>
     </message>
     <message>
         <source>Forbid</source>
-        <translation type="unfinished"></translation>
+        <translation>Forbid</translation>
     </message>
     <message>
         <source>Center:</source>
-        <translation type="unfinished"></translation>
+        <translation>Center:</translation>
     </message>
     <message>
         <source>Top left:</source>
-        <translation type="unfinished"></translation>
+        <translation>Top left:</translation>
     </message>
     <message>
         <source>Bottom right:</source>
-        <translation type="unfinished"></translation>
+        <translation>Bottom right:</translation>
     </message>
     <message>
         <source>Top:</source>
-        <translation type="unfinished">Top:</translation>
+        <translation>Top:</translation>
     </message>
     <message>
         <source>Bottom:</source>
-        <translation type="unfinished">Bottom:</translation>
+        <translation>Bottom:</translation>
     </message>
     <message>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Count</translation>
     </message>
     <message>
         <source>Length can&apos;t be less than length of 2 arrows</source>
-        <translation type="unfinished"></translation>
+        <translation>Length can&apos;t be less than length of 2 arrows</translation>
     </message>
     <message>
         <source>Press &lt;b&gt;ENTER&lt;/b&gt; to finish piece creation.</source>
-        <translation type="unfinished"></translation>
+        <translation>Press &lt;b&gt;ENTER&lt;/b&gt; to finish piece creation.</translation>
     </message>
     <message>
         <source>Select main path objects clockwise, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, or &lt;b&gt;CTRL&lt;/b&gt; to keep curve direction.</source>
-        <translation type="unfinished"></translation>
+        <translation>Select main path objects clockwise, Use &lt;b&gt;SHIFT&lt;/b&gt; to reverse curve direction, or &lt;b&gt;CTRL&lt;/b&gt; to keep curve direction.</translation>
     </message>
     <message>
         <source>Show Cut Line Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Cut Line Notch</translation>
     </message>
     <message>
         <source>Show Seam Line Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Seam Line Notch</translation>
     </message>
     <message>
         <source>Make Default Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Make Default Notch</translation>
     </message>
     <message>
         <source>Edit Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit Notch</translation>
     </message>
     <message>
         <source>Remove Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Notch</translation>
     </message>
 </context>
 <context>
     <name>PatternPieceTool</name>
     <message>
         <source>Current seam allowance</source>
-        <translation type="unfinished">Current seam allowance</translation>
+        <translation>Current seam allowance</translation>
     </message>
     <message>
         <source>%1 copy</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 copy</translation>
     </message>
     <message>
         <source>%1 copy %2</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 copy %2</translation>
     </message>
     <message>
         <source>move pattern piece label</source>
-        <translation type="unfinished">move pattern piece label</translation>
+        <translation>move pattern piece label</translation>
     </message>
     <message>
         <source>resize pattern piece label</source>
-        <translation type="unfinished">resize pattern piece label</translation>
+        <translation>resize pattern piece label</translation>
     </message>
     <message>
         <source>rotate pattern piece label</source>
-        <translation type="unfinished">rotate pattern piece label</translation>
+        <translation>rotate pattern piece label</translation>
     </message>
     <message>
         <source>move pattern info label</source>
-        <translation type="unfinished">move pattern info label</translation>
+        <translation>move pattern info label</translation>
     </message>
     <message>
         <source>resize pattern info label</source>
-        <translation type="unfinished">resize pattern info label</translation>
+        <translation>resize pattern info label</translation>
     </message>
     <message>
         <source>rotate pattern info label</source>
-        <translation type="unfinished">rotate pattern info label</translation>
+        <translation>rotate pattern info label</translation>
     </message>
     <message>
         <source>move grainline</source>
-        <translation type="unfinished">move grainline</translation>
+        <translation>move grainline</translation>
     </message>
     <message>
         <source>resize grainline</source>
-        <translation type="unfinished">resize grainline</translation>
+        <translation>resize grainline</translation>
     </message>
     <message>
         <source>rotate grainline</source>
-        <translation type="unfinished">rotate grainline</translation>
+        <translation>rotate grainline</translation>
     </message>
     <message>
         <source>Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Line</translation>
     </message>
     <message>
         <source>Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Cut Line</translation>
     </message>
     <message>
         <source>Piece:</source>
-        <translation type="unfinished">Piece:</translation>
+        <translation>Piece:</translation>
     </message>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Properties</translation>
     </message>
     <message>
         <source>Lock Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock Pattern Piece</translation>
     </message>
     <message>
         <source>Include in Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Include in Layout</translation>
     </message>
     <message>
         <source>Forbid Flipping</source>
-        <translation type="unfinished"></translation>
+        <translation>Forbid Flipping</translation>
     </message>
     <message>
         <source>Raise to top</source>
-        <translation type="unfinished"></translation>
+        <translation>Raise to top</translation>
     </message>
     <message>
         <source>Lower to bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Lower to bottom</translation>
     </message>
     <message>
         <source>Hide Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Hide Seam Line</translation>
     </message>
     <message>
         <source>Show Seam Allowance</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Seam Allowance</translation>
     </message>
     <message>
         <source>Show Grainline</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Grainline</translation>
     </message>
     <message>
         <source>Show Pattern Label</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Pattern Label</translation>
     </message>
     <message>
         <source>Show Piece Label</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Piece Label</translation>
     </message>
     <message>
         <source>Duplicate</source>
-        <translation type="unfinished"></translation>
+        <translation>Duplicate</translation>
     </message>
     <message>
         <source>Rename...</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename...</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Forbid Flipping changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Forbid Flipping changed: </translation>
     </message>
     <message>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Enabled</translation>
     </message>
     <message>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Disabled</translation>
     </message>
     <message>
         <source>Seam line visibility changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Seam line visibility changed: </translation>
     </message>
     <message>
         <source>Hide</source>
-        <translation type="unfinished"></translation>
+        <translation>Hide</translation>
     </message>
     <message>
         <source>Show</source>
-        <translation type="unfinished"></translation>
+        <translation>Show</translation>
     </message>
     <message>
         <source>Show seam allowance</source>
-        <translation type="unfinished"></translation>
+        <translation>Show seam allowance</translation>
     </message>
     <message>
         <source>Seam allowance visibility changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Seam allowance visibility changed: </translation>
     </message>
     <message>
         <source>Show grainline</source>
-        <translation type="unfinished"></translation>
+        <translation>Show grainline</translation>
     </message>
     <message>
         <source>Grainline visibility changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Grainline visibility changed: </translation>
     </message>
     <message>
         <source>Show pattern label</source>
-        <translation type="unfinished"></translation>
+        <translation>Show pattern label</translation>
     </message>
     <message>
         <source>Pattern label visibility changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern label visibility changed: </translation>
     </message>
     <message>
         <source>Show piece label</source>
-        <translation type="unfinished"></translation>
+        <translation>Show piece label</translation>
     </message>
     <message>
         <source>Piece label visibility changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Piece label visibility changed: </translation>
     </message>
     <message>
         <source>Piece name:</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece name:</translation>
     </message>
     <message>
         <source>Rename Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Pattern Piece</translation>
     </message>
     <message>
         <source>Rename pattern piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename pattern piece</translation>
     </message>
     <message>
         <source>Piece renamed to: </source>
-        <translation type="unfinished"></translation>
+        <translation>Piece renamed to: </translation>
     </message>
     <message>
         <source>Update Node Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Update Node Angle</translation>
     </message>
     <message>
         <source>Duplicate Pattern Piece</source>
@@ -8732,318 +8766,318 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>(SA built in)</source>
-        <translation type="unfinished"></translation>
+        <translation>(SA built in)</translation>
     </message>
     <message>
         <source>Update Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Update Notch</translation>
     </message>
     <message>
         <source>Exclude Node</source>
-        <translation type="unfinished"></translation>
+        <translation>Exclude Node</translation>
     </message>
     <message>
         <source>Delete Node</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete Node</translation>
     </message>
 </context>
 <context>
     <name>PenToolBar</name>
     <message>
         <source>Current line color</source>
-        <translation type="unfinished"></translation>
+        <translation>Current line color</translation>
     </message>
     <message>
         <source>Current line type</source>
-        <translation type="unfinished"></translation>
+        <translation>Current line type</translation>
     </message>
     <message>
         <source>Current line weight</source>
-        <translation type="unfinished"></translation>
+        <translation>Current line weight</translation>
     </message>
     <message>
         <source>Reset current pen to defaults</source>
-        <translation type="unfinished"></translation>
+        <translation>Reset current pen to defaults</translation>
     </message>
     <message>
         <source>Save current pen preset</source>
-        <translation type="unfinished"></translation>
+        <translation>Save current pen preset</translation>
     </message>
 </context>
 <context>
     <name>PieceFillComboBox</name>
     <message>
         <source>No Fill</source>
-        <translation type="unfinished"></translation>
+        <translation>No Fill</translation>
     </message>
     <message>
         <source>Solid</source>
-        <translation type="unfinished"></translation>
+        <translation>Solid</translation>
     </message>
     <message>
         <source>Density 1</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 1</translation>
     </message>
     <message>
         <source>Density 2</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 2</translation>
     </message>
     <message>
         <source>Density 3</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 3</translation>
     </message>
     <message>
         <source>Density 4</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 4</translation>
     </message>
     <message>
         <source>Density 5</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 5</translation>
     </message>
     <message>
         <source>Density 6</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 6</translation>
     </message>
     <message>
         <source>Density 7</source>
-        <translation type="unfinished"></translation>
+        <translation>Density 7</translation>
     </message>
     <message>
         <source>Horizontal Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontal Line</translation>
     </message>
     <message>
         <source>Vertical Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertical Line</translation>
     </message>
     <message>
         <source>Cross</source>
-        <translation type="unfinished"></translation>
+        <translation>Cross</translation>
     </message>
     <message>
         <source>Backward Diagonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Backward Diagonal</translation>
     </message>
     <message>
         <source>Forward Diagonal</source>
-        <translation type="unfinished"></translation>
+        <translation>Forward Diagonal</translation>
     </message>
     <message>
         <source>Diagonal Cross</source>
-        <translation type="unfinished"></translation>
+        <translation>Diagonal Cross</translation>
     </message>
 </context>
 <context>
     <name>PieceInfoDialog</name>
     <message>
         <source>Pattern Piece Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece Info</translation>
     </message>
     <message>
         <source>Copy the table to the clipboard, to paste into a spreadsheet</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy the table to the clipboard, to paste into a spreadsheet</translation>
     </message>
     <message>
         <source>Export the table as a CSV file</source>
-        <translation type="unfinished"></translation>
+        <translation>Export the table as a CSV file</translation>
     </message>
     <message>
         <source>Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Line</translation>
     </message>
     <message>
         <source>Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Cut Line</translation>
     </message>
     <message>
         <source>Length around the piece </source>
-        <translation type="unfinished"></translation>
+        <translation>Length around the piece </translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Letter</source>
-        <translation type="unfinished">Letter</translation>
+        <translation>Letter</translation>
     </message>
     <message>
         <source>Quantity</source>
-        <translation type="unfinished"></translation>
+        <translation>Quantity</translation>
     </message>
     <message>
         <source>Seam Allowance (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Allowance (%1)</translation>
     </message>
     <message>
         <source>Cut on fold</source>
-        <translation type="unfinished"></translation>
+        <translation>Cut on fold</translation>
     </message>
     <message>
         <source>Built in</source>
-        <translation type="unfinished">Built in</translation>
+        <translation>Built in</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">None</translation>
+        <translation>None</translation>
     </message>
     <message>
         <source>pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>pieces</translation>
     </message>
     <message>
         <source>Export to CSV</source>
-        <translation type="unfinished">Export to CSV</translation>
+        <translation>Export to CSV</translation>
     </message>
     <message>
         <source>Comma-Separated Values</source>
-        <translation type="unfinished"></translation>
+        <translation>Comma-Separated Values</translation>
     </message>
 </context>
 <context>
     <name>PiecesWidget</name>
     <message>
         <source>Form</source>
-        <translation type="unfinished">Form</translation>
+        <translation>Form</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Include all pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Include all pieces</translation>
     </message>
     <message>
         <source>Exclude all pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Exclude all pieces</translation>
     </message>
     <message>
         <source>Invert included pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Invert included pieces</translation>
     </message>
     <message>
         <source>Lock all pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Lock all pieces</translation>
     </message>
     <message>
         <source>Unlock all pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Unlock all pieces</translation>
     </message>
     <message>
         <source>Invert locked pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Invert locked pieces</translation>
     </message>
     <message>
         <source>Toggle inclusion of pattern piece in layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle inclusion of pattern piece in layout</translation>
     </message>
     <message>
         <source>Select Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Select Color</translation>
     </message>
     <message>
         <source>Edit pattern piece properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit pattern piece properties</translation>
     </message>
     <message>
         <source>Included</source>
-        <translation type="unfinished"></translation>
+        <translation>Included</translation>
     </message>
     <message>
         <source>Pattern piece is included in layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece is included in layout</translation>
     </message>
     <message>
         <source>Locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Locked</translation>
     </message>
     <message>
         <source>Pattern piece is locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece is locked</translation>
     </message>
     <message>
         <source>Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Color</translation>
     </message>
     <message>
         <source>Pattern piece color</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece color</translation>
     </message>
     <message>
         <source>Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece</translation>
     </message>
     <message>
         <source>Pattern piece letter</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece letter</translation>
     </message>
     <message>
         <source>Pattern piece name</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece name</translation>
     </message>
     <message>
         <source>Toggle lock on pattern piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle lock on pattern piece</translation>
     </message>
     <message>
         <source>Double click opens color selector</source>
-        <translation type="unfinished"></translation>
+        <translation>Double click opens color selector</translation>
     </message>
     <message>
         <source>Double click opens pattern piece properties dialog</source>
-        <translation type="unfinished"></translation>
+        <translation>Double click opens pattern piece properties dialog</translation>
     </message>
 </context>
 <context>
     <name>PointIntersectXYDialog</name>
     <message>
         <source>Point - Intersect XY</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect XY</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>1st point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st point:</translation>
     </message>
     <message>
         <source>2nd point:</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd point:</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Select point for Y value (horizontal)</source>
-        <translation type="unfinished">Select point for Y value (horizontal)</translation>
+        <translation>Select point for Y value (horizontal)</translation>
     </message>
     <message>
         <source>Unique name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique name</translation>
     </message>
     <message>
         <source>Choose unique name.</source>
-        <translation type="unfinished"></translation>
+        <translation>Choose unique name.</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
 </context>
 <context>
@@ -9078,551 +9112,551 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Editing</source>
-        <translation type="unfinished"></translation>
+        <translation>Editing</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">Undo</translation>
+        <translation>Undo</translation>
     </message>
     <message>
         <source>Count step:</source>
-        <translation type="unfinished"></translation>
+        <translation>Count step:</translation>
     </message>
     <message>
         <source> (0 - no limit)</source>
-        <translation type="unfinished"></translation>
+        <translation> (0 - no limit)</translation>
     </message>
     <message>
         <source>Pattern Editing Warnings</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Editing Warnings</translation>
     </message>
     <message>
         <source>Confirm Item Delete</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm Item Delete</translation>
     </message>
     <message>
         <source>Confirm Format Rewriting</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm Format Rewriting</translation>
     </message>
     <message>
         <source>Operations Default Suffix</source>
-        <translation type="unfinished"></translation>
+        <translation>Operations Default Suffix</translation>
     </message>
     <message>
         <source>Mirror by axis suffix:</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by axis suffix:</translation>
     </message>
     <message>
         <source>Mirror by line suffix:</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by line suffix:</translation>
     </message>
     <message>
         <source>Move suffix:</source>
-        <translation type="unfinished"></translation>
+        <translation>Move suffix:</translation>
     </message>
     <message>
         <source>Rotate suffix:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotate suffix:</translation>
     </message>
     <message>
         <source>File Handling</source>
-        <translation type="unfinished"></translation>
+        <translation>File Handling</translation>
     </message>
     <message>
         <source>Backups</source>
-        <translation type="unfinished"></translation>
+        <translation>Backups</translation>
     </message>
     <message>
         <source>Create backup file when converting</source>
-        <translation type="unfinished"></translation>
+        <translation>Create backup file when converting</translation>
     </message>
     <message>
         <source>Enable Autosave</source>
-        <translation type="unfinished"></translation>
+        <translation>Enable Autosave</translation>
     </message>
     <message>
         <source> min</source>
-        <translation type="unfinished"></translation>
+        <translation> min</translation>
     </message>
     <message>
         <source>Every </source>
-        <translation type="unfinished"></translation>
+        <translation>Every </translation>
     </message>
     <message>
         <source>Export Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Format</translation>
     </message>
     <message>
         <source>Include mode type in filename</source>
-        <translation type="unfinished"></translation>
+        <translation>Include mode type in filename</translation>
     </message>
     <message>
         <source>Save last used</source>
-        <translation type="unfinished"></translation>
+        <translation>Save last used</translation>
     </message>
     <message>
         <source>Default:</source>
-        <translation type="unfinished"></translation>
+        <translation>Default:</translation>
     </message>
     <message>
         <source>None</source>
-        <translation type="unfinished">None</translation>
+        <translation>None</translation>
     </message>
     <message>
         <source>Millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation>Millimeters</translation>
     </message>
     <message>
         <source>Selection sound</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection sound</translation>
     </message>
     <message>
         <source>Sound:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sound:</translation>
     </message>
     <message>
         <source>Designer Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Designer Info</translation>
     </message>
     <message>
         <source>Company / Designer Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Company / Designer Info</translation>
     </message>
     <message>
         <source>Company / Designer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Company / Designer:</translation>
     </message>
     <message>
         <source>Contact:</source>
-        <translation type="unfinished"></translation>
+        <translation>Contact:</translation>
     </message>
     <message>
         <source>Address:</source>
-        <translation type="unfinished"></translation>
+        <translation>Address:</translation>
     </message>
     <message>
         <source>City:</source>
-        <translation type="unfinished"></translation>
+        <translation>City:</translation>
     </message>
     <message>
         <source>State:</source>
-        <translation type="unfinished"></translation>
+        <translation>State:</translation>
     </message>
     <message>
         <source>Zipcode:</source>
-        <translation type="unfinished"></translation>
+        <translation>Zipcode:</translation>
     </message>
     <message>
         <source>Country:</source>
-        <translation type="unfinished"></translation>
+        <translation>Country:</translation>
     </message>
     <message>
         <source>Telephone:</source>
-        <translation type="unfinished"></translation>
+        <translation>Telephone:</translation>
     </message>
     <message>
         <source>Fax:</source>
-        <translation type="unfinished"></translation>
+        <translation>Fax:</translation>
     </message>
     <message>
         <source>Email:</source>
-        <translation type="unfinished">Email:</translation>
+        <translation>Email:</translation>
     </message>
     <message>
         <source>Website:</source>
-        <translation type="unfinished"></translation>
+        <translation>Website:</translation>
     </message>
     <message>
         <source>Email verification</source>
-        <translation type="unfinished"></translation>
+        <translation>Email verification</translation>
     </message>
     <message>
         <source>Email format is not valid.</source>
-        <translation type="unfinished"></translation>
+        <translation>Email format is not valid.</translation>
     </message>
     <message>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Startup</translation>
     </message>
     <message>
         <source>Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>Welcome</translation>
     </message>
     <message>
         <source>Do not show welcome screen</source>
-        <translation type="unfinished"></translation>
+        <translation>Do not show welcome screen</translation>
     </message>
     <message>
         <source>Point name text:</source>
-        <translation type="unfinished"></translation>
+        <translation>Point name text:</translation>
     </message>
     <message>
         <source>Separator Locale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Separator Locale:</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>User&apos;s System</source>
-        <translation type="unfinished"></translation>
+        <translation>User&apos;s System</translation>
     </message>
     <message>
         <source>Locale</source>
-        <translation type="unfinished"></translation>
+        <translation>Locale</translation>
     </message>
     <message>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Country</translation>
     </message>
     <message>
         <source>Group Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Group Separator</translation>
     </message>
     <message>
         <source>Decimal Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Point</translation>
     </message>
     <message>
         <source>Negative Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Negative Sign</translation>
     </message>
     <message>
         <source>Positive Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Positive Sign</translation>
     </message>
     <message>
         <source>Max number of backups:</source>
-        <translation type="unfinished"></translation>
+        <translation>Max number of backups:</translation>
     </message>
     <message>
         <source> per file</source>
-        <translation type="unfinished"></translation>
+        <translation> per file</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Appearance</translation>
     </message>
     <message>
         <source>Theme:</source>
-        <translation type="unfinished"></translation>
+        <translation>Theme:</translation>
     </message>
 </context>
 <context>
     <name>PreferencesGraphicsViewPage</name>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Appearance</translation>
     </message>
     <message>
         <source>Toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Toolbars</translation>
     </message>
     <message>
         <source>Text label appears under the icon (recommended for beginners)</source>
-        <translation type="unfinished"></translation>
+        <translation>Text label appears under the icon (recommended for beginners)</translation>
     </message>
     <message>
         <source>Show tool toolbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Show tool toolbars</translation>
     </message>
     <message>
         <source>ToolBox</source>
-        <translation type="unfinished"></translation>
+        <translation>ToolBox</translation>
     </message>
     <message>
         <source>Point</source>
-        <translation type="unfinished">Point</translation>
+        <translation>Point</translation>
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished">Line</translation>
+        <translation>Line</translation>
     </message>
     <message>
         <source>Curve</source>
-        <translation type="unfinished">Curve</translation>
+        <translation>Curve</translation>
     </message>
     <message>
         <source>Arc</source>
-        <translation type="unfinished">Arc</translation>
+        <translation>Arc</translation>
     </message>
     <message>
         <source>Operations</source>
-        <translation type="unfinished">Operations</translation>
+        <translation>Operations</translation>
     </message>
     <message>
         <source>Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">Details</translation>
+        <translation>Details</translation>
     </message>
     <message>
         <source>Layout</source>
-        <translation type="unfinished">Layout</translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <source>Graphical output</source>
-        <translation type="unfinished">Graphical output</translation>
+        <translation>Graphical output</translation>
     </message>
     <message>
         <source>Use anti-aliasing</source>
-        <translation type="unfinished"></translation>
+        <translation>Use anti-aliasing</translation>
     </message>
     <message>
         <source>Fonts</source>
-        <translation type="unfinished"></translation>
+        <translation>Fonts</translation>
     </message>
     <message>
         <source>Label</source>
-        <translation type="unfinished"></translation>
+        <translation>Label</translation>
     </message>
     <message>
         <source>Font:</source>
-        <translation type="unfinished"></translation>
+        <translation>Font:</translation>
     </message>
     <message>
         <source>Size:</source>
-        <translation type="unfinished">Size:</translation>
+        <translation>Size:</translation>
     </message>
     <message>
         <source>The quick brown fox jumps over the lazy dog</source>
-        <translation type="unfinished"></translation>
+        <translation>The quick brown fox jumps over the lazy dog</translation>
     </message>
     <message>
         <source>Point Names</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Names</translation>
     </message>
     <message>
         <source>GUI</source>
-        <translation type="unfinished"></translation>
+        <translation>GUI</translation>
     </message>
     <message>
         <source>Colors</source>
-        <translation type="unfinished"></translation>
+        <translation>Colors</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On a dark background, show dark lines, points and labels lighter so they stay visible (black shows light grey). The pattern keeps its real colors for saving, printing and export.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;On a dark background, show dark lines, points and labels lighter so they stay visible (black shows light grey). The pattern keeps its real colors for saving, printing and export.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Zoom Rubberband</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom Rubberband</translation>
     </message>
     <message>
         <source>Positive:</source>
-        <translation type="unfinished"></translation>
+        <translation>Positive:</translation>
     </message>
     <message>
         <source>Negative:</source>
-        <translation type="unfinished"></translation>
+        <translation>Negative:</translation>
     </message>
     <message>
         <source>Default:</source>
-        <translation type="unfinished"></translation>
+        <translation>Default:</translation>
     </message>
     <message>
         <source>Hover</source>
-        <translation type="unfinished"></translation>
+        <translation>Hover</translation>
     </message>
     <message>
         <source>Drawing</source>
-        <translation type="unfinished"></translation>
+        <translation>Drawing</translation>
     </message>
     <message>
         <source>Axis Origin</source>
-        <translation type="unfinished"></translation>
+        <translation>Axis Origin</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>Primary:</source>
-        <translation type="unfinished"></translation>
+        <translation>Primary:</translation>
     </message>
     <message>
         <source>Secondary:</source>
-        <translation type="unfinished"></translation>
+        <translation>Secondary:</translation>
     </message>
     <message>
         <source>Tertiary:</source>
-        <translation type="unfinished"></translation>
+        <translation>Tertiary:</translation>
     </message>
     <message>
         <source>Navigation</source>
-        <translation type="unfinished"></translation>
+        <translation>Navigation</translation>
     </message>
     <message>
         <source>Scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Scrollbars</translation>
     </message>
     <message>
         <source>Show Scrollbars</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Scrollbars</translation>
     </message>
     <message>
         <source>Width:</source>
-        <translation type="unfinished">Width:</translation>
+        <translation>Width:</translation>
     </message>
     <message>
         <source> px</source>
-        <translation type="unfinished"></translation>
+        <translation> px</translation>
     </message>
     <message>
         <source>Duration:</source>
-        <translation type="unfinished"></translation>
+        <translation>Duration:</translation>
     </message>
     <message>
         <source>Scrolling animation duration</source>
-        <translation type="unfinished"></translation>
+        <translation>Scrolling animation duration</translation>
     </message>
     <message>
         <source> ms</source>
         <comment>milliseconds</comment>
-        <translation type="unfinished"></translation>
+        <translation> ms</translation>
     </message>
     <message>
         <source>Update interval:</source>
-        <translation type="unfinished"></translation>
+        <translation>Update interval:</translation>
     </message>
     <message>
         <source>Time in milliseconds between each animation update</source>
-        <translation type="unfinished"></translation>
+        <translation>Time in milliseconds between each animation update</translation>
     </message>
     <message>
         <source>Speed:</source>
-        <translation type="unfinished"></translation>
+        <translation>Speed:</translation>
     </message>
     <message>
         <source>Zoom</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom</translation>
     </message>
     <message>
         <source>Use CTRL modifier</source>
-        <translation type="unfinished"></translation>
+        <translation>Use CTRL modifier</translation>
     </message>
     <message>
         <source>Behavior</source>
-        <translation type="unfinished"></translation>
+        <translation>Behavior</translation>
     </message>
     <message>
         <source>Constraints</source>
-        <translation type="unfinished"></translation>
+        <translation>Constraints</translation>
     </message>
     <message>
         <source>Angle Step:</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle Step:</translation>
     </message>
     <message>
         <source> deg</source>
-        <translation type="unfinished"></translation>
+        <translation> deg</translation>
     </message>
     <message>
         <source>Zoom to selected with double click</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to selected with double click</translation>
     </message>
     <message>
         <source>Pan active while Space key is pressed</source>
-        <translation type="unfinished"></translation>
+        <translation>Pan active while Space key is pressed</translation>
     </message>
     <message>
         <source>Export</source>
-        <translation type="unfinished">Export</translation>
+        <translation>Export</translation>
     </message>
     <message>
         <source>Quality:</source>
-        <translation type="unfinished"></translation>
+        <translation>Quality:</translation>
     </message>
     <message>
         <source>Pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Pen</translation>
     </message>
     <message>
         <source>Always use current pen</source>
-        <translation type="unfinished"></translation>
+        <translation>Always use current pen</translation>
     </message>
     <message>
         <source>Operations Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Operations Tools</translation>
     </message>
     <message>
         <source>Use CTRL for multiple object selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Use CTRL for multiple object selection</translation>
     </message>
     <message>
         <source>Dialogs</source>
-        <translation type="unfinished"></translation>
+        <translation>Dialogs</translation>
     </message>
     <message>
         <source>Open on second monitor if available</source>
-        <translation type="unfinished"></translation>
+        <translation>Open on second monitor if available</translation>
     </message>
     <message>
         <source>Position</source>
-        <translation type="unfinished"></translation>
+        <translation>Position</translation>
     </message>
     <message>
         <source>Top left</source>
-        <translation type="unfinished"></translation>
+        <translation>Top left</translation>
     </message>
     <message>
         <source>Top right</source>
-        <translation type="unfinished"></translation>
+        <translation>Top right</translation>
     </message>
     <message>
         <source>Center</source>
-        <translation type="unfinished"></translation>
+        <translation>Center</translation>
     </message>
     <message>
         <source>Bottom left</source>
-        <translation type="unfinished"></translation>
+        <translation>Bottom left</translation>
     </message>
     <message>
         <source>Bottom right</source>
-        <translation type="unfinished"></translation>
+        <translation>Bottom right</translation>
     </message>
     <message>
         <source>Offset</source>
-        <translation type="unfinished"></translation>
+        <translation>Offset</translation>
     </message>
     <message>
         <source>X Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>X Offset:</translation>
     </message>
     <message>
         <source>Y Offset:</source>
-        <translation type="unfinished"></translation>
+        <translation>Y Offset:</translation>
     </message>
     <message>
         <source>Show only ISO line weights in drop down boxes</source>
-        <translation type="unfinished"></translation>
+        <translation>Show only ISO line weights in drop down boxes</translation>
     </message>
     <message>
         <source>Workspace</source>
-        <translation type="unfinished"></translation>
+        <translation>Workspace</translation>
     </message>
     <message>
         <source>Background:</source>
-        <translation type="unfinished"></translation>
+        <translation>Background:</translation>
     </message>
     <message>
         <source>Formula Editor</source>
-        <translation type="unfinished"></translation>
+        <translation>Formula Editor</translation>
     </message>
     <message>
         <source>Auto clear formula</source>
-        <translation type="unfinished"></translation>
+        <translation>Auto clear formula</translation>
     </message>
     <message>
         <source>Use native dialogs</source>
-        <translation type="unfinished"></translation>
+        <translation>Use native dialogs</translation>
     </message>
     <message>
         <source>Adapt colors to a dark background</source>
-        <translation type="unfinished"></translation>
+        <translation>Adapt colors to a dark background</translation>
     </message>
 </context>
 <context>
@@ -9661,11 +9695,11 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>My Images</source>
-        <translation type="unfinished"></translation>
+        <translation>My Images</translation>
     </message>
     <message>
         <source>My Backups</source>
-        <translation type="unfinished"></translation>
+        <translation>My Backups</translation>
     </message>
     <message>
         <source>My Patterns</source>
@@ -9681,7 +9715,7 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>My Label Templates</source>
-        <translation type="unfinished"></translation>
+        <translation>My Label Templates</translation>
     </message>
 </context>
 <context>
@@ -9700,203 +9734,203 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Seam allowance</source>
-        <translation type="unfinished">Seam allowance</translation>
+        <translation>Seam allowance</translation>
     </message>
     <message>
         <source>Default value:</source>
-        <translation type="unfinished"></translation>
+        <translation>Default value:</translation>
     </message>
     <message>
         <source>Date:</source>
-        <translation type="unfinished"></translation>
+        <translation>Date:</translation>
     </message>
     <message>
         <source>Edit formats</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit formats</translation>
     </message>
     <message>
         <source>Time:</source>
-        <translation type="unfinished"></translation>
+        <translation>Time:</translation>
     </message>
     <message>
         <source>Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece</translation>
     </message>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Properties</translation>
     </message>
     <message>
         <source>Notches</source>
-        <translation type="unfinished">Notches</translation>
+        <translation>Notches</translation>
     </message>
     <message>
         <source>Show notch on both the seam allowance and seam line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on both the seam allowance and seam line.</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation type="unfinished">Type:</translation>
+        <translation>Type:</translation>
     </message>
     <message>
         <source>Color:</source>
-        <translation type="unfinished">Color:</translation>
+        <translation>Color:</translation>
     </message>
     <message>
         <source>Length:</source>
-        <translation type="unfinished">Length:</translation>
+        <translation>Length:</translation>
     </message>
     <message>
         <source>Width:</source>
-        <translation type="unfinished">Width:</translation>
+        <translation>Width:</translation>
     </message>
     <message>
         <source>Grainlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Grainlines</translation>
     </message>
     <message>
         <source>Show grainlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Show grainlines</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>x 3</source>
-        <translation type="unfinished"></translation>
+        <translation>x 3</translation>
     </message>
     <message>
         <source>Paths</source>
-        <translation type="unfinished">Paths</translation>
+        <translation>Paths</translation>
     </message>
     <message>
         <source>Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Line</translation>
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Lineweight</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight</translation>
     </message>
     <message>
         <source>Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Cut Line</translation>
     </message>
     <message>
         <source>Cutouts</source>
-        <translation type="unfinished"></translation>
+        <translation>Cutouts</translation>
     </message>
     <message>
         <source>Place On Fold</source>
-        <translation type="unfinished"></translation>
+        <translation>Place On Fold</translation>
     </message>
     <message>
         <source>Labels</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Label data (date/time format)</source>
-        <translation type="unfinished"></translation>
+        <translation>Label data (date/time format)</translation>
     </message>
     <message>
         <source>Slit</source>
-        <translation type="unfinished"></translation>
+        <translation>Slit</translation>
     </message>
     <message>
         <source>T Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>T Notch</translation>
     </message>
     <message>
         <source>U Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>U Notch</translation>
     </message>
     <message>
         <source>V Internal</source>
-        <translation type="unfinished"></translation>
+        <translation>V Internal</translation>
     </message>
     <message>
         <source>V External</source>
-        <translation type="unfinished"></translation>
+        <translation>V External</translation>
     </message>
     <message>
         <source>Castle</source>
-        <translation type="unfinished"></translation>
+        <translation>Castle</translation>
     </message>
     <message>
         <source>Diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>Diamond</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Show pattern labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Show pattern labels</translation>
     </message>
     <message>
         <source>Show piece labels</source>
-        <translation type="unfinished"></translation>
+        <translation>Show piece labels</translation>
     </message>
     <message>
         <source>Width</source>
-        <translation type="unfinished">Width</translation>
+        <translation>Width</translation>
     </message>
     <message>
         <source>Height</source>
-        <translation type="unfinished">Height</translation>
+        <translation>Height</translation>
     </message>
     <message>
         <source>Templates</source>
-        <translation type="unfinished">Templates</translation>
+        <translation>Templates</translation>
     </message>
     <message>
         <source>Pattern label:</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern label:</translation>
     </message>
     <message>
         <source>Piece label:</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece label:</translation>
     </message>
     <message>
         <source>Label template</source>
-        <translation type="unfinished"></translation>
+        <translation>Label template</translation>
     </message>
     <message>
         <source>Import template</source>
-        <translation type="unfinished"></translation>
+        <translation>Import template</translation>
     </message>
     <message>
         <source>Show notch on Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on Cut Line</translation>
     </message>
     <message>
         <source>Show notch on Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show notch on Seam Line</translation>
     </message>
     <message>
         <source>Internals</source>
-        <translation type="unfinished"></translation>
+        <translation>Internals</translation>
     </message>
     <message>
         <source>Show Cut Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Cut Line</translation>
     </message>
     <message>
         <source>Hide Seam Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Hide Seam Line</translation>
     </message>
     <message>
         <source>Arrow length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Arrow length:</translation>
     </message>
     <message>
         <source> px</source>
-        <translation type="unfinished"></translation>
+        <translation> px</translation>
     </message>
 </context>
 <context>
@@ -9956,91 +9990,91 @@ Press enter to temporarily add it to the list.</source>
     </message>
     <message>
         <source>Fabric</source>
-        <translation type="unfinished">Fabric</translation>
+        <translation>Fabric</translation>
     </message>
     <message>
         <source>Lining</source>
-        <translation type="unfinished">Lining</translation>
+        <translation>Lining</translation>
     </message>
     <message>
         <source>Interfacing</source>
-        <translation type="unfinished">Interfacing</translation>
+        <translation>Interfacing</translation>
     </message>
     <message>
         <source>Interlining</source>
-        <translation type="unfinished">Interlining</translation>
+        <translation>Interlining</translation>
     </message>
     <message>
         <source>Cut</source>
-        <translation type="unfinished">Cut</translation>
+        <translation>Cut</translation>
     </message>
     <message>
         <source>on fold</source>
-        <translation type="unfinished">on fold</translation>
+        <translation>on fold</translation>
     </message>
     <message>
         <source>Union piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Union piece</translation>
     </message>
     <message>
         <source>move piece</source>
-        <translation type="unfinished"></translation>
+        <translation>move piece</translation>
     </message>
     <message>
         <source>Solidline</source>
-        <translation type="unfinished"></translation>
+        <translation>Solidline</translation>
     </message>
     <message>
         <source>Dash</source>
-        <translation type="unfinished"></translation>
+        <translation>Dash</translation>
     </message>
     <message>
         <source>Dot</source>
-        <translation type="unfinished"></translation>
+        <translation>Dot</translation>
     </message>
     <message>
         <source>Dash Dot</source>
-        <translation type="unfinished"></translation>
+        <translation>Dash Dot</translation>
     </message>
     <message>
         <source>Dash Dot Dot</source>
-        <translation type="unfinished"></translation>
+        <translation>Dash Dot Dot</translation>
     </message>
     <message>
         <source>No Pen</source>
-        <translation type="unfinished"></translation>
+        <translation>No Pen</translation>
     </message>
     <message>
         <source>Forward (from start point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Forward (from start point)</translation>
     </message>
     <message>
         <source>Backward (from end point)</source>
-        <translation type="unfinished"></translation>
+        <translation>Backward (from end point)</translation>
     </message>
     <message>
         <source>Images</source>
-        <translation type="unfinished">Images</translation>
+        <translation>Images</translation>
     </message>
     <message>
         <source>Open Image File</source>
-        <translation type="unfinished"></translation>
+        <translation>Open Image File</translation>
     </message>
     <message>
         <source>Can not extend internal path &apos;%1&apos; start point to cut line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can not extend internal path &apos;%1&apos; start point to cut line.</translation>
     </message>
     <message>
         <source>Can not extend internal path &apos;%1&apos; end point to cut line.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can not extend internal path &apos;%1&apos; end point to cut line.</translation>
     </message>
     <message>
         <source>%1</source>
-        <translation type="unfinished"></translation>
+        <translation>%1</translation>
     </message>
     <message>
         <source>inch</source>
-        <translation type="unfinished"></translation>
+        <translation>inch</translation>
     </message>
 </context>
 <context>
@@ -10243,32 +10277,32 @@ Press enter to temporarily add it to the list.</source>
     <name>RemoveGroupItem</name>
     <message>
         <source>Delete group item</source>
-        <translation type="unfinished"></translation>
+        <translation>Delete group item</translation>
     </message>
 </context>
 <context>
     <name>RenameDraftBlock</name>
     <message>
         <source>rename pattern piece</source>
-        <translation type="unfinished">rename pattern piece</translation>
+        <translation>rename pattern piece</translation>
     </message>
 </context>
 <context>
     <name>ResizeHandlesItem</name>
     <message>
         <source>Press &lt;b&gt;CTRL&lt;/b&gt; to scale around the center - &lt;b&gt; Aspect ratio locked &lt;/b&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>Press &lt;b&gt;CTRL&lt;/b&gt; to scale around the center - &lt;b&gt; Aspect ratio locked &lt;/b&gt;</translation>
     </message>
     <message>
         <source>Press &lt;b&gt;CTRL&lt;/b&gt; to scale around the center, &lt;b&gt;SHIFT&lt;/b&gt; to scale uniformly.</source>
-        <translation type="unfinished"></translation>
+        <translation>Press &lt;b&gt;CTRL&lt;/b&gt; to scale around the center, &lt;b&gt;SHIFT&lt;/b&gt; to scale uniformly.</translation>
     </message>
 </context>
 <context>
     <name>SavePieceOptions</name>
     <message>
         <source>save piece options</source>
-        <translation type="unfinished"></translation>
+        <translation>save piece options</translation>
     </message>
 </context>
 <context>
@@ -10289,1242 +10323,1242 @@ Press enter to temporarily add it to the list.</source>
     <name>SeamlyMePreferencesConfigurationPage</name>
     <message>
         <source>Language</source>
-        <translation type="unfinished">Language</translation>
+        <translation>Language</translation>
     </message>
     <message>
         <source>GUI language:</source>
-        <translation type="unfinished">GUI language:</translation>
+        <translation>GUI language:</translation>
     </message>
     <message>
         <source>Pattern making system</source>
-        <translation type="unfinished">Pattern making system</translation>
+        <translation>Pattern making system</translation>
     </message>
     <message>
         <source>System:</source>
-        <translation type="unfinished">System:</translation>
+        <translation>System:</translation>
     </message>
     <message>
         <source>Author:</source>
-        <translation type="unfinished">Author:</translation>
+        <translation>Author:</translation>
     </message>
     <message>
         <source>Book:</source>
-        <translation type="unfinished">Book:</translation>
+        <translation>Book:</translation>
     </message>
     <message>
         <source>Measurements editing</source>
-        <translation type="unfinished">Measurements editing</translation>
+        <translation>Measurements editing</translation>
     </message>
     <message>
         <source>Reset warnings</source>
-        <translation type="unfinished">Reset warnings</translation>
+        <translation>Reset warnings</translation>
     </message>
     <message>
         <source>Toolbar</source>
-        <translation type="unfinished">Toolbar</translation>
+        <translation>Toolbar</translation>
     </message>
     <message>
         <source>The text appears under the icon (recommended for beginners).</source>
-        <translation type="unfinished">The text appears under the icon (recommended for beginners).</translation>
+        <translation>The text appears under the icon (recommended for beginners).</translation>
     </message>
     <message>
         <source>Default height and size</source>
-        <translation type="unfinished">Default height and size</translation>
+        <translation>Default height and size</translation>
     </message>
     <message>
         <source>Height:</source>
-        <translation type="unfinished">Height:</translation>
+        <translation>Height:</translation>
     </message>
     <message>
         <source>Size:</source>
-        <translation type="unfinished">Size:</translation>
+        <translation>Size:</translation>
     </message>
     <message>
         <source>Startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Startup</translation>
     </message>
     <message>
         <source>Do not show welcome screen</source>
-        <translation type="unfinished"></translation>
+        <translation>Do not show welcome screen</translation>
     </message>
     <message>
         <source>Separator Locale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Separator Locale:</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>User&apos;s System</source>
-        <translation type="unfinished"></translation>
+        <translation>User&apos;s System</translation>
     </message>
     <message>
         <source>Locale</source>
-        <translation type="unfinished"></translation>
+        <translation>Locale</translation>
     </message>
     <message>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Country</translation>
     </message>
     <message>
         <source>Group Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Group Separator</translation>
     </message>
     <message>
         <source>Decimal Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Point</translation>
     </message>
     <message>
         <source>Negative Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Negative Sign</translation>
     </message>
     <message>
         <source>Positive Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Positive Sign</translation>
     </message>
     <message>
         <source>Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>Welcome</translation>
     </message>
     <message>
         <source>Appearance</source>
-        <translation type="unfinished"></translation>
+        <translation>Appearance</translation>
     </message>
     <message>
         <source>Theme:</source>
-        <translation type="unfinished"></translation>
+        <translation>Theme:</translation>
     </message>
     <message>
         <source>Measurements</source>
-        <translation type="unfinished">Measurements</translation>
+        <translation>Measurements</translation>
     </message>
     <message>
         <source>Dialogs</source>
-        <translation type="unfinished"></translation>
+        <translation>Dialogs</translation>
     </message>
     <message>
         <source>Use native dialogs</source>
-        <translation type="unfinished"></translation>
+        <translation>Use native dialogs</translation>
     </message>
 </context>
 <context>
     <name>SeamlyMePreferencesPathPage</name>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Path</source>
-        <translation type="unfinished">Path</translation>
+        <translation>Path</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edit</translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <source>Open Directory</source>
-        <translation type="unfinished">Open Directory</translation>
+        <translation>Open Directory</translation>
     </message>
     <message>
         <source>My Individual Measurements</source>
-        <translation type="unfinished">My Individual Measurements</translation>
+        <translation>My Individual Measurements</translation>
     </message>
     <message>
         <source>My Multisize Measurements</source>
-        <translation type="unfinished">My Multisize Measurements</translation>
+        <translation>My Multisize Measurements</translation>
     </message>
     <message>
         <source>My Templates</source>
-        <translation type="unfinished">My Templates</translation>
+        <translation>My Templates</translation>
     </message>
     <message>
         <source>Paths that SeamlyME uses</source>
-        <translation type="unfinished"></translation>
+        <translation>Paths that SeamlyME uses</translation>
     </message>
     <message>
         <source>My Body Scans</source>
-        <translation type="unfinished"></translation>
+        <translation>My Body Scans</translation>
     </message>
 </context>
 <context>
     <name>SeamlyMeWelcomeDialog</name>
     <message>
         <source>Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>Welcome</translation>
     </message>
     <message>
         <source>Welcome to SeamlyME</source>
-        <translation type="unfinished"></translation>
+        <translation>Welcome to SeamlyME</translation>
     </message>
     <message>
         <source>3D Look users</source>
-        <translation type="unfinished"></translation>
+        <translation>3D Look users</translation>
     </message>
     <message>
         <source>To utilize a 3D Look body scan the file needs to be converted to SeamlyME format. </source>
-        <translation type="unfinished"></translation>
+        <translation>To utilize a 3D Look body scan the file needs to be converted to SeamlyME format. </translation>
     </message>
     <message>
         <source>Attach your 3DLook file to an email and send to convert@seamly.io.</source>
-        <translation type="unfinished"></translation>
+        <translation>Attach your 3DLook file to an email and send to convert@seamly.io.</translation>
     </message>
     <message>
         <source>You will receive an email with the converted file, which you can then load in SeamlyME as usual.</source>
-        <translation type="unfinished"></translation>
+        <translation>You will receive an email with the converted file, which you can then load in SeamlyME as usual.</translation>
     </message>
     <message>
         <source>Please choose your preferred units, decimal separator, and language. (You can change these later.)</source>
-        <translation type="unfinished"></translation>
+        <translation>Please choose your preferred units, decimal separator, and language. (You can change these later.)</translation>
     </message>
     <message>
         <source>Units:</source>
-        <translation type="unfinished">Units:</translation>
+        <translation>Units:</translation>
     </message>
     <message>
         <source>Sets the default units for a new measurement file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sets the default units for a new measurement file.</translation>
     </message>
     <message>
         <source>GUI language:</source>
-        <translation type="unfinished">GUI language:</translation>
+        <translation>GUI language:</translation>
     </message>
     <message>
         <source>Sets the language used for SeamlyMe.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sets the language used for SeamlyMe.</translation>
     </message>
     <message>
         <source>Do not show again</source>
-        <translation type="unfinished"></translation>
+        <translation>Do not show again</translation>
     </message>
     <message>
         <source>Centimeters</source>
-        <translation type="unfinished">Centimeters</translation>
+        <translation>Centimeters</translation>
     </message>
     <message>
         <source>Millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation>Millimeters</translation>
     </message>
     <message>
         <source>Inches</source>
-        <translation type="unfinished">Inches</translation>
+        <translation>Inches</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked the Welcome window will not be displayed. You can change this setting in the SeamlyMe preferences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked the Welcome window will not be displayed. You can change this setting in the SeamlyMe preferences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Separator Locale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Separator Locale:</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>User&apos;s System</source>
-        <translation type="unfinished"></translation>
+        <translation>User&apos;s System</translation>
     </message>
     <message>
         <source>Locale</source>
-        <translation type="unfinished"></translation>
+        <translation>Locale</translation>
     </message>
     <message>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Country</translation>
     </message>
     <message>
         <source>Language</source>
-        <translation type="unfinished">Language</translation>
+        <translation>Language</translation>
     </message>
     <message>
         <source>Group Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Group Separator</translation>
     </message>
     <message>
         <source>Decimal Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Point</translation>
     </message>
     <message>
         <source>Negative Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Negative Sign</translation>
     </message>
     <message>
         <source>Positive Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Positive Sign</translation>
     </message>
     <message>
         <source>Theme:</source>
-        <translation type="unfinished"></translation>
+        <translation>Theme:</translation>
     </message>
 </context>
 <context>
     <name>SeamlyWelcomeDialog</name>
     <message>
         <source>Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>Welcome</translation>
     </message>
     <message>
         <source>Welcome to Seamly2D</source>
-        <translation type="unfinished"></translation>
+        <translation>Welcome to Seamly2D</translation>
     </message>
     <message>
         <source>Units:</source>
-        <translation type="unfinished">Units:</translation>
+        <translation>Units:</translation>
     </message>
     <message>
         <source>Sets the default units for a new measurement file.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sets the default units for a new measurement file.</translation>
     </message>
     <message>
         <source>GUI language:</source>
-        <translation type="unfinished">GUI language:</translation>
+        <translation>GUI language:</translation>
     </message>
     <message>
         <source>Do not show again</source>
-        <translation type="unfinished"></translation>
+        <translation>Do not show again</translation>
     </message>
     <message>
         <source>Centimeters</source>
-        <translation type="unfinished">Centimeters</translation>
+        <translation>Centimeters</translation>
     </message>
     <message>
         <source>Millimeters</source>
-        <translation type="unfinished"></translation>
+        <translation>Millimeters</translation>
     </message>
     <message>
         <source>Inches</source>
-        <translation type="unfinished">Inches</translation>
+        <translation>Inches</translation>
     </message>
     <message>
         <source>Sets the language used for Seamly2D.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sets the language used for Seamly2D.</translation>
     </message>
     <message>
         <source>Please choose your preferred units, decimal separator, language, and selection sound. (You can change these later.)</source>
-        <translation type="unfinished"></translation>
+        <translation>Please choose your preferred units, decimal separator, language, and selection sound. (You can change these later.)</translation>
     </message>
     <message>
         <source>Sound:</source>
-        <translation type="unfinished"></translation>
+        <translation>Sound:</translation>
     </message>
     <message>
         <source>Sets the node selection click  sound.</source>
-        <translation type="unfinished"></translation>
+        <translation>Sets the node selection click  sound.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked the Welcome window will not be displayed.  You can change this setting in the Seamly2D preferences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When checked the Welcome window will not be displayed.  You can change this setting in the Seamly2D preferences.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Separator Locale:</source>
-        <translation type="unfinished"></translation>
+        <translation>Separator Locale:</translation>
     </message>
     <message>
         <source>Default</source>
-        <translation type="unfinished">Default</translation>
+        <translation>Default</translation>
     </message>
     <message>
         <source>User&apos;s System</source>
-        <translation type="unfinished"></translation>
+        <translation>User&apos;s System</translation>
     </message>
     <message>
         <source>Locale</source>
-        <translation type="unfinished"></translation>
+        <translation>Locale</translation>
     </message>
     <message>
         <source>Country</source>
-        <translation type="unfinished"></translation>
+        <translation>Country</translation>
     </message>
     <message>
         <source>Language</source>
-        <translation type="unfinished">Language</translation>
+        <translation>Language</translation>
     </message>
     <message>
         <source>Group Separator</source>
-        <translation type="unfinished"></translation>
+        <translation>Group Separator</translation>
     </message>
     <message>
         <source>Decimal Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Point</translation>
     </message>
     <message>
         <source>Negative Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Negative Sign</translation>
     </message>
     <message>
         <source>Positive Sign</source>
-        <translation type="unfinished"></translation>
+        <translation>Positive Sign</translation>
     </message>
     <message>
         <source>Theme:</source>
-        <translation type="unfinished"></translation>
+        <translation>Theme:</translation>
     </message>
 </context>
 <context>
     <name>SetPieceColor</name>
     <message>
         <source>Change piece color</source>
-        <translation type="unfinished"></translation>
+        <translation>Change piece color</translation>
     </message>
     <message>
         <source>Piece color changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Piece color changed: </translation>
     </message>
 </context>
 <context>
     <name>ShortcutsDialog</name>
     <message>
         <source>Copy shortcuts to the clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy shortcuts to the clipboard</translation>
     </message>
     <message>
         <source>Export shortcuts as a PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export shortcuts as a PDF</translation>
     </message>
     <message>
         <source>Send shortcuts to the Printer</source>
-        <translation type="unfinished"></translation>
+        <translation>Send shortcuts to the Printer</translation>
     </message>
     <message>
         <source>Seamly2D Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Seamly2D Shortcuts</translation>
     </message>
     <message>
         <source>File</source>
-        <translation type="unfinished">File</translation>
+        <translation>File</translation>
     </message>
     <message>
         <source>New</source>
-        <translation type="unfinished">New</translation>
+        <translation>New</translation>
     </message>
     <message>
         <source>Ctrl+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <source>Open</source>
-        <translation type="unfinished">Open</translation>
+        <translation>Open</translation>
     </message>
     <message>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <source>Close</source>
-        <translation type="unfinished"></translation>
+        <translation>Close</translation>
     </message>
     <message>
         <source>Ctrl+W</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+W</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Save</translation>
+        <translation>Save</translation>
     </message>
     <message>
         <source>Ctrl+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+S</translation>
     </message>
     <message>
         <source>Save as</source>
-        <translation type="unfinished">Save as</translation>
+        <translation>Save as</translation>
     </message>
     <message>
         <source>Ctrl+Shift+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished">Print</translation>
+        <translation>Print</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+P</translation>
     </message>
     <message>
         <source>Pattern Preferences</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Preferences</translation>
     </message>
     <message>
         <source>Ctrl+Shift+Comma</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+Comma</translation>
     </message>
     <message>
         <source>Document Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Document Information</translation>
     </message>
     <message>
         <source>Ctrl+I</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+I</translation>
     </message>
     <message>
         <source>Exit</source>
-        <translation type="unfinished"></translation>
+        <translation>Exit</translation>
     </message>
     <message>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <source>Edit</source>
-        <translation type="unfinished">Edit</translation>
+        <translation>Edit</translation>
     </message>
     <message>
         <source>Undo</source>
-        <translation type="unfinished">Undo</translation>
+        <translation>Undo</translation>
     </message>
     <message>
         <source>Ctrl+Z</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Z</translation>
     </message>
     <message>
         <source>Redo</source>
-        <translation type="unfinished"></translation>
+        <translation>Redo</translation>
     </message>
     <message>
         <source>Ctrl+Y</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Y</translation>
     </message>
     <message>
         <source>View</source>
-        <translation type="unfinished"></translation>
+        <translation>View</translation>
     </message>
     <message>
         <source>Draft Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Draft Mode</translation>
     </message>
     <message>
         <source>Shift+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+D</translation>
     </message>
     <message>
         <source>Piece Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece Mode</translation>
     </message>
     <message>
         <source>Layout Mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Layout Mode</translation>
     </message>
     <message>
         <source>Shift+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+L</translation>
     </message>
     <message>
         <source>Zoom In</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom In</translation>
     </message>
     <message>
         <source>Ctrl++</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl++</translation>
     </message>
     <message>
         <source>Zoom Out</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom Out</translation>
     </message>
     <message>
         <source>Ctrl+-</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+-</translation>
     </message>
     <message>
         <source>Ctrl+0</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+0</translation>
     </message>
     <message>
         <source>Zoom to Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom to Object</translation>
     </message>
     <message>
         <source>Ctrl+Alt+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+O</translation>
     </message>
     <message>
         <source>Fit All</source>
-        <translation type="unfinished"></translation>
+        <translation>Fit All</translation>
     </message>
     <message>
         <source>Previous</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous</translation>
     </message>
     <message>
         <source>Ctrl+Left</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Left</translation>
     </message>
     <message>
         <source>Selected</source>
-        <translation type="unfinished"></translation>
+        <translation>Selected</translation>
     </message>
     <message>
         <source>Ctrl+Right</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Right</translation>
     </message>
     <message>
         <source>Area</source>
-        <translation type="unfinished"></translation>
+        <translation>Area</translation>
     </message>
     <message>
         <source>Ctrl+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+A</translation>
     </message>
     <message>
         <source>Pan</source>
-        <translation type="unfinished"></translation>
+        <translation>Pan</translation>
     </message>
     <message>
         <source>Show Name Text</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Name Text</translation>
     </message>
     <message>
         <source>Increase Text Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Increase Text Size</translation>
     </message>
     <message>
         <source>Ctrl+]</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+]</translation>
     </message>
     <message>
         <source>Decrease Text Size</source>
-        <translation type="unfinished"></translation>
+        <translation>Decrease Text Size</translation>
     </message>
     <message>
         <source>Ctrl+[</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+[</translation>
     </message>
     <message>
         <source>Use Tool Color</source>
-        <translation type="unfinished"></translation>
+        <translation>Use Tool Color</translation>
     </message>
     <message>
         <source>Wireframe</source>
-        <translation type="unfinished"></translation>
+        <translation>Wireframe</translation>
     </message>
     <message>
         <source>Curve Control Points</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve Control Points</translation>
     </message>
     <message>
         <source>Axis Origin</source>
-        <translation type="unfinished"></translation>
+        <translation>Axis Origin</translation>
     </message>
     <message>
         <source>Seam Allowance</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Allowance</translation>
     </message>
     <message>
         <source>Grainlines</source>
-        <translation type="unfinished"></translation>
+        <translation>Grainlines</translation>
     </message>
     <message>
         <source>Labels</source>
-        <translation type="unfinished">Labels</translation>
+        <translation>Labels</translation>
     </message>
     <message>
         <source>Measurements</source>
-        <translation type="unfinished">Measurements</translation>
+        <translation>Measurements</translation>
     </message>
     <message>
         <source>Open SeamlyMe</source>
-        <translation type="unfinished">Open SeamlyMe</translation>
+        <translation>Open SeamlyMe</translation>
     </message>
     <message>
         <source>Ctrl+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+M</translation>
     </message>
     <message>
         <source>Variables Table</source>
-        <translation type="unfinished"></translation>
+        <translation>Variables Table</translation>
     </message>
     <message>
         <source>Ctrl+T</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+T</translation>
     </message>
     <message>
         <source>Export Variables Table  to CSV</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Variables Table  to CSV</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+E</translation>
     </message>
     <message>
         <source>Tools</source>
-        <translation type="unfinished"></translation>
+        <translation>Tools</translation>
     </message>
     <message>
         <source>New Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>New Draft Block</translation>
     </message>
     <message>
         <source>Ctrl+Shift+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+N</translation>
     </message>
     <message>
         <source>Rename Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Rename Draft Block</translation>
     </message>
     <message>
         <source>Point</source>
-        <translation type="unfinished">Point</translation>
+        <translation>Point</translation>
     </message>
     <message>
         <source>Length and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Length and Angle</translation>
     </message>
     <message>
         <source>On Line</source>
-        <translation type="unfinished"></translation>
+        <translation>On Line</translation>
     </message>
     <message>
         <source>On Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>On Perpendicular</translation>
     </message>
     <message>
         <source>On Bisector</source>
-        <translation type="unfinished"></translation>
+        <translation>On Bisector</translation>
     </message>
     <message>
         <source>Length to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Length to Line</translation>
     </message>
     <message>
         <source>Intersect Arc and Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Line</translation>
     </message>
     <message>
         <source>Intersect Axis and Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Axis and Triangle</translation>
     </message>
     <message>
         <source>Intersect XY</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect XY</translation>
     </message>
     <message>
         <source>Intersect Line and Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Line and Perpendicular</translation>
     </message>
     <message>
         <source>Intersect Line and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Line and Axis</translation>
     </message>
     <message>
         <source>Midpoint On Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Midpoint On Line</translation>
     </message>
     <message>
         <source>Shift+O, Shift+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+O, Shift+L</translation>
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished">Line</translation>
+        <translation>Line</translation>
     </message>
     <message>
         <source>Alt+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+L</translation>
     </message>
     <message>
         <source>Point - Intersect Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Lines</translation>
     </message>
     <message>
         <source>Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Curves</translation>
     </message>
     <message>
         <source>Curve - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Interactive</translation>
     </message>
     <message>
         <source>Alt+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+C</translation>
     </message>
     <message>
         <source>Spline - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Interactive</translation>
     </message>
     <message>
         <source>Alt+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+S</translation>
     </message>
     <message>
         <source>Curve - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Fixed</translation>
     </message>
     <message>
         <source>Alt+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Shift+C</translation>
     </message>
     <message>
         <source>Spline - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Fixed</translation>
     </message>
     <message>
         <source>Alt+Shift+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Shift+S</translation>
     </message>
     <message>
         <source>Point - On Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Curve</translation>
     </message>
     <message>
         <source>Point - On Spline	</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Spline	</translation>
     </message>
     <message>
         <source>Point - Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Curves</translation>
     </message>
     <message>
         <source>Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Arcs</translation>
     </message>
     <message>
         <source>Arc - Radius and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Angle</translation>
     </message>
     <message>
         <source>Alt+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+A</translation>
     </message>
     <message>
         <source>Arc - Radius and Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Length</translation>
     </message>
     <message>
         <source>Alt+Shift+A</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+Shift+A</translation>
     </message>
     <message>
         <source>Point - On Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Arc</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Axis</translation>
     </message>
     <message>
         <source>Point - Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arcs</translation>
     </message>
     <message>
         <source>Point - Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circles</translation>
     </message>
     <message>
         <source>Shift+I, Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+I, Shift+C</translation>
     </message>
     <message>
         <source>Point - Intersect Circle and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circle and Tangent</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Tangent</translation>
     </message>
     <message>
         <source>Elliptical Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Elliptical Arc</translation>
     </message>
     <message>
         <source>Alt+E</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+E</translation>
     </message>
     <message>
         <source>Operations</source>
-        <translation type="unfinished">Operations</translation>
+        <translation>Operations</translation>
     </message>
     <message>
         <source>Add Objects to Group</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Objects to Group</translation>
     </message>
     <message>
         <source>Rotation</source>
-        <translation type="unfinished">Rotation</translation>
+        <translation>Rotation</translation>
     </message>
     <message>
         <source>Mirror by Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Line</translation>
     </message>
     <message>
         <source>Mirror by Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Axis</translation>
     </message>
     <message>
         <source>Move</source>
-        <translation type="unfinished">Move</translation>
+        <translation>Move</translation>
     </message>
     <message>
         <source>Alt+M</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt+M</translation>
     </message>
     <message>
         <source>True Darts</source>
-        <translation type="unfinished"></translation>
+        <translation>True Darts</translation>
     </message>
     <message>
         <source>Export Draft Blocks</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Draft Blocks</translation>
     </message>
     <message>
         <source>Images</source>
-        <translation type="unfinished">Images</translation>
+        <translation>Images</translation>
     </message>
     <message>
         <source>Import Image</source>
-        <translation type="unfinished"></translation>
+        <translation>Import Image</translation>
     </message>
     <message>
         <source>Alt + I</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt + I</translation>
     </message>
     <message>
         <source>Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece</translation>
     </message>
     <message>
         <source>New Pattern Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>New Pattern Piece</translation>
     </message>
     <message>
         <source>Anchor Point</source>
-        <translation type="unfinished"></translation>
+        <translation>Anchor Point</translation>
     </message>
     <message>
         <source>Internal Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Internal Path</translation>
     </message>
     <message>
         <source>Edit Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit Properties</translation>
     </message>
     <message>
         <source>Toggle Lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Toggle Lock</translation>
     </message>
     <message>
         <source>Ctrl+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+L</translation>
     </message>
     <message>
         <source>Include in Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Include in Layout</translation>
     </message>
     <message>
         <source>Forbid Flipping</source>
-        <translation type="unfinished"></translation>
+        <translation>Forbid Flipping</translation>
     </message>
     <message>
         <source>Raise To Top</source>
-        <translation type="unfinished"></translation>
+        <translation>Raise To Top</translation>
     </message>
     <message>
         <source>Ctrl+Home</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Home</translation>
     </message>
     <message>
         <source>Lower To Bottom</source>
-        <translation type="unfinished"></translation>
+        <translation>Lower To Bottom</translation>
     </message>
     <message>
         <source>Ctrl+End</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+End</translation>
     </message>
     <message>
         <source>Rename</source>
-        <translation type="unfinished">Rename</translation>
+        <translation>Rename</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Del</source>
-        <translation type="unfinished"></translation>
+        <translation>Del</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">Details</translation>
+        <translation>Details</translation>
     </message>
     <message>
         <source>Unite Pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Unite Pieces</translation>
     </message>
     <message>
         <source>Export Pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Pieces</translation>
     </message>
     <message>
         <source>Pattern Piece Info</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern Piece Info</translation>
     </message>
     <message>
         <source>Layout</source>
-        <translation type="unfinished">Layout</translation>
+        <translation>Layout</translation>
     </message>
     <message>
         <source>New Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>New Layout</translation>
     </message>
     <message>
         <source>Export Layout</source>
-        <translation type="unfinished"></translation>
+        <translation>Export Layout</translation>
     </message>
     <message>
         <source>Last Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Last Tool</translation>
     </message>
     <message>
         <source>Ctrl+Shift+L</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+L</translation>
     </message>
     <message>
         <source>History</source>
-        <translation type="unfinished">History</translation>
+        <translation>History</translation>
     </message>
     <message>
         <source>Ctrl+H</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+H</translation>
     </message>
     <message>
         <source>Utilities</source>
-        <translation type="unfinished"></translation>
+        <translation>Utilities</translation>
     </message>
     <message>
         <source>Calculator</source>
-        <translation type="unfinished"></translation>
+        <translation>Calculator</translation>
     </message>
     <message>
         <source>Ctrl+Shift+C</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+C</translation>
     </message>
     <message>
         <source>Decimal Chart</source>
-        <translation type="unfinished"></translation>
+        <translation>Decimal Chart</translation>
     </message>
     <message>
         <source>Ctrl+Shift+D</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+D</translation>
     </message>
     <message>
         <source>Help</source>
-        <translation type="unfinished">Help</translation>
+        <translation>Help</translation>
     </message>
     <message>
         <source>Keyboard Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Keyboard Shortcuts</translation>
     </message>
     <message>
         <source>Shift+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Shift+P</translation>
     </message>
     <message>
         <source>Export PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export PDF</translation>
     </message>
     <message>
         <source>Insert Nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Insert Nodes</translation>
     </message>
     <message>
         <source>Zoom 100%</source>
-        <translation type="unfinished"></translation>
+        <translation>Zoom 100%</translation>
     </message>
     <message>
         <source>Ctrl+9</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+9</translation>
     </message>
     <message>
         <source>Previous Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Previous Draft Block</translation>
     </message>
     <message>
         <source>Ctrl+PgUp</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+PgUp</translation>
     </message>
     <message>
         <source>Next Draft Block</source>
-        <translation type="unfinished"></translation>
+        <translation>Next Draft Block</translation>
     </message>
     <message>
         <source>Ctrl+PgDown</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+PgDown</translation>
     </message>
     <message>
         <source>Dialog Navigation</source>
-        <translation type="unfinished"></translation>
+        <translation>Dialog Navigation</translation>
     </message>
     <message>
         <source>Drop Down Box</source>
-        <translation type="unfinished"></translation>
+        <translation>Drop Down Box</translation>
     </message>
     <message>
         <source>Tab</source>
-        <translation type="unfinished">Tab</translation>
+        <translation>Tab</translation>
     </message>
     <message>
         <source>Move focus to the drop-down.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move focus to the drop-down.</translation>
     </message>
     <message>
         <source>Up / Down Arrow</source>
-        <translation type="unfinished"></translation>
+        <translation>Up / Down Arrow</translation>
     </message>
     <message>
         <source>Cycle through items when the drop-down is closed or open.</source>
-        <translation type="unfinished"></translation>
+        <translation>Cycle through items when the drop-down is closed or open.</translation>
     </message>
     <message>
         <source>Alt + Down Arrow or F4</source>
-        <translation type="unfinished"></translation>
+        <translation>Alt + Down Arrow or F4</translation>
     </message>
     <message>
         <source>Open the drop-down list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Open the drop-down list.</translation>
     </message>
     <message>
         <source>Enter or Return</source>
-        <translation type="unfinished"></translation>
+        <translation>Enter or Return</translation>
     </message>
     <message>
         <source>Select the currently highlighted item and close the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Select the currently highlighted item and close the list.</translation>
     </message>
     <message>
         <source>Escape</source>
-        <translation type="unfinished"></translation>
+        <translation>Escape</translation>
     </message>
     <message>
         <source>Close the list without changing the selection.</source>
-        <translation type="unfinished"></translation>
+        <translation>Close the list without changing the selection.</translation>
     </message>
     <message>
         <source>Letter Keys (A-Z)</source>
-        <translation type="unfinished"></translation>
+        <translation>Letter Keys (A-Z)</translation>
     </message>
     <message>
         <source>Type the first letters of an item name to jump directly to that item in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Type the first letters of an item name to jump directly to that item in the list.</translation>
     </message>
     <message>
         <source>Tab Bar</source>
-        <translation type="unfinished"></translation>
+        <translation>Tab Bar</translation>
     </message>
     <message>
         <source>Move focus the tab bar.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move focus the tab bar.</translation>
     </message>
     <message>
         <source>Left and Right Arrow</source>
-        <translation type="unfinished"></translation>
+        <translation>Left and Right Arrow</translation>
     </message>
     <message>
         <source>Move the selection between adjacent tabs.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move the selection between adjacent tabs.</translation>
     </message>
     <message>
         <source>Push Button</source>
-        <translation type="unfinished"></translation>
+        <translation>Push Button</translation>
     </message>
     <message>
         <source>Spacebar</source>
-        <translation type="unfinished"></translation>
+        <translation>Spacebar</translation>
     </message>
     <message>
         <source>To trigger the focused push button.</source>
-        <translation type="unfinished"></translation>
+        <translation>To trigger the focused push button.</translation>
     </message>
     <message>
         <source>Default action if the push button is set as the default button in a dialog window.</source>
-        <translation type="unfinished"></translation>
+        <translation>Default action if the push button is set as the default button in a dialog window.</translation>
     </message>
     <message>
         <source>List</source>
-        <translation type="unfinished"></translation>
+        <translation>List</translation>
     </message>
     <message>
         <source>Move focus to the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Move focus to the list.</translation>
     </message>
     <message>
         <source>Moves the selection to the previous or next item in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Moves the selection to the previous or next item in the list.</translation>
     </message>
     <message>
         <source>Home / End Keys</source>
-        <translation type="unfinished"></translation>
+        <translation>Home / End Keys</translation>
     </message>
     <message>
         <source>Jumps directly to the first or last item in the list.</source>
-        <translation type="unfinished"></translation>
+        <translation>Jumps directly to the first or last item in the list.</translation>
     </message>
     <message>
         <source>Page Up / Page Down</source>
-        <translation type="unfinished"></translation>
+        <translation>Page Up / Page Down</translation>
     </message>
 </context>
 <context>
     <name>ShowDoublePointName</name>
     <message>
         <source>toggle the first dart visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>toggle the first dart visibility</translation>
     </message>
     <message>
         <source>toggle the second dart visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>toggle the second dart visibility</translation>
     </message>
 </context>
 <context>
     <name>ShowInfoDialog</name>
     <message>
         <source>Document Information</source>
-        <translation type="unfinished"></translation>
+        <translation>Document Information</translation>
     </message>
     <message>
         <source>Copy info to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy info to clipboard</translation>
     </message>
     <message>
         <source>Export info as PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export info as PDF</translation>
     </message>
     <message>
         <source>Send info to the Printer</source>
-        <translation type="unfinished"></translation>
+        <translation>Send info to the Printer</translation>
     </message>
     <message>
         <source>&lt;table style=font-size:11pt; font-weight:600&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Company:     &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%1&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Customer:    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Pattern Name:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Pattern No:  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%4&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Version:     &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%5&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Units:       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%6&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Measurements:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%7&lt;br&gt;&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Description: &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%8&lt;br&gt;&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Notes:       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%9&lt;br&gt;&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Image:       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%10&lt;/td&gt;&lt;tr&gt;&lt;/table&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;table style=font-size:11pt; font-weight:600&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Company:     &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%1&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Customer:    &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%2&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Pattern Name:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%3&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Pattern No:  &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%4&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Version:     &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%5&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Units:       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%6&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Measurements:&lt;/b&gt;&lt;/td&gt;&lt;td&gt;%7&lt;br&gt;&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Description: &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%8&lt;br&gt;&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Notes:       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%9&lt;br&gt;&lt;/td&gt;&lt;tr&gt;&lt;tr&gt;&lt;td align = right&gt;&lt;b&gt;Image:       &lt;/b&gt;&lt;/td&gt;&lt;td&gt;%10&lt;/td&gt;&lt;tr&gt;&lt;/table&gt;</translation>
     </message>
     <message>
         <source>Info files</source>
-        <translation type="unfinished"></translation>
+        <translation>Info files</translation>
     </message>
     <message>
         <source>Export PDF</source>
-        <translation type="unfinished"></translation>
+        <translation>Export PDF</translation>
     </message>
     <message>
         <source>_info</source>
-        <translation type="unfinished"></translation>
+        <translation>_info</translation>
     </message>
 </context>
 <context>
     <name>ShowOperationPointName</name>
     <message>
         <source>toggle point visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>toggle point visibility</translation>
     </message>
 </context>
 <context>
     <name>ShowPointName</name>
     <message>
         <source>toggle point visibility</source>
-        <translation type="unfinished"></translation>
+        <translation>toggle point visibility</translation>
     </message>
 </context>
 <context>
@@ -12016,233 +12050,239 @@ Do you want to save your changes?</translation>
     </message>
     <message>
         <source>Open multisize ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Open multisize ...</translation>
     </message>
     <message>
         <source>Export from multisize measurements is not supported.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export from multisize measurements is not supported.</translation>
     </message>
     <message>
         <source>Ctrl+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+O</translation>
     </message>
     <message>
         <source>Ctrl+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+S</translation>
     </message>
     <message>
         <source>Ctrl+Shift+S</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
         <source>Exit</source>
-        <translation type="unfinished"></translation>
+        <translation>Exit</translation>
     </message>
     <message>
         <source>Ctrl+Q</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Q</translation>
     </message>
     <message>
         <source>Ctrl+N</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+N</translation>
     </message>
     <message>
         <source>Ctrl+Shift+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Shift+O</translation>
     </message>
     <message>
         <source>Ctrl+,</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+,</translation>
     </message>
     <message>
         <source>Shortcuts</source>
-        <translation type="unfinished"></translation>
+        <translation>Shortcuts</translation>
     </message>
     <message>
         <source>K</source>
-        <translation type="unfinished"></translation>
+        <translation>K</translation>
     </message>
     <message>
         <source>Failed to lock. This file already opened in another window. Expect collisions when running 2 copies of the program.</source>
-        <translation type="unfinished"></translation>
+        <translation>Failed to lock. This file already opened in another window. Expect collisions when running 2 copies of the program.</translation>
     </message>
     <message>
         <source>Print</source>
-        <translation type="unfinished">Print</translation>
+        <translation>Print</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+P</translation>
     </message>
     <message>
         <source>Number</source>
-        <translation type="unfinished"></translation>
+        <translation>Number</translation>
     </message>
     <message>
         <source>Ctrl+E</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+E</translation>
     </message>
     <message>
         <source>Copy to clipboard</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy to clipboard</translation>
     </message>
     <message>
         <source>Open template ...</source>
-        <translation type="unfinished"></translation>
+        <translation>Open template ...</translation>
     </message>
     <message>
         <source>Ctrl+Alt+O</source>
-        <translation type="unfinished"></translation>
+        <translation>Ctrl+Alt+O</translation>
     </message>
     <message>
         <source>Pattern files</source>
-        <translation type="unfinished">Pattern files</translation>
+        <translation>Pattern files</translation>
     </message>
     <message>
         <source>This file already opened in another window. Ignore if you want to continue (not recommended, can cause a data corruption).</source>
-        <translation type="unfinished">This file already opened in another window. Ignore if you want to continue (not recommended, can cause a data corruption).</translation>
+        <translation>This file already opened in another window. Ignore if you want to continue (not recommended, can cause a data corruption).</translation>
     </message>
     <message>
         <source>The lock file could not be created, for lack of permissions. Ignore if you want to continue (not recommended, can cause a data corruption).</source>
-        <translation type="unfinished">The lock file could not be created, for lack of permissions. Ignore if you want to continue (not recommended, can cause a data corruption).</translation>
+        <translation>The lock file could not be created, for lack of permissions. Ignore if you want to continue (not recommended, can cause a data corruption).</translation>
     </message>
     <message>
         <source>Unknown error happened, for instance a full partition prevented writing out the lock file. Ignore if you want to continue (not recommended, can cause a data corruption).</source>
-        <translation type="unfinished">Unknown error happened, for instance a full partition prevented writing out the lock file. Ignore if you want to continue (not recommended, can cause a data corruption).</translation>
+        <translation>Unknown error happened, for instance a full partition prevented writing out the lock file. Ignore if you want to continue (not recommended, can cause a data corruption).</translation>
     </message>
     <message>
         <source>Import body scan as</source>
-        <translation type="unfinished"></translation>
+        <translation>Import body scan as</translation>
     </message>
     <message>
         <source>3D Measure Up</source>
-        <translation type="unfinished"></translation>
+        <translation>3D Measure Up</translation>
     </message>
     <message>
         <source>3D Look</source>
-        <translation type="unfinished"></translation>
+        <translation>3D Look</translation>
     </message>
     <message>
         <source>To utilize a 3DLook body scan the file needs to be converted to SeamlyME format.
 </source>
-        <translation type="unfinished"></translation>
+        <translation>To utilize a 3DLook body scan the file needs to be converted to SeamlyME format.
+</translation>
     </message>
     <message>
         <source>Attach your 3DLook file to an email and send to convert@seamly.io.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>Attach your 3DLook file to an email and send to convert@seamly.io.
+
+</translation>
     </message>
     <message>
         <source>You will receive an email with the converted file, which you can then
 load in SeamlyME as usual.
 
 </source>
-        <translation type="unfinished"></translation>
+        <translation>You will receive an email with the converted file, which you can then
+load in SeamlyME as usual.
+
+</translation>
     </message>
     <message>
         <source>Convert 3DLook file:</source>
-        <translation type="unfinished"></translation>
+        <translation>Convert 3DLook file:</translation>
     </message>
     <message>
         <source>Case sensitive</source>
-        <translation type="unfinished"></translation>
+        <translation>Case sensitive</translation>
     </message>
     <message>
         <source>Search by full word</source>
-        <translation type="unfinished"></translation>
+        <translation>Search by full word</translation>
     </message>
     <message>
         <source>Seach by regular expression</source>
-        <translation type="unfinished"></translation>
+        <translation>Seach by regular expression</translation>
     </message>
     <message>
         <source>Value:</source>
-        <translation type="unfinished">Value:</translation>
+        <translation>Value:</translation>
     </message>
     <message>
         <source>Custom measurement</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom measurement</translation>
     </message>
 </context>
 <context>
     <name>TogglePieceInLayout</name>
     <message>
         <source>Piece in Layout List</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece in Layout List</translation>
     </message>
     <message>
         <source>Include piece in layout changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Include piece in layout changed: </translation>
     </message>
     <message>
         <source>Include</source>
-        <translation type="unfinished"></translation>
+        <translation>Include</translation>
     </message>
     <message>
         <source>Exclude</source>
-        <translation type="unfinished"></translation>
+        <translation>Exclude</translation>
     </message>
 </context>
 <context>
     <name>TogglePieceLock</name>
     <message>
         <source>Pattern piece lock</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece lock</translation>
     </message>
     <message>
         <source>Piece lock changed: </source>
-        <translation type="unfinished"></translation>
+        <translation>Piece lock changed: </translation>
     </message>
     <message>
         <source>Locked</source>
-        <translation type="unfinished"></translation>
+        <translation>Locked</translation>
     </message>
     <message>
         <source>Unlocked</source>
-        <translation type="unfinished"></translation>
+        <translation>Unlocked</translation>
     </message>
 </context>
 <context>
     <name>UnionDialog</name>
     <message>
         <source>Union tool</source>
-        <translation type="unfinished">Union tool</translation>
+        <translation>Union tool</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Do you really want to unite details?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Do you really want to unite details?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Do you really want to unite details?&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Select the first point</source>
-        <translation type="unfinished"></translation>
+        <translation>Select the first point</translation>
     </message>
     <message>
         <source>Pattern piece should have at least two points and three objects</source>
-        <translation type="unfinished"></translation>
+        <translation>Pattern piece should have at least two points and three objects</translation>
     </message>
     <message>
         <source>Select a second point</source>
-        <translation type="unfinished">Select a second point</translation>
+        <translation>Select a second point</translation>
     </message>
     <message>
         <source>Select a unique point</source>
-        <translation type="unfinished">Select a unique point</translation>
+        <translation>Select a unique point</translation>
     </message>
     <message>
         <source>Select a piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Select a piece</translation>
     </message>
     <message>
         <source>Select a point on edge</source>
-        <translation type="unfinished">Select a point on edge</translation>
+        <translation>Select a point on edge</translation>
     </message>
 </context>
 <context>
     <name>UnionTool</name>
     <message>
         <source>union pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>union pieces</translation>
     </message>
 </context>
 <context>
@@ -12318,30 +12358,30 @@ load in SeamlyME as usual.
     <name>VAbstractMainWindow</name>
     <message>
         <source>Confirm format rewriting</source>
-        <translation type="unfinished"></translation>
+        <translation>Confirm format rewriting</translation>
     </message>
     <message>
         <source>This file is using previous format version v%1. The current is v%2. Saving the file with this app version will update the format version for this file. This may prevent you from be able to open the file with older app versions. Do you really want to continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>This file is using previous format version v%1. The current is v%2. Saving the file with this app version will update the format version for this file. This may prevent you from be able to open the file with older app versions. Do you really want to continue?</translation>
     </message>
     <message>
         <source>Comma-Separated Values</source>
-        <translation type="unfinished"></translation>
+        <translation>Comma-Separated Values</translation>
     </message>
     <message>
         <source>Export to CSV</source>
-        <translation type="unfinished">Export to CSV</translation>
+        <translation>Export to CSV</translation>
     </message>
 </context>
 <context>
     <name>VAbstractOperation</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
 </context>
 <context>
@@ -12360,25 +12400,25 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>New group 2</source>
-        <translation type="unfinished"></translation>
+        <translation>New group 2</translation>
     </message>
 </context>
 <context>
     <name>VAbstractPieceData</name>
     <message>
         <source>Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece</translation>
     </message>
 </context>
 <context>
     <name>VAbstractSpline</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
@@ -12397,227 +12437,227 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Green</translation>
     </message>
     <message>
         <source>Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Blue</translation>
     </message>
     <message>
         <source>Dark Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Red</translation>
     </message>
     <message>
         <source>Dark Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Green</translation>
     </message>
     <message>
         <source>Dark Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Blue</translation>
     </message>
     <message>
         <source>Yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Yellow</translation>
     </message>
     <message>
         <source>Light Salmon</source>
-        <translation type="unfinished"></translation>
+        <translation>Light Salmon</translation>
     </message>
     <message>
         <source>Goldenrod</source>
-        <translation type="unfinished"></translation>
+        <translation>Goldenrod</translation>
     </message>
     <message>
         <source>Orange</source>
-        <translation type="unfinished"></translation>
+        <translation>Orange</translation>
     </message>
     <message>
         <source>Deep Pink</source>
-        <translation type="unfinished"></translation>
+        <translation>Deep Pink</translation>
     </message>
     <message>
         <source>Violet</source>
-        <translation type="unfinished"></translation>
+        <translation>Violet</translation>
     </message>
     <message>
         <source>Dark Violet</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Violet</translation>
     </message>
     <message>
         <source>Medium Sea Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Medium Sea Green</translation>
     </message>
     <message>
         <source>Lime</source>
-        <translation type="unfinished"></translation>
+        <translation>Lime</translation>
     </message>
     <message>
         <source>Deep Sky Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Deep Sky Blue</translation>
     </message>
     <message>
         <source>Corn Flower Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Corn Flower Blue</translation>
     </message>
     <message>
         <source>Black | White</source>
-        <translation type="unfinished"></translation>
+        <translation>Black | White</translation>
     </message>
     <message>
         <source>Black</source>
-        <translation type="unfinished"></translation>
+        <translation>Black</translation>
     </message>
     <message>
         <source>Gold</source>
-        <translation type="unfinished"></translation>
+        <translation>Gold</translation>
     </message>
     <message>
         <source>Forest Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Forest Green</translation>
     </message>
     <message>
         <source>Lawn Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Lawn Green</translation>
     </message>
     <message>
         <source>Lime Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Lime Green</translation>
     </message>
     <message>
         <source>Green Yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Green Yellow</translation>
     </message>
     <message>
         <source>Sandy Brown</source>
-        <translation type="unfinished"></translation>
+        <translation>Sandy Brown</translation>
     </message>
     <message>
         <source>Orange Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Orange Red</translation>
     </message>
     <message>
         <source>Maroon</source>
-        <translation type="unfinished"></translation>
+        <translation>Maroon</translation>
     </message>
     <message>
         <source>Pink</source>
-        <translation type="unfinished"></translation>
+        <translation>Pink</translation>
     </message>
     <message>
         <source>Hot Pink</source>
-        <translation type="unfinished"></translation>
+        <translation>Hot Pink</translation>
     </message>
     <message>
         <source>Blue Violet</source>
-        <translation type="unfinished"></translation>
+        <translation>Blue Violet</translation>
     </message>
     <message>
         <source>Medium Violet Red</source>
-        <translation type="unfinished"></translation>
+        <translation>Medium Violet Red</translation>
     </message>
     <message>
         <source>Indigo</source>
-        <translation type="unfinished"></translation>
+        <translation>Indigo</translation>
     </message>
     <message>
         <source>Purple</source>
-        <translation type="unfinished"></translation>
+        <translation>Purple</translation>
     </message>
     <message>
         <source>Plum</source>
-        <translation type="unfinished"></translation>
+        <translation>Plum</translation>
     </message>
     <message>
         <source>Turquoise</source>
-        <translation type="unfinished"></translation>
+        <translation>Turquoise</translation>
     </message>
     <message>
         <source>Medium Turquoise</source>
-        <translation type="unfinished"></translation>
+        <translation>Medium Turquoise</translation>
     </message>
     <message>
         <source>Powder Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Powder Blue</translation>
     </message>
     <message>
         <source>Light Sky Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Light Sky Blue</translation>
     </message>
     <message>
         <source>Navy</source>
-        <translation type="unfinished"></translation>
+        <translation>Navy</translation>
     </message>
     <message>
         <source>Magenta</source>
-        <translation type="unfinished"></translation>
+        <translation>Magenta</translation>
     </message>
     <message>
         <source>Dark Slate Grey</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Slate Grey</translation>
     </message>
     <message>
         <source>Grey</source>
-        <translation type="unfinished"></translation>
+        <translation>Grey</translation>
     </message>
     <message>
         <source>Gainsboro</source>
-        <translation type="unfinished"></translation>
+        <translation>Gainsboro</translation>
     </message>
     <message>
         <source>Dark Sea Green</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Sea Green</translation>
     </message>
     <message>
         <source>Light Grey</source>
-        <translation type="unfinished"></translation>
+        <translation>Light Grey</translation>
     </message>
     <message>
         <source>Light Steel Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Light Steel Blue</translation>
     </message>
     <message>
         <source>Thistle</source>
-        <translation type="unfinished"></translation>
+        <translation>Thistle</translation>
     </message>
     <message>
         <source>Silver</source>
-        <translation type="unfinished"></translation>
+        <translation>Silver</translation>
     </message>
     <message>
         <source>White Smoke</source>
-        <translation type="unfinished"></translation>
+        <translation>White Smoke</translation>
     </message>
     <message>
         <source>White</source>
-        <translation type="unfinished"></translation>
+        <translation>White</translation>
     </message>
     <message>
         <source>Dark Grey</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Grey</translation>
     </message>
     <message>
         <source>Cadet Blue</source>
-        <translation type="unfinished"></translation>
+        <translation>Cadet Blue</translation>
     </message>
     <message>
         <source>Dark Khaki</source>
-        <translation type="unfinished"></translation>
+        <translation>Dark Khaki</translation>
     </message>
     <message>
         <source>Tan</source>
-        <translation type="unfinished"></translation>
+        <translation>Tan</translation>
     </message>
     <message>
         <source>Beige</source>
-        <translation type="unfinished"></translation>
+        <translation>Beige</translation>
     </message>
     <message>
         <source>Charcoal</source>
-        <translation type="unfinished"></translation>
+        <translation>Charcoal</translation>
     </message>
     <message>
         <source>Graphite</source>
-        <translation type="unfinished"></translation>
+        <translation>Graphite</translation>
     </message>
 </context>
 <context>
@@ -12836,51 +12876,51 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>Export dxf in binary form.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export dxf in binary form.</translation>
     </message>
     <message>
         <source>Export text as paths.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export text as paths.</translation>
     </message>
     <message>
         <source>Export only details. Export details as they positioned in the details mode. Any layout related options will be ignored.</source>
-        <translation type="unfinished"></translation>
+        <translation>Export only details. Export details as they positioned in the details mode. Any layout related options will be ignored.</translation>
     </message>
     <message>
         <source>Set size value a pattern file, that was opened with multisize measurements (export mode). Valid values: %1cm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Set size value a pattern file, that was opened with multisize measurements (export mode). Valid values: %1cm.</translation>
     </message>
     <message>
         <source>Set height value a pattern file, that was opened with multisize measurements (export mode). Valid values: %1cm.</source>
-        <translation type="unfinished"></translation>
+        <translation>Set height value a pattern file, that was opened with multisize measurements (export mode). Valid values: %1cm.</translation>
     </message>
     <message>
         <source>Seamly2D open source patternmaking program.</source>
-        <translation type="unfinished"></translation>
+        <translation>Seamly2D open source patternmaking program.</translation>
     </message>
     <message>
         <source>Seamly2D pattern file (.sm2d)</source>
-        <translation type="unfinished"></translation>
+        <translation>Seamly2D pattern file (.sm2d)</translation>
     </message>
     <message>
         <source>The page height</source>
-        <translation type="unfinished"></translation>
+        <translation>The page height</translation>
     </message>
     <message>
         <source>The left margin</source>
-        <translation type="unfinished"></translation>
+        <translation>The left margin</translation>
     </message>
     <message>
         <source>The right margin</source>
-        <translation type="unfinished"></translation>
+        <translation>The right margin</translation>
     </message>
     <message>
         <source>The top margin</source>
-        <translation type="unfinished"></translation>
+        <translation>The top margin</translation>
     </message>
     <message>
         <source>The bottom margin</source>
-        <translation type="unfinished"></translation>
+        <translation>The bottom margin</translation>
     </message>
 </context>
 <context>
@@ -12903,19 +12943,19 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>images</source>
-        <translation type="unfinished"></translation>
+        <translation>images</translation>
     </message>
     <message>
         <source>label templates</source>
-        <translation type="unfinished"></translation>
+        <translation>label templates</translation>
     </message>
     <message>
         <source>backups</source>
-        <translation type="unfinished"></translation>
+        <translation>backups</translation>
     </message>
     <message>
         <source>bodyscans</source>
-        <translation type="unfinished"></translation>
+        <translation>bodyscans</translation>
     </message>
 </context>
 <context>
@@ -12942,23 +12982,23 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>Can&apos;t find object: </source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t find object: </translation>
     </message>
     <message>
         <source>Can&apos;t find piece: </source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t find piece: </translation>
     </message>
     <message>
         <source>Can&apos;t find path: </source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t find path: </translation>
     </message>
     <message>
         <source>Can&apos;t find object Id: </source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t find object Id: </translation>
     </message>
     <message>
         <source>Can&apos;t cast object.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t cast object.</translation>
     </message>
 </context>
 <context>
@@ -13004,20 +13044,21 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>&lt;empty&gt;</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;empty&gt;</translation>
     </message>
     <message>
         <source>Couldn&apos;t load schema</source>
-        <translation type="unfinished"></translation>
+        <translation>Couldn&apos;t load schema</translation>
     </message>
     <message>
         <source>Validation error file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Validation error file %1</translation>
     </message>
     <message>
         <source>Can&apos;t open pattern file %1:
 %2.</source>
-        <translation type="unfinished"></translation>
+        <translation>Can&apos;t open pattern file %1:
+%2.</translation>
     </message>
 </context>
 <context>
@@ -13028,103 +13069,103 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Properties</translation>
     </message>
     <message>
         <source>Show Point Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Point Name</translation>
     </message>
     <message>
         <source>Angle1Spl_</source>
-        <translation type="unfinished">Angle1Spl_</translation>
+        <translation>Angle1Spl_</translation>
     </message>
     <message>
         <source>Angle2Spl_</source>
-        <translation type="unfinished">Angle2Spl_</translation>
+        <translation>Angle2Spl_</translation>
     </message>
     <message>
         <source>C1LengthSpl_</source>
-        <translation type="unfinished">C1LengthSpl_</translation>
+        <translation>C1LengthSpl_</translation>
     </message>
     <message>
         <source>C2LengthSpl_</source>
-        <translation type="unfinished">C2LengthSpl_</translation>
+        <translation>C2LengthSpl_</translation>
     </message>
     <message>
         <source>RadiusArc_</source>
-        <translation type="unfinished">RadiusArc_</translation>
+        <translation>RadiusArc_</translation>
     </message>
     <message>
         <source>Angle1Arc_</source>
-        <translation type="unfinished">Angle1Arc_</translation>
+        <translation>Angle1Arc_</translation>
     </message>
     <message>
         <source>Angle2Arc_</source>
-        <translation type="unfinished">Angle2Arc_</translation>
+        <translation>Angle2Arc_</translation>
     </message>
     <message>
         <source>Radius1ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius1ElArc_</translation>
     </message>
     <message>
         <source>Radius2ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>Radius2ElArc_</translation>
     </message>
     <message>
         <source>Angle1ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle1ElArc_</translation>
     </message>
     <message>
         <source>Angle2ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>Angle2ElArc_</translation>
     </message>
     <message>
         <source>Add Group Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Add Group Object</translation>
     </message>
     <message>
         <source>Remove Group Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Group Object</translation>
     </message>
     <message>
         <source>Line_</source>
-        <translation type="unfinished">Line_</translation>
+        <translation>Line_</translation>
     </message>
     <message>
         <source>Arc_</source>
-        <translation type="unfinished">Arc_</translation>
+        <translation>Arc_</translation>
     </message>
     <message>
         <source>ElArc_</source>
-        <translation type="unfinished"></translation>
+        <translation>ElArc_</translation>
     </message>
     <message>
         <source>Spl_</source>
-        <translation type="unfinished">Spl_</translation>
+        <translation>Spl_</translation>
     </message>
     <message>
         <source>SplPath_</source>
-        <translation type="unfinished"></translation>
+        <translation>SplPath_</translation>
     </message>
     <message>
         <source>Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>Copy</translation>
     </message>
     <message>
         <source>AngleLine_</source>
-        <translation type="unfinished">AngleLine_</translation>
+        <translation>AngleLine_</translation>
     </message>
     <message>
         <source>Move Group Object</source>
-        <translation type="unfinished"></translation>
+        <translation>Move Group Object</translation>
     </message>
     <message>
         <source>From </source>
-        <translation type="unfinished"></translation>
+        <translation>From </translation>
     </message>
     <message>
         <source> to </source>
-        <translation type="unfinished"></translation>
+        <translation> to </translation>
     </message>
 </context>
 <context>
@@ -13145,7 +13186,7 @@ load in SeamlyME as usual.
     <name>VFormulaProperty</name>
     <message>
         <source>Formula:</source>
-        <translation type="unfinished">Formula:</translation>
+        <translation>Formula:</translation>
     </message>
 </context>
 <context>
@@ -13159,111 +13200,111 @@ load in SeamlyME as usual.
     <name>VNodePoint</name>
     <message>
         <source>Show Point Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Point Name</translation>
     </message>
     <message>
         <source>Seam Allowance Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Seam Allowance Angle</translation>
     </message>
     <message>
         <source>By length</source>
-        <translation type="unfinished"></translation>
+        <translation>By length</translation>
     </message>
     <message>
         <source>Intersection</source>
-        <translation type="unfinished">Intersection</translation>
+        <translation>Intersection</translation>
     </message>
     <message>
         <source>First edge symmetry</source>
-        <translation type="unfinished"></translation>
+        <translation>First edge symmetry</translation>
     </message>
     <message>
         <source>Second edge symmetry</source>
-        <translation type="unfinished"></translation>
+        <translation>Second edge symmetry</translation>
     </message>
     <message>
         <source>First edge right angle</source>
-        <translation type="unfinished"></translation>
+        <translation>First edge right angle</translation>
     </message>
     <message>
         <source>Second edge right angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Second edge right angle</translation>
     </message>
     <message>
         <source>Type</source>
-        <translation type="unfinished">Type</translation>
+        <translation>Type</translation>
     </message>
     <message>
         <source>Slit</source>
-        <translation type="unfinished"></translation>
+        <translation>Slit</translation>
     </message>
     <message>
         <source>TNotch</source>
-        <translation type="unfinished"></translation>
+        <translation>TNotch</translation>
     </message>
     <message>
         <source>UNotch</source>
-        <translation type="unfinished"></translation>
+        <translation>UNotch</translation>
     </message>
     <message>
         <source>VInternal</source>
-        <translation type="unfinished"></translation>
+        <translation>VInternal</translation>
     </message>
     <message>
         <source>VExternal</source>
-        <translation type="unfinished"></translation>
+        <translation>VExternal</translation>
     </message>
     <message>
         <source>Castle</source>
-        <translation type="unfinished"></translation>
+        <translation>Castle</translation>
     </message>
     <message>
         <source>Diamond</source>
-        <translation type="unfinished"></translation>
+        <translation>Diamond</translation>
     </message>
     <message>
         <source>Subtype</source>
-        <translation type="unfinished"></translation>
+        <translation>Subtype</translation>
     </message>
     <message>
         <source>Straightforward</source>
-        <translation type="unfinished">Straightforward</translation>
+        <translation>Straightforward</translation>
     </message>
     <message>
         <source>Bisector</source>
-        <translation type="unfinished">Bisector</translation>
+        <translation>Bisector</translation>
     </message>
     <message>
         <source>Count</source>
-        <translation type="unfinished"></translation>
+        <translation>Count</translation>
     </message>
     <message>
         <source>Excluded</source>
-        <translation type="unfinished">Excluded</translation>
+        <translation>Excluded</translation>
     </message>
     <message>
         <source>Delete</source>
-        <translation type="unfinished">Delete</translation>
+        <translation>Delete</translation>
     </message>
     <message>
         <source>Show Cut Line Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Cut Line Notch</translation>
     </message>
     <message>
         <source>Show Seam Line Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Show Seam Line Notch</translation>
     </message>
     <message>
         <source>Make Default Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Make Default Notch</translation>
     </message>
     <message>
         <source>Edit Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit Notch</translation>
     </message>
     <message>
         <source>Remove Notch</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove Notch</translation>
     </message>
 </context>
 <context>
@@ -13500,39 +13541,39 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>Error creating or updating anchor point</source>
-        <translation type="unfinished"></translation>
+        <translation>Error creating or updating anchor point</translation>
     </message>
     <message>
         <source>Error creating or updating Intersect XY tool</source>
-        <translation type="unfinished"></translation>
+        <translation>Error creating or updating Intersect XY tool</translation>
     </message>
     <message>
         <source>Error creating or updating operation of mirror by line</source>
-        <translation type="unfinished"></translation>
+        <translation>Error creating or updating operation of mirror by line</translation>
     </message>
     <message>
         <source>Error creating or updating operation of mirror by axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Error creating or updating operation of mirror by axis</translation>
     </message>
     <message>
         <source>Piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece</translation>
     </message>
     <message>
         <source>Error creating or updating piece</source>
-        <translation type="unfinished"></translation>
+        <translation>Error creating or updating piece</translation>
     </message>
     <message>
         <source>Error creating or updating union pieces</source>
-        <translation type="unfinished"></translation>
+        <translation>Error creating or updating union pieces</translation>
     </message>
     <message>
         <source>Image_name</source>
-        <translation type="unfinished"></translation>
+        <translation>Image_name</translation>
     </message>
     <message>
         <source>Piece path doesn&apos;t contain nodes</source>
-        <translation type="unfinished"></translation>
+        <translation>Piece path doesn&apos;t contain nodes</translation>
     </message>
 </context>
 <context>
@@ -13576,279 +13617,279 @@ load in SeamlyME as usual.
     <name>VToolAlongLine</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>VToolArc</name>
     <message>
         <source>Start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Start angle</translation>
     </message>
     <message>
         <source>     Length</source>
-        <translation type="unfinished"></translation>
+        <translation>     Length</translation>
     </message>
     <message>
         <source>     Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>     Radius</translation>
     </message>
     <message>
         <source>  End angle</source>
-        <translation type="unfinished"></translation>
+        <translation>  End angle</translation>
     </message>
     <message>
         <source>      Label</source>
-        <translation type="unfinished"></translation>
+        <translation>      Label</translation>
     </message>
 </context>
 <context>
     <name>VToolArcWithLength</name>
     <message>
         <source>Start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Start angle</translation>
     </message>
     <message>
         <source>     Length</source>
-        <translation type="unfinished"></translation>
+        <translation>     Length</translation>
     </message>
     <message>
         <source>     Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>     Radius</translation>
     </message>
     <message>
         <source>  End angle</source>
-        <translation type="unfinished"></translation>
+        <translation>  End angle</translation>
     </message>
     <message>
         <source>      Name</source>
-        <translation type="unfinished"></translation>
+        <translation>      Name</translation>
     </message>
     <message>
         <source>      Tool</source>
-        <translation type="unfinished"></translation>
+        <translation>      Tool</translation>
     </message>
     <message>
         <source>Arc - Radius and Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Length</translation>
     </message>
 </context>
 <context>
     <name>VToolCurveIntersectAxis</name>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can not create intersection point %1 from point %2&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;to curve %3 with an axis angle of %4°&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can not create intersection point %1 from point %2&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;to curve %3 with an axis angle of %4°&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
     <message>
         <source>Intersection Point of Curve &amp; Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersection Point of Curve &amp; Axis</translation>
     </message>
 </context>
 <context>
     <name>VToolCutArc</name>
     <message>
         <source>Arc</source>
-        <translation type="unfinished">Arc</translation>
+        <translation>Arc</translation>
     </message>
     <message>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>length</translation>
     </message>
     <message>
         <source>start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>start angle</translation>
     </message>
     <message>
         <source>end angle</source>
-        <translation type="unfinished"></translation>
+        <translation>end angle</translation>
     </message>
     <message>
         <source>radius</source>
-        <translation type="unfinished"></translation>
+        <translation>radius</translation>
     </message>
     <message>
         <source>label</source>
-        <translation type="unfinished"></translation>
+        <translation>label</translation>
     </message>
 </context>
 <context>
     <name>VToolCutSpline</name>
     <message>
         <source>Curve</source>
-        <translation type="unfinished">Curve</translation>
+        <translation>Curve</translation>
     </message>
     <message>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>length</translation>
     </message>
     <message>
         <source>label</source>
-        <translation type="unfinished"></translation>
+        <translation>label</translation>
     </message>
 </context>
 <context>
     <name>VToolCutSplinePath</name>
     <message>
         <source>Curve</source>
-        <translation type="unfinished">Curve</translation>
+        <translation>Curve</translation>
     </message>
     <message>
         <source>length</source>
-        <translation type="unfinished"></translation>
+        <translation>length</translation>
     </message>
     <message>
         <source>label</source>
-        <translation type="unfinished"></translation>
+        <translation>label</translation>
     </message>
 </context>
 <context>
     <name>VToolDoublePoint</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>VToolEllipticalArc</name>
     <message>
         <source>Start angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Start angle</translation>
     </message>
     <message>
         <source>     Length</source>
-        <translation type="unfinished"></translation>
+        <translation>     Length</translation>
     </message>
     <message>
         <source>    Radius</source>
-        <translation type="unfinished"></translation>
+        <translation>    Radius</translation>
     </message>
     <message>
         <source>  End angle</source>
-        <translation type="unfinished"></translation>
+        <translation>  End angle</translation>
     </message>
     <message>
         <source>      Label</source>
-        <translation type="unfinished"></translation>
+        <translation>      Label</translation>
     </message>
 </context>
 <context>
     <name>VToolHeight</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>VToolLine</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
 </context>
 <context>
     <name>VToolLineIntersect</name>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>VToolLineIntersectAxis</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;Line and Axis&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;Line and Axis&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
     <message>
         <source>Intersect Line and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Line and Axis</translation>
     </message>
 </context>
 <context>
     <name>VToolLinePoint</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
     <name>VToolMirrorByAxis</name>
     <message>
         <source>Origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>Origin point</translation>
     </message>
 </context>
 <context>
     <name>VToolMirrorByLine</name>
     <message>
         <source>First line point</source>
-        <translation type="unfinished">First line point</translation>
+        <translation>First line point</translation>
     </message>
     <message>
         <source>Second line point</source>
-        <translation type="unfinished">Second line point</translation>
+        <translation>Second line point</translation>
     </message>
 </context>
 <context>
     <name>VToolMove</name>
     <message>
         <source>Center point</source>
-        <translation type="unfinished">Center point</translation>
+        <translation>Center point</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Rotation point</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation point</translation>
     </message>
     <message>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation angle</translation>
     </message>
 </context>
 <context>
@@ -14019,370 +14060,370 @@ load in SeamlyME as usual.
     </message>
     <message>
         <source>Linetype:</source>
-        <translation type="unfinished"></translation>
+        <translation>Linetype:</translation>
     </message>
     <message>
         <source>Point - Intersect XY</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect XY</translation>
     </message>
     <message>
         <source>Rotation</source>
-        <translation type="unfinished">Rotation</translation>
+        <translation>Rotation</translation>
     </message>
     <message>
         <source>Rotation point:</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation point:</translation>
     </message>
     <message>
         <source>Move</source>
-        <translation type="unfinished">Move</translation>
+        <translation>Move</translation>
     </message>
     <message>
         <source>Mirror by Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Line</translation>
     </message>
     <message>
         <source>Mirror by Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Mirror by Axis</translation>
     </message>
     <message>
         <source>Selection</source>
-        <translation type="unfinished"></translation>
+        <translation>Selection</translation>
     </message>
     <message>
         <source>First point</source>
-        <translation type="unfinished">First point</translation>
+        <translation>First point</translation>
     </message>
     <message>
         <source>Second point</source>
-        <translation type="unfinished">Second point</translation>
+        <translation>Second point</translation>
     </message>
     <message>
         <source>Highest point</source>
-        <translation type="unfinished">Highest point</translation>
+        <translation>Highest point</translation>
     </message>
     <message>
         <source>Lowest point</source>
-        <translation type="unfinished">Lowest point</translation>
+        <translation>Lowest point</translation>
     </message>
     <message>
         <source>Leftmost point</source>
-        <translation type="unfinished">Leftmost point</translation>
+        <translation>Leftmost point</translation>
     </message>
     <message>
         <source>Rightmost point</source>
-        <translation type="unfinished">Rightmost point</translation>
+        <translation>Rightmost point</translation>
     </message>
     <message>
         <source>Vertical axis</source>
-        <translation type="unfinished">Vertical axis</translation>
+        <translation>Vertical axis</translation>
     </message>
     <message>
         <source>Horizontal axis</source>
-        <translation type="unfinished">Horizontal axis</translation>
+        <translation>Horizontal axis</translation>
     </message>
     <message>
         <source>Coordinates</source>
-        <translation type="unfinished">Coordinates</translation>
+        <translation>Coordinates</translation>
     </message>
     <message>
         <source>Point - Length and Angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Length and Angle</translation>
     </message>
     <message>
         <source>Geometry</source>
-        <translation type="unfinished"></translation>
+        <translation>Geometry</translation>
     </message>
     <message>
         <source>Attributes</source>
-        <translation type="unfinished"></translation>
+        <translation>Attributes</translation>
     </message>
     <message>
         <source>Lineweight:</source>
-        <translation type="unfinished"></translation>
+        <translation>Lineweight:</translation>
     </message>
     <message>
         <source>Point - On Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Line</translation>
     </message>
     <message>
         <source>Arc - Radius and Angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Angles</translation>
     </message>
     <message>
         <source>Arc - Radius and Length</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Radius and Length</translation>
     </message>
     <message>
         <source>Point - On Bisector</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Bisector</translation>
     </message>
     <message>
         <source>Second dart point:</source>
-        <translation type="unfinished">Second dart point:</translation>
+        <translation>Second dart point:</translation>
     </message>
     <message>
         <source>Third dart point:</source>
-        <translation type="unfinished">Third dart point:</translation>
+        <translation>Third dart point:</translation>
     </message>
     <message>
         <source>Point - On Arc</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Arc</translation>
     </message>
     <message>
         <source>Point - On Curve</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Curve</translation>
     </message>
     <message>
         <source>Point - On Spline</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Spline</translation>
     </message>
     <message>
         <source>Point - Intersect Line and Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Line and Perpendicular</translation>
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished">Line</translation>
+        <translation>Line</translation>
     </message>
     <message>
         <source>Point - Intersect Lines</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Lines</translation>
     </message>
     <message>
         <source>First line</source>
-        <translation type="unfinished">First line</translation>
+        <translation>First line</translation>
     </message>
     <message>
         <source>Second line</source>
-        <translation type="unfinished">Second line</translation>
+        <translation>Second line</translation>
     </message>
     <message>
         <source>Point - On Perpendicular</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - On Perpendicular</translation>
     </message>
     <message>
         <source>Rotation:</source>
-        <translation type="unfinished">Rotation:</translation>
+        <translation>Rotation:</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Line</translation>
     </message>
     <message>
         <source>1st line point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st line point:</translation>
     </message>
     <message>
         <source>2nd line point:</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd line point:</translation>
     </message>
     <message>
         <source>Point - Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arcs</translation>
     </message>
     <message>
         <source>Point - Intersect Circles</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circles</translation>
     </message>
     <message>
         <source>First circle:</source>
-        <translation type="unfinished"></translation>
+        <translation>First circle:</translation>
     </message>
     <message>
         <source>Center:</source>
-        <translation type="unfinished"></translation>
+        <translation>Center:</translation>
     </message>
     <message>
         <source>Second circle:</source>
-        <translation type="unfinished"></translation>
+        <translation>Second circle:</translation>
     </message>
     <message>
         <source>Point - Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Curves</translation>
     </message>
     <message>
         <source>Vertical take:</source>
-        <translation type="unfinished"></translation>
+        <translation>Vertical take:</translation>
     </message>
     <message>
         <source>Horizontal take:</source>
-        <translation type="unfinished"></translation>
+        <translation>Horizontal take:</translation>
     </message>
     <message>
         <source>Point - Intersect Circle and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Circle and Tangent</translation>
     </message>
     <message>
         <source>Point - Intersect Arc and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Arc and Tangent</translation>
     </message>
     <message>
         <source>Point - Length to Line</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Length to Line</translation>
     </message>
     <message>
         <source>Curve - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Interactive</translation>
     </message>
     <message>
         <source>Curve - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve - Fixed</translation>
     </message>
     <message>
         <source>Spline - Interactive</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Interactive</translation>
     </message>
     <message>
         <source>Spline - Fixed</source>
-        <translation type="unfinished"></translation>
+        <translation>Spline - Fixed</translation>
     </message>
     <message>
         <source>Point - Intersect Axis and Triangle</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Axis and Triangle</translation>
     </message>
     <message>
         <source>1st axis point:</source>
-        <translation type="unfinished"></translation>
+        <translation>1st axis point:</translation>
     </message>
     <message>
         <source>2nd axis point:</source>
-        <translation type="unfinished"></translation>
+        <translation>2nd axis point:</translation>
     </message>
     <message>
         <source>Point - Intersect Line and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Line and Axis</translation>
     </message>
     <message>
         <source>Point - Intersect Curve and Axis</source>
-        <translation type="unfinished"></translation>
+        <translation>Point - Intersect Curve and Axis</translation>
     </message>
     <message>
         <source>Arc - Elliptical</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc - Elliptical</translation>
     </message>
     <message>
         <source>Arc_</source>
-        <translation type="unfinished">Arc_</translation>
+        <translation>Arc_</translation>
     </message>
     <message>
         <source>Spl_</source>
-        <translation type="unfinished">Spl_</translation>
+        <translation>Spl_</translation>
     </message>
     <message>
         <source>SplPath_</source>
-        <translation type="unfinished"></translation>
+        <translation>SplPath_</translation>
     </message>
     <message>
         <source>Line_</source>
-        <translation type="unfinished">Line_</translation>
+        <translation>Line_</translation>
     </message>
     <message>
         <source>Center point</source>
-        <translation type="unfinished">Center point</translation>
+        <translation>Center point</translation>
     </message>
     <message>
         <source>Direction:</source>
-        <translation type="unfinished"></translation>
+        <translation>Direction:</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation type="unfinished">Options</translation>
+        <translation>Options</translation>
     </message>
     <message>
         <source>Smooth curve:</source>
-        <translation type="unfinished"></translation>
+        <translation>Smooth curve:</translation>
     </message>
     <message>
         <source>No</source>
-        <translation type="unfinished"></translation>
+        <translation>No</translation>
     </message>
     <message>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Yes</translation>
     </message>
     <message>
         <source>Adjust length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Adjust length:</translation>
     </message>
     <message>
         <source>Off</source>
-        <translation type="unfinished"></translation>
+        <translation>Off</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation type="unfinished"></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>End</source>
-        <translation type="unfinished"></translation>
+        <translation>End</translation>
     </message>
     <message>
         <source>Both</source>
-        <translation type="unfinished">Both</translation>
+        <translation>Both</translation>
     </message>
     <message>
         <source>Curve length:</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve length:</translation>
     </message>
 </context>
 <context>
     <name>VToolPointFromArcAndTangent</name>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;%2 and Tangent&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;&lt;big&gt;%2 and Tangent&lt;/big&gt;&lt;/b&gt;&lt;br&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
     <message>
         <source>Intersect Arc and Tangent</source>
-        <translation type="unfinished"></translation>
+        <translation>Intersect Arc and Tangent</translation>
     </message>
 </context>
 <context>
     <name>VToolPointOfIntersectionArcs</name>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of Arcs&lt;/big&gt;&lt;/b&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of Arcs&lt;/big&gt;&lt;/b&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
     <message>
         <source>Point Intersect Arcs</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Arcs</translation>
     </message>
 </context>
 <context>
     <name>VToolPointOfIntersectionCurves</name>
     <message>
         <source>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of Curves&lt;/big&gt;&lt;/b&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;&lt;big&gt;Can&apos;t find intersection point %1 of Curves&lt;/big&gt;&lt;/b&gt;&lt;br&gt;Using origin point as a place holder until pattern is corrected.</translation>
     </message>
     <message>
         <source>Point Intersect Curves</source>
-        <translation type="unfinished"></translation>
+        <translation>Point Intersect Curves</translation>
     </message>
 </context>
 <context>
     <name>VToolRotation</name>
     <message>
         <source>  Origin point</source>
-        <translation type="unfinished"></translation>
+        <translation>  Origin point</translation>
     </message>
     <message>
         <source>Rotation angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotation angle</translation>
     </message>
 </context>
 <context>
     <name>VToolShoulderPoint</name>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
 </context>
 <context>
@@ -15270,613 +15311,613 @@ load in SeamlyME as usual.
     <message>
         <source>date</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>date</translation>
     </message>
     <message>
         <source>time</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>time</translation>
     </message>
     <message>
         <source>patternName</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>patternName</translation>
     </message>
     <message>
         <source>patternNumber</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>patternNumber</translation>
     </message>
     <message>
         <source>author</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>author</translation>
     </message>
     <message>
         <source>customer</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>customer</translation>
     </message>
     <message>
         <source>pExt</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pExt</translation>
     </message>
     <message>
         <source>pFileName</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pFileName</translation>
     </message>
     <message>
         <source>mFileName</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>mFileName</translation>
     </message>
     <message>
         <source>mExt</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>mExt</translation>
     </message>
     <message>
         <source>pLetter</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pLetter</translation>
     </message>
     <message>
         <source>pAnnotation</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pAnnotation</translation>
     </message>
     <message>
         <source>pOrientation</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pOrientation</translation>
     </message>
     <message>
         <source>pRotation</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pRotation</translation>
     </message>
     <message>
         <source>pTilt</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pTilt</translation>
     </message>
     <message>
         <source>pFoldPosition</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pFoldPosition</translation>
     </message>
     <message>
         <source>pName</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pName</translation>
     </message>
     <message>
         <source>pQuantity</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>pQuantity</translation>
     </message>
     <message>
         <source>mFabric</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>mFabric</translation>
     </message>
     <message>
         <source>mLining</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>mLining</translation>
     </message>
     <message>
         <source>mInterfacing</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>mInterfacing</translation>
     </message>
     <message>
         <source>mInterlining</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>mInterlining</translation>
     </message>
     <message>
         <source>wCut</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>wCut</translation>
     </message>
     <message>
         <source>wOnFold</source>
         <comment>placeholder</comment>
-        <translation type="unfinished"></translation>
+        <translation>wOnFold</translation>
     </message>
     <message>
         <source>M_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">M_</translation>
+        <translation>M_</translation>
     </message>
     <message>
         <source>Variable_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished"></translation>
+        <translation>Variable_</translation>
     </message>
     <message>
         <source>Line_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Line_</translation>
+        <translation>Line_</translation>
     </message>
     <message>
         <source>AngleLine_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">AngleLine_</translation>
+        <translation>AngleLine_</translation>
     </message>
     <message>
         <source>Arc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Arc_</translation>
+        <translation>Arc_</translation>
     </message>
     <message>
         <source>ElArc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished"></translation>
+        <translation>ElArc_</translation>
     </message>
     <message>
         <source>Spl_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Spl_</translation>
+        <translation>Spl_</translation>
     </message>
     <message>
         <source>RadiusArc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">RadiusArc_</translation>
+        <translation>RadiusArc_</translation>
     </message>
     <message>
         <source>Radius1ElArc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished"></translation>
+        <translation>Radius1ElArc_</translation>
     </message>
     <message>
         <source>Radius2ElArc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished"></translation>
+        <translation>Radius2ElArc_</translation>
     </message>
     <message>
         <source>Angle1Arc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Angle1Arc_</translation>
+        <translation>Angle1Arc_</translation>
     </message>
     <message>
         <source>Angle2Arc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Angle2Arc_</translation>
+        <translation>Angle2Arc_</translation>
     </message>
     <message>
         <source>Angle1ElArc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished"></translation>
+        <translation>Angle1ElArc_</translation>
     </message>
     <message>
         <source>Angle2ElArc_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished"></translation>
+        <translation>Angle2ElArc_</translation>
     </message>
     <message>
         <source>Angle1Spl_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Angle1Spl_</translation>
+        <translation>Angle1Spl_</translation>
     </message>
     <message>
         <source>Angle2Spl_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">Angle2Spl_</translation>
+        <translation>Angle2Spl_</translation>
     </message>
     <message>
         <source>C1LengthSpl_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">C1LengthSpl_</translation>
+        <translation>C1LengthSpl_</translation>
     </message>
     <message>
         <source>C2LengthSpl_</source>
         <comment>Leave the _ symbol in translation</comment>
-        <translation type="unfinished">C2LengthSpl_</translation>
+        <translation>C2LengthSpl_</translation>
     </message>
     <message>
         <source>degTorad</source>
         <comment>Converts degrees to radians
 Usage: degTorad(angle θ in degrees) → returns an angle in radians
 Example: degTorad(180) = 3.14159</comment>
-        <translation type="unfinished">degTorad</translation>
+        <translation>degTorad</translation>
     </message>
     <message>
         <source>radTodeg</source>
         <comment>Converts radians to degrees
 Usage: radTodeg(angle θ in radians)  → returns an angle in degrees
 Example: radTodeg(3.14159) = 180</comment>
-        <translation type="unfinished">radTodeg</translation>
+        <translation>radTodeg</translation>
     </message>
     <message>
         <source>sin</source>
         <comment>Sine function working with radians
 Usage: sin(angle θ in radians) → returns a number between -1 and 1
 Example: sin(90) = 0.893997</comment>
-        <translation type="unfinished">sin</translation>
+        <translation>sin</translation>
     </message>
     <message>
         <source>cos</source>
         <comment>Cosine function working with radians
 Usage: cos(angle θ in radians) → returns a number between -1 and 1
 Example: cos(1) = 0.540302</comment>
-        <translation type="unfinished">cos</translation>
+        <translation>cos</translation>
     </message>
     <message>
         <source>tan</source>
         <comment>Tangent function working with radians
 Usage: tan(angle θ in radians)
 Example: tan(1) = 1.55741</comment>
-        <translation type="unfinished">tan</translation>
+        <translation>tan</translation>
     </message>
     <message>
         <source>asin</source>
         <comment>Inverse sine function working with radians
 Usage: asin(x between -1 and 1) → returns an angle in radians
 Example: asin(-1) = -1.5708</comment>
-        <translation type="unfinished">asin</translation>
+        <translation>asin</translation>
     </message>
     <message>
         <source>acos</source>
         <comment>Inverse cosine function working with radians
 Usage: acos(x between -1 and 1) → returns an angle in radians
 Example: acos(0.1) = 1.47063</comment>
-        <translation type="unfinished">acos</translation>
+        <translation>acos</translation>
     </message>
     <message>
         <source>atan</source>
         <comment>Inverse tangent function working with radians
 Usage: atan(x) → returns an angle in radians
 Example: atan(1) = 0.78538</comment>
-        <translation type="unfinished">atan</translation>
+        <translation>atan</translation>
     </message>
     <message>
         <source>sinh</source>
         <comment>Hyperbolic sine function
 Usage: sinh(θ)
 Example: sinh(1) = 1.1752</comment>
-        <translation type="unfinished">sinh</translation>
+        <translation>sinh</translation>
     </message>
     <message>
         <source>cosh</source>
         <comment>Hyperbolic cosine
 Usage: cosh(θ) → returns a number greater than or equal to 1
 Example: cosh(0) = 1</comment>
-        <translation type="unfinished">cosh</translation>
+        <translation>cosh</translation>
     </message>
     <message>
         <source>tanh</source>
         <comment>Hyperbolic tangent function
 Usage: tanh(θ) → returns a number between -1 and 1 (excluded)
 Example: tanh(1) = 0.761594</comment>
-        <translation type="unfinished">tanh</translation>
+        <translation>tanh</translation>
     </message>
     <message>
         <source>asinh</source>
         <comment>Inverse Hyperbolic sine function
 Usage: asinh(x)
 Example: asinh(90) = 5.19299</comment>
-        <translation type="unfinished">asinh</translation>
+        <translation>asinh</translation>
     </message>
     <message>
         <source>acosh</source>
         <comment>Inverse Hyperbolic cosine function
 Usage: acosh(x greater than or equal to 1)
 Example: acosh(2) = 1.31696</comment>
-        <translation type="unfinished">acosh</translation>
+        <translation>acosh</translation>
     </message>
     <message>
         <source>atanh</source>
         <comment>Inverse Hyperbolic tangent function
 Usage: atanh(x between -1 and 1 (excluded))
 Example: atanh(0,99) = 2.64665</comment>
-        <translation type="unfinished">atanh</translation>
+        <translation>atanh</translation>
     </message>
     <message>
         <source>sinD</source>
         <comment>Sine function working with degrees
 Usage: sinD(angle θ in degrees) → returns a number between -1 and 1
 Example: sinD(90) = 1</comment>
-        <translation type="unfinished">sinD</translation>
+        <translation>sinD</translation>
     </message>
     <message>
         <source>cosD</source>
         <comment>Cosine function working with degrees
 Usage: cosD(angle θ in degrees) → returns a number between -1 and 1
 Example: cosD(180) = -1</comment>
-        <translation type="unfinished">cosD</translation>
+        <translation>cosD</translation>
     </message>
     <message>
         <source>tanD</source>
         <comment>Tangent function working with degrees
 Usage: tanD(angle θ in degrees)
 Example: tanD(45) = 1</comment>
-        <translation type="unfinished">tanD</translation>
+        <translation>tanD</translation>
     </message>
     <message>
         <source>asinD</source>
         <comment>Inverse sine function working with degrees
 Usage: asinD(x between -1 and 1) → returns an angle in degrees
 Example: asinD(1) = 90</comment>
-        <translation type="unfinished">asinD</translation>
+        <translation>asinD</translation>
     </message>
     <message>
         <source>acosD</source>
         <comment>Inverse cosine function working with degrees
 Usage: acosD(x between -1 and 1) → returns an angle in degrees
 Example: acosD(-1) = 180</comment>
-        <translation type="unfinished">acosD</translation>
+        <translation>acosD</translation>
     </message>
     <message>
         <source>atanD</source>
         <comment>Inverse tangent function working with degrees
 Usage: atanD(x) → returns an angle in degrees
 Example: atanD(1) = 45</comment>
-        <translation type="unfinished">atanD</translation>
+        <translation>atanD</translation>
     </message>
     <message>
         <source>log2</source>
         <comment>Logarithm to the base 2
 Usage: log2(x greater than 0)
 Example: log2(10) = 3.32193</comment>
-        <translation type="unfinished">log2</translation>
+        <translation>log2</translation>
     </message>
     <message>
         <source>log10</source>
         <comment>Logarithm to the base 10 (same as log(x))
 Usage: log10(x greater than 0)
 Example: log10(10) = 1</comment>
-        <translation type="unfinished">log10</translation>
+        <translation>log10</translation>
     </message>
     <message>
         <source>log</source>
         <comment>Logarithm to the base 10
 Usage: log(x greater than 0)
 Example: log(10) = 1</comment>
-        <translation type="unfinished">log</translation>
+        <translation>log</translation>
     </message>
     <message>
         <source>ln</source>
         <comment>Logarithm to base e (2.71828...)
 Usage: ln(x greater than 0)
 Example: ln(10) = 2.30259</comment>
-        <translation type="unfinished">ln</translation>
+        <translation>ln</translation>
     </message>
     <message>
         <source>exp</source>
         <comment>e raised to the power of x where e = 2.718
 Usage: exp(x) → returns a positive number
 Example: exp(2) = 7.38906</comment>
-        <translation type="unfinished">exp</translation>
+        <translation>exp</translation>
     </message>
     <message>
         <source>sqrt</source>
         <comment>Square root of a value
 Usage: sqrt(x greater than or equal to 0) → returns a positive number
 Example: sqrt(4) = 2</comment>
-        <translation type="unfinished">sqrt</translation>
+        <translation>sqrt</translation>
     </message>
     <message>
         <source>sign</source>
         <comment>Sign function -1 if x&lt;0; 1 if x&gt;0
 Usage: sign(x) → returns -1, 0 or 1
 Example: sign(-3) = -1</comment>
-        <translation type="unfinished">sign</translation>
+        <translation>sign</translation>
     </message>
     <message>
         <source>rint</source>
         <comment>Round to nearest integer
 Usage: rint(x) → returns an integer number
 Example: rint(2.3) = 2</comment>
-        <translation type="unfinished">rint</translation>
+        <translation>rint</translation>
     </message>
     <message>
         <source>abs</source>
         <comment>Absolute value
 Usage: abs(x) → returns a positive number
 Example: abs(-5) = 5</comment>
-        <translation type="unfinished">abs</translation>
+        <translation>abs</translation>
     </message>
     <message>
         <source>min</source>
         <comment>Min of all arguments
 Usage: min(arg 1; arg 2; ... arg n)
 Example: min(2;3;4) = 2</comment>
-        <translation type="unfinished">min</translation>
+        <translation>min</translation>
     </message>
     <message>
         <source>max</source>
         <comment>Max of all arguments
 Usage: max(arg 1; arg 2; ... arg n)
 Example: max(2;3;4) = 4</comment>
-        <translation type="unfinished">max</translation>
+        <translation>max</translation>
     </message>
     <message>
         <source>sum</source>
         <comment>Sum of all arguments
 Usage: sum(arg 1; arg 2; ... arg n)
 Example: sum(2;3;4) = 9</comment>
-        <translation type="unfinished">sum</translation>
+        <translation>sum</translation>
     </message>
     <message>
         <source>avg</source>
         <comment>Mean value of all arguments
 Usage: avg(arg 1; arg 2; ... arg n)
 Example: avg(2;3;4) = 3</comment>
-        <translation type="unfinished">avg</translation>
+        <translation>avg</translation>
     </message>
     <message>
         <source>fmod</source>
         <comment>Returns the floating-point remainder of x/y (rounded towards zero)
 Usage: fmod(x; y)
 Example: fmod(3.3;2) = 1.3</comment>
-        <translation type="unfinished">fmod</translation>
+        <translation>fmod</translation>
     </message>
 </context>
 <context>
     <name>VariablesDialog</name>
     <message>
         <source>Variables</source>
-        <translation type="unfinished"></translation>
+        <translation>Variables</translation>
     </message>
     <message>
         <source>Filter:</source>
-        <translation type="unfinished"></translation>
+        <translation>Filter:</translation>
     </message>
     <message>
         <source>Filter list by keyword</source>
-        <translation type="unfinished">Filter list by keyword</translation>
+        <translation>Filter list by keyword</translation>
     </message>
     <message>
         <source>Custom variables</source>
-        <translation type="unfinished"></translation>
+        <translation>Custom variables</translation>
     </message>
     <message>
         <source>Name</source>
-        <translation type="unfinished">Name</translation>
+        <translation>Name</translation>
     </message>
     <message>
         <source>Formula</source>
-        <translation type="unfinished">Formula</translation>
+        <translation>Formula</translation>
     </message>
     <message>
         <source>Move measurement up</source>
-        <translation type="unfinished">Move measurement up</translation>
+        <translation>Move measurement up</translation>
     </message>
     <message>
         <source>Move measurement down</source>
-        <translation type="unfinished">Move measurement down</translation>
+        <translation>Move measurement down</translation>
     </message>
     <message>
         <source>Formula wizard</source>
-        <translation type="unfinished">Formula wizard</translation>
+        <translation>Formula wizard</translation>
     </message>
     <message>
         <source>Add custom variable</source>
-        <translation type="unfinished"></translation>
+        <translation>Add custom variable</translation>
     </message>
     <message>
         <source>Remove custom variable</source>
-        <translation type="unfinished"></translation>
+        <translation>Remove custom variable</translation>
     </message>
     <message>
         <source>Details</source>
-        <translation type="unfinished">Details</translation>
+        <translation>Details</translation>
     </message>
     <message>
         <source>Name:</source>
-        <translation type="unfinished">Name:</translation>
+        <translation>Name:</translation>
     </message>
     <message>
         <source>Unique variable name</source>
-        <translation type="unfinished"></translation>
+        <translation>Unique variable name</translation>
     </message>
     <message>
         <source>Value:</source>
-        <translation type="unfinished">Value:</translation>
+        <translation>Value:</translation>
     </message>
     <message>
         <source>Formula:</source>
-        <translation type="unfinished">Formula:</translation>
+        <translation>Formula:</translation>
     </message>
     <message>
         <source>Calculation</source>
-        <translation type="unfinished">Calculation</translation>
+        <translation>Calculation</translation>
     </message>
     <message>
         <source>Description:</source>
-        <translation type="unfinished">Description:</translation>
+        <translation>Description:</translation>
     </message>
     <message>
         <source>Refresh a pattern with all changes you made</source>
-        <translation type="unfinished"></translation>
+        <translation>Refresh a pattern with all changes you made</translation>
     </message>
     <message>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Refresh</translation>
     </message>
     <message>
         <source>Line lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Line lengths</translation>
     </message>
     <message>
         <source>Line</source>
-        <translation type="unfinished">Line</translation>
+        <translation>Line</translation>
     </message>
     <message>
         <source>Length</source>
-        <translation type="unfinished">Length</translation>
+        <translation>Length</translation>
     </message>
     <message>
         <source>Line angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Line angles</translation>
     </message>
     <message>
         <source>Angle</source>
-        <translation type="unfinished">Angle</translation>
+        <translation>Angle</translation>
     </message>
     <message>
         <source>Curve lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve lengths</translation>
     </message>
     <message>
         <source>Curve</source>
-        <translation type="unfinished">Curve</translation>
+        <translation>Curve</translation>
     </message>
     <message>
         <source>Curve angles</source>
-        <translation type="unfinished"></translation>
+        <translation>Curve angles</translation>
     </message>
     <message>
         <source>Control point lengths</source>
-        <translation type="unfinished"></translation>
+        <translation>Control point lengths</translation>
     </message>
     <message>
         <source>Arc radiuses</source>
-        <translation type="unfinished"></translation>
+        <translation>Arc radiuses</translation>
     </message>
     <message>
         <source>Arc</source>
-        <translation type="unfinished">Arc</translation>
+        <translation>Arc</translation>
     </message>
     <message>
         <source>Radius</source>
-        <translation type="unfinished">Radius</translation>
+        <translation>Radius</translation>
     </message>
     <message>
         <source>Error</source>
-        <translation type="unfinished">Error</translation>
+        <translation>Error</translation>
     </message>
     <message>
         <source>Empty field.</source>
-        <translation type="unfinished">Empty field.</translation>
+        <translation>Empty field.</translation>
     </message>
     <message>
         <source>Empty field</source>
-        <translation type="unfinished">Empty field</translation>
+        <translation>Empty field</translation>
     </message>
     <message>
         <source>Invalid result. Value is infinite or NaN. Please, check your calculations.</source>
-        <translation type="unfinished">Invalid result. Value is infinite or NaN. Please, check your calculations.</translation>
+        <translation>Invalid result. Value is infinite or NaN. Please, check your calculations.</translation>
     </message>
     <message>
         <source>Value</source>
-        <translation type="unfinished">Value</translation>
+        <translation>Value</translation>
     </message>
     <message>
         <source>Parser error: %1</source>
-        <translation type="unfinished">Parser error: %1</translation>
+        <translation>Parser error: %1</translation>
     </message>
     <message>
         <source>Edit variable</source>
-        <translation type="unfinished"></translation>
+        <translation>Edit variable</translation>
     </message>
     <message>
         <source>Description</source>
-        <translation type="unfinished">Description</translation>
+        <translation>Description</translation>
     </message>
 </context>
 <context>
@@ -15891,53 +15932,53 @@ Example: fmod(3.3;2) = 1.3</comment>
     </message>
     <message>
         <source>&lt;b&gt;Curved path&lt;/b&gt;: select seven or more points, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Curved path&lt;/b&gt;: select seven or more points, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</translation>
     </message>
 </context>
 <context>
     <name>VisToolCurveIntersectAxis</name>
     <message>
         <source>&lt;b&gt;Intersection curve and axis&lt;/b&gt;: angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation </source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Intersection curve and axis&lt;/b&gt;: angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation </translation>
     </message>
 </context>
 <context>
     <name>VisToolEndLine</name>
     <message>
         <source>&lt;b&gt;Point Length and Angle&lt;/b&gt;: angle = %1°, length = %2%3; Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Point Length and Angle&lt;/b&gt;: angle = %1°, length = %2%3; Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</translation>
     </message>
 </context>
 <context>
     <name>VisToolLineIntersectAxis</name>
     <message>
         <source>&lt;b&gt;Intersection line and axis&lt;/b&gt;: angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Intersection line and axis&lt;/b&gt;: angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</translation>
     </message>
 </context>
 <context>
     <name>VisToolMove</name>
     <message>
         <source>Length = %1%2, angle = %3°, &lt;b&gt;Shift&lt;/b&gt; to constrain angle, &lt;b&gt;Mouse click&lt;/b&gt; - finish selecting a position</source>
-        <translation type="unfinished"></translation>
+        <translation>Length = %1%2, angle = %3°, &lt;b&gt;Shift&lt;/b&gt; to constrain angle, &lt;b&gt;Mouse click&lt;/b&gt; - finish selecting a position</translation>
     </message>
     <message>
         <source>Length = %1%2, angle = %3°, rotation angle = %4° Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle,&lt;b&gt;CTRL&lt;/b&gt; - change rotation origin point, &lt;b&gt;Mouse click&lt;/b&gt; - finish creating</source>
-        <translation type="unfinished"></translation>
+        <translation>Length = %1%2, angle = %3°, rotation angle = %4° Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle,&lt;b&gt;CTRL&lt;/b&gt; - change rotation origin point, &lt;b&gt;Mouse click&lt;/b&gt; - finish creating</translation>
     </message>
 </context>
 <context>
     <name>VisToolRotation</name>
     <message>
         <source>Rotating angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, &lt;b&gt;Mouse click&lt;/b&gt; - finish creation</source>
-        <translation type="unfinished"></translation>
+        <translation>Rotating angle = %1°, Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle, &lt;b&gt;Mouse click&lt;/b&gt; - finish creation</translation>
     </message>
 </context>
 <context>
     <name>VisToolSpline</name>
     <message>
         <source>Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Hold &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle</translation>
     </message>
 </context>
 <context>
@@ -15948,11 +15989,11 @@ Example: fmod(3.3;2) = 1.3</comment>
     </message>
     <message>
         <source>&lt;b&gt;Curved path&lt;/b&gt;: select three or more points, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</source>
-        <translation type="unfinished"></translation>
+        <translation>&lt;b&gt;Curved path&lt;/b&gt;: select three or more points, Press &lt;b&gt;ENTER&lt;/b&gt; to finish tool creation</translation>
     </message>
     <message>
         <source>Use &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle</source>
-        <translation type="unfinished"></translation>
+        <translation>Use &lt;b&gt;SHIFT&lt;/b&gt; to constrain angle</translation>
     </message>
 </context>
 <context>
@@ -15987,11 +16028,11 @@ Example: fmod(3.3;2) = 1.3</comment>
     </message>
     <message>
         <source>Critical Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Critical Error</translation>
     </message>
     <message>
         <source>Fatal Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Fatal Error</translation>
     </message>
 </context>
 <context>
@@ -16018,19 +16059,19 @@ Example: fmod(3.3;2) = 1.3</comment>
     </message>
     <message>
         <source>Warning</source>
-        <translation type="unfinished">Warning</translation>
+        <translation>Warning</translation>
     </message>
     <message>
         <source>Critical Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Critical Error</translation>
     </message>
     <message>
         <source>Fatal Error</source>
-        <translation type="unfinished"></translation>
+        <translation>Fatal Error</translation>
     </message>
     <message>
         <source>Information</source>
-        <translation type="unfinished">Information</translation>
+        <translation>Information</translation>
     </message>
 </context>
 </TS>
