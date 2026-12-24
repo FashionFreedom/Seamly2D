@@ -319,7 +319,7 @@ var searchData=
   ['numberlocale_316',['numberLocale',['../dc/dd2/namespaceanonymous__namespace_02piece__info__dialog_8cpp_03.html#a3b151539aaf1325c2b7b1b99a99511cf',1,'anonymous_namespace{piece_info_dialog.cpp}']]],
   ['numberp_317',['numberP',['../d0/dc3/classUnionDialog.html#a172c21bafdd0d977b9a180ffa087b72c',1,'UnionDialog']]],
   ['numbertype_318',['NumberType',['../d5/d4b/classXMLNumber.html#a5c61954fb1fcef027fed8dccc826f8eb',1,'XMLNumber::NumberType()'],['../d5/d4b/classXMLNumber.html#a5c61954fb1fcef027fed8dccc826f8eb',1,'XMLNumber::NumberType()'],['../d5/d4b/classXMLNumber.html#a5c61954fb1fcef027fed8dccc826f8eb',1,'XMLNumber::NumberType()'],['../d5/d4b/classXMLNumber.html#a5c61954fb1fcef027fed8dccc826f8eb',1,'XMLNumber::NumberType()']]],
-  ['numdigitbuttons_319',['NumDigitButtons',['../d7/deb/classCalculatorUtil.html#a14d21e7d2840a2e14e57275f58d2baefa519d31007d7af4d4a83ac8a493c904d5',1,'CalculatorUtil']]],
+  ['numdigitbuttons_319',['NumDigitButtons',['../d7/deb/classCalculatorUtil.html#a001886299a0e3dbd820cb5ac4177a3dda519d31007d7af4d4a83ac8a493c904d5',1,'CalculatorUtil']]],
   ['numericitem_320',['NumericItem',['../d6/dbf/classanonymous__namespace_02piece__info__dialog_8cpp_03_1_1NumericItem.html',1,'anonymous_namespace{piece_info_dialog.cpp}::NumericItem'],['../d6/dbf/classanonymous__namespace_02piece__info__dialog_8cpp_03_1_1NumericItem.html#a6266ac584ae240222a3ca5b0219c0afd',1,'anonymous_namespace{piece_info_dialog.cpp}::NumericItem::NumericItem()']]],
   ['numericsign_321',['numericSign',['../de/dcf/classXSValue.html#a2e374ca45b0e3e75efb9e629d5b1e1da',1,'XSValue']]]
 ];
