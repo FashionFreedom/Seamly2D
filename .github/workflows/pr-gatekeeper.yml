@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Enforce PR Limit and Issue Approval
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const maxPRs = 1;
