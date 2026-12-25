@@ -1653,24 +1653,24 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Couldn&apos;t prepare data for creation layout</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
-        <translation>Create a Layout</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Arranged workpieces: %1 from %2</source>
-        <translation>Arranged workpieces: %1 from %2</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -7399,16 +7399,20 @@ Press enter to temporarily add it to the list.</translation>
         <translation>The layout was not updated since last pattern modification. Do you want to continue?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Couldn&apos;t prepare data for creation layout</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
-        <translation>Can&apos;t open printer %1</translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
-        <translation>For previewing multipage document all sheet should have the same size.</translation>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7425,10 +7429,6 @@ Press enter to temporarily add it to the list.</translation>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Can&apos;t create a path</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</translation>
     </message>
 </context>
 <context>

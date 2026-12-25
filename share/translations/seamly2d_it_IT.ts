@@ -1638,10 +1638,6 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Impossibile preparare i dati per la creazione del layout</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>Crea un layout</translation>
     </message>
@@ -1650,12 +1646,16 @@ p, li { white-space: pre-wrap; }
         <translation>Pezzi disposti: %1 da %2</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Trovare la posizione migliore per i pezzi da lavorare. Attendi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Uno o più pezzi del modello sono più grandi del formato di carta selezionato. Seleziona un formato di carta più grande.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Trovare la posizione migliore per i pezzi da lavorare. Attendi.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7386,16 +7386,20 @@ Premere Invio per aggiungerlo temporaneamente all&apos;elenco.</translation>
         <translation>Il layout non è stato aggiornato dall&apos;ultima modifica del pattern. Vuoi continuare?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Impossibile preparare i dati per la creazione del layout</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>Impossibile aprire stampante %1</translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>Per avere l&apos;anteprima dei documenti con più pagine tutti i fogli dovrebbero avere la stessa dimensione.</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7412,10 +7416,6 @@ Premere Invio per aggiungerlo temporaneamente all&apos;elenco.</translation>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Non è possibile creare un percorso</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Uno o più pezzi del modello sono più grandi del formato di carta selezionato. Seleziona un formato di carta più grande.</translation>
     </message>
 </context>
 <context>

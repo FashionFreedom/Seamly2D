@@ -221,7 +221,7 @@ bool MainWindowsNoGUI::LayoutSettings(VLayoutGenerator& lGenerator)
                 QApplication::alert(this);
             }
             break;
-        case LayoutErrors::ProcessStoped:
+        case LayoutErrors::ProcessStopped:
         case LayoutErrors::PrepareLayoutError:
         case LayoutErrors::EmptyPaperError:
             if (Application2D::isGUIMode())
@@ -243,12 +243,19 @@ void MainWindowsNoGUI::ErrorConsoleMode(const LayoutErrors &state)
         case LayoutErrors::NoError:
             return;
         case LayoutErrors::PrepareLayoutError:
-            qCritical() << tr("Couldn't prepare data for creation layout");
+            qCritical() << tr("Could not prepare data for creating the Layout Image.");
             break;
         case LayoutErrors::EmptyPaperError:
-            qCritical() << tr("One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.");
+            qCritical().noquote()
+                << tr("One or more pattern pieces are larger than the paper size you selected "
+                      "for the Layout Image. To create a Layout Image large enough to contain "
+                      "all pattern pieces, select a larger paper size: "
+                      "Use --pageformat <papersize> to select a larger standard size, "
+                      "or use --pagew <width> --pageh <height> --pageunits <unit> to define "
+                      "a custom size. Then use --format <formatnumber> to export the Layout Image "
+                      "to a tiled PDF file or other file format for printing or other usage.");
             break;
-        case LayoutErrors::ProcessStoped:
+        case LayoutErrors::ProcessStopped:
         default:
             break;
     }

@@ -1653,10 +1653,6 @@ p, li { spasi: pra-bungkus; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Tidak dapat menyiapkan data untuk tata letak pembuatan</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>Buat Tata Letak</translation>
     </message>
@@ -1665,12 +1661,16 @@ p, li { spasi: pra-bungkus; }
         <translation>Benda kerja yang disusun: %1 dari %2</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Menemukan posisi terbaik untuk benda kerja. Harap tunggu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Satu atau beberapa potongan pola lebih besar dari format kertas yang Anda pilih. Harap pilih format kertas yang lebih besar.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Menemukan posisi terbaik untuk benda kerja. Harap tunggu.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -7397,16 +7397,20 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
         <translation>Tata letak tidak diperbarui sejak modifikasi pola terakhir. Apakah Anda ingin melanjutkan?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Tidak dapat menyiapkan data untuk tata letak pembuatan</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>Tidak dapat membuka printer %1</translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>Untuk melihat pratinjau dokumen multihalaman, semua lembar harus memiliki ukuran yang sama.</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout Image.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
@@ -7423,10 +7427,6 @@ Tekan enter untuk menambahkannya sementara ke daftar.</translation>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Tidak dapat membuat jalur</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Satu atau beberapa potongan pola lebih besar dari format kertas yang Anda pilih. Harap pilih format kertas yang lebih besar.</translation>
     </message>
 </context>
 <context>
