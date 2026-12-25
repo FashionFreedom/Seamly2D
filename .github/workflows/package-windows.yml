@@ -16,8 +16,8 @@ jobs:
     strategy:
       matrix:
         release-file:
-          - Seamly2D-windows.zip
-          - Seamly2D-win-arm64.zip
+          - seamly2d-x64-installer.exe
+          - seamly2d-arm64-installer.exe
 
     steps:
       - name: Checkout packaging scripts
@@ -106,14 +106,17 @@ jobs:
           }
           & ./.github/workflows/signing/build-windows-installer.ps1 @buildParameters
 
-          $archive = Join-Path $env:RUNNER_TEMP $env:RELEASE_FILE
           $installer = Join-Path $stage 'Seamly2D-installer.exe'
-          & $sevenZip a $archive $installer
-          if ($LASTEXITCODE -ne 0) { throw 'Could not create the installer ZIP.' }
+          $destination = Join-Path $env:RUNNER_TEMP $env:RELEASE_FILE
+
+          Copy-Item -LiteralPath $installer `
+            -Destination $destination `
+            -ErrorAction Stop
 
       - name: Upload Windows installer
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.release-file }}
+          # gh uses filename as artifact name when 'archive: false'
           path: ${{ runner.temp }}/${{ matrix.release-file }}
+          archive: false
           if-no-files-found: error

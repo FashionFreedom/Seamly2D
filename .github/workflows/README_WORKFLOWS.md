@@ -1,5 +1,17 @@
 # Workflows
 
+Build Windows applications
+          ↓
+Create NSIS installer
+          ↓
+Sign and verify installer
+          ↓
+Copy installer with architecture-specific filename
+          ↓
+Upload EXE with archive: false (prevents GH's automatic wrap of .exe's in .zip files)
+          ↓
+Download EXE → Run installer
+
 - [CI](ci.yml): Linux tests and Linux/macOS/Windows builds run in parallel on PRs.
 - Pushes to `develop`/`feat-*` build artifacts. Monday 01:30 UTC and manual runs on `develop` publish releases.
 - macOS and Windows builds are signed when signing secrets are available. Fork PR builds are unsigned.
