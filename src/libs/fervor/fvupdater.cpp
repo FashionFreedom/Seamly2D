@@ -524,9 +524,9 @@ void FvUpdater::getPLatformSpecificInstaller(QJsonArray assets)
 #elif defined(Q_OS_WIN) && defined(Q_PROCESSOR_ARM_64)  // Defined on Windows ARM 64-bit only.
 	// The artifact does not include the full name "windows" so that is does not accidentally
 	// match what the old intel versions search for.
-	searchPattern = "arm64-installer";
+	searchPattern = "win-arm64";
 #elif defined(Q_OS_WIN) // Defined on Windows 64-bit only.
-	searchPattern = "x64-installer";
+	searchPattern = "windows";
 #endif
 
 	for (const QJsonValueRef asset : assets)

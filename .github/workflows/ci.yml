@@ -216,11 +216,11 @@ jobs:
           - msvc-arch: x64
             qt-arch: win64_msvc2022_64
             qmake: qmake
-            release-file: seamly2d-x64-installer.exe
+            release-file: seamly2d-windows-x64-installer.exe
           - msvc-arch: amd64_arm64
             qt-arch: win64_msvc2022_arm64_cross_compiled
             qmake: host-qmake
-            release-file: seamly2d-arm64-installer.exe
+            release-file: seamly2d-win-arm64-installer.exe
 
     steps:
       - name: Checkout code
@@ -311,10 +311,10 @@ jobs:
           name: Seamly2D-macos.zip
       - uses: actions/download-artifact@v8
         with:
-          name: seamly2d-x64-installer.exe
+          name: seamly2d-windows-x64-installer.exe
       - uses: actions/download-artifact@v8
         with:
-          name: seamly2d-arm64-installer.exe
+          name: seamly2d-win-arm64-installer.exe
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION_NUMBER }}
@@ -325,8 +325,8 @@ jobs:
           files: |
             Seamly2D-x86_64.AppImage
             Seamly2D-macos.zip
-            seamly2d-x64-installer.exe
-            seamly2d-arm64-installer.exe
+            seamly2d-windows-x64-installer.exe
+            seamly2d-win-arm64-installer.exe
 
   document:
     permissions:
