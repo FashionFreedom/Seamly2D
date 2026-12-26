@@ -627,9 +627,9 @@ $(document).ready(function(){initNavTree('d4/d90/fvupdater_8cpp_source.html','..
 <div class="line"><a id="l00524" name="l00524"></a><span class="lineno">  524</span><span class="preprocessor">#elif defined(Q_OS_WIN) &amp;&amp; defined(Q_PROCESSOR_ARM_64)  </span><span class="comment">// Defined on Windows ARM 64-bit only.</span></div>
 <div class="line"><a id="l00525" name="l00525"></a><span class="lineno">  525</span>    <span class="comment">// The artifact does not include the full name &quot;windows&quot; so that is does not accidentally</span></div>
 <div class="line"><a id="l00526" name="l00526"></a><span class="lineno">  526</span>    <span class="comment">// match what the old intel versions search for.</span></div>
-<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>    searchPattern = <span class="stringliteral">&quot;win-arm64&quot;</span>;</div>
+<div class="line"><a id="l00527" name="l00527"></a><span class="lineno">  527</span>    searchPattern = <span class="stringliteral">&quot;arm64-installer&quot;</span>;</div>
 <div class="line"><a id="l00528" name="l00528"></a><span class="lineno">  528</span><span class="preprocessor">#elif defined(Q_OS_WIN) </span><span class="comment">// Defined on Windows 64-bit only.</span></div>
-<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>    searchPattern = <span class="stringliteral">&quot;windows&quot;</span>;</div>
+<div class="line"><a id="l00529" name="l00529"></a><span class="lineno">  529</span>    searchPattern = <span class="stringliteral">&quot;x64-installer&quot;</span>;</div>
 <div class="line"><a id="l00530" name="l00530"></a><span class="lineno">  530</span><span class="preprocessor">#endif</span></div>
 <div class="line"><a id="l00531" name="l00531"></a><span class="lineno">  531</span> </div>
 <div class="line"><a id="l00532" name="l00532"></a><span class="lineno">  532</span>    <span class="keywordflow">for</span> (<span class="keyword">const</span> QJsonValueRef asset : assets)</div>
