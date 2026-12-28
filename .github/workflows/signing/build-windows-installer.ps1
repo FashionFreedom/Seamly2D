@@ -45,9 +45,17 @@ try {
         }
         & $signer -Path $stageDirectory @signingParameters
     }
+    
     $hashes = @{}
     foreach ($file in $payload) {
         $relativePath = [IO.Path]::GetRelativePath($stageDirectory, $file.FullName)
+        # this script hashes every .exe in the stage folder. Then it looks for each file 
+        # under the extracted root or $INSTDIR. Without the following statement for vc_redist 
+        # the script would not find the vc_redist files so the CI would fail.
+        if ($relativePath -like 'vc_redist.*.exe') {
+            # The installer extracts the VC++ runtime installers to $PLUGINSDIR.
+            $relativePath = Join-Path '$PLUGINSDIR' $relativePath
+        }
         $hashes[$relativePath] = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
     }
 

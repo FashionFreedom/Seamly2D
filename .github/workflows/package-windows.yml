@@ -16,8 +16,8 @@ jobs:
     strategy:
       matrix:
         release-file:
-          - seamly2d-x64-installer.exe
-          - seamly2d-arm64-installer.exe
+          - seamly2d-windows-x64-installer.exe
+          - seamly2d-win-arm64-installer.exe
 
     steps:
       - name: Checkout packaging scripts

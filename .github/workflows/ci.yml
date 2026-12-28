@@ -216,11 +216,11 @@ jobs:
           - msvc-arch: x64
             qt-arch: win64_msvc2022_64
             qmake: qmake
-            release-file: seamly2d-x64-installer.exe
+            release-file: seamly2d-windows-x64-installer.exe
           - msvc-arch: amd64_arm64
             qt-arch: win64_msvc2022_arm64_cross_compiled
             qmake: host-qmake
-            release-file: seamly2d-arm64-installer.exe
+            release-file: seamly2d-win-arm64-installer.exe
 
     steps:
       - name: Checkout code
@@ -311,10 +311,10 @@ jobs:
           name: Seamly2D-macos.zip
       - uses: actions/download-artifact@v8
         with:
-          name: seamly2d-x64-installer.exe
+          name: seamly2d-windows-x64-installer.exe
       - uses: actions/download-artifact@v8
         with:
-          name: seamly2d-arm64-installer.exe
+          name: seamly2d-win-arm64-installer.exe
       - uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ env.VERSION_NUMBER }}
@@ -325,8 +325,8 @@ jobs:
           files: |
             Seamly2D-x86_64.AppImage
             Seamly2D-macos.zip
-            seamly2d-x64-installer.exe
-            seamly2d-arm64-installer.exe
+            seamly2d-windows-x64-installer.exe
+            seamly2d-win-arm64-installer.exe
 
   document:
     permissions:
@@ -336,13 +336,33 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Doxygen GitHub Pages Deploy Action
-        uses: DenverCoder1/doxygen-github-pages-action@a5ce84b4f3636592e0c101064b66136851c1605b
+      # Replaces DenverCoder1/doxygen-github-pages-action (not maintained, calls deprecated checkout@v4)
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
+
+      - name: Install Doxygen
+        env:
+          DOXYGEN_VERSION: "1.9.6"
+        run: |
+          wget -q "https://github.com/doxygen/doxygen/releases/download/Release_${DOXYGEN_VERSION//./_}/doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz"
+          tar -xzf "doxygen-${DOXYGEN_VERSION}.linux.bin.tar.gz"
+          sudo mv "doxygen-${DOXYGEN_VERSION}/bin/doxygen" /usr/local/bin/doxygen
+
+      # Doxyfile OUTPUT_DIRECTORY + html must match docs/html.
+      - name: Generate Doxygen documentation
+        run: |
+          doxygen Doxyfile
+          touch docs/html/.nojekyll
+
+      # target-folder must match pages config in https://github.com/FashionFreedom/Seamly2D/settings/pages
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages
-          # folder where docs are built, must match OUTPUT_DIRECTORY in Doxyfile + html
           folder: docs/html
-          config_file: Doxyfile
-          # target_folder must match pages config in https://github.com/FashionFreedom/Seamly2D/settings/pages
-          target_folder: docs/
+          target-folder: docs/
+
