@@ -2,6 +2,8 @@
 //  @file   vlayoutpiece.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2026 Seamly, LLC
@@ -145,7 +147,8 @@ bool findLabelGeometry(const VPatternLabelData &labelData, const VContainer *pat
             labelWidth = qAbs(labelRect.width());
             labelHeight = qAbs(labelRect.height());
 
-            pos = labelRect.topLeft();
+            // Normalize: Flip Piece flips the corner anchors, so they are not top-left and bottom-right.
+            pos = labelRect.normalized().topLeft();
 
             return true;
         }

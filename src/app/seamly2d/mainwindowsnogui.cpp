@@ -2,6 +2,8 @@
 //  @file   mainwindowsnogui.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @brief
 //  @copyright
@@ -67,6 +69,8 @@
 #include "../vpatterndb/measurements_def.h"
 #include "../vtools/tools/vabstracttool.h"
 #include "../vtools/tools/pattern_piece_tool.h"
+// Flip Piece tool: flipped copies in the layout.
+#include "../vtools/tools/flip_piece_tool.h"
 #include "../../libs/vformat/svg_generator.h"
 
 #include <QFileDialog>
@@ -804,6 +808,14 @@ QVector<VLayoutPiece> MainWindowsNoGUI::preparePiecesForLayout(const QHash<quint
             VAbstractTool *tool = qobject_cast<VAbstractTool*>(VAbstractPattern::getTool(i.key()));
             SCASSERT(tool != nullptr)
             pieceList.append(VLayoutPiece::Create(i.value(), tool->getData()));
+
+            // Flip Piece tool: a flipped piece also puts its flipped copy in the layout.
+            if (i.value().isFlipped())
+            {
+                VContainer flippedData(*tool->getData());
+                const VPiece flipped = FlipPieceTool::flippedPiece(i.value(), tool->getData(), flippedData);
+                pieceList.append(VLayoutPiece::Create(flipped, &flippedData));
+            }
             ++i;
         }
     }

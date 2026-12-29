@@ -5,6 +5,8 @@
 ///
 /// @author Douglas S Caskey
 /// @date   7.31.2022
+/// @author slspencer
+/// @date   28 December, 2026
 ///
 /// @brief
 /// @copyright
@@ -281,6 +283,21 @@ enum class FoldLineEnd : unsigned char
 QString      foldLineEndToString(FoldLineEnd end);
 FoldLineEnd  stringToFoldLineEnd(const QString& value);
 
+// Flip Piece: side where the flipped copy of a piece appears.
+enum class FlipHorizontal : unsigned char
+{
+    None = 0, // Default
+    Right,
+    Left
+};
+
+enum class FlipVertical : unsigned char
+{
+    None = 0, // Default
+    Up,
+    Down
+};
+
 
 Unit         StrToUnits(const QString &unit);
 QString      UnitsToStr(const Unit &unit, const bool translate = false);
@@ -351,6 +368,7 @@ enum class Tool : ToolVisHolderType
     AnchorPoint,
     InsertNodes,
     BackgroundImage,
+    FlipPiece,
     LAST_ONE_DO_NOT_USE //add new stuffs above this, this constant must be last and never used
 };
 

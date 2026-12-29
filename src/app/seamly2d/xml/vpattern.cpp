@@ -2,6 +2,8 @@
 //  @file   vpattern.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2022 Seamly, LLC
@@ -886,6 +888,9 @@ void VPattern::parsePieceElement(QDomElement &domElement, const Document &parse)
                                            QString().setNum(qApp->Seamly2DSettings()->getForbidPieceFlipping())));
         piece.setInLayout(getParameterBool(domElement, AttrInLayout, trueStr));
         piece.SetUnited(getParameterBool(domElement, PatternPieceTool::AttrUnited, falseStr));
+        // Flip Piece: a piece that is or was flipped keeps the flip attribute.
+        piece.setWasFlipped(domElement.hasAttribute(PatternPieceTool::AttrFlip));
+        const bool isFlipped = getParameterBool(domElement, PatternPieceTool::AttrFlip, falseStr);
 
         const QString width = GetParametrString(domElement, AttrWidth, "0.0");
         QString w = width;//need for saving fixed formula;
@@ -898,7 +903,8 @@ void VPattern::parsePieceElement(QDomElement &domElement, const Document &parse)
                                                << PatternPieceTool::TagCSA
                                                << PatternPieceTool::TagIPaths
                                                << PatternPieceTool::TagAnchors
-                                               << TagFoldLine;
+                                               << TagFoldLine
+                                               << PatternPieceTool::TagFlip;
 
         const QDomNodeList nodeList = domElement.childNodes();
         for (qint32 i = 0; i < nodeList.size(); ++i)
@@ -943,6 +949,12 @@ void VPattern::parsePieceElement(QDomElement &domElement, const Document &parse)
                         break;
                     case 7:// TagFoldLine
                         parsePieceFoldLine(element, piece);
+                        break;
+                    case 8:// PatternPieceTool::TagFlip
+                        if (isFlipped)
+                        {
+                            parsePieceFlip(element, piece);
+                        }
                         break;
                     default:
                         break;
@@ -1093,6 +1105,39 @@ void VPattern::ParsePieceGrainline(const QDomElement &domElement, VPiece &piece)
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief Reads the fold line formulas: arrow line length and width, arrow head length and width. A missing
 /// attribute gives the default.
+void VPattern::parsePieceFlip(const QDomElement &domElement, VPiece &piece) const
+{
+    // Flip Piece: sides and position of the flipped copy, and the positions of its unpinned labels.
+    PieceFlipData flip;
+    flip.horizontal = PieceFlipData::stringToHorizontal(
+                GetParametrString(domElement, PatternPieceTool::AttrHorizontal, QString()));
+    flip.vertical = PieceFlipData::stringToVertical(
+                GetParametrString(domElement, PatternPieceTool::AttrVertical, QString()));
+    flip.mx = qApp->toPixel(GetParametrDouble(domElement, AttrMx, "0.0"));
+    flip.my = qApp->toPixel(GetParametrDouble(domElement, AttrMy, "0.0"));
+
+    const QDomElement pieceLabel = domElement.firstChildElement(TagData);
+    if (!pieceLabel.isNull())
+    {
+        flip.pieceLabelPos = QPointF(GetParametrDouble(pieceLabel, AttrMx, "0"),
+                                     GetParametrDouble(pieceLabel, AttrMy, "0"));
+    }
+    const QDomElement patternLabel = domElement.firstChildElement(TagPatternInfo);
+    if (!patternLabel.isNull())
+    {
+        flip.patternLabelPos = QPointF(GetParametrDouble(patternLabel, AttrMx, "0"),
+                                       GetParametrDouble(patternLabel, AttrMy, "0"));
+    }
+    const QDomElement grainline = domElement.firstChildElement(TagGrainline);
+    if (!grainline.isNull())
+    {
+        flip.grainlinePos = QPointF(GetParametrDouble(grainline, AttrMx, "0"),
+                                    GetParametrDouble(grainline, AttrMy, "0"));
+    }
+    piece.setFlip(flip);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void VPattern::parsePieceFoldLine(const QDomElement& dom_element, VPiece& piece) const
 {
     piece.setFoldLineLength(GetParametrEmptyString(dom_element, AttrLength));
@@ -4175,7 +4220,7 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 QRectF VPattern::ActiveDrawBoundingRect() const
 {
     // This check helps to find missed tools in the switch
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were used.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were used.");
 
     QRectF rect;
 
@@ -4247,6 +4292,7 @@ QRectF VPattern::ActiveDrawBoundingRect() const
                 //These tools are not accesseble in Draft mode, but 'history' still contains them.
                 case Tool::Piece:
                 case Tool::Union:
+                case Tool::FlipPiece:
                 case Tool::NodeArc:
                 case Tool::NodeElArc:
                 case Tool::NodePoint:

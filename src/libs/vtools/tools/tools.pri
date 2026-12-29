@@ -42,6 +42,8 @@ HEADERS += \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toolcut/vtoolcutspline.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toolcut/vtoolcutsplinepath.h \
     $$PWD/union_tool.h \
+    $$PWD/flip_piece_tool.h \
+    $$PWD/pieceTools/flipped_piece_item.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toolcut/vtoolcutarc.h \
     $$PWD/drawTools/toolcurve/vabstractspline.h \
     $$PWD/drawTools/toolpoint/toolsinglepoint/toolcut/vtoolcut.h \
@@ -77,6 +79,8 @@ SOURCES += \
     $$PWD/nodeDetails/internal_path_tool.cpp \
     $$PWD/pattern_piece_tool.cpp \
     $$PWD/union_tool.cpp \
+    $$PWD/flip_piece_tool.cpp \
+    $$PWD/pieceTools/flipped_piece_item.cpp \
     $$PWD/vdatatool.cpp \
     $$PWD/vabstracttool.cpp \
     $$PWD/drawTools/toolpoint/toolsinglepoint/vtooltriangle.cpp \

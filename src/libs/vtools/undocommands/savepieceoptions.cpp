@@ -2,6 +2,8 @@
 //  @file   savepieceoptions.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2023 Seamly, LLC
@@ -99,6 +101,7 @@ void SavePieceOptions::undo()
         PatternPieceTool::addCSARecords(doc, domElement, m_oldPiece.getCustomSARecords());
         PatternPieceTool::addInternalPaths(doc, domElement, m_oldPiece.getInternalPaths());
         PatternPieceTool::addAnchors(doc, domElement, m_oldPiece.getAnchors());
+        PatternPieceTool::addFlip(doc, domElement, m_oldPiece); // Flip Piece: keep the flip child element.
 
         IncrementReferences(m_oldPiece.MissingNodes(m_newPiece));
         IncrementReferences(m_oldPiece.MissingCSAPath(m_newPiece));
@@ -142,6 +145,7 @@ void SavePieceOptions::redo()
         PatternPieceTool::addCSARecords(doc, domElement, m_newPiece.getCustomSARecords());
         PatternPieceTool::addInternalPaths(doc, domElement, m_newPiece.getInternalPaths());
         PatternPieceTool::addAnchors(doc, domElement, m_newPiece.getAnchors());
+        PatternPieceTool::addFlip(doc, domElement, m_newPiece); // Flip Piece: keep the flip child element.
 
         IncrementReferences(m_newPiece.MissingNodes(m_oldPiece));
         IncrementReferences(m_newPiece.MissingCSAPath(m_oldPiece));

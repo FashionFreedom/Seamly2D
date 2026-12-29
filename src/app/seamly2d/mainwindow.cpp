@@ -2,6 +2,8 @@
 //  @file   mainwindow.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @brief
 //  @copyright
@@ -1932,6 +1934,44 @@ void MainWindow::closeUnionDialog(int result)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+// @brief  Starts or stops the Flip Piece tool.
+// @param  checked true if the button is checked.
+void MainWindow::handleFlipPieceTool(bool checked)
+{
+    selectPieceTool();
+    SetToolButton<FlipPieceDialog>
+    (
+        checked,
+        Tool::FlipPiece,
+        ":/cursor/flip_piece_cursor.png",
+        tr("<b>Tool::Piece - Flip:</b> Select pattern piece"),
+        &MainWindow::closeFlipPieceDialog
+    );
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Sets the flip of the chosen piece after the Flip Piece dialog closes.
+// @param  result dialog result.
+void MainWindow::closeFlipPieceDialog(int result)
+{
+    SCASSERT(!dialogTool.isNull())
+    if (result == QDialog::Accepted)
+    {
+        // Flip Piece tool: the flip is a child of the piece, so no new tool object is made.
+        const QSharedPointer<FlipPieceDialog> dialog = dialogTool.objectCast<FlipPieceDialog>();
+        if (!dialog.isNull())
+        {
+            PatternPieceTool *tool = qobject_cast<PatternPieceTool *>(VAbstractPattern::getTool(dialog->getPieceId()));
+            if (tool != nullptr)
+            {
+                tool->changeFlip(dialog->getHorizontal(), dialog->getVertical());
+            }
+        }
+    }
+    handleArrowTool(true);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 /**
  * @brief handleNewLayout handler for New Layout tool.
  * @param tButton - toolbutton.
@@ -3147,7 +3187,7 @@ void MainWindow::initializeToolButtons()
     connect(ui->arrowPointer_ToolButton, &QToolButton::clicked, this, &MainWindow::handleArrowTool);
 
     // This check helps to find missed tools
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Check if all tools were connected.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Check if all tools were connected.");
 
     connect(ui->pointAtDistanceAngle_ToolButton, &QToolButton::clicked,
             this, &MainWindow::handlePointAtDistanceAngleTool);
@@ -3171,6 +3211,8 @@ void MainWindow::initializeToolButtons()
     connect(ui->pointAlongCurve_ToolButton,     &QToolButton::clicked, this, &MainWindow::handlePointAlongCurveTool);
     connect(ui->pointAlongSpline_ToolButton,    &QToolButton::clicked, this, &MainWindow::handlePointAlongSplineTool);
     connect(ui->unitePieces_ToolButton,         &QToolButton::clicked, this, &MainWindow::handleUnionTool);
+    // Flip Piece tool button.
+    connect(ui->flipPiece_ToolButton,           &QToolButton::clicked, this, &MainWindow::handleFlipPieceTool);
     connect(ui->pointAlongArc_ToolButton,       &QToolButton::clicked, this, &MainWindow::handlePointAlongArcTool);
     connect(ui->lineIntersectAxis_ToolButton,   &QToolButton::clicked, this, &MainWindow::handleLineIntersectAxisTool);
     connect(ui->curveIntersectAxis_ToolButton,  &QToolButton::clicked, this, &MainWindow::handleCurveIntersectAxisTool);
@@ -3590,6 +3632,8 @@ void MainWindow::handlePatternPiecesMenu()
     QMenu menu;
 
     QAction *action_Union        = menu.addAction(QIcon(":/toolicon/32x32/union.png"),  tr("Union Tool") + "\tU");
+    // Flip Piece tool entry in the pattern pieces menu.
+    QAction *action_FlipPiece    = menu.addAction(QIcon(":/toolicon/32x32/flip_piece.png"), tr("Flip Piece"));
     QAction *action_ExportPieces = menu.addAction(QIcon(":/toolicon/32x32/export.png"), tr("Export Pattern Pieces") + "\tE, P");
     QAction* action_piece_info   = menu.addAction(QIcon(":/toolicon/32x32/piece_info.png"),
                                                   tr("Pattern Piece Info") + "\tP, I");
@@ -3604,6 +3648,12 @@ void MainWindow::handlePatternPiecesMenu()
         ui->piece_ToolBox->setCurrentWidget(ui->details_Page);
         ui->unitePieces_ToolButton->setChecked(true);
         handleUnionTool(true);
+    }
+    else if (selectedAction == action_FlipPiece)
+    {
+        ui->piece_ToolBox->setCurrentWidget(ui->details_Page);
+        ui->flipPiece_ToolButton->setChecked(true);
+        handleFlipPieceTool(true);
     }
     else if (selectedAction == action_ExportPieces)
     {
@@ -3705,7 +3755,7 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 void MainWindow::CancelTool()
 {
     // This check helps to find missed tools in the switch
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were handled.");
 
     qCDebug(vMainWindow, "Canceling tool.");
     dialogTool.clear();
@@ -3818,6 +3868,9 @@ void MainWindow::CancelTool()
             break;
         case Tool::Union:
             ui->unitePieces_ToolButton->setChecked(false);
+            break;
+        case Tool::FlipPiece:
+            ui->flipPiece_ToolButton->setChecked(false);
             break;
         case Tool::CutArc:
             ui->pointAlongArc_ToolButton->setChecked(false);
@@ -5353,7 +5406,7 @@ void MainWindow::setToolsEnabled(bool enable)
     }
 
     // This check helps to find missed tools
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were handled.");
 
     //Toolbox Drafting Tools
     //Points
@@ -5414,6 +5467,7 @@ void MainWindow::setToolsEnabled(bool enable)
 
     //Details
     ui->unitePieces_ToolButton->setEnabled(pieceTools);
+    ui->flipPiece_ToolButton->setEnabled(pieceTools);
     ui->exportPiecesAs_ToolButton->setEnabled(pieceTools);
     ui->pieceInfo_ToolButton->setEnabled(pieceTools);
 
@@ -5881,7 +5935,7 @@ QT_WARNING_DISABLE_GCC("-Wswitch-default")
 void MainWindow::LastUsedTool()
 {
     // This check helps to find missed tools in the switch
-    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 54, "Not all tools were handled.");
+    Q_STATIC_ASSERT_X(static_cast<int>(Tool::LAST_ONE_DO_NOT_USE) == 55, "Not all tools were handled.");
 
     if (currentTool == lastUsedTool)
     {
@@ -6002,6 +6056,10 @@ void MainWindow::LastUsedTool()
         case Tool::Union:
             ui->unitePieces_ToolButton->setChecked(true);
             handleUnionTool(true);
+            break;
+        case Tool::FlipPiece:
+            ui->flipPiece_ToolButton->setChecked(true);
+            handleFlipPieceTool(true);
             break;
         case Tool::CutArc:
             ui->pointAlongArc_ToolButton->setChecked(true);
@@ -6552,6 +6610,14 @@ void MainWindow::createActions()
         ui->piece_ToolBox->setCurrentWidget(ui->details_Page);
         ui->unitePieces_ToolButton->setChecked(true);
         handleUnionTool(true);
+    });
+
+    // Flip Piece tool menu action.
+    connect(ui->flipPiece_Action, &QAction::triggered, this, [this]
+    {
+        ui->piece_ToolBox->setCurrentWidget(ui->details_Page);
+        ui->flipPiece_ToolButton->setChecked(true);
+        handleFlipPieceTool(true);
     });
 
     connect(ui->exportPieces_Action, &QAction::triggered, this, [this]

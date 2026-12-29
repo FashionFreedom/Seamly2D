@@ -2,6 +2,8 @@
 //  @file   pattern_piece_dialog.cpp
 //  @author Douglas S Caskey
 //  @date   Dec 11, 2022
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  Copyright (C) 2017 - 2022 Seamly, LLC
 //  https://github.com/fashionfreedom/seamly2d
@@ -55,6 +57,9 @@
 #include <QObject>
 #include <QGraphicsPathItem>
 #include <QGraphicsSimpleTextItem>
+#include <QPoint>
+#include <QPointer>
+#include <QTransform>
 
 #include "vinteractivetool.h"
 
@@ -63,13 +68,16 @@
 #include "../vwidgets/vgrainlineitem.h"
 
 class DialogTool;
+class FlippedPieceItem;
 class NonScalingFillPathItem;
+class QMenu;
+class QAction;
 
 class PatternPieceTool : public VInteractiveTool, public QGraphicsPathItem
 {
     Q_OBJECT
 public:
-    virtual ~PatternPieceTool() Q_DECL_EQ_DEFAULT;
+    virtual ~PatternPieceTool();
     static PatternPieceTool *Create(QSharedPointer<DialogTool> dialog, VMainGraphicsScene *scene,
                                       VAbstractPattern *doc, VContainer *data);
 
@@ -105,6 +113,10 @@ public:
     static const QString AttrCenterAnchor;
     static const QString AttrTopAnchorPoint;
     static const QString AttrBottomAnchorPoint;
+    static const QString TagFlip;
+    static const QString AttrFlip;
+    static const QString AttrHorizontal;
+    static const QString AttrVertical;
 
     void        Remove(bool ask);
 
@@ -120,7 +132,9 @@ public:
     static void addPatternLabel(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
     static void addGrainline(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
     static void addFoldLine(VAbstractPattern* doc, QDomElement& dom_element, const VPiece& piece);
+    static void addFlip(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
 
+    void                 changeFlip(FlipHorizontal horizontal, FlipVertical vertical);
     void                 updatePiece(const VPiece &piece);
     void                 RefreshGeometry();
 
@@ -161,6 +175,11 @@ protected slots:
     void                 SaveMoveGrainline(const QPointF& ptPos);
     void                 SaveResizeGrainline(qreal dLength);
     void                 SaveRotateGrainline(qreal dRot, const QPointF& ptPos);
+    void                 saveMoveFlipped(const QPointF &pos);
+    void                 saveMoveFlippedPieceLabel(const QPointF &pos);
+    void                 saveMoveFlippedPatternLabel(const QPointF &pos);
+    void                 saveMoveFlippedGrainline(const QPointF &pos);
+    void                 showFlipMenu(const QPoint &screenPos);
 
 private slots:
     void                 nodeAngleChanged(quint32 id, PieceNodeAngle notchData);
@@ -205,12 +224,37 @@ private:
     QGraphicsPathItem*       m_fold_line_arrow;       ///< Arrow line that points at the fold line.
     QGraphicsPathItem*       m_fold_line_arrow_heads; ///< Filled arrow heads.
     QGraphicsSimpleTextItem* m_fold_line_label;       ///< "Place On Fold" label.
+    QPointer<FlippedPieceItem> m_flippedItem;         ///< Flip Piece: flipped copy; a top-level scene item.
+
+    // Flip Piece: actions of the flip entries in a context menu.
+    struct FlipMenuActions
+    {
+        QAction *flip;
+        QAction *right;
+        QAction *left;
+        QAction *horizontalOff;
+        QAction *up;
+        QAction *down;
+        QAction *verticalOff;
+    };
 
                            PatternPieceTool(VAbstractPattern *doc, VContainer *data, const quint32 &id,
                                               const Source &typeCreation, VMainGraphicsScene *scene,
                                               const QString &blockName, QGraphicsItem * parent = nullptr);
 
     void                  updateExcludeState();
+    void                  refreshFlippedItem();
+    void                  internalPathsForFlip(const VPiece &piece, QVector<QPainterPath> &paths,
+                                               QVector<QPen> &pens) const;
+    void                  updateFlippedLabel(const VPiece &piece, bool isPieceLabel, const QTransform &transform,
+                                             bool reverse);
+    void                  updateFlippedGrainline(const VPiece &piece, const QTransform &transform);
+    PieceFlipData         makeFlip(const VPiece &piece, FlipHorizontal horizontal, FlipVertical vertical);
+    FlipMenuActions       addFlipMenu(QMenu &menu, const VPiece &piece, bool enabled);
+    bool                  handleFlipAction(QAction *selectedAction, const FlipMenuActions &actions);
+    void                  changeFlipSides(FlipHorizontal horizontal, FlipVertical vertical);
+    void                  openFlipDialog();
+    void                  removeFlip();
     void                  refreshFoldLine(const VPiece& piece, const QVector<QPointF>& seam_allowance_points);
     void                  updateInternalPaths();
     QString               makeToolTip() const;

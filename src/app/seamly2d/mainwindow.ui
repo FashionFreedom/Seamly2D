@@ -239,6 +239,7 @@
        <normaloff>:/toolicon/32x32/details_toolbox.png</normaloff>:/toolicon/32x32/details_toolbox.png</iconset>
      </property>
      <addaction name="union_Action"/>
+     <addaction name="flipPiece_Action"/>
      <addaction name="exportPieces_Action"/>
      <addaction name="duplicate_piece_action"/>
      <addaction name="pieceInfo_Action"/>
@@ -754,6 +755,7 @@
     <bool>false</bool>
    </attribute>
    <addaction name="union_Action"/>
+   <addaction name="flipPiece_Action"/>
    <addaction name="exportPieces_Action"/>
    <addaction name="pieceInfo_Action"/>
   </widget>
@@ -2499,6 +2501,38 @@
                <width>32</width>
                <height>32</height>
               </size>
+             </property>
+            </widget>
+            <widget class="QToolButton" name="flipPiece_ToolButton">
+             <property name="enabled">
+              <bool>false</bool>
+             </property>
+             <property name="geometry">
+              <rect>
+               <x>60</x>
+               <y>60</y>
+               <width>39</width>
+               <height>38</height>
+              </rect>
+             </property>
+             <property name="toolTip">
+              <string>Flip Piece</string>
+             </property>
+             <property name="text">
+              <string notr="true">...</string>
+             </property>
+             <property name="icon">
+              <iconset resource="share/resources/toolicon.qrc">
+               <normaloff>:/toolicon/32x32/flip_piece.png</normaloff>:/toolicon/32x32/flip_piece.png</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>32</width>
+               <height>32</height>
+              </size>
+             </property>
+             <property name="checkable">
+              <bool>true</bool>
              </property>
             </widget>
            </widget>
@@ -4510,6 +4544,18 @@
    </property>
    <property name="shortcut">
     <string notr="true">U</string>
+   </property>
+  </action>
+  <action name="flipPiece_Action">
+   <property name="icon">
+    <iconset resource="share/resources/toolicon.qrc">
+     <normaloff>:/toolicon/32x32/flip_piece.png</normaloff>:/toolicon/32x32/flip_piece.png</iconset>
+   </property>
+   <property name="text">
+    <string>Flip Piece</string>
+   </property>
+   <property name="toolTip">
+    <string>Flip Piece</string>
    </property>
   </action>
   <action name="exportPieces_Action">

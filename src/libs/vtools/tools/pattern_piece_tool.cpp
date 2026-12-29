@@ -2,6 +2,8 @@
 //  @file   pattern_piece_dialog.cpp
 //  @author Douglas S Caskey
 //  @date   Dec 11, 2022
+//  @author slspencer
+//  @date   28 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2026 Seamly, LLC
@@ -57,6 +59,10 @@
 #include "nodeDetails/vnodesplinepath.h"
 #include "nodeDetails/internal_path_tool.h"
 #include "nodeDetails/anchorpoint_tool.h"
+// Flip Piece tool: context menu entries.
+#include "flip_piece_tool.h"
+#include "pieceTools/flipped_piece_item.h"
+#include "../dialogs/tools/flip_piece_dialog.h"
 #include "../dialogs/tools/piece/pattern_piece_dialog.h"
 #include "../ifc/exception/vexception.h"
 #include "../ifc/xml/vpatternconverter.h"
@@ -80,6 +86,7 @@
 #include "../undocommands/deletepiece.h"
 #include "../undocommands/movepiece.h"
 #include "../undocommands/savepieceoptions.h"
+#include "../undocommands/save_piece_flip.h"
 #include "../undocommands/togglepieceinlayout.h"
 #include "../undocommands/toggle_piecelock.h"
 #include "../vwidgets/vabstractmainwindow.h"
@@ -89,6 +96,7 @@
 
 #include <algorithm>
 
+#include <QActionGroup>
 #include <QGraphicsScene>
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsView>
@@ -137,6 +145,12 @@ const QString PatternPieceTool::AttrBottomRightAnchor    = QStringLiteral("botto
 const QString PatternPieceTool::AttrCenterAnchor         = QStringLiteral("centerAnchor");
 const QString PatternPieceTool::AttrTopAnchorPoint       = QStringLiteral("topAnchor");
 const QString PatternPieceTool::AttrBottomAnchorPoint    = QStringLiteral("bottomAnchor");
+
+// Flip Piece: flip attribute of the piece and its flip child element.
+const QString PatternPieceTool::TagFlip                  = QStringLiteral("flip");
+const QString PatternPieceTool::AttrFlip                 = QStringLiteral("flip");
+const QString PatternPieceTool::AttrHorizontal           = QStringLiteral("horizontal");
+const QString PatternPieceTool::AttrVertical             = QStringLiteral("vertical");
 
 //---------------------------------------------------------------------------------------------------------------------
 PatternPieceTool *PatternPieceTool::Create(QSharedPointer<DialogTool> dialog, VMainGraphicsScene *scene,
@@ -524,6 +538,12 @@ void PatternPieceTool::addAttributes(VAbstractPattern *doc, QDomElement &domElem
 
     doc->SetAttribute(domElement, VAbstractPattern::AttrWidth, piece.getSeamAllowanceWidthFormula());
     doc->SetAttribute(domElement, AttrUnited, piece.IsUnited());
+
+    // Flip Piece: only a piece that is or was flipped has the flip attribute.
+    if (piece.wasFlipped())
+    {
+        doc->SetAttribute(domElement, AttrFlip, piece.isFlipped());
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -718,6 +738,44 @@ void PatternPieceTool::addFoldLine(VAbstractPattern* doc, QDomElement& dom_eleme
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: writes the flip child element of a flipped piece.
+// @param  doc dom document container.
+// @param  domElement piece element.
+// @param  piece piece; no element is written if it has no flipped copy.
+void PatternPieceTool::addFlip(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece)
+{
+    if (piece.isFlipped())
+    {
+        const PieceFlipData &flip = piece.getFlip();
+        QDomElement domFlip = doc->createElement(TagFlip);
+        if (flip.horizontal != FlipHorizontal::None)
+        {
+            doc->SetAttribute(domFlip, AttrHorizontal, PieceFlipData::horizontalToString(flip.horizontal));
+        }
+        if (flip.vertical != FlipVertical::None)
+        {
+            doc->SetAttribute(domFlip, AttrVertical, PieceFlipData::verticalToString(flip.vertical));
+        }
+        doc->SetAttribute(domFlip, AttrMx, qApp->fromPixel(flip.mx));
+        doc->SetAttribute(domFlip, AttrMy, qApp->fromPixel(flip.my));
+
+        // Positions of the unpinned labels and grainline of the copy, in pixels as for the piece labels.
+        const QStringList tags = QStringList() << VAbstractPattern::TagData << VAbstractPattern::TagPatternInfo
+                                               << VAbstractPattern::TagGrainline;
+        const QVector<QPointF> positions = QVector<QPointF>() << flip.pieceLabelPos << flip.patternLabelPos
+                                                              << flip.grainlinePos;
+        for (int i = 0; i < tags.size(); ++i)
+        {
+            QDomElement domPos = doc->createElement(tags.at(i));
+            doc->SetAttribute(domPos, AttrMx, positions.at(i).x());
+            doc->SetAttribute(domPos, AttrMy, positions.at(i).y());
+            domFlip.appendChild(domPos);
+        }
+        domElement.appendChild(domFlip);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void PatternPieceTool::addGrainline(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece)
 {
     // grainline
@@ -898,6 +956,7 @@ void PatternPieceTool::updatePieceDetails()
     updatePatternLabel();
     updateGrainline();
     updateInternalPaths();
+    refreshFlippedItem(); // Flip Piece: the copy follows the parent.
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -1208,6 +1267,27 @@ void PatternPieceTool::paint(QPainter *painter, const QStyleOptionGraphicsItem *
     m_fold_line_arrow_heads->setBrush(QBrush(color));
     m_fold_line_label->setBrush(QBrush(color));
 
+    // Flip Piece: the copy draws with the same pens as the parent.
+    if (m_flippedItem != nullptr)
+    {
+        FlippedPiecePens pens;
+        pens.seamLine = pen();
+        pens.seamBrush = brush();
+        pens.cutLine = m_cutLine->pen();
+        pens.allowanceBrush = m_allowanceFill->brush();
+        pens.notches = m_notches->pen();
+        pens.foldLine = m_fold_line->pen();
+        pens.foldArrow = m_fold_line_arrow->pen();
+        pens.foldArrowHeads = m_fold_line_arrow_heads->brush();
+        pens.foldLabel = m_fold_line_label->brush();
+        m_flippedItem->setPens(pens);
+
+        // Flip Piece: the internal paths of the copy use the pens of the parent internal paths.
+        QVector<QPainterPath> internalPaths;
+        QVector<QPen> internalPens;
+        internalPathsForFlip(VAbstractTool::data.GetPiece(m_id), internalPaths, internalPens);
+        m_flippedItem->setInternalPathPens(internalPens);
+    }
 
     if ((m_dataLabel->isIdle() == false
             || m_patternInfo->isIdle() == false
@@ -1268,6 +1348,7 @@ void PatternPieceTool::AddToFile()
     addCSARecords(doc, domElement, piece.getCustomSARecords());
     addInternalPaths(doc, domElement, piece.getInternalPaths());
     addAnchors(doc, domElement, piece.getAnchors());
+    addFlip(doc, domElement, piece); // Flip Piece: flipped copy settings.
 
     AddPiece *cmd = new AddPiece(domElement, doc, piece, m_blockName);
     connect(cmd, &AddPiece::NeedFullParsing, doc, &VAbstractPattern::NeedFullParsing);
@@ -1547,6 +1628,9 @@ void PatternPieceTool::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
 
     QAction *duplicatePiece = menu.addAction(tr("Duplicate") + "\tCtrl + D");
 
+    // Flip Piece: Flip checkbox and the side submenus.
+    const FlipMenuActions flipActions = addFlipMenu(menu, piece, lock);
+
     separator = new QAction(this);
     separator->setSeparator(true);
     menu.addAction(separator);
@@ -1617,6 +1701,10 @@ void PatternPieceTool::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
             pasteCopy(pieceScene, doc, &(VAbstractTool::data));
         }
         return; // the pattern may be parsed again; leave at once
+    }
+    else if (handleFlipAction(selectedAction, flipActions))
+    {
+        // Flip Piece: handleFlipAction saved the change.
     }
     else if (selectedAction == deletePiece)
     {
@@ -1789,6 +1877,7 @@ PatternPieceTool::PatternPieceTool(VAbstractPattern *doc, VContainer *data, cons
     , m_fold_line_arrow(new QGraphicsPathItem(this))
     , m_fold_line_arrow_heads(new QGraphicsPathItem(this))
     , m_fold_line_label(new QGraphicsSimpleTextItem(this))
+    , m_flippedItem(nullptr)
 {
     VPiece piece = data->GetPiece(id);
     initializeNodes(piece, scene);
@@ -2209,7 +2298,8 @@ VPieceItem::MoveTypes PatternPieceTool::findLabelGeometry(const VPatternLabelDat
             labelWidth = FromPixel(qAbs(labelRect.width()), *VDataTool::data.GetPatternUnit());
             labelHeight = FromPixel(qAbs(labelRect.height()), *VDataTool::data.GetPatternUnit());
 
-            pos = labelRect.topLeft();
+            // Normalize: Flip Piece flips the corner anchors, so they are not top-left and bottom-right.
+            pos = labelRect.normalized().topLeft();
 
             restrictions &= ~ VPieceItem::IsMovable;
             restrictions &= ~ VPieceItem::IsResizable;
@@ -2523,6 +2613,16 @@ void PatternPieceTool::deleteTool(bool ask)
     disconnect(m_grainLine, nullptr, this, nullptr);
     disconnect(m_pieceScene, nullptr, this, nullptr);
 
+    // Flip Piece: the copy goes with its parent.
+    if (m_flippedItem != nullptr)
+    {
+        disconnect(m_flippedItem, nullptr, this, nullptr);
+        disconnect(m_flippedItem->pieceLabel(), nullptr, this, nullptr);
+        disconnect(m_flippedItem->patternLabel(), nullptr, this, nullptr);
+        disconnect(m_flippedItem->grainline(), nullptr, this, nullptr);
+        m_flippedItem->hide();
+    }
+
     hide();// User shouldn't see this object
 
     qApp->getUndoStack()->push(cmd.take());
@@ -2819,4 +2919,480 @@ void PatternPieceTool::lowerItemToBottom(QGraphicsItem *item)
             }
         }
     }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Deletes the flipped copy, which is a top-level scene item and not a child of this tool.
+PatternPieceTool::~PatternPieceTool()
+{
+    delete m_flippedItem.data();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: shows, updates, or hides the flipped copy. The copy draws the parent paths through the flip
+//         transform. The transform exists only in memory and uses the current shape of the piece.
+void PatternPieceTool::refreshFlippedItem()
+{
+    const VPiece piece = VAbstractTool::data.GetPiece(m_id);
+    if (piece.isFlipped())
+    {
+        if (m_flippedItem.isNull())
+        {
+            m_flippedItem = new FlippedPieceItem();
+            m_pieceScene->addItem(m_flippedItem.data());
+            connect(m_flippedItem.data(), &FlippedPieceItem::itemMoved, this, &PatternPieceTool::saveMoveFlipped);
+            connect(m_flippedItem.data(), &FlippedPieceItem::menuRequested, this, &PatternPieceTool::showFlipMenu);
+            connect(m_flippedItem->pieceLabel(), &VTextGraphicsItem::itemMoved,
+                    this, &PatternPieceTool::saveMoveFlippedPieceLabel);
+            connect(m_flippedItem->patternLabel(), &VTextGraphicsItem::itemMoved,
+                    this, &PatternPieceTool::saveMoveFlippedPatternLabel);
+            connect(m_flippedItem->grainline(), &VGrainlineItem::itemMoved,
+                    this, &PatternPieceTool::saveMoveFlippedGrainline);
+        }
+
+        const PieceFlipData &flip = piece.getFlip();
+        const QTransform transform = FlipPieceTool::flipTransform(FlipPieceTool::pieceRect(piece, getData()), flip);
+
+        FlippedPiecePaths paths;
+        paths.seamLine = transform.map(QGraphicsPathItem::path());
+        paths.cutLine = transform.map(m_cutLine->path());
+        paths.allowanceFill = transform.map(m_allowanceFill->path());
+        paths.notches = transform.map(m_notches->path());
+        paths.foldLine = transform.map(m_fold_line->path());
+        paths.foldArrow = transform.map(m_fold_line_arrow->path());
+        paths.foldArrowHeads = transform.map(m_fold_line_arrow_heads->path());
+        m_flippedItem->setPaths(paths);
+        // Flip Piece: mapped() moves the "Place on fold" label but keeps its text upright and readable.
+        m_flippedItem->setFoldLabel(piece.foldLineGraphic(getData()).mapped(transform),
+                                    qApp->Settings()->getLabelFont());
+
+        // Flip Piece: the internal paths of the copy are the flipped internal paths of the parent.
+        QVector<QPainterPath> internalPaths;
+        QVector<QPen> internalPens;
+        internalPathsForFlip(piece, internalPaths, internalPens);
+        for (int i = 0; i < internalPaths.size(); ++i)
+        {
+            internalPaths[i] = transform.map(internalPaths.at(i));
+        }
+        m_flippedItem->setInternalPaths(internalPaths);
+        m_flippedItem->setInternalPathPens(internalPens);
+        m_flippedItem->setPos(flip.mx, flip.my);
+        m_flippedItem->setMovable(!piece.isLocked());
+
+        const bool reverse = FlipPieceTool::reversesPath(flip);
+        updateFlippedLabel(piece, true, transform, reverse);
+        updateFlippedLabel(piece, false, transform, reverse);
+        updateFlippedGrainline(piece, transform);
+        m_flippedItem->show();
+    }
+    else if (!m_flippedItem.isNull())
+    {
+        m_flippedItem->hide();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: gets the internal paths of the parent piece, for the flipped copy.
+// @param  piece parent piece.
+// @param  paths receives one path per internal path, in parent coordinates; empty for a hidden path.
+// @param  pens receives one pen per internal path, as the internal path tool draws it.
+void PatternPieceTool::internalPathsForFlip(const VPiece &piece, QVector<QPainterPath> &paths,
+                                            QVector<QPen> &pens) const
+{
+    const QVector<quint32> ids = piece.getInternalPaths();
+    for (int i = 0; i < ids.size(); ++i)
+    {
+        const VPiecePath path = VAbstractTool::data.getPiecePath(ids.at(i));
+        const qreal lineWeight = ToPixel(path.getLineWeight().toDouble(), Unit::Mm);
+        pens.append(QPen(QColor(path.getLineColor()), scaleWidth(lineWeight, sceneScale(scene())),
+                         path.getLineType(), Qt::RoundCap, Qt::RoundJoin));
+
+        const InternalPathTool *tool = qobject_cast<InternalPathTool *>(VAbstractPattern::getTool(ids.at(i)));
+        paths.append(tool != nullptr && tool->isVisibleTo(this) ? tool->path() : QPainterPath());
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: updates one label of the flipped copy. The text stays readable. A pinned label follows the
+//         flipped anchors; an unpinned label uses its own position on the copy.
+// @param  piece parent piece.
+// @param  isPieceLabel true for the piece label; false for the pattern label.
+// @param  transform flip transform.
+// @param  reverse true for one flip; false for two flips.
+void PatternPieceTool::updateFlippedLabel(const VPiece &piece, bool isPieceLabel, const QTransform &transform,
+                                          bool reverse)
+{
+    VTextGraphicsItem *source = isPieceLabel ? m_dataLabel : m_patternInfo;
+    VTextGraphicsItem *target = isPieceLabel ? m_flippedItem->pieceLabel() : m_flippedItem->patternLabel();
+    const VPatternLabelData &labelData = isPieceLabel
+                                         ? static_cast<const VPatternLabelData &>(piece.GetPatternPieceData())
+                                         : piece.GetPatternInfo();
+    const QPointF storedPos = isPieceLabel ? piece.getFlip().pieceLabelPos : piece.getFlip().patternLabelPos;
+
+    QPointF pos;
+    qreal angle = 0;
+    if (source->isVisible() && PrepareLabelData(labelData, target, pos, angle))
+    {
+        const bool pinned = !(target->getMoveType() & VPieceItem::IsMovable);
+        if (isPieceLabel)
+        {
+            target->updateData(piece.GetName(), piece.GetPatternPieceData());
+        }
+        else
+        {
+            target->updateData(doc);
+        }
+
+        FlipPieceTool::flipLabel(transform, reverse, target->boundingRect().size(), pos, angle);
+        if (pinned)
+        {
+            target->setMoveType(VPieceItem::NotMovable);
+        }
+        else
+        {
+            pos = storedPos;
+            target->setMoveType(piece.isLocked() ? VPieceItem::NotMovable : VPieceItem::IsMovable);
+        }
+        UpdateLabelItem(target, pos, angle);
+    }
+    else
+    {
+        target->hide();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: updates the grainline of the flipped copy. A pinned grainline follows the flipped anchors;
+//         an unpinned grainline uses its own start point on the copy.
+// @param  piece parent piece.
+// @param  transform flip transform.
+void PatternPieceTool::updateFlippedGrainline(const VPiece &piece, const QTransform &transform)
+{
+    VGrainlineItem *target = m_flippedItem->grainline();
+    const VGrainlineData &data = piece.GetGrainlineGeometry();
+
+    QPointF pos;
+    qreal rotation = 0;
+    qreal length = 0;
+    qreal arrowLength = 0;
+    VPieceItem::MoveTypes type = VPieceItem::Error;
+    if (m_grainLine->isVisible())
+    {
+        type = findGrainlineGeometry(data, length, rotation, arrowLength, pos);
+    }
+
+    if (type & VPieceItem::Error)
+    {
+        target->hide();
+    }
+    else
+    {
+        const Unit unit = *VDataTool::data.GetPatternUnit();
+        const bool pinned = !(type & VPieceItem::IsMovable);
+        FlipPieceTool::flipGrainline(transform, ToPixel(length, unit), pos, rotation);
+        if (pinned)
+        {
+            target->setMoveType(VPieceItem::NotMovable);
+        }
+        else
+        {
+            pos = piece.getFlip().grainlinePos;
+            target->setMoveType(piece.isLocked() ? VPieceItem::NotMovable : VPieceItem::IsMovable);
+        }
+        target->updateGeometry(pos, rotation, ToPixel(length, unit), data.getArrowType(),
+                               ToPixel(arrowLength, unit));
+        target->show();
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: makes new flip settings. The labels and grainline of the copy start at the flipped places
+//         of the parent labels and grainline.
+// @param  piece parent piece.
+// @param  horizontal horizontal side.
+// @param  vertical vertical side.
+// @return flip settings.
+PieceFlipData PatternPieceTool::makeFlip(const VPiece &piece, FlipHorizontal horizontal, FlipVertical vertical)
+{
+    PieceFlipData flip;
+    flip.horizontal = horizontal;
+    flip.vertical = vertical;
+    flip.mx = piece.isFlipped() ? piece.getFlip().mx : piece.GetMx();
+    flip.my = piece.isFlipped() ? piece.getFlip().my : piece.GetMy();
+
+    const QTransform transform = FlipPieceTool::flipTransform(FlipPieceTool::pieceRect(piece, getData()), flip);
+    const bool reverse = FlipPieceTool::reversesPath(flip);
+
+    QPointF pos = m_dataLabel->pos();
+    qreal angle = -m_dataLabel->rotation();
+    FlipPieceTool::flipLabel(transform, reverse, m_dataLabel->boundingRect().size(), pos, angle);
+    flip.pieceLabelPos = pos;
+
+    pos = m_patternInfo->pos();
+    angle = -m_patternInfo->rotation();
+    FlipPieceTool::flipLabel(transform, reverse, m_patternInfo->boundingRect().size(), pos, angle);
+    flip.patternLabelPos = pos;
+
+    qreal rotation = 0;
+    qreal length = 0;
+    qreal arrowLength = 0;
+    pos = QPointF();
+    const VPieceItem::MoveTypes type = findGrainlineGeometry(piece.GetGrainlineGeometry(), length, rotation,
+                                                             arrowLength, pos);
+    if (!(type & VPieceItem::Error))
+    {
+        FlipPieceTool::flipGrainline(transform, ToPixel(length, *VDataTool::data.GetPatternUnit()), pos, rotation);
+    }
+    flip.grainlinePos = pos;
+    return flip;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: adds the Flip checkbox and the Flip direction submenu to a context menu.
+// @param  menu context menu.
+// @param  piece parent piece.
+// @param  enabled false for a locked piece.
+// @return the flip actions, to compare with the selected action.
+PatternPieceTool::FlipMenuActions PatternPieceTool::addFlipMenu(QMenu &menu, const VPiece &piece, bool enabled)
+{
+    const PieceFlipData &flip = piece.getFlip();
+    FlipMenuActions actions;
+
+    actions.flip = menu.addAction(QIcon(":/toolicon/32x32/flip_piece.png"), tr("Flip"));
+    actions.flip->setCheckable(true);
+    actions.flip->setChecked(piece.isFlipped());
+    actions.flip->setEnabled(enabled);
+
+    QMenu *directionMenu = menu.addMenu(tr("Flip direction"));
+    directionMenu->setEnabled(enabled && piece.isFlipped());
+
+    QMenu *horizontalMenu = directionMenu->addMenu(tr("Horizontal"));
+    horizontalMenu->menuAction()->setCheckable(true);
+    horizontalMenu->menuAction()->setChecked(flip.horizontal != FlipHorizontal::None);
+    QActionGroup *horizontalGroup = new QActionGroup(horizontalMenu);
+    actions.right = horizontalMenu->addAction(tr("Right"));
+    actions.left = horizontalMenu->addAction(tr("Left"));
+    actions.horizontalOff = horizontalMenu->addAction(tr("Off"));
+
+    QMenu *verticalMenu = directionMenu->addMenu(tr("Vertical"));
+    verticalMenu->menuAction()->setCheckable(true);
+    verticalMenu->menuAction()->setChecked(flip.vertical != FlipVertical::None);
+    QActionGroup *verticalGroup = new QActionGroup(verticalMenu);
+    actions.up = verticalMenu->addAction(tr("Up"));
+    actions.down = verticalMenu->addAction(tr("Down"));
+    actions.verticalOff = verticalMenu->addAction(tr("Off"));
+
+    const QVector<QAction *> horizontalActions = QVector<QAction *>() << actions.right << actions.left
+                                                                       << actions.horizontalOff;
+    const QVector<bool> horizontalChecked = QVector<bool>() << (flip.horizontal == FlipHorizontal::Right)
+                                                            << (flip.horizontal == FlipHorizontal::Left)
+                                                            << (flip.horizontal == FlipHorizontal::None);
+    for (int i = 0; i < horizontalActions.size(); ++i)
+    {
+        horizontalActions.at(i)->setCheckable(true);
+        horizontalActions.at(i)->setActionGroup(horizontalGroup);
+        horizontalActions.at(i)->setChecked(horizontalChecked.at(i));
+    }
+
+    const QVector<QAction *> verticalActions = QVector<QAction *>() << actions.up << actions.down
+                                                                     << actions.verticalOff;
+    const QVector<bool> verticalChecked = QVector<bool>() << (flip.vertical == FlipVertical::Up)
+                                                          << (flip.vertical == FlipVertical::Down)
+                                                          << (flip.vertical == FlipVertical::None);
+    for (int i = 0; i < verticalActions.size(); ++i)
+    {
+        verticalActions.at(i)->setCheckable(true);
+        verticalActions.at(i)->setActionGroup(verticalGroup);
+        verticalActions.at(i)->setChecked(verticalChecked.at(i));
+    }
+    return actions;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: runs the selected flip action.
+// @param  selectedAction action that the user selected, or nullptr.
+// @param  actions the flip actions of the menu.
+// @return true if the action is a flip action.
+bool PatternPieceTool::handleFlipAction(QAction *selectedAction, const FlipMenuActions &actions)
+{
+    bool handled = false;
+    if (selectedAction != nullptr)
+    {
+        const PieceFlipData flip = VAbstractTool::data.GetPiece(m_id).getFlip();
+        handled = true;
+        if (selectedAction == actions.flip)
+        {
+            if (selectedAction->isChecked())
+            {
+                openFlipDialog();
+            }
+            else
+            {
+                removeFlip();
+            }
+        }
+        else if (selectedAction == actions.right)
+        {
+            changeFlipSides(FlipHorizontal::Right, flip.vertical);
+        }
+        else if (selectedAction == actions.left)
+        {
+            changeFlipSides(FlipHorizontal::Left, flip.vertical);
+        }
+        else if (selectedAction == actions.horizontalOff)
+        {
+            changeFlipSides(FlipHorizontal::None, flip.vertical);
+        }
+        else if (selectedAction == actions.up)
+        {
+            changeFlipSides(flip.horizontal, FlipVertical::Up);
+        }
+        else if (selectedAction == actions.down)
+        {
+            changeFlipSides(flip.horizontal, FlipVertical::Down);
+        }
+        else if (selectedAction == actions.verticalOff)
+        {
+            changeFlipSides(flip.horizontal, FlipVertical::None);
+        }
+        else
+        {
+            handled = false;
+        }
+    }
+    return handled;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: changes the sides. Turning off the last side removes the flip, as unchecking Flip does.
+// @param  horizontal new horizontal side.
+// @param  vertical new vertical side.
+void PatternPieceTool::changeFlipSides(FlipHorizontal horizontal, FlipVertical vertical)
+{
+    if (horizontal == FlipHorizontal::None && vertical == FlipVertical::None)
+    {
+        removeFlip();
+    }
+    else
+    {
+        changeFlip(horizontal, vertical);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: turns on the flipped copy, or changes its sides. Each change is its own undo step.
+// @param  horizontal horizontal side.
+// @param  vertical vertical side.
+void PatternPieceTool::changeFlip(FlipHorizontal horizontal, FlipVertical vertical)
+{
+    const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
+    PieceFlipData flip;
+    flip.horizontal = horizontal;
+    flip.vertical = vertical;
+    const bool isSame = oldPiece.isFlipped() && oldPiece.getFlip().hasSameSides(flip);
+
+    if (flip.isOn() && !isSame)
+    {
+        VPiece newPiece = oldPiece;
+        newPiece.setFlip(makeFlip(oldPiece, horizontal, vertical));
+        newPiece.setWasFlipped(true);
+        qApp->getUndoStack()->push(new SavePieceFlip(oldPiece, newPiece, doc, m_id));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: opens the Flip dialog for this piece, then turns on the flipped copy.
+void PatternPieceTool::openFlipDialog()
+{
+    FlipPieceDialog dialog(getData(), NULL_ID, qApp->getMainWindow());
+    dialog.setPieceId(m_id);
+    if (dialog.exec() == QDialog::Accepted)
+    {
+        changeFlip(dialog.getHorizontal(), dialog.getVertical());
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: asks "Are you sure?", then deletes the flip child element and sets flip="false".
+void PatternPieceTool::removeFlip()
+{
+    const QMessageBox::StandardButton answer =
+            QMessageBox::question(qApp->getMainWindow(), tr("Flip piece"), tr("Are you sure?"),
+                                  QMessageBox::Ok | QMessageBox::Cancel, QMessageBox::Cancel);
+    if (answer == QMessageBox::Ok)
+    {
+        const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
+        VPiece newPiece = oldPiece;
+        newPiece.setFlip(PieceFlipData());
+        newPiece.setWasFlipped(true);
+        qApp->getUndoStack()->push(new SavePieceFlip(oldPiece, newPiece, doc, m_id));
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: shows the flip entries when the user right-clicks the flipped copy.
+// @param  screenPos menu position.
+void PatternPieceTool::showFlipMenu(const QPoint &screenPos)
+{
+    const VPiece piece = VAbstractTool::data.GetPiece(m_id);
+    QMenu menu;
+    const FlipMenuActions actions = addFlipMenu(menu, piece, !piece.isLocked());
+    handleFlipAction(menu.exec(screenPos), actions);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: saves a move of the flipped copy.
+// @param  pos new position of the copy.
+void PatternPieceTool::saveMoveFlipped(const QPointF &pos)
+{
+    const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
+    VPiece newPiece = oldPiece;
+    newPiece.getFlip().mx = pos.x();
+    newPiece.getFlip().my = pos.y();
+
+    SavePieceOptions *moveCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
+    moveCommand->setText(tr("move flipped piece"));
+    qApp->getUndoStack()->push(moveCommand);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: saves a move of the piece label on the flipped copy.
+// @param  pos new label position.
+void PatternPieceTool::saveMoveFlippedPieceLabel(const QPointF &pos)
+{
+    const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
+    VPiece newPiece = oldPiece;
+    newPiece.getFlip().pieceLabelPos = pos;
+
+    SavePieceOptions *moveCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
+    moveCommand->setText(tr("move flipped piece label"));
+    qApp->getUndoStack()->push(moveCommand);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: saves a move of the pattern label on the flipped copy.
+// @param  pos new label position.
+void PatternPieceTool::saveMoveFlippedPatternLabel(const QPointF &pos)
+{
+    const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
+    VPiece newPiece = oldPiece;
+    newPiece.getFlip().patternLabelPos = pos;
+
+    SavePieceOptions *moveCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
+    moveCommand->setText(tr("move flipped pattern label"));
+    qApp->getUndoStack()->push(moveCommand);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: saves a move of the grainline on the flipped copy.
+// @param  pos new grainline start point.
+void PatternPieceTool::saveMoveFlippedGrainline(const QPointF &pos)
+{
+    const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
+    VPiece newPiece = oldPiece;
+    newPiece.getFlip().grainlinePos = pos;
+
+    SavePieceOptions *moveCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
+    moveCommand->setText(tr("move flipped grainline"));
+    qApp->getUndoStack()->push(moveCommand);
 }

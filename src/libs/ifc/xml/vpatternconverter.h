@@ -2,6 +2,8 @@
 //  @file   vpatternconverter.h
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   28 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2025 Seamly, LLC
@@ -75,7 +77,7 @@ public:
     static const QString PatternMaxVerStr;
     static const QString CurrentSchema;
     static constexpr const int PatternMinVer = CONVERTER_VERSION_CHECK(0, 1, 0);
-    static constexpr const int PatternMaxVer = CONVERTER_VERSION_CHECK(0, 7, 7);
+    static constexpr const int PatternMaxVer = CONVERTER_VERSION_CHECK(0, 7, 8);
 
 protected:
     virtual int     minVer() const override;
@@ -147,6 +149,7 @@ private:
     void          toVersion0_7_5();
     void          toVersion0_7_6();
     void          toVersion0_7_7();
+    void          toVersion0_7_8();
 
     void          TagUnitToV0_2_0();
     void          TagIncrementToV0_2_0();

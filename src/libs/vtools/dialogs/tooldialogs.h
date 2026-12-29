@@ -2,6 +2,8 @@
  **  @file   dialogs.h
  **  @author Douglas S Caskey
  **  @date   Dec 11, 2022
+ **  @author slspencer
+ **  @date   28 December, 2026
  **
  **  @copyright
  **  Copyright (C) 2017 - 2022 Seamly, LLC
@@ -74,6 +76,7 @@
 #include "tools/dialogcutspline.h"
 #include "tools/dialogcutsplinepath.h"
 #include "tools/union_dialog.h"
+#include "tools/flip_piece_dialog.h"
 #include "tools/dialogtriangle.h"
 #include "tools/point_intersectxy_dialog.h"
 #include "tools/dialoglineintersectaxis.h"
