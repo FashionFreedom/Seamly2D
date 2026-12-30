@@ -227,15 +227,12 @@ private:
     QPointer<FlippedPieceItem> m_flippedItem;         ///< Flip Piece: flipped copy; a top-level scene item.
 
     // Flip Piece: actions of the flip entries in a context menu.
+    // Horizontal flips to the right; Vertical flips down.
     struct FlipMenuActions
     {
         QAction *flip;
-        QAction *right;
-        QAction *left;
-        QAction *horizontalOff;
-        QAction *up;
-        QAction *down;
-        QAction *verticalOff;
+        QAction *horizontal;
+        QAction *vertical;
     };
 
                            PatternPieceTool(VAbstractPattern *doc, VContainer *data, const quint32 &id,

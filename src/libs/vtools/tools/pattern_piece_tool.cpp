@@ -3171,45 +3171,14 @@ PatternPieceTool::FlipMenuActions PatternPieceTool::addFlipMenu(QMenu &menu, con
     QMenu *directionMenu = menu.addMenu(tr("Flip direction"));
     directionMenu->setEnabled(enabled && piece.isFlipped());
 
-    QMenu *horizontalMenu = directionMenu->addMenu(tr("Horizontal"));
-    horizontalMenu->menuAction()->setCheckable(true);
-    horizontalMenu->menuAction()->setChecked(flip.horizontal != FlipHorizontal::None);
-    QActionGroup *horizontalGroup = new QActionGroup(horizontalMenu);
-    actions.right = horizontalMenu->addAction(tr("Right"));
-    actions.left = horizontalMenu->addAction(tr("Left"));
-    actions.horizontalOff = horizontalMenu->addAction(tr("Off"));
+    // Flip Piece: plain checkboxes, no side submenus. Horizontal flips to the right; Vertical flips down.
+    actions.horizontal = directionMenu->addAction(tr("Horizontal"));
+    actions.horizontal->setCheckable(true);
+    actions.horizontal->setChecked(flip.horizontal != FlipHorizontal::None);
 
-    QMenu *verticalMenu = directionMenu->addMenu(tr("Vertical"));
-    verticalMenu->menuAction()->setCheckable(true);
-    verticalMenu->menuAction()->setChecked(flip.vertical != FlipVertical::None);
-    QActionGroup *verticalGroup = new QActionGroup(verticalMenu);
-    actions.up = verticalMenu->addAction(tr("Up"));
-    actions.down = verticalMenu->addAction(tr("Down"));
-    actions.verticalOff = verticalMenu->addAction(tr("Off"));
-
-    const QVector<QAction *> horizontalActions = QVector<QAction *>() << actions.right << actions.left
-                                                                       << actions.horizontalOff;
-    const QVector<bool> horizontalChecked = QVector<bool>() << (flip.horizontal == FlipHorizontal::Right)
-                                                            << (flip.horizontal == FlipHorizontal::Left)
-                                                            << (flip.horizontal == FlipHorizontal::None);
-    for (int i = 0; i < horizontalActions.size(); ++i)
-    {
-        horizontalActions.at(i)->setCheckable(true);
-        horizontalActions.at(i)->setActionGroup(horizontalGroup);
-        horizontalActions.at(i)->setChecked(horizontalChecked.at(i));
-    }
-
-    const QVector<QAction *> verticalActions = QVector<QAction *>() << actions.up << actions.down
-                                                                     << actions.verticalOff;
-    const QVector<bool> verticalChecked = QVector<bool>() << (flip.vertical == FlipVertical::Up)
-                                                          << (flip.vertical == FlipVertical::Down)
-                                                          << (flip.vertical == FlipVertical::None);
-    for (int i = 0; i < verticalActions.size(); ++i)
-    {
-        verticalActions.at(i)->setCheckable(true);
-        verticalActions.at(i)->setActionGroup(verticalGroup);
-        verticalActions.at(i)->setChecked(verticalChecked.at(i));
-    }
+    actions.vertical = directionMenu->addAction(tr("Vertical"));
+    actions.vertical->setCheckable(true);
+    actions.vertical->setChecked(flip.vertical != FlipVertical::None);
     return actions;
 }
 
@@ -3236,29 +3205,16 @@ bool PatternPieceTool::handleFlipAction(QAction *selectedAction, const FlipMenuA
                 removeFlip();
             }
         }
-        else if (selectedAction == actions.right)
+        // Flip Piece: checking Horizontal flips to the right; checking Vertical flips down.
+        else if (selectedAction == actions.horizontal)
         {
-            changeFlipSides(FlipHorizontal::Right, flip.vertical);
+            changeFlipSides(selectedAction->isChecked() ? FlipHorizontal::Right : FlipHorizontal::None,
+                            flip.vertical);
         }
-        else if (selectedAction == actions.left)
+        else if (selectedAction == actions.vertical)
         {
-            changeFlipSides(FlipHorizontal::Left, flip.vertical);
-        }
-        else if (selectedAction == actions.horizontalOff)
-        {
-            changeFlipSides(FlipHorizontal::None, flip.vertical);
-        }
-        else if (selectedAction == actions.up)
-        {
-            changeFlipSides(flip.horizontal, FlipVertical::Up);
-        }
-        else if (selectedAction == actions.down)
-        {
-            changeFlipSides(flip.horizontal, FlipVertical::Down);
-        }
-        else if (selectedAction == actions.verticalOff)
-        {
-            changeFlipSides(flip.horizontal, FlipVertical::None);
+            changeFlipSides(flip.horizontal,
+                            selectedAction->isChecked() ? FlipVertical::Down : FlipVertical::None);
         }
         else
         {
