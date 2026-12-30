@@ -1578,22 +1578,26 @@ void PatternPieceTool::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
     separator->setSeparator(true);
     menu.addAction(separator);
 
-    QAction *inLayoutOption = menu.addAction(tr("Include in Layout") + "\tI");
-    inLayoutOption->setCheckable(true);
-    inLayoutOption->setChecked(piece.isInLayout());
-    inLayoutOption->setEnabled(lock);
+    // Flip Piece: Duplicate and the Flip entries come directly after Properties and Lock.
+    QAction *duplicatePiece = menu.addAction(tr("Duplicate") + "\tCtrl + D");
 
-    QAction *forbidFlipping = menu.addAction(tr("Forbid Flipping") + "\tF");
-    forbidFlipping->setCheckable(true);
-    forbidFlipping->setChecked(piece.IsForbidFlipping());
-    forbidFlipping->setEnabled(lock);
+    // Flip Piece: Flip checkbox and the side submenus.
+    const FlipMenuActions flipActions = addFlipMenu(menu, piece, lock);
 
     separator = new QAction(this);
     separator->setSeparator(true);
     menu.addAction(separator);
 
-    QAction *raiseToTop = menu.addAction(tr("Raise to top") + "\tCtrl + Home");
-    QAction *lowerToBottom = menu.addAction(tr("Lower to bottom") + "\tCtrl + End");
+    QAction *inLayoutOption = menu.addAction(tr("Include in Layout") + "\tI");
+    inLayoutOption->setCheckable(true);
+    inLayoutOption->setChecked(piece.isInLayout());
+    inLayoutOption->setEnabled(lock);
+
+    // Flip Piece: the text names Layout, so it is not mixed up with the Flip entry.
+    QAction *forbidFlipping = menu.addAction(tr("Forbid flipping in Layout") + "\tF");
+    forbidFlipping->setCheckable(true);
+    forbidFlipping->setChecked(piece.IsForbidFlipping());
+    forbidFlipping->setEnabled(lock);
 
     separator = new QAction(this);
     separator->setSeparator(true);
@@ -1626,10 +1630,9 @@ void PatternPieceTool::contextMenuEvent(QGraphicsSceneContextMenuEvent *event)
     separator->setSeparator(true);
     menu.addAction(separator);
 
-    QAction *duplicatePiece = menu.addAction(tr("Duplicate") + "\tCtrl + D");
-
-    // Flip Piece: Flip checkbox and the side submenus.
-    const FlipMenuActions flipActions = addFlipMenu(menu, piece, lock);
+    // Flip Piece: Raise and Lower come directly before Rename and Delete.
+    QAction *raiseToTop = menu.addAction(tr("Raise to top") + "\tCtrl + Home");
+    QAction *lowerToBottom = menu.addAction(tr("Lower to bottom") + "\tCtrl + End");
 
     separator = new QAction(this);
     separator->setSeparator(true);
@@ -3158,7 +3161,8 @@ PatternPieceTool::FlipMenuActions PatternPieceTool::addFlipMenu(QMenu &menu, con
     const PieceFlipData &flip = piece.getFlip();
     FlipMenuActions actions;
 
-    actions.flip = menu.addAction(QIcon(":/toolicon/32x32/flip_piece.png"), tr("Flip"));
+    // Flip Piece: no icon, so the menu shows a checkbox for Flip.
+    actions.flip = menu.addAction(tr("Flip"));
     actions.flip->setCheckable(true);
     actions.flip->setChecked(piece.isFlipped());
     actions.flip->setEnabled(enabled);
