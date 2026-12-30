@@ -1087,9 +1087,12 @@ void createCSAUnion(VPiece &newPiece, const VPiece &d, const VContainer *source,
         const VPiecePath path = source->getPiecePath(record.path);
         VPiecePath newPath = path;
         newPath.Clear();//Clear nodes
+        // Flip Piece: keep the children of one path together, as the path id and then its node ids. Update reads
+        // them in this order. The old order of all path ids first misreads a union with two or more paths.
+        QVector<quint32> pathChildren;
         for (int i=0; i < path.nodeCount(); ++i)
         {
-            AddNodeToNewPath(initData, source, newPath, path.at(i), id, nodeChildren, blockName, dx, dy, pRotate,
+            AddNodeToNewPath(initData, source, newPath, path.at(i), id, pathChildren, blockName, dx, dy, pRotate,
                              angle);
         }
         const quint32 idPath = initData.data->AddPiecePath(newPath);
@@ -1097,7 +1100,8 @@ void createCSAUnion(VPiece &newPiece, const VPiece &d, const VContainer *source,
                                Source::FromTool, blockName, id);
         record.path = idPath;
         newPiece.getCustomSARecords().append(record);
-        nodeChildren.prepend(idPath);
+        nodeChildren.append(idPath);
+        nodeChildren += pathChildren;
     }
     children += nodeChildren;
 }
@@ -1130,16 +1134,20 @@ void createUnionInternalPaths(VPiece &newPiece, const VPiece &d, const VContaine
         VPiecePath newPath = path;
         newPath.Clear();//Clear nodes
 
+        // Flip Piece: keep the children of one path together, as the path id and then its node ids. Update reads
+        // them in this order. The old order of all path ids first misreads a union with two or more paths.
+        QVector<quint32> pathChildren;
         for (int i=0; i < path.nodeCount(); ++i)
         {
-            AddNodeToNewPath(initData, source, newPath, path.at(i), id, nodeChildren, blockName, dx, dy, pRotate,
+            AddNodeToNewPath(initData, source, newPath, path.at(i), id, pathChildren, blockName, dx, dy, pRotate,
                              angle);
         }
         const quint32 idPath = initData.data->AddPiecePath(newPath);
         InternalPathTool::Create(idPath, newPath, NULL_ID, initData.scene, initData.doc, initData.data, initData.parse,
                                Source::FromTool, blockName, id);
         newPiece.getInternalPaths().append(idPath);
-        nodeChildren.prepend(idPath);
+        nodeChildren.append(idPath);
+        nodeChildren += pathChildren;
     }
     children += nodeChildren;
 }
