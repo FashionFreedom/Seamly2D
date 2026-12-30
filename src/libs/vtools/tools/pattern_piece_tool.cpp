@@ -2763,10 +2763,11 @@ void PatternPieceTool::toggleFlipping(bool checked)
     newPiece.SetForbidFlipping(checked);
 
     SavePieceOptions *undoCommand = new SavePieceOptions(oldPiece, newPiece, doc, m_id);
-    undoCommand->setText(tr("Forbid Flipping"));
+    // Flip Piece: the text names Layout, so it is not mixed up with the Flip entry.
+    undoCommand->setText(tr("Forbid flipping in Layout"));
     qApp->getUndoStack()->push(undoCommand);
 
-    showStatus(tr("Forbid Flipping changed: ") + (checked ? tr("Enabled") : tr("Disabled")));
+    showStatus(tr("Forbid flipping in Layout changed: ") + (checked ? tr("Enabled") : tr("Disabled")));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
