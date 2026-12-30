@@ -57,8 +57,7 @@ public:
 
     quint32        getPieceId() const;
     void           setPieceId(quint32 pieceId);
-    FlipHorizontal getHorizontal() const;
-    FlipVertical   getVertical() const;
+    FlipAxis       getAxis() const;
 
 public slots:
     virtual void ChosenObject(quint32 id, const SceneObject &type) override;

@@ -31,7 +31,7 @@
 
 #include "flip_piece_dialog.h"
 
-#include <QGroupBox>
+#include <QCheckBox>
 #include <QIcon>
 #include <QUrl>
 
@@ -40,6 +40,7 @@
 #include "../vpatterndb/vcontainer.h"
 #include "../vpatterndb/vpiece.h"
 #include "../vpatterndb/vpiecenode.h"
+#include "../vpatterndb/piece_flip_data.h"
 #include "dialogtool.h"
 #include "ui_flip_piece_dialog.h"
 
@@ -64,8 +65,8 @@ FlipPieceDialog::FlipPieceDialog(const VContainer *data, const quint32 &toolId, 
 
     initializeOkCancel(ui);
 
-    connect(ui->horizontal_GroupBox, &QGroupBox::toggled, this, &FlipPieceDialog::updateOkButton);
-    connect(ui->vertical_GroupBox,   &QGroupBox::toggled, this, &FlipPieceDialog::updateOkButton);
+    connect(ui->horizontal_CheckBox, &QCheckBox::toggled, this, &FlipPieceDialog::updateOkButton);
+    connect(ui->vertical_CheckBox,   &QCheckBox::toggled, this, &FlipPieceDialog::updateOkButton);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -92,29 +93,11 @@ void FlipPieceDialog::setPieceId(quint32 pieceId)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Gives the horizontal side of the flipped copy.
-// @return right or left; FlipHorizontal::None if Horizontal is off.
-FlipHorizontal FlipPieceDialog::getHorizontal() const
+// @brief  Gives the flip axis. Horizontal flips to the right; vertical flips down; both checks give both.
+// @return flip axis; FlipAxis::None if neither checkbox is on.
+FlipAxis FlipPieceDialog::getAxis() const
 {
-    FlipHorizontal side = FlipHorizontal::None;
-    if (ui->horizontal_GroupBox->isChecked())
-    {
-        side = ui->left_RadioButton->isChecked() ? FlipHorizontal::Left : FlipHorizontal::Right;
-    }
-    return side;
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-// @brief  Gives the vertical side of the flipped copy.
-// @return up or down; FlipVertical::None if Vertical is off.
-FlipVertical FlipPieceDialog::getVertical() const
-{
-    FlipVertical side = FlipVertical::None;
-    if (ui->vertical_GroupBox->isChecked())
-    {
-        side = ui->up_RadioButton->isChecked() ? FlipVertical::Up : FlipVertical::Down;
-    }
-    return side;
+    return PieceFlipData::makeAxis(ui->horizontal_CheckBox->isChecked(), ui->vertical_CheckBox->isChecked());
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -122,7 +105,7 @@ FlipVertical FlipPieceDialog::getVertical() const
 void FlipPieceDialog::updateOkButton()
 {
     SCASSERT(ok_Button != nullptr)
-    ok_Button->setEnabled(ui->horizontal_GroupBox->isChecked() || ui->vertical_GroupBox->isChecked());
+    ok_Button->setEnabled(ui->horizontal_CheckBox->isChecked() || ui->vertical_CheckBox->isChecked());
 }
 
 //---------------------------------------------------------------------------------------------------------------------

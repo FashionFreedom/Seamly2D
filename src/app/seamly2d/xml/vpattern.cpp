@@ -1103,16 +1103,12 @@ void VPattern::ParsePieceGrainline(const QDomElement &domElement, VPiece &piece)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-/// @brief Reads the fold line formulas: arrow line length and width, arrow head length and width. A missing
-/// attribute gives the default.
+/// @brief Reads the flip child element: axis and position of the flipped copy, and its unpinned label positions.
 void VPattern::parsePieceFlip(const QDomElement &domElement, VPiece &piece) const
 {
-    // Flip Piece: sides and position of the flipped copy, and the positions of its unpinned labels.
+    // Flip Piece: one flipAxis attribute; horizontal flips to the right, vertical flips down.
     PieceFlipData flip;
-    flip.horizontal = PieceFlipData::stringToHorizontal(
-                GetParametrString(domElement, PatternPieceTool::AttrHorizontal, QString()));
-    flip.vertical = PieceFlipData::stringToVertical(
-                GetParametrString(domElement, PatternPieceTool::AttrVertical, QString()));
+    flip.axis = PieceFlipData::stringToAxis(GetParametrString(domElement, PatternPieceTool::AttrFlipAxis, QString()));
     flip.mx = qApp->toPixel(GetParametrDouble(domElement, AttrMx, "0.0"));
     flip.my = qApp->toPixel(GetParametrDouble(domElement, AttrMy, "0.0"));
 
@@ -3545,6 +3541,9 @@ void VPattern::ParseToolsElement(VMainGraphicsScene *scene, const QDomElement &d
                 UnionToolInitData initData;
                 initData.piece1_Index = GetParametrUInt(domElement, UnionTool::AttrIndexD1, "-1");
                 initData.piece2_Index = GetParametrUInt(domElement, UnionTool::AttrIndexD2, "-1");
+                // Flip Piece: the second piece is a flipped copy when flipAxisD2 is set.
+                initData.piece2Flip = PieceFlipData::stringToAxis(
+                            GetParametrEmptyString(domElement, UnionTool::AttrFlipAxisD2));
                 initData.scene = scene;
                 initData.doc = this;
                 initData.data = data;

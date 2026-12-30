@@ -59,6 +59,8 @@ private slots:
     void flippedPieceOneFlip() const;
     void flippedPieceTwoFlips() const;
     void flippedPieceInternalPathAndAnchor() const;
+    void flipAxisStrings() const;
+    void flippedInputForUnion() const;
     void flipSchema_data() const;
     void flipSchema() const;
     void convertToCurrentVersion() const;

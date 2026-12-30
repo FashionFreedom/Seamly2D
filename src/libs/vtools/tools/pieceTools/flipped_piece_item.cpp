@@ -36,10 +36,52 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QGraphicsSimpleTextItem>
 
+#include "../vmisc/vabstractapplication.h"
+#include "../vmisc/vcommonsettings.h"
 #include "../vwidgets/global.h"
 #include "../vwidgets/vgrainlineitem.h"
 #include "../vwidgets/vtextgraphicsitem.h"
 #include "../vpatterndb/fold_line_graphic.h"
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Makes one node point of the flipped copy. It draws as a node point of a piece, with no name.
+// @param  owner flipped copy that owns the point.
+// @param  nodeId id of the node in the main path of the parent piece.
+FlippedNodeItem::FlippedNodeItem(FlippedPieceItem *owner, quint32 nodeId)
+    : VScenePoint(QColor(qApp->Settings()->getPointNameColor()), owner)
+    , m_owner(owner)
+    , m_nodeId(nodeId)
+{
+    setOnlyPoint(true);
+    setCursor(Qt::ArrowCursor);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Sets the node that the point stands for.
+// @param  nodeId id of the node in the main path of the parent piece.
+void FlippedNodeItem::setNodeId(quint32 nodeId)
+{
+    m_nodeId = nodeId;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Accepts the press, so the release comes to this point and not to the copy.
+void FlippedNodeItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
+{
+    VScenePoint::mousePressEvent(event);
+    event->accept();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Chooses the node on a left click.
+void FlippedNodeItem::mouseReleaseEvent(QGraphicsSceneMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton)
+    {
+        m_owner->chooseNode(m_nodeId);
+    }
+    VScenePoint::mouseReleaseEvent(event);
+}
 
 //---------------------------------------------------------------------------------------------------------------------
 // @brief  Makes the item and its child items.
@@ -55,6 +97,8 @@ FlippedPieceItem::FlippedPieceItem(QGraphicsItem *parent)
     , m_foldArrowHeads(new QGraphicsPathItem(this))
     , m_foldLabel(new QGraphicsSimpleTextItem(this))
     , m_internalPaths()
+    , m_nodes()
+    , m_pieceId(NULL_ID)
     , m_pieceLabel(new VTextGraphicsItem(this))
     , m_patternLabel(new VTextGraphicsItem(this))
     , m_grainline(new VGrainlineItem(this))
@@ -159,6 +203,42 @@ void FlippedPieceItem::setInternalPathPens(const QVector<QPen> &pens)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+// @brief  Sets the parent piece id, which a click on the copy reports.
+// @param  pieceId id of the parent piece.
+void FlippedPieceItem::setPieceId(quint32 pieceId)
+{
+    m_pieceId = pieceId;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Sets the node points of the copy. Makes or deletes points to match the count.
+// @param  nodes node id and flipped position, in the local coordinates of the copy, for each main path point.
+void FlippedPieceItem::setNodes(const QVector<QPair<quint32, QPointF>> &nodes)
+{
+    while (m_nodes.size() < nodes.size())
+    {
+        m_nodes.append(new FlippedNodeItem(this, NULL_ID));
+    }
+    while (m_nodes.size() > nodes.size())
+    {
+        delete m_nodes.takeLast();
+    }
+    for (int i = 0; i < nodes.size(); ++i)
+    {
+        m_nodes.at(i)->setNodeId(nodes.at(i).first);
+        m_nodes.at(i)->setPos(nodes.at(i).second);
+    }
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Reports a click on a node point of the copy, as a click on a node point of a piece.
+// @param  nodeId id of the node in the main path of the parent piece.
+void FlippedPieceItem::chooseNode(quint32 nodeId)
+{
+    emit chosenTool(nodeId, SceneObject::Point);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 // @brief  Allows or blocks moving the copy. A locked parent piece locks the copy.
 // @param  movable true allows moving.
 void FlippedPieceItem::setMovable(bool movable)
@@ -210,9 +290,10 @@ QPainterPath FlippedPieceItem::shape() const
 void FlippedPieceItem::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
     m_pressPos = pos();
+    // Flip Piece: a click chooses the copy, so tools such as Union can tell it from the parent piece.
     if (event->button() == Qt::LeftButton)
     {
-        emit itemSelected();
+        emit chosenTool(m_pieceId, SceneObject::FlippedPiece);
     }
     QGraphicsPathItem::mousePressEvent(event);
 }

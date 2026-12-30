@@ -2,6 +2,8 @@
  **  @file   union_tool.cpp
  **  @author Douglas S Caskey
  **  @date   17 Sep, 2023
+ **  @author slspencer
+ **  @date   29 December, 2026
  **
  **  @copyright
  **  Copyright (C) 2017 - 2022 Seamly, LLC
@@ -71,6 +73,7 @@
 #include <QtDebug>
 #include <new>
 
+#include "flip_piece_tool.h"
 #include "pattern_piece_tool.h"
 #include "vdatatool.h"
 #include "vnodedetail.h"
@@ -115,6 +118,7 @@ const QString UnionTool::TagChildren      = QStringLiteral("children");
 const QString UnionTool::TagChild         = QStringLiteral("child");
 const QString UnionTool::AttrIndexD1      = QStringLiteral("indexD1");
 const QString UnionTool::AttrIndexD2      = QStringLiteral("indexD2");
+const QString UnionTool::AttrFlipAxisD2   = QStringLiteral("flipAxisD2");
 const QString UnionTool::AttrIdObject     = QStringLiteral("idObject");
 const QString UnionTool::AttrNodeType     = QStringLiteral("nodeType");
 const QString UnionTool::NodeTypeContour  = QStringLiteral("Contour");
@@ -354,7 +358,7 @@ void BiasRotatePoint(VPointF *point, qreal dx, qreal dy, const QPointF &pRotate,
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void PointsOnEdge(const VPiecePath &path, quint32 index, VPointF &p1, VPointF &p2, VContainer *data)
+void PointsOnEdge(const VPiecePath &path, quint32 index, VPointF &p1, VPointF &p2, const VContainer *data)
 {
     VPieceNode piece2_Pt1;
     VPieceNode piece2_Pt2;
@@ -364,8 +368,9 @@ void PointsOnEdge(const VPiecePath &path, quint32 index, VPointF &p1, VPointF &p
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+// Flip Piece: source2 holds the objects of the second piece, which are flipped for a flipped copy.
 void UnionInitParameters(const UnionToolInitData &initData, const VPiecePath &piece1Path, const VPiecePath &piece2Path,
-                         VPieceNode &piece1_Pt1, qreal &dx, qreal &dy, qreal &angle)
+                         const VContainer *source2, VPieceNode &piece1_Pt1, qreal &dx, qreal &dy, qreal &angle)
 {
     VPieceNode piece1_Pt2;
     piece1Path.NodeOnEdge(initData.piece1_Index, piece1_Pt1, piece1_Pt2);
@@ -377,7 +382,7 @@ void UnionInitParameters(const UnionToolInitData &initData, const VPiecePath &pi
 
     VPointF point3;
     VPointF point4;
-    PointsOnEdge(piece2Path, initData.piece2_Index, point3, point4, initData.data);
+    PointsOnEdge(piece2Path, initData.piece2_Index, point3, point4, source2);
 
     dx = point1.x() - point4.x();
     dy = point1.y() - point4.y();
@@ -395,11 +400,12 @@ void UnionInitParameters(const UnionToolInitData &initData, const VPiecePath &pi
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-quint32 AddNodePoint(const VPieceNode &node, const UnionToolInitData &initData, quint32 idTool,
+quint32 AddNodePoint(const VPieceNode &node, const UnionToolInitData &initData, const VContainer *source,
+                     quint32 idTool,
                      QVector<quint32> &children, const QString &blockName, qreal dx, qreal dy,
                      quint32 pRotate, qreal angle)
 {
-    QScopedPointer<VPointF> point(new VPointF(*initData.data->GeometricObject<VPointF>(node.GetId())));
+    QScopedPointer<VPointF> point(new VPointF(*source->GeometricObject<VPointF>(node.GetId())));
     point->setMode(Draw::Modeling);
 
     if (!qFuzzyIsNull(dx) || not qFuzzyIsNull(dy) || pRotate != NULL_ID)
@@ -420,10 +426,11 @@ quint32 AddNodePoint(const VPieceNode &node, const UnionToolInitData &initData, 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-quint32 AddAnchorPoint(quint32 id, const UnionToolInitData &initData, quint32 idTool, QVector<quint32> &children,
+quint32 AddAnchorPoint(quint32 id, const UnionToolInitData &initData, const VContainer *source, quint32 idTool,
+                       QVector<quint32> &children,
                const QString &blockName, qreal dx, qreal dy, quint32 pRotate, qreal angle)
 {
-    QScopedPointer<VPointF> point(new VPointF(*initData.data->GeometricObject<VPointF>(id)));
+    QScopedPointer<VPointF> point(new VPointF(*source->GeometricObject<VPointF>(id)));
     point->setMode(Draw::Modeling);
 
     if (!qFuzzyIsNull(dx) || not qFuzzyIsNull(dy) || pRotate != NULL_ID)
@@ -444,11 +451,11 @@ quint32 AddAnchorPoint(quint32 id, const UnionToolInitData &initData, quint32 id
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-quint32 AddNodeArc(const VPieceNode &node, const UnionToolInitData &initData, quint32 idTool,
+quint32 AddNodeArc(const VPieceNode &node, const UnionToolInitData &initData, const VContainer *source, quint32 idTool,
                    QVector<quint32> &children, const QString &blockName, qreal dx, qreal dy,
                    quint32 pRotate, qreal angle)
 {
-    const QSharedPointer<VArc> arc = initData.data->GeometricObject<VArc>(node.GetId());
+    const QSharedPointer<VArc> arc = source->GeometricObject<VArc>(node.GetId());
     VPointF p1 = VPointF(arc->GetP1(), "A", 0, 0);
     VPointF p2 = VPointF(arc->GetP2(), "A", 0, 0);
     QScopedPointer<VPointF> center(new VPointF(arc->GetCenter()));
@@ -486,11 +493,12 @@ quint32 AddNodeArc(const VPieceNode &node, const UnionToolInitData &initData, qu
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-quint32 AddNodeElArc(const VPieceNode &node, const UnionToolInitData &initData, quint32 idTool,
+quint32 AddNodeElArc(const VPieceNode &node, const UnionToolInitData &initData, const VContainer *source,
+                     quint32 idTool,
                      QVector<quint32> &children, const QString &blockName, qreal dx, qreal dy,
                      quint32 pRotate, qreal angle)
 {
-    const QSharedPointer<VEllipticalArc> arc = initData.data->GeometricObject<VEllipticalArc>(node.GetId());
+    const QSharedPointer<VEllipticalArc> arc = source->GeometricObject<VEllipticalArc>(node.GetId());
     VPointF p1 = VPointF(arc->GetP1(), "A", 0, 0);
     VPointF p2 = VPointF(arc->GetP2(), "A", 0, 0);
     QScopedPointer<VPointF> center(new VPointF(arc->GetCenter()));
@@ -530,12 +538,13 @@ quint32 AddNodeElArc(const VPieceNode &node, const UnionToolInitData &initData, 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-quint32 AddNodeSpline(const VPieceNode &node, const UnionToolInitData &initData, quint32 idTool,
+quint32 AddNodeSpline(const VPieceNode &node, const UnionToolInitData &initData, const VContainer *source,
+                      quint32 idTool,
                       QVector<quint32> &children, const QString &blockName, qreal dx, qreal dy,
                       quint32 pRotate, qreal angle)
 {
     const QSharedPointer<VAbstractCubicBezier> spline =
-            initData.data->GeometricObject<VAbstractCubicBezier>(node.GetId());
+            source->GeometricObject<VAbstractCubicBezier>(node.GetId());
 
     QScopedPointer<VPointF> p1(new VPointF(spline->GetP1()));
     VPointF p2 = VPointF(spline->GetP2());
@@ -565,14 +574,15 @@ quint32 AddNodeSpline(const VPieceNode &node, const UnionToolInitData &initData,
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-quint32 AddNodeSplinePath(const VPieceNode &node, const UnionToolInitData &initData, quint32 idTool,
+quint32 AddNodeSplinePath(const VPieceNode &node, const UnionToolInitData &initData, const VContainer *source,
+                          quint32 idTool,
                           QVector<quint32> &children, const QString &blockName, qreal dx, qreal dy,
                           quint32 pRotate, qreal angle)
 {
     QScopedPointer<VSplinePath> path(new VSplinePath());
     path->setMode(Draw::Modeling);
     const QSharedPointer<VAbstractCubicBezierPath> splinePath =
-            initData.data->GeometricObject<VAbstractCubicBezierPath>(node.GetId());
+            source->GeometricObject<VAbstractCubicBezierPath>(node.GetId());
     for (qint32 i = 1; i <= splinePath->CountSubSpl(); ++i)
     {
         const VSpline spline = splinePath->GetSpline(i);
@@ -632,11 +642,11 @@ quint32 AddNodeSplinePath(const VPieceNode &node, const UnionToolInitData &initD
 /**
  * @brief AddNodeToNewPath create union adding one node at a  time.
  */
-void AddNodeToNewPath(const UnionToolInitData &initData, VPiecePath &newPath, VPieceNode node,
+void AddNodeToNewPath(const UnionToolInitData &initData, const VContainer *source, VPiecePath &newPath, VPieceNode node,
                       quint32 idTool, QVector<quint32> &children, const QString &blockName, qreal dx = 0, qreal dy = 0,
                       quint32 pRotate = NULL_ID, qreal angle = 0);
 
-void AddNodeToNewPath(const UnionToolInitData &initData, VPiecePath &newPath, VPieceNode node,
+void AddNodeToNewPath(const UnionToolInitData &initData, const VContainer *source, VPiecePath &newPath, VPieceNode node,
                       quint32 idTool, QVector<quint32> &children, const QString &blockName, qreal dx, qreal dy,
                       quint32 pRotate, qreal angle)
 {
@@ -644,19 +654,19 @@ void AddNodeToNewPath(const UnionToolInitData &initData, VPiecePath &newPath, VP
     switch (node.GetTypeTool())
     {
         case (Tool::NodePoint):
-            id = AddNodePoint(node, initData, idTool, children, blockName, dx, dy, pRotate, angle);
+            id = AddNodePoint(node, initData, source, idTool, children, blockName, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeArc):
-            id = AddNodeArc(node, initData, idTool, children, blockName, dx, dy, pRotate, angle);
+            id = AddNodeArc(node, initData, source, idTool, children, blockName, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeElArc):
-            id = AddNodeElArc(node, initData, idTool, children, blockName, dx, dy, pRotate, angle);
+            id = AddNodeElArc(node, initData, source, idTool, children, blockName, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeSpline):
-            id = AddNodeSpline(node, initData, idTool, children, blockName, dx, dy, pRotate, angle);
+            id = AddNodeSpline(node, initData, source, idTool, children, blockName, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeSplinePath):
-            id = AddNodeSplinePath(node, initData, idTool, children, blockName, dx, dy, pRotate, angle);
+            id = AddNodeSplinePath(node, initData, source, idTool, children, blockName, dx, dy, pRotate, angle);
             break;
         default:
             qWarning() << "May be wrong tool type!!! Ignoring." << Q_FUNC_INFO;
@@ -824,10 +834,11 @@ quint32 TakeNextId(QVector<quint32> &children)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void UpdateNodePoint(VContainer *data, const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
+void UpdateNodePoint(VContainer *data, const VContainer *source,
+                     const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
                      quint32 pRotate, qreal angle)
 {
-    QScopedPointer<VPointF> point(new VPointF(*data->GeometricObject<VPointF>(node.GetId())));
+    QScopedPointer<VPointF> point(new VPointF(*source->GeometricObject<VPointF>(node.GetId())));
     point->setMode(Draw::Modeling);
     if (!qFuzzyIsNull(dx) || not qFuzzyIsNull(dy) || pRotate != NULL_ID)
     {
@@ -837,10 +848,11 @@ void UpdateNodePoint(VContainer *data, const VPieceNode &node, QVector<quint32> 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void UpdateNodeArc(VContainer *data, const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
+void UpdateNodeArc(VContainer *data, const VContainer *source,
+                   const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
                    quint32 pRotate, qreal angle)
 {
-    const QSharedPointer<VArc> arc = data->GeometricObject<VArc>(node.GetId());
+    const QSharedPointer<VArc> arc = source->GeometricObject<VArc>(node.GetId());
     VPointF p1 = VPointF(arc->GetP1());
     VPointF p2 = VPointF(arc->GetP2());
     QScopedPointer<VPointF> center(new VPointF(arc->GetCenter()));
@@ -864,10 +876,11 @@ void UpdateNodeArc(VContainer *data, const VPieceNode &node, QVector<quint32> &c
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void UpdateNodeElArc(VContainer *data, const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
+void UpdateNodeElArc(VContainer *data, const VContainer *source,
+                     const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
                      quint32 pRotate, qreal angle)
 {
-    const QSharedPointer<VEllipticalArc> arc = data->GeometricObject<VEllipticalArc>(node.GetId());
+    const QSharedPointer<VEllipticalArc> arc = source->GeometricObject<VEllipticalArc>(node.GetId());
     VPointF p1 = VPointF(arc->GetP1());
     VPointF p2 = VPointF(arc->GetP2());
     QScopedPointer<VPointF> center(new VPointF(arc->GetCenter()));
@@ -893,11 +906,12 @@ void UpdateNodeElArc(VContainer *data, const VPieceNode &node, QVector<quint32> 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void UpdateNodeSpline(VContainer *data, const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
+void UpdateNodeSpline(VContainer *data, const VContainer *source,
+                      const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
                       quint32 pRotate, qreal angle)
 {
     const QSharedPointer<VAbstractCubicBezier> spline =
-            data->GeometricObject<VAbstractCubicBezier>(node.GetId());
+            source->GeometricObject<VAbstractCubicBezier>(node.GetId());
 
     QScopedPointer<VPointF> p1(new VPointF(spline->GetP1()));
     VPointF p2 = VPointF(spline->GetP2());
@@ -920,13 +934,14 @@ void UpdateNodeSpline(VContainer *data, const VPieceNode &node, QVector<quint32>
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void UpdateNodeSplinePath(VContainer *data, const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
+void UpdateNodeSplinePath(VContainer *data, const VContainer *source,
+                          const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
                           quint32 pRotate, qreal angle)
 {
     QScopedPointer<VSplinePath> path(new VSplinePath());
     path->setMode(Draw::Modeling);
     const QSharedPointer<VAbstractCubicBezierPath> splinePath =
-            data->GeometricObject<VAbstractCubicBezierPath>(node.GetId());
+            source->GeometricObject<VAbstractCubicBezierPath>(node.GetId());
     SCASSERT(splinePath != nullptr)
     for (qint32 i = 1; i <= splinePath->CountSubSpl(); ++i)
     {
@@ -979,6 +994,7 @@ void UpdateNodeSplinePath(VContainer *data, const VPieceNode &node, QVector<quin
 /**
  * @brief UpdateNodes update nodes of union.
  * @param data container with variables.
+ * @param source container with the source object of the node; flipped for a flipped copy.
  * @param node piece's node.
  * @param children list ids of all children.
  * @param dx bias node x axis.
@@ -986,27 +1002,28 @@ void UpdateNodeSplinePath(VContainer *data, const VPieceNode &node, QVector<quin
  * @param pRotate point rotation.
  * @param angle angle rotation.
  */
-void UpdatePathNode(VContainer *data, const VPieceNode &node, QVector<quint32> &children,
+void UpdatePathNode(VContainer *data, const VContainer *source, const VPieceNode &node, QVector<quint32> &children,
                  qreal dx = 0, qreal dy = 0, quint32 pRotate = NULL_ID, qreal angle = 0);
-void UpdatePathNode(VContainer *data, const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
+void UpdatePathNode(VContainer *data, const VContainer *source,
+                    const VPieceNode &node, QVector<quint32> &children, qreal dx, qreal dy,
                  quint32 pRotate, qreal angle)
 {
     switch (node.GetTypeTool())
     {
         case (Tool::NodePoint):
-            UpdateNodePoint(data, node, children, dx, dy, pRotate, angle);
+            UpdateNodePoint(data, source, node, children, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeArc):
-            UpdateNodeArc(data, node, children, dx, dy, pRotate, angle);
+            UpdateNodeArc(data, source, node, children, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeElArc):
-            UpdateNodeElArc(data, node, children, dx, dy, pRotate, angle);
+            UpdateNodeElArc(data, source, node, children, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeSpline):
-            UpdateNodeSpline(data, node, children, dx, dy, pRotate, angle);
+            UpdateNodeSpline(data, source, node, children, dx, dy, pRotate, angle);
             break;
         case (Tool::NodeSplinePath):
-            UpdateNodeSplinePath(data, node, children, dx, dy, pRotate, angle);
+            UpdateNodeSplinePath(data, source, node, children, dx, dy, pRotate, angle);
             break;
         default:
             qWarning() << "May be wrong tool type!!! Ignoring." << Q_FUNC_INFO;
@@ -1015,8 +1032,9 @@ void UpdatePathNode(VContainer *data, const VPieceNode &node, QVector<quint32> &
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, quint32 id, const QString &blockName,
-                       const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate, qreal angle)
+void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, const VContainer *source2,
+                       quint32 id, const QString &blockName, const UnionToolInitData &initData, qreal dx, qreal dy,
+                       quint32 pRotate, qreal angle)
 {
     const VPiecePath piece1Path = piece1.GetPath().RemoveEdge(initData.piece1_Index);
     const VPiecePath piece2Path = piece2.GetPath().RemoveEdge(initData.piece2_Index);
@@ -1031,7 +1049,7 @@ void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &pie
     const int piece1_Pt1_Index = piece1.GetPath().indexOfNode(pRotate);
     do
     {
-        AddNodeToNewPath(initData, newPath, piece1Path.at(i), id, children, blockName);
+        AddNodeToNewPath(initData, initData.data, newPath, piece1Path.at(i), id, children, blockName);
         ++i;
         if (i > piece1_Pt1_Index && piece2Points < piece2NodeCount-1)
         {
@@ -1043,7 +1061,8 @@ void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &pie
                 {
                     j=0;
                 }
-                AddNodeToNewPath(initData, newPath, piece2Path.at(j), id, children, blockName, dx, dy, pRotate, angle);
+                AddNodeToNewPath(initData, source2, newPath, piece2Path.at(j), id, children, blockName, dx, dy,
+                                 pRotate, angle);
                 ++piece2Points;
                 ++j;
             } while (piece2Points < piece2NodeCount-1);
@@ -1057,7 +1076,7 @@ void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &pie
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void createCSAUnion(VPiece &newPiece, const VPiece &d, QVector<quint32> &children, quint32 id,
+void createCSAUnion(VPiece &newPiece, const VPiece &d, const VContainer *source, QVector<quint32> &children, quint32 id,
                            const QString &blockName, const UnionToolInitData &initData, qreal dx, qreal dy,
                            quint32 pRotate, qreal angle)
 {
@@ -1065,12 +1084,13 @@ void createCSAUnion(VPiece &newPiece, const VPiece &d, QVector<quint32> &childre
     for(int i=0; i < d.getCustomSARecords().size(); ++i)
     {
         CustomSARecord record = d.getCustomSARecords().at(i);
-        const VPiecePath path = initData.data->getPiecePath(record.path);
+        const VPiecePath path = source->getPiecePath(record.path);
         VPiecePath newPath = path;
         newPath.Clear();//Clear nodes
         for (int i=0; i < path.nodeCount(); ++i)
         {
-            AddNodeToNewPath(initData, newPath, path.at(i), id, nodeChildren, blockName, dx, dy, pRotate, angle);
+            AddNodeToNewPath(initData, source, newPath, path.at(i), id, nodeChildren, blockName, dx, dy, pRotate,
+                             angle);
         }
         const quint32 idPath = initData.data->AddPiecePath(newPath);
         InternalPathTool::Create(idPath, newPath, NULL_ID, initData.scene, initData.doc, initData.data, initData.parse,
@@ -1083,8 +1103,9 @@ void createCSAUnion(VPiece &newPiece, const VPiece &d, QVector<quint32> &childre
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void CreateUnitedCSA(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, quint32 id, const QString &blockName,
-                     const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate, qreal angle)
+void CreateUnitedCSA(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, const VContainer *source2,
+                     quint32 id, const QString &blockName, const UnionToolInitData &initData, qreal dx, qreal dy,
+                     quint32 pRotate, qreal angle)
 {
     for (int i = 0; i < piece1.getCustomSARecords().size(); ++i)
     {
@@ -1092,25 +1113,27 @@ void CreateUnitedCSA(VPiece &newPiece, const VPiece &piece1, const VPiece &piece
     }
 
     QVector<quint32> children;
-    createCSAUnion(newPiece, piece2, children, id, blockName, initData, dx, dy, pRotate, angle);
+    createCSAUnion(newPiece, piece2, source2, children, id, blockName, initData, dx, dy, pRotate, angle);
     SaveCSAChildren(initData.doc, id, children);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void createUnionInternalPaths(VPiece &newPiece, const VPiece &d, QVector<quint32> &children, quint32 id,
+void createUnionInternalPaths(VPiece &newPiece, const VPiece &d, const VContainer *source, QVector<quint32> &children,
+                              quint32 id,
                                      const QString &blockName, const UnionToolInitData &initData, qreal dx,
                                      qreal dy, quint32 pRotate, qreal angle)
 {
     QVector<quint32> nodeChildren;
     for(int i=0; i < d.getInternalPaths().size(); ++i)
     {
-        const VPiecePath path = initData.data->getPiecePath(d.getInternalPaths().at(i));
+        const VPiecePath path = source->getPiecePath(d.getInternalPaths().at(i));
         VPiecePath newPath = path;
         newPath.Clear();//Clear nodes
 
         for (int i=0; i < path.nodeCount(); ++i)
         {
-            AddNodeToNewPath(initData, newPath, path.at(i), id, nodeChildren, blockName, dx, dy, pRotate, angle);
+            AddNodeToNewPath(initData, source, newPath, path.at(i), id, nodeChildren, blockName, dx, dy, pRotate,
+                             angle);
         }
         const quint32 idPath = initData.data->AddPiecePath(newPath);
         InternalPathTool::Create(idPath, newPath, NULL_ID, initData.scene, initData.doc, initData.data, initData.parse,
@@ -1122,9 +1145,9 @@ void createUnionInternalPaths(VPiece &newPiece, const VPiece &d, QVector<quint32
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void CreateUnitedInternalPaths(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, quint32 id,
-                               const QString &blockName, const UnionToolInitData &initData, qreal dx, qreal dy,
-                               quint32 pRotate, qreal angle)
+void CreateUnitedInternalPaths(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, const VContainer *source2,
+                               quint32 id, const QString &blockName, const UnionToolInitData &initData, qreal dx,
+                               qreal dy, quint32 pRotate, qreal angle)
 {
     for (int i = 0; i < piece1.getInternalPaths().size(); ++i)
     {
@@ -1132,20 +1155,22 @@ void CreateUnitedInternalPaths(VPiece &newPiece, const VPiece &piece1, const VPi
     }
 
     QVector<quint32> children;
-    createUnionInternalPaths(newPiece, piece2, children, id, blockName, initData, dx, dy, pRotate, angle);
+    createUnionInternalPaths(newPiece, piece2, source2, children, id, blockName, initData, dx, dy, pRotate, angle);
 
     SaveInternalPathsChildren(initData.doc, id, children);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void createUnionAnchors(VPiece &newPiece, const VPiece &d, QVector<quint32> &children, quint32 idTool,
+void createUnionAnchors(VPiece &newPiece, const VPiece &d, const VContainer *source, QVector<quint32> &children,
+                        quint32 idTool,
                             const QString &blockName, const UnionToolInitData &initData, qreal dx, qreal dy,
                             quint32 pRotate, qreal angle)
 {
     QVector<quint32> nodeChildren;
     for(int i=0; i < d.getAnchors().size(); ++i)
     {
-        const quint32 id = AddAnchorPoint(d.getAnchors().at(i), initData, idTool, children, blockName, dx, dy, pRotate, angle);
+        const quint32 id = AddAnchorPoint(d.getAnchors().at(i), initData, source, idTool, children, blockName, dx, dy,
+                                          pRotate, angle);
         newPiece.getAnchors().append(id);
         nodeChildren.prepend(id);
     }
@@ -1153,8 +1178,9 @@ void createUnionAnchors(VPiece &newPiece, const VPiece &d, QVector<quint32> &chi
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void createUnitedAnchors(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, quint32 id, const QString &blockName,
-                      const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate, qreal angle)
+void createUnitedAnchors(VPiece &newPiece, const VPiece &piece1, const VPiece &piece2, const VContainer *source2,
+                         quint32 id, const QString &blockName, const UnionToolInitData &initData, qreal dx, qreal dy,
+                         quint32 pRotate, qreal angle)
 {
     for (int i = 0; i < piece1.getAnchors().size(); ++i)
     {
@@ -1162,18 +1188,17 @@ void createUnitedAnchors(VPiece &newPiece, const VPiece &piece1, const VPiece &p
     }
 
     QVector<quint32> children;
-    createUnionAnchors(newPiece, piece2, children, id, blockName, initData, dx, dy, pRotate, angle);
+    createUnionAnchors(newPiece, piece2, source2, children, id, blockName, initData, dx, dy, pRotate, angle);
     SaveAnchorsChildren(initData.doc, id, children);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate,
+// Flip Piece: piece2Path is the flipped path for a flipped copy, and source2 holds its flipped objects.
+void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, const VPiecePath &piece1Path,
+                       const VPiecePath &piece2Path, const VContainer *source2, qreal dx, qreal dy, quint32 pRotate,
                        qreal angle)
 {
-    const VPiecePath piece1Path = GetPiece1MainPath(initData.doc, id);
     const VPiecePath piece1REPath = piece1Path.RemoveEdge(initData.piece1_Index);
-
-    const VPiecePath piece2Path = GetPiece2MainPath(initData.doc, id);
     const VPiecePath piece2REPath = piece2Path.RemoveEdge(initData.piece2_Index);
 
     const qint32 piece1NodeCount = piece1REPath.nodeCount();
@@ -1193,7 +1218,7 @@ void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, qreal dx, 
             const int indexOfNode = piece1Path.indexOfNode(pRotate);
             do
             {
-                UpdatePathNode(initData.data, piece1REPath.at(i), children);
+                UpdatePathNode(initData.data, initData.data, piece1REPath.at(i), children);
                 ++i;
                 if (i > indexOfNode && piece2Points < piece2NodeCount-1)
                 {
@@ -1205,7 +1230,8 @@ void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, qreal dx, 
                         {
                             j=0;
                         }
-                        UpdatePathNode(initData.data, piece2REPath.at(j), children, dx, dy, pRotate, angle);
+                        UpdatePathNode(initData.data, source2, piece2REPath.at(j), children, dx, dy, pRotate,
+                                       angle);
                         ++piece2Points;
                         ++j;
                     } while (piece2Points < piece2NodeCount-1);
@@ -1231,7 +1257,8 @@ void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, qreal dx, 
                         {
                             j=0;
                         }
-                        UpdatePathNode(initData.data, piece2REPath.at(j), children, dx, dy, pRotate, angle);
+                        UpdatePathNode(initData.data, source2, piece2REPath.at(j), children, dx, dy, pRotate,
+                                       angle);
                         ++piece2Points;
                         ++j;
                     } while (piece2Points < childrenCount);
@@ -1243,12 +1270,12 @@ void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, qreal dx, 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void createUnionPaths(const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate,
+void createUnionPaths(const UnionToolInitData &initData, const VContainer *source, qreal dx, qreal dy, quint32 pRotate,
                              qreal angle, const QVector<quint32> &records, QVector<quint32> children)
 {
     for (int i=0; i < records.size(); ++i)
     {
-        const VPiecePath path = initData.data->getPiecePath(records.at(i));
+        const VPiecePath path = source->getPiecePath(records.at(i));
         const quint32 updatedId = TakeNextId(children);
 
         VPiecePath updatedPath(path);
@@ -1260,14 +1287,15 @@ void createUnionPaths(const UnionToolInitData &initData, qreal dx, qreal dy, qui
             const quint32 id = TakeNextId(children);
             updatedPath.Append(VPieceNode(id, node.GetTypeTool(), node.GetReverse()));
             QVector<quint32> nodeChildren = {id};
-            UpdatePathNode(initData.data, path.at(j), nodeChildren, dx, dy, pRotate, angle);
+            UpdatePathNode(initData.data, source, path.at(j), nodeChildren, dx, dy, pRotate, angle);
         }
         initData.data->UpdatePiecePath(updatedId, updatedPath);
     }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void updateUnionCSA(quint32 id, const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate,
+void updateUnionCSA(quint32 id, const UnionToolInitData &initData, const VContainer *source, qreal dx, qreal dy,
+                    quint32 pRotate,
                            qreal angle, const QVector<CustomSARecord> &records)
 {
     QVector<quint32> idRecords;
@@ -1275,25 +1303,26 @@ void updateUnionCSA(quint32 id, const UnionToolInitData &initData, qreal dx, qre
     {
         idRecords.append(records.at(i).path);
     }
-    createUnionPaths(initData, dx, dy, pRotate, angle, idRecords, GetCSAChildren(initData.doc, id));
+    createUnionPaths(initData, source, dx, dy, pRotate, angle, idRecords, GetCSAChildren(initData.doc, id));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void updateUnionInternalPaths(quint32 id, const UnionToolInitData &initData, qreal dx, qreal dy,
+void updateUnionInternalPaths(quint32 id, const UnionToolInitData &initData, const VContainer *source,
+                              qreal dx, qreal dy,
                                      quint32 pRotate, qreal angle, const QVector<quint32> &records)
 {
-    createUnionPaths(initData, dx, dy, pRotate, angle, records, getInternalPathsChildren(initData.doc, id));
+    createUnionPaths(initData, source, dx, dy, pRotate, angle, records, getInternalPathsChildren(initData.doc, id));
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void updateUnionAnchors(quint32 id, const UnionToolInitData &initData, qreal dx, qreal dy,
+void updateUnionAnchors(quint32 id, const UnionToolInitData &initData, const VContainer *source, qreal dx, qreal dy,
                             quint32 pRotate, qreal angle, const QVector<quint32> &records)
 {
     QVector<quint32> children = getAnchorChildren(initData.doc, id);
 
     for (int i = 0; i < records.size(); ++i)
     {
-        QScopedPointer<VPointF> point(new VPointF(*initData.data->GeometricObject<VPointF>(records.at(i))));
+        QScopedPointer<VPointF> point(new VPointF(*source->GeometricObject<VPointF>(records.at(i))));
         point->setMode(Draw::Modeling);
         if (!qFuzzyIsNull(dx) || not qFuzzyIsNull(dy) || pRotate != NULL_ID)
         {
@@ -1305,21 +1334,19 @@ void updateUnionAnchors(quint32 id, const UnionToolInitData &initData, qreal dx,
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void createUnion(quint32 id, const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate,
-                        qreal angle)
+// Flip Piece: piece2 is the flipped copy for a flipped input, and source2 holds its flipped objects.
+void createUnion(quint32 id, const UnionToolInitData &initData, const VPiece &piece1, const VPiece &piece2,
+                 const VContainer *source2, qreal dx, qreal dy, quint32 pRotate, qreal angle)
 {
     const QString blockName = getBlockName(initData.doc, initData.piece1_Id, initData.piece2_Id);
     SCASSERT(!blockName.isEmpty())
 
-    const VPiece piece1 = initData.data->GetPiece(initData.piece1_Id);
-    const VPiece piece2 = initData.data->GetPiece(initData.piece2_Id);
-
     VPiece newPiece;
 
-    CreateUnitedNodes(newPiece, piece1, piece2, id, blockName, initData, dx, dy, pRotate, angle);
-    CreateUnitedCSA(newPiece, piece1, piece2, id, blockName, initData, dx, dy, pRotate, angle);
-    CreateUnitedInternalPaths(newPiece, piece1, piece2, id, blockName, initData, dx, dy, pRotate, angle);
-    createUnitedAnchors(newPiece, piece1, piece2, id, blockName, initData, dx, dy, pRotate, angle);
+    CreateUnitedNodes(newPiece, piece1, piece2, source2, id, blockName, initData, dx, dy, pRotate, angle);
+    CreateUnitedCSA(newPiece, piece1, piece2, source2, id, blockName, initData, dx, dy, pRotate, angle);
+    CreateUnitedInternalPaths(newPiece, piece1, piece2, source2, id, blockName, initData, dx, dy, pRotate, angle);
+    createUnitedAnchors(newPiece, piece1, piece2, source2, id, blockName, initData, dx, dy, pRotate, angle);
 
     VPiecePath path = newPiece.GetPath();
     const QRectF rect = QPolygonF(path.PathPoints(initData.data)).boundingRect();
@@ -1370,13 +1397,29 @@ void createUnion(quint32 id, const UnionToolInitData &initData, qreal dx, qreal 
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-void updateUnion(quint32 id, const UnionToolInitData &initData, qreal dx, qreal dy, quint32 pRotate,
-                        qreal angle)
+// Flip Piece: piece2 holds the paths and anchors of the second piece, flipped for a flipped copy.
+void updateUnion(quint32 id, const UnionToolInitData &initData, const VPiecePath &piece1Path, const VPiece &piece2,
+                 const VContainer *source2, qreal dx, qreal dy, quint32 pRotate, qreal angle)
 {
-    UpdateUnitedNodes(id, initData, dx, dy, pRotate, angle);
-    updateUnionCSA(id, initData, dx, dy, pRotate, angle, GetPiece2CSAPaths(initData.doc, id));
-    updateUnionInternalPaths(id, initData, dx, dy, pRotate, angle, GetPiece2InternalPaths(initData.doc, id));
-    updateUnionAnchors(id, initData, dx, dy, pRotate, angle, GetPiece2Anchors(initData.doc, id));
+    UpdateUnitedNodes(id, initData, piece1Path, piece2.GetPath(), source2, dx, dy, pRotate, angle);
+    updateUnionCSA(id, initData, source2, dx, dy, pRotate, angle, piece2.getCustomSARecords());
+    updateUnionInternalPaths(id, initData, source2, dx, dy, pRotate, angle, piece2.getInternalPaths());
+    updateUnionAnchors(id, initData, source2, dx, dy, pRotate, angle, piece2.getAnchors());
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: reads the second piece of a union from the file.
+// @param  doc dom document container.
+// @param  id union tool id.
+// @return piece with the main path, custom seam allowance, internal paths, and anchors of the second piece.
+VPiece getPiece2FromFile(VAbstractPattern *doc, quint32 id)
+{
+    VPiece piece;
+    piece.SetPath(GetPiece2MainPath(doc, id));
+    piece.SetCustomSARecords(GetPiece2CSAPaths(doc, id));
+    piece.SetInternalPaths(GetPiece2InternalPaths(doc, id));
+    piece.setAnchors(GetPiece2Anchors(doc, id));
+    return piece;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -1387,19 +1430,32 @@ void unitePieces(quint32 id, const UnionToolInitData &initData)
     qreal dy = 0;
     qreal angle = 0;
 
+    // Flip Piece: a flipped second piece reads its objects from flippedData; all new objects go to initData.data.
+    VContainer flippedData(*initData.data);
+    const VContainer *source2 = initData.data;
     if (initData.typeCreation == Source::FromGui)
     {
         const VPiece piece1 = initData.data->GetPiece(initData.piece1_Id);
-        const VPiece piece2 = initData.data->GetPiece(initData.piece2_Id);
-        UnionInitParameters(initData, piece1.GetPath(), piece2.GetPath(), piece1_Pt1, dx, dy, angle);
-        createUnion(id, initData, dx, dy, piece1_Pt1.GetId(), angle);
+        VPiece piece2 = initData.data->GetPiece(initData.piece2_Id);
+        if (initData.piece2Flip != FlipAxis::None)
+        {
+            piece2 = FlipPieceTool::flippedInput(piece2, initData.piece2Flip, initData.data, flippedData);
+            source2 = &flippedData;
+        }
+        UnionInitParameters(initData, piece1.GetPath(), piece2.GetPath(), source2, piece1_Pt1, dx, dy, angle);
+        createUnion(id, initData, piece1, piece2, source2, dx, dy, piece1_Pt1.GetId(), angle);
     }
     else
     {
         const VPiecePath piece1Path = GetPiece1MainPath(initData.doc, id);
-        const VPiecePath piece2Path = GetPiece2MainPath(initData.doc, id);
-        UnionInitParameters(initData, piece1Path, piece2Path, piece1_Pt1, dx, dy, angle);
-        updateUnion(id, initData, dx, dy, piece1_Pt1.GetId(), angle);
+        VPiece piece2 = getPiece2FromFile(initData.doc, id);
+        if (initData.piece2Flip != FlipAxis::None)
+        {
+            piece2 = FlipPieceTool::flippedInput(piece2, initData.piece2Flip, initData.data, flippedData);
+            source2 = &flippedData;
+        }
+        UnionInitParameters(initData, piece1Path, piece2.GetPath(), source2, piece1_Pt1, dx, dy, angle);
+        updateUnion(id, initData, piece1Path, piece2, source2, dx, dy, piece1_Pt1.GetId(), angle);
     }
 }
 } // static functions
@@ -1417,6 +1473,7 @@ UnionTool::UnionTool(quint32 id, const UnionToolInitData &initData, QObject *par
     , piece2_Id(initData.piece2_Id)
     , piece1_Index(initData.piece1_Index)
     , piece2_Index(initData.piece2_Index)
+    , piece2Flip(initData.piece2Flip)
 {
     _referens = 0;
     ToolCreation(initData.typeCreation);
@@ -1500,6 +1557,15 @@ UnionTool* UnionTool::Create(QSharedPointer<DialogTool> dialog, VMainGraphicsSce
     initData.piece2_Id = dialogTool->getPiece2Id();
     initData.piece1_Index = static_cast<quint32>(dialogTool->getPiece1Index());
     initData.piece2_Index = static_cast<quint32>(dialogTool->getPiece2Index());
+    initData.piece2Flip = dialogTool->getPiece2Flip();
+    // Flip Piece: Union copies all parts of the second piece but reuses some parts of the first piece by id. A
+    // flipped copy must be the second piece, so swap the pieces when the user chooses the flipped copy first.
+    if (dialogTool->getPiece1Flip() != FlipAxis::None)
+    {
+        qSwap(initData.piece1_Id, initData.piece2_Id);
+        qSwap(initData.piece1_Index, initData.piece2_Index);
+        initData.piece2Flip = dialogTool->getPiece1Flip();
+    }
     initData.scene = scene;
     initData.doc = doc;
     initData.data = data;
@@ -1560,6 +1626,11 @@ void UnionTool::AddToFile()
     doc->SetAttribute(domElement, AttrType, ToolType);
     doc->SetAttribute(domElement, AttrIndexD1, piece1_Index);
     doc->SetAttribute(domElement, AttrIndexD2, piece2_Index);
+    // Flip Piece: the second piece is the flipped copy, made on this axis. No attribute means a normal piece.
+    if (piece2Flip != FlipAxis::None)
+    {
+        doc->SetAttribute(domElement, AttrFlipAxisD2, PieceFlipData::axisToString(piece2Flip));
+    }
 
     addPiece(domElement, data.GetPiece(piece1_Id));
     addPiece(domElement, data.GetPiece(piece2_Id));

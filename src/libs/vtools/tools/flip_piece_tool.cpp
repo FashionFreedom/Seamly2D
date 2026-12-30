@@ -207,11 +207,11 @@ void flipGrainlineData(VGrainlineData &grainline, const QPointF &pos, const Piec
     {
         grainline.SetPos(pos);
     }
-    if (flip.horizontal != FlipHorizontal::None)
+    if (flip.hasHorizontal())
     {
         grainline.setRotation(FlipPieceTool::flipRotation(grainline.getRotation(), 180));
     }
-    if (flip.vertical != FlipVertical::None)
+    if (flip.hasVertical())
     {
         grainline.setRotation(FlipPieceTool::flipRotation(grainline.getRotation(), 0));
     }
@@ -229,27 +229,19 @@ QRectF FlipPieceTool::pieceRect(const VPiece &piece, const VContainer *data)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Finds the flip lines at the chosen edges of the piece bounding rectangle.
+// @brief  Finds the flip lines of the piece bounding rectangle. A horizontal flip uses the right edge, so the copy
+//         is to the right. A vertical flip uses the bottom edge, so the copy is down.
 // @param  rect bounding rectangle of the source main path.
 // @param  flip flip settings.
-// @return a vertical line for a horizontal flip, then a horizontal line for a vertical flip.
+// @return the right edge line for a horizontal flip, then the bottom edge line for a vertical flip.
 QVector<QLineF> FlipPieceTool::flipAxes(const QRectF &rect, const PieceFlipData &flip)
 {
     QVector<QLineF> axes;
-    if (flip.horizontal == FlipHorizontal::Right)
+    if (flip.hasHorizontal())
     {
         axes.append(QLineF(rect.right(), 0, rect.right(), 100));
     }
-    else if (flip.horizontal == FlipHorizontal::Left)
-    {
-        axes.append(QLineF(rect.left(), 0, rect.left(), 100));
-    }
-
-    if (flip.vertical == FlipVertical::Up)
-    {
-        axes.append(QLineF(0, rect.top(), 100, rect.top()));
-    }
-    else if (flip.vertical == FlipVertical::Down)
+    if (flip.hasVertical())
     {
         axes.append(QLineF(0, rect.bottom(), 100, rect.bottom()));
     }
@@ -260,7 +252,7 @@ QVector<QLineF> FlipPieceTool::flipAxes(const QRectF &rect, const PieceFlipData 
 // @brief  Makes the transform that maps the piece to its flipped copy. It exists only in memory.
 // @param  rect bounding rectangle of the source main path.
 // @param  flip flip settings.
-// @return flip across the chosen edges; identity if no side is set.
+// @return flip across the right edge, the bottom edge, or both; identity if no axis is set.
 QTransform FlipPieceTool::flipTransform(const QRectF &rect, const PieceFlipData &flip)
 {
     qreal scaleX = 1;
@@ -268,23 +260,12 @@ QTransform FlipPieceTool::flipTransform(const QRectF &rect, const PieceFlipData 
     qreal dx = 0;
     qreal dy = 0;
 
-    if (flip.horizontal == FlipHorizontal::Right)
+    if (flip.hasHorizontal())
     {
         scaleX = -1;
         dx = 2 * rect.right();
     }
-    else if (flip.horizontal == FlipHorizontal::Left)
-    {
-        scaleX = -1;
-        dx = 2 * rect.left();
-    }
-
-    if (flip.vertical == FlipVertical::Up)
-    {
-        scaleY = -1;
-        dy = 2 * rect.top();
-    }
-    else if (flip.vertical == FlipVertical::Down)
+    if (flip.hasVertical())
     {
         scaleY = -1;
         dy = 2 * rect.bottom();
@@ -298,7 +279,7 @@ QTransform FlipPieceTool::flipTransform(const QRectF &rect, const PieceFlipData 
 // @return true for exactly one flip. Two flips keep the direction.
 bool FlipPieceTool::reversesPath(const PieceFlipData &flip)
 {
-    return (flip.horizontal != FlipHorizontal::None) != (flip.vertical != FlipVertical::None);
+    return flip.axis == FlipAxis::Horizontal || flip.axis == FlipAxis::Vertical;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -467,4 +448,34 @@ VPiece FlipPieceTool::flippedPiece(const VPiece &piece, const VContainer *data, 
     newPiece.SetMy(flip.my);
     newPiece.setFlip(PieceFlipData());
     return newPiece;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: makes the flipped copy of a union input. Union reads the copy from flippedData and writes its
+//         new objects into its own container.
+// @param  piece source piece; only its paths and anchors are used.
+// @param  axis flip axis that the union stores.
+// @param  data container with the source objects.
+// @param  flippedData receives the flipped objects, as for flippedPiece().
+// @return flipped copy with the same node ids.
+VPiece FlipPieceTool::flippedInput(const VPiece &piece, FlipAxis axis, const VContainer *data,
+                                   VContainer &flippedData)
+{
+    VPiece source(piece);
+    PieceFlipData flip;
+    flip.axis = axis;
+    source.setFlip(flip);
+    return flippedPiece(source, data, flippedData);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: gives the main path of the flipped copy, so a dialog can find the edge index on the copy.
+// @param  path main path of the source piece.
+// @param  axis flip axis.
+// @return the reversed path for one flip; the same path for both flips or no flip.
+VPiecePath FlipPieceTool::flippedMainPath(const VPiecePath &path, FlipAxis axis)
+{
+    PieceFlipData flip;
+    flip.axis = axis;
+    return reversesPath(flip) ? reversePath(path) : path;
 }

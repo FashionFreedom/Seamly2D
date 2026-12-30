@@ -115,8 +115,7 @@ public:
     static const QString AttrBottomAnchorPoint;
     static const QString TagFlip;
     static const QString AttrFlip;
-    static const QString AttrHorizontal;
-    static const QString AttrVertical;
+    static const QString AttrFlipAxis;
 
     void        Remove(bool ask);
 
@@ -134,7 +133,7 @@ public:
     static void addFoldLine(VAbstractPattern* doc, QDomElement& dom_element, const VPiece& piece);
     static void addFlip(VAbstractPattern *doc, QDomElement &domElement, const VPiece &piece);
 
-    void                 changeFlip(FlipHorizontal horizontal, FlipVertical vertical);
+    void                 changeFlip(FlipAxis axis);
     void                 updatePiece(const VPiece &piece);
     void                 RefreshGeometry();
 
@@ -246,10 +245,10 @@ private:
     void                  updateFlippedLabel(const VPiece &piece, bool isPieceLabel, const QTransform &transform,
                                              bool reverse);
     void                  updateFlippedGrainline(const VPiece &piece, const QTransform &transform);
-    PieceFlipData         makeFlip(const VPiece &piece, FlipHorizontal horizontal, FlipVertical vertical);
+    PieceFlipData         makeFlip(const VPiece &piece, FlipAxis axis);
     FlipMenuActions       addFlipMenu(QMenu &menu, const VPiece &piece, bool enabled);
     bool                  handleFlipAction(QAction *selectedAction, const FlipMenuActions &actions);
-    void                  changeFlipSides(FlipHorizontal horizontal, FlipVertical vertical);
+    void                  changeFlipAxis(FlipAxis axis);
     void                  openFlipDialog();
     void                  removeFlip();
     void                  refreshFoldLine(const VPiece& piece, const QVector<QPointF>& seam_allowance_points);

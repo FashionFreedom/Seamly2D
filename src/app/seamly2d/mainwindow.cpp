@@ -1964,7 +1964,7 @@ void MainWindow::closeFlipPieceDialog(int result)
             PatternPieceTool *tool = qobject_cast<PatternPieceTool *>(VAbstractPattern::getTool(dialog->getPieceId()));
             if (tool != nullptr)
             {
-                tool->changeFlip(dialog->getHorizontal(), dialog->getVertical());
+                tool->changeFlip(dialog->getAxis());
             }
         }
     }

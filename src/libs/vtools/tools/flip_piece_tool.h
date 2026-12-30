@@ -45,6 +45,7 @@
 #include "../vpatterndb/piece_flip_data.h"
 #include "../vpatterndb/vpiece.h"
 #include "../vpatterndb/vpiecenode.h"
+#include "../vpatterndb/vpiecepath.h"
 
 class VContainer;
 
@@ -70,6 +71,9 @@ public:
     static void            flipGrainline(const QTransform &transform, qreal length, QPointF &pos, qreal &angle);
 
     static VPiece          flippedPiece(const VPiece &piece, const VContainer *data, VContainer &flippedData);
+    static VPiece          flippedInput(const VPiece &piece, FlipAxis axis, const VContainer *data,
+                                        VContainer &flippedData);
+    static VPiecePath      flippedMainPath(const VPiecePath &path, FlipAxis axis);
 };
 
 #endif // FLIP_PIECE_TOOL_H

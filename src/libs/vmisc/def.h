@@ -174,7 +174,8 @@ struct ExportFormat
 };
 
 enum class NodeDetail : char { Contour, Modeling };
-enum class SceneObject : char { Point, Line, Spline, Arc, ElArc, SplinePath, Piece, Unknown };
+// Flip Piece: FlippedPiece is the flipped copy of a piece, chosen on the scene.
+enum class SceneObject : char { Point, Line, Spline, Arc, ElArc, SplinePath, Piece, FlippedPiece, Unknown };
 enum class MeasurementsType : char { Multisize, Individual , Unknown};
 enum class Unit : char { Mm = 0, Cm, Inch, Px, LAST_UNIT_DO_NOT_USE};
 enum class Source : char { FromGui, FromFile, FromTool };
@@ -283,19 +284,14 @@ enum class FoldLineEnd : unsigned char
 QString      foldLineEndToString(FoldLineEnd end);
 FoldLineEnd  stringToFoldLineEnd(const QString& value);
 
-// Flip Piece: side where the flipped copy of a piece appears.
-enum class FlipHorizontal : unsigned char
+// Flip Piece: axis of the flipped copy. A horizontal flip places the copy to the right;
+// a vertical flip places it down; both turns it 180 degrees about the bottom-right corner.
+enum class FlipAxis : unsigned char
 {
     None = 0, // Default
-    Right,
-    Left
-};
-
-enum class FlipVertical : unsigned char
-{
-    None = 0, // Default
-    Up,
-    Down
+    Horizontal,
+    Vertical,
+    Both
 };
 
 

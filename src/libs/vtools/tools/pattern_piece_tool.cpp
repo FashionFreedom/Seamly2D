@@ -149,8 +149,7 @@ const QString PatternPieceTool::AttrBottomAnchorPoint    = QStringLiteral("botto
 // Flip Piece: flip attribute of the piece and its flip child element.
 const QString PatternPieceTool::TagFlip                  = QStringLiteral("flip");
 const QString PatternPieceTool::AttrFlip                 = QStringLiteral("flip");
-const QString PatternPieceTool::AttrHorizontal           = QStringLiteral("horizontal");
-const QString PatternPieceTool::AttrVertical             = QStringLiteral("vertical");
+const QString PatternPieceTool::AttrFlipAxis             = QStringLiteral("flipAxis");
 
 //---------------------------------------------------------------------------------------------------------------------
 PatternPieceTool *PatternPieceTool::Create(QSharedPointer<DialogTool> dialog, VMainGraphicsScene *scene,
@@ -748,14 +747,8 @@ void PatternPieceTool::addFlip(VAbstractPattern *doc, QDomElement &domElement, c
     {
         const PieceFlipData &flip = piece.getFlip();
         QDomElement domFlip = doc->createElement(TagFlip);
-        if (flip.horizontal != FlipHorizontal::None)
-        {
-            doc->SetAttribute(domFlip, AttrHorizontal, PieceFlipData::horizontalToString(flip.horizontal));
-        }
-        if (flip.vertical != FlipVertical::None)
-        {
-            doc->SetAttribute(domFlip, AttrVertical, PieceFlipData::verticalToString(flip.vertical));
-        }
+        // Flip Piece: one flipAxis attribute; horizontal flips to the right, vertical flips down.
+        doc->SetAttribute(domFlip, AttrFlipAxis, PieceFlipData::axisToString(flip.axis));
         doc->SetAttribute(domFlip, AttrMx, qApp->fromPixel(flip.mx));
         doc->SetAttribute(domFlip, AttrMy, qApp->fromPixel(flip.my));
 
@@ -2952,6 +2945,9 @@ void PatternPieceTool::refreshFlippedItem()
                     this, &PatternPieceTool::saveMoveFlippedPatternLabel);
             connect(m_flippedItem->grainline(), &VGrainlineItem::itemMoved,
                     this, &PatternPieceTool::saveMoveFlippedGrainline);
+            // Flip Piece: clicks on the copy and its node points go to the scene, so Union can choose the copy.
+            m_flippedItem->setPieceId(m_id);
+            connect(m_flippedItem.data(), &FlippedPieceItem::chosenTool, m_pieceScene, &VMainGraphicsScene::chosenItem);
         }
 
         const PieceFlipData &flip = piece.getFlip();
@@ -2980,6 +2976,20 @@ void PatternPieceTool::refreshFlippedItem()
         }
         m_flippedItem->setInternalPaths(internalPaths);
         m_flippedItem->setInternalPathPens(internalPens);
+
+        // Flip Piece: node points of the copy at the flipped main path points, for Union.
+        QVector<QPair<quint32, QPointF>> nodes;
+        const VPiecePath mainPath = piece.GetPath();
+        for (int i = 0; i < mainPath.nodeCount(); ++i)
+        {
+            const VPieceNode &node = mainPath.at(i);
+            if (node.GetTypeTool() == Tool::NodePoint && !node.isExcluded())
+            {
+                const QPointF point = static_cast<QPointF>(*getData()->GeometricObject<VPointF>(node.GetId()));
+                nodes.append(qMakePair(node.GetId(), transform.map(point)));
+            }
+        }
+        m_flippedItem->setNodes(nodes);
         m_flippedItem->setPos(flip.mx, flip.my);
         m_flippedItem->setMovable(!piece.isLocked());
 
@@ -3113,14 +3123,12 @@ void PatternPieceTool::updateFlippedGrainline(const VPiece &piece, const QTransf
 // @brief  Flip Piece: makes new flip settings. The labels and grainline of the copy start at the flipped places
 //         of the parent labels and grainline.
 // @param  piece parent piece.
-// @param  horizontal horizontal side.
-// @param  vertical vertical side.
+// @param  axis flip axis.
 // @return flip settings.
-PieceFlipData PatternPieceTool::makeFlip(const VPiece &piece, FlipHorizontal horizontal, FlipVertical vertical)
+PieceFlipData PatternPieceTool::makeFlip(const VPiece &piece, FlipAxis axis)
 {
     PieceFlipData flip;
-    flip.horizontal = horizontal;
-    flip.vertical = vertical;
+    flip.axis = axis;
     flip.mx = piece.isFlipped() ? piece.getFlip().mx : piece.GetMx();
     flip.my = piece.isFlipped() ? piece.getFlip().my : piece.GetMy();
 
@@ -3174,11 +3182,11 @@ PatternPieceTool::FlipMenuActions PatternPieceTool::addFlipMenu(QMenu &menu, con
     // Flip Piece: plain checkboxes, no side submenus. Horizontal flips to the right; Vertical flips down.
     actions.horizontal = directionMenu->addAction(tr("Horizontal"));
     actions.horizontal->setCheckable(true);
-    actions.horizontal->setChecked(flip.horizontal != FlipHorizontal::None);
+    actions.horizontal->setChecked(flip.hasHorizontal());
 
     actions.vertical = directionMenu->addAction(tr("Vertical"));
     actions.vertical->setCheckable(true);
-    actions.vertical->setChecked(flip.vertical != FlipVertical::None);
+    actions.vertical->setChecked(flip.hasVertical());
     return actions;
 }
 
@@ -3208,13 +3216,11 @@ bool PatternPieceTool::handleFlipAction(QAction *selectedAction, const FlipMenuA
         // Flip Piece: checking Horizontal flips to the right; checking Vertical flips down.
         else if (selectedAction == actions.horizontal)
         {
-            changeFlipSides(selectedAction->isChecked() ? FlipHorizontal::Right : FlipHorizontal::None,
-                            flip.vertical);
+            changeFlipAxis(PieceFlipData::makeAxis(selectedAction->isChecked(), flip.hasVertical()));
         }
         else if (selectedAction == actions.vertical)
         {
-            changeFlipSides(flip.horizontal,
-                            selectedAction->isChecked() ? FlipVertical::Down : FlipVertical::None);
+            changeFlipAxis(PieceFlipData::makeAxis(flip.hasHorizontal(), selectedAction->isChecked()));
         }
         else
         {
@@ -3225,37 +3231,34 @@ bool PatternPieceTool::handleFlipAction(QAction *selectedAction, const FlipMenuA
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Flip Piece: changes the sides. Turning off the last side removes the flip, as unchecking Flip does.
-// @param  horizontal new horizontal side.
-// @param  vertical new vertical side.
-void PatternPieceTool::changeFlipSides(FlipHorizontal horizontal, FlipVertical vertical)
+// @brief  Flip Piece: changes the axis. Turning off the last direction removes the flip, as unchecking Flip does.
+// @param  axis new flip axis.
+void PatternPieceTool::changeFlipAxis(FlipAxis axis)
 {
-    if (horizontal == FlipHorizontal::None && vertical == FlipVertical::None)
+    if (axis == FlipAxis::None)
     {
         removeFlip();
     }
     else
     {
-        changeFlip(horizontal, vertical);
+        changeFlip(axis);
     }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Flip Piece: turns on the flipped copy, or changes its sides. Each change is its own undo step.
-// @param  horizontal horizontal side.
-// @param  vertical vertical side.
-void PatternPieceTool::changeFlip(FlipHorizontal horizontal, FlipVertical vertical)
+// @brief  Flip Piece: turns on the flipped copy, or changes its axis. Each change is its own undo step.
+// @param  axis flip axis.
+void PatternPieceTool::changeFlip(FlipAxis axis)
 {
     const VPiece oldPiece = VAbstractTool::data.GetPiece(m_id);
     PieceFlipData flip;
-    flip.horizontal = horizontal;
-    flip.vertical = vertical;
-    const bool isSame = oldPiece.isFlipped() && oldPiece.getFlip().hasSameSides(flip);
+    flip.axis = axis;
+    const bool isSame = oldPiece.isFlipped() && oldPiece.getFlip().hasSameAxis(flip);
 
     if (flip.isOn() && !isSame)
     {
         VPiece newPiece = oldPiece;
-        newPiece.setFlip(makeFlip(oldPiece, horizontal, vertical));
+        newPiece.setFlip(makeFlip(oldPiece, axis));
         newPiece.setWasFlipped(true);
         qApp->getUndoStack()->push(new SavePieceFlip(oldPiece, newPiece, doc, m_id));
     }
@@ -3269,7 +3272,7 @@ void PatternPieceTool::openFlipDialog()
     dialog.setPieceId(m_id);
     if (dialog.exec() == QDialog::Accepted)
     {
-        changeFlip(dialog.getHorizontal(), dialog.getVertical());
+        changeFlip(dialog.getAxis());
     }
 }
 

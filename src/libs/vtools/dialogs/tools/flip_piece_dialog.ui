@@ -10,7 +10,7 @@
     <x>0</x>
     <y>0</y>
     <width>350</width>
-    <height>190</height>
+    <height>130</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -35,67 +35,23 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="horizontal_GroupBox">
-     <property name="title">
-      <string>Horizontal</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
+    <widget class="QCheckBox" name="horizontal_CheckBox">
+     <property name="text">
+      <string>Horizontal (to the right)</string>
      </property>
      <property name="checked">
       <bool>true</bool>
      </property>
-     <layout class="QHBoxLayout" name="horizontal_Layout">
-      <item>
-       <widget class="QRadioButton" name="right_RadioButton">
-        <property name="text">
-         <string>Right</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="left_RadioButton">
-        <property name="text">
-         <string>Left</string>
-        </property>
-       </widget>
-      </item>
-     </layout>
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="vertical_GroupBox">
-     <property name="title">
-      <string>Vertical</string>
-     </property>
-     <property name="checkable">
-      <bool>true</bool>
+    <widget class="QCheckBox" name="vertical_CheckBox">
+     <property name="text">
+      <string>Vertical (down)</string>
      </property>
      <property name="checked">
       <bool>false</bool>
      </property>
-     <layout class="QHBoxLayout" name="vertical_Layout">
-      <item>
-       <widget class="QRadioButton" name="up_RadioButton">
-        <property name="text">
-         <string>Up</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QRadioButton" name="down_RadioButton">
-        <property name="text">
-         <string>Down</string>
-        </property>
-        <property name="checked">
-         <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-     </layout>
     </widget>
    </item>
    <item>
@@ -111,12 +67,8 @@
   </layout>
  </widget>
  <tabstops>
-  <tabstop>horizontal_GroupBox</tabstop>
-  <tabstop>right_RadioButton</tabstop>
-  <tabstop>left_RadioButton</tabstop>
-  <tabstop>vertical_GroupBox</tabstop>
-  <tabstop>up_RadioButton</tabstop>
-  <tabstop>down_RadioButton</tabstop>
+  <tabstop>horizontal_CheckBox</tabstop>
+  <tabstop>vertical_CheckBox</tabstop>
   <tabstop>buttonBox</tabstop>
  </tabstops>
  <resources>

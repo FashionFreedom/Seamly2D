@@ -51,8 +51,7 @@
 #include "../ifc/xml/vdomdocument.h"
 #include "../ifc/xml/vpatternconverter.h"
 
-Q_DECLARE_METATYPE(FlipHorizontal)
-Q_DECLARE_METATYPE(FlipVertical)
+Q_DECLARE_METATYPE(FlipAxis)
 
 namespace
 {
@@ -92,15 +91,15 @@ QString makePattern(const QString &version, const QString &pieceAttributes = QSt
 //---------------------------------------------------------------------------------------------------------------------
 // @brief  Gives a union tools element that uses the flipped copy of piece 13.
 // @return tools element text.
-QString makeUnionTool()
+QString makeUnionTool(const QString &flipAttributes)
 {
     const QString nodes = QStringLiteral("<unionPiece><nodes>"
                                          "<node idObject=\"7\" type=\"NodePoint\"/>"
                                          "<node idObject=\"8\" type=\"NodePoint\"/>"
                                          "<node idObject=\"9\" type=\"NodePoint\"/>"
                                          "</nodes></unionPiece>");
-    return QStringLiteral("<tools flipH1=\"left\" flipV1=\"up\" id=\"14\" indexD1=\"0\" indexD2=\"0\" "
-                          "type=\"union\">%1%1<children/></tools>").arg(nodes);
+    return QStringLiteral("<tools %1 id=\"14\" indexD1=\"0\" indexD2=\"0\" "
+                          "type=\"union\">%2%2<children/></tools>").arg(flipAttributes, nodes);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -122,14 +121,12 @@ bool writeFile(const QString &fileName, const QString &text)
 
 //---------------------------------------------------------------------------------------------------------------------
 // @brief  Makes flip settings.
-// @param  horizontal horizontal side.
-// @param  vertical vertical side.
+// @param  axis flip axis.
 // @return flip settings.
-PieceFlipData makeFlip(FlipHorizontal horizontal, FlipVertical vertical)
+PieceFlipData makeFlip(FlipAxis axis)
 {
     PieceFlipData flip;
-    flip.horizontal = horizontal;
-    flip.vertical = vertical;
+    flip.axis = axis;
     return flip;
 }
 
@@ -160,36 +157,33 @@ TST_FlipPiece::TST_FlipPiece(QObject *parent)
 //---------------------------------------------------------------------------------------------------------------------
 void TST_FlipPiece::flipAxes_data() const
 {
-    QTest::addColumn<FlipHorizontal>("horizontal");
-    QTest::addColumn<FlipVertical>("vertical");
+    QTest::addColumn<FlipAxis>("axis");
     QTest::addColumn<int>("count");
     QTest::addColumn<qreal>("first");
 
-    QTest::newRow("right") << FlipHorizontal::Right << FlipVertical::None << 1 << 110.0;
-    QTest::newRow("left") << FlipHorizontal::Left << FlipVertical::None << 1 << 10.0;
-    QTest::newRow("up") << FlipHorizontal::None << FlipVertical::Up << 1 << 20.0;
-    QTest::newRow("down") << FlipHorizontal::None << FlipVertical::Down << 1 << 70.0;
-    QTest::newRow("right and down") << FlipHorizontal::Right << FlipVertical::Down << 2 << 110.0;
-    QTest::newRow("none") << FlipHorizontal::None << FlipVertical::None << 0 << 0.0;
+    // Rectangle (10, 20, 100, 50): right edge x = 110, bottom edge y = 70.
+    QTest::newRow("horizontal") << FlipAxis::Horizontal << 1 << 110.0;
+    QTest::newRow("vertical") << FlipAxis::Vertical << 1 << 70.0;
+    QTest::newRow("both") << FlipAxis::Both << 2 << 110.0;
+    QTest::newRow("none") << FlipAxis::None << 0 << 0.0;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Checks that the flip lines are at the chosen edges of the bounding rectangle.
+// @brief  Checks that the flip lines are at the right edge and the bottom edge of the bounding rectangle.
 void TST_FlipPiece::flipAxes() const
 {
-    QFETCH(FlipHorizontal, horizontal);
-    QFETCH(FlipVertical, vertical);
+    QFETCH(FlipAxis, axis);
     QFETCH(int, count);
     QFETCH(qreal, first);
 
-    const QVector<QLineF> axes = FlipPieceTool::flipAxes(QRectF(10, 20, 100, 50), makeFlip(horizontal, vertical));
+    const QVector<QLineF> axes = FlipPieceTool::flipAxes(QRectF(10, 20, 100, 50), makeFlip(axis));
     QCOMPARE(axes.size(), count);
     if (count > 0)
     {
-        const QLineF axis = axes.first();
-        const bool isVerticalLine = qFuzzyCompare(axis.p1().x(), axis.p2().x());
-        QCOMPARE(isVerticalLine, horizontal != FlipHorizontal::None);
-        QCOMPARE(isVerticalLine ? axis.p1().x() : axis.p1().y(), first);
+        const QLineF line = axes.first();
+        const bool isVerticalLine = qFuzzyCompare(line.p1().x(), line.p2().x());
+        QCOMPARE(isVerticalLine, axis != FlipAxis::Vertical);
+        QCOMPARE(isVerticalLine ? line.p1().x() : line.p1().y(), first);
     }
     if (count > 1)
     {
@@ -201,29 +195,25 @@ void TST_FlipPiece::flipAxes() const
 //---------------------------------------------------------------------------------------------------------------------
 void TST_FlipPiece::flipTransform_data() const
 {
-    QTest::addColumn<FlipHorizontal>("horizontal");
-    QTest::addColumn<FlipVertical>("vertical");
+    QTest::addColumn<FlipAxis>("axis");
     QTest::addColumn<QPointF>("expected");
 
-    // Rectangle (0, 0, 100, 50); source point (30, 10).
-    QTest::newRow("right") << FlipHorizontal::Right << FlipVertical::None << QPointF(170, 10);
-    QTest::newRow("left") << FlipHorizontal::Left << FlipVertical::None << QPointF(-30, 10);
-    QTest::newRow("up") << FlipHorizontal::None << FlipVertical::Up << QPointF(30, -10);
-    QTest::newRow("down") << FlipHorizontal::None << FlipVertical::Down << QPointF(30, 90);
-    QTest::newRow("left and up") << FlipHorizontal::Left << FlipVertical::Up << QPointF(-30, -10);
-    QTest::newRow("none") << FlipHorizontal::None << FlipVertical::None << QPointF(30, 10);
+    // Rectangle (0, 0, 100, 50); source point (30, 10). The copy goes to the right, down, or both.
+    QTest::newRow("horizontal") << FlipAxis::Horizontal << QPointF(170, 10);
+    QTest::newRow("vertical") << FlipAxis::Vertical << QPointF(30, 90);
+    QTest::newRow("both") << FlipAxis::Both << QPointF(170, 90);
+    QTest::newRow("none") << FlipAxis::None << QPointF(30, 10);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 // @brief  Checks that the transform and the flip lines put a point at the same place.
 void TST_FlipPiece::flipTransform() const
 {
-    QFETCH(FlipHorizontal, horizontal);
-    QFETCH(FlipVertical, vertical);
+    QFETCH(FlipAxis, axis);
     QFETCH(QPointF, expected);
 
     const QRectF rect(0, 0, 100, 50);
-    const PieceFlipData flip = makeFlip(horizontal, vertical);
+    const PieceFlipData flip = makeFlip(axis);
     const QPointF source(30, 10);
     QCOMPARE(FlipPieceTool::flipTransform(rect, flip).map(source), expected);
 
@@ -240,10 +230,10 @@ void TST_FlipPiece::flipTransform() const
 // @brief  Checks that only one flip reverses the path direction.
 void TST_FlipPiece::reversesPath() const
 {
-    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipHorizontal::Right, FlipVertical::None)), true);
-    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipHorizontal::None, FlipVertical::Down)), true);
-    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipHorizontal::Left, FlipVertical::Up)), false);
-    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipHorizontal::None, FlipVertical::None)), false);
+    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipAxis::Horizontal)), true);
+    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipAxis::Vertical)), true);
+    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipAxis::Both)), false);
+    QCOMPARE(FlipPieceTool::reversesPath(makeFlip(FlipAxis::None)), false);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -252,12 +242,12 @@ void TST_FlipPiece::flipPointAcrossAxis() const
 {
     const QRectF rect(0, 0, 100, 50);
 
-    const QLineF right = FlipPieceTool::flipAxes(rect, makeFlip(FlipHorizontal::Right, FlipVertical::None)).first();
+    const QLineF right = FlipPieceTool::flipAxes(rect, makeFlip(FlipAxis::Horizontal)).first();
     const QPointF horizontal = VPointF::FlipPF(right, QPointF(30, 10));
     QCOMPARE(horizontal.x(), 170.0);
     QCOMPARE(horizontal.y(), 10.0);
 
-    const QLineF down = FlipPieceTool::flipAxes(rect, makeFlip(FlipHorizontal::None, FlipVertical::Down)).first();
+    const QLineF down = FlipPieceTool::flipAxes(rect, makeFlip(FlipAxis::Vertical)).first();
     const QPointF vertical = VPointF::FlipPF(down, QPointF(30, 10));
     QCOMPARE(vertical.x(), 30.0);
     QCOMPARE(vertical.y(), 90.0);
@@ -270,8 +260,7 @@ void TST_FlipPiece::flipArcKeepsRadius() const
     const VPointF center(30, 10, QStringLiteral("C"), 0, 0);
     const VArc arc(center, 20, 0, 90);
     const QRectF rect(0, 0, 100, 50);
-    const VArc flipped = arc.Flip(FlipPieceTool::flipAxes(rect, makeFlip(FlipHorizontal::Right,
-                                                                         FlipVertical::None)).first());
+    const VArc flipped = arc.Flip(FlipPieceTool::flipAxes(rect, makeFlip(FlipAxis::Horizontal)).first());
 
     QCOMPARE(flipped.GetCenter().x(), 170.0);
     QCOMPARE(flipped.GetCenter().y(), 10.0);
@@ -347,7 +336,7 @@ void TST_FlipPiece::flipLabelKeepsText() const
     const QSizeF size(20, 10);
 
     // One flip: the center (20, 15) maps to (180, 15). The angle changes sign.
-    const QTransform right = FlipPieceTool::flipTransform(rect, makeFlip(FlipHorizontal::Right, FlipVertical::None));
+    const QTransform right = FlipPieceTool::flipTransform(rect, makeFlip(FlipAxis::Horizontal));
     QPointF pos(10, 10);
     qreal angle = 0;
     FlipPieceTool::flipLabel(right, true, size, pos, angle);
@@ -359,7 +348,7 @@ void TST_FlipPiece::flipLabelKeepsText() const
     QCOMPARE(angle, -30.0);
 
     // Two flips: a 180 degree turn about the corner. The angle does not change.
-    const QTransform both = FlipPieceTool::flipTransform(rect, makeFlip(FlipHorizontal::Right, FlipVertical::Down));
+    const QTransform both = FlipPieceTool::flipTransform(rect, makeFlip(FlipAxis::Both));
     pos = QPointF(10, 10);
     angle = 0;
     FlipPieceTool::flipLabel(both, false, size, pos, angle);
@@ -372,7 +361,7 @@ void TST_FlipPiece::flipLabelKeepsText() const
 void TST_FlipPiece::flipGrainline() const
 {
     const QRectF rect(0, 0, 100, 50);
-    const QTransform right = FlipPieceTool::flipTransform(rect, makeFlip(FlipHorizontal::Right, FlipVertical::None));
+    const QTransform right = FlipPieceTool::flipTransform(rect, makeFlip(FlipAxis::Horizontal));
 
     QPointF pos(10, 10);
     qreal angle = 0;
@@ -380,7 +369,7 @@ void TST_FlipPiece::flipGrainline() const
     QCOMPARE(pos, QPointF(190, 10));
     QCOMPARE(angle, 180.0);
 
-    const QTransform down = FlipPieceTool::flipTransform(rect, makeFlip(FlipHorizontal::None, FlipVertical::Down));
+    const QTransform down = FlipPieceTool::flipTransform(rect, makeFlip(FlipAxis::Vertical));
     pos = QPointF(10, 10);
     angle = 90;
     FlipPieceTool::flipGrainline(down, 20, pos, angle);
@@ -392,18 +381,17 @@ void TST_FlipPiece::flipGrainline() const
 void TST_FlipPiece::foldLabelReadable_data() const
 {
     QTest::addColumn<QLineF>("fold");
-    QTest::addColumn<FlipHorizontal>("horizontal");
-    QTest::addColumn<FlipVertical>("vertical");
+    QTest::addColumn<FlipAxis>("axis");
     QTest::addColumn<QPointF>("center");
 
     // Square 400 x 400; arrow line 20 from the fold line, so the label center is 10 from it.
     const QLineF top(QPointF(0, 0), QPointF(400, 0));
     const QLineF left(QPointF(0, 400), QPointF(0, 0));
-    QTest::newRow("top fold, right") << top << FlipHorizontal::Right << FlipVertical::None << QPointF(600, 10);
-    QTest::newRow("top fold, down") << top << FlipHorizontal::None << FlipVertical::Down << QPointF(200, 790);
-    QTest::newRow("top fold, left and up") << top << FlipHorizontal::Left << FlipVertical::Up << QPointF(-200, -10);
-    QTest::newRow("left fold, right") << left << FlipHorizontal::Right << FlipVertical::None << QPointF(790, 200);
-    QTest::newRow("left fold, up") << left << FlipHorizontal::None << FlipVertical::Up << QPointF(10, -200);
+    QTest::newRow("top fold, horizontal") << top << FlipAxis::Horizontal << QPointF(600, 10);
+    QTest::newRow("top fold, vertical") << top << FlipAxis::Vertical << QPointF(200, 790);
+    QTest::newRow("top fold, both") << top << FlipAxis::Both << QPointF(600, 790);
+    QTest::newRow("left fold, horizontal") << left << FlipAxis::Horizontal << QPointF(790, 200);
+    QTest::newRow("left fold, vertical") << left << FlipAxis::Vertical << QPointF(10, 600);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -411,8 +399,7 @@ void TST_FlipPiece::foldLabelReadable_data() const
 void TST_FlipPiece::foldLabelReadable() const
 {
     QFETCH(QLineF, fold);
-    QFETCH(FlipHorizontal, horizontal);
-    QFETCH(FlipVertical, vertical);
+    QFETCH(FlipAxis, axis);
     QFETCH(QPointF, center);
 
     const QVector<QPointF> square{QPointF(0, 0), QPointF(200, 0), QPointF(400, 0), QPointF(400, 400),
@@ -420,7 +407,7 @@ void TST_FlipPiece::foldLabelReadable() const
     const pattern_piece::FoldLineGraphic graphic(fold, square, 160, 20, 5, 6);
     QVERIFY(!graphic.isNull());
 
-    const QTransform transform = FlipPieceTool::flipTransform(QRectF(0, 0, 400, 400), makeFlip(horizontal, vertical));
+    const QTransform transform = FlipPieceTool::flipTransform(QRectF(0, 0, 400, 400), makeFlip(axis));
     const pattern_piece::FoldLineGraphic flippedGraphic = graphic.mapped(transform);
     QVERIFY(!flippedGraphic.isNull());
     QVERIFY2(QLineF(flippedGraphic.labelCenter(), center).length() < 0.01,
@@ -442,7 +429,7 @@ void TST_FlipPiece::flippedPieceOneFlip() const
     const Unit unit = Unit::Cm;
     VContainer data(nullptr, &unit);
     VPiece piece = makePiece(data);
-    PieceFlipData flip = makeFlip(FlipHorizontal::Right, FlipVertical::None);
+    PieceFlipData flip = makeFlip(FlipAxis::Horizontal);
     flip.mx = 5;
     flip.my = 6;
     piece.setFlip(flip);
@@ -467,13 +454,13 @@ void TST_FlipPiece::flippedPieceOneFlip() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Checks a flipped copy with two flips: the path order does not change.
+// @brief  Checks a flipped copy with both flips: the path order does not change.
 void TST_FlipPiece::flippedPieceTwoFlips() const
 {
     const Unit unit = Unit::Cm;
     VContainer data(nullptr, &unit);
     VPiece piece = makePiece(data);
-    piece.setFlip(makeFlip(FlipHorizontal::Left, FlipVertical::Up));
+    piece.setFlip(makeFlip(FlipAxis::Both));
 
     VContainer flippedData(data);
     const VPiece flipped = FlipPieceTool::flippedPiece(piece, &data, flippedData);
@@ -481,8 +468,8 @@ void TST_FlipPiece::flippedPieceTwoFlips() const
     const quint32 second = piece.GetPath().at(1).GetId();
     QCOMPARE(flipped.GetPath().at(1).GetId(), second);
 
-    // Left edge x = 0, top edge y = 0: point B (0, 20) maps to (0, -20).
-    QCOMPARE(flippedData.GeometricObject<VPointF>(second)->toQPointF(), QPointF(0, -20));
+    // Right edge x = 15, bottom edge y = 20: point B (0, 20) maps to (30, 20).
+    QCOMPARE(flippedData.GeometricObject<VPointF>(second)->toQPointF(), QPointF(30, 20));
     QCOMPARE(data.GeometricObject<VPointF>(second)->toQPointF(), QPointF(0, 20));
 }
 
@@ -504,7 +491,7 @@ void TST_FlipPiece::flippedPieceInternalPathAndAnchor() const
 
     const quint32 anchor = data.AddGObject(new VPointF(3, 4, QStringLiteral("F"), 0, 0));
     piece.setAnchors(QVector<quint32>() << anchor);
-    piece.setFlip(makeFlip(FlipHorizontal::Right, FlipVertical::None));
+    piece.setFlip(makeFlip(FlipAxis::Horizontal));
 
     VContainer flippedData(data);
     const VPiece flipped = FlipPieceTool::flippedPiece(piece, &data, flippedData);
@@ -524,6 +511,53 @@ void TST_FlipPiece::flippedPieceInternalPathAndAnchor() const
 }
 
 //---------------------------------------------------------------------------------------------------------------------
+// @brief  Checks the XML values of the flip axis and the axis made from the two direction choices.
+void TST_FlipPiece::flipAxisStrings() const
+{
+    QCOMPARE(PieceFlipData::axisToString(FlipAxis::Horizontal), QStringLiteral("horizontal"));
+    QCOMPARE(PieceFlipData::axisToString(FlipAxis::Vertical), QStringLiteral("vertical"));
+    QCOMPARE(PieceFlipData::axisToString(FlipAxis::Both), QStringLiteral("both"));
+    QCOMPARE(PieceFlipData::axisToString(FlipAxis::None), QString());
+
+    QCOMPARE(PieceFlipData::stringToAxis(QStringLiteral("both")), FlipAxis::Both);
+    QCOMPARE(PieceFlipData::stringToAxis(QStringLiteral("right")), FlipAxis::None);
+    QCOMPARE(PieceFlipData::stringToAxis(QString()), FlipAxis::None);
+
+    QCOMPARE(PieceFlipData::makeAxis(true, false), FlipAxis::Horizontal);
+    QCOMPARE(PieceFlipData::makeAxis(false, true), FlipAxis::Vertical);
+    QCOMPARE(PieceFlipData::makeAxis(true, true), FlipAxis::Both);
+    QCOMPARE(PieceFlipData::makeAxis(false, false), FlipAxis::None);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Checks the flipped copy that Union uses: the axis comes from the union, not from the piece.
+void TST_FlipPiece::flippedInputForUnion() const
+{
+    const Unit unit = Unit::Cm;
+    VContainer data(nullptr, &unit);
+    const VPiece piece = makePiece(data);
+    QVERIFY(!piece.isFlipped());
+
+    VContainer flippedData(data);
+    const VPiece flipped = FlipPieceTool::flippedInput(piece, FlipAxis::Vertical, &data, flippedData);
+
+    const quint32 first = piece.GetPath().at(0).GetId();
+    const quint32 last = piece.GetPath().at(2).GetId();
+
+    // The bounding rectangle bottom edge is at y = 20, so point A (0, 0) maps to (0, 40).
+    QCOMPARE(flippedData.GeometricObject<VPointF>(first)->toQPointF(), QPointF(0, 40));
+    QCOMPARE(data.GeometricObject<VPointF>(first)->toQPointF(), QPointF(0, 0));
+    QCOMPARE(flipped.GetPath().at(0).GetId(), last);
+
+    // The dialog finds the edge on the same path order.
+    const VPiecePath dialogPath = FlipPieceTool::flippedMainPath(piece.GetPath(), FlipAxis::Vertical);
+    QCOMPARE(dialogPath.at(0).GetId(), flipped.GetPath().at(0).GetId());
+    const quint32 second = piece.GetPath().at(1).GetId();
+    QCOMPARE(dialogPath.Edge(last, second), flipped.GetPath().Edge(last, second));
+    QCOMPARE(FlipPieceTool::flippedMainPath(piece.GetPath(), FlipAxis::Both).at(0).GetId(), first);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
 void TST_FlipPiece::flipSchema_data() const
 {
     QTest::addColumn<QString>("attributes");
@@ -533,24 +567,35 @@ void TST_FlipPiece::flipSchema_data() const
 
     const QString positions = QStringLiteral("<data mx=\"1\" my=\"2\"/><patternInfo mx=\"3\" my=\"4\"/>"
                                              "<grainline mx=\"5\" my=\"6\"/>");
-    QTest::newRow("right") << QStringLiteral(" flip=\"true\"")
-                           << QStringLiteral("<flip horizontal=\"right\" mx=\"1\" my=\"1\">%1</flip>").arg(positions)
-                           << QString() << true;
-    QTest::newRow("down") << QStringLiteral(" flip=\"true\"")
-                          << QStringLiteral("<flip vertical=\"down\" mx=\"0\" my=\"0\"/>") << QString() << true;
-    QTest::newRow("left and up") << QStringLiteral(" flip=\"true\"")
-                                 << QStringLiteral("<flip horizontal=\"left\" vertical=\"up\"/>")
-                                 << QString() << true;
+    QTest::newRow("horizontal") << QStringLiteral(" flip=\"true\"")
+                                << QStringLiteral("<flip flipAxis=\"horizontal\" mx=\"1\" my=\"1\">%1</flip>")
+                                   .arg(positions)
+                                << QString() << true;
+    QTest::newRow("vertical") << QStringLiteral(" flip=\"true\"")
+                              << QStringLiteral("<flip flipAxis=\"vertical\" mx=\"0\" my=\"0\"/>")
+                              << QString() << true;
+    QTest::newRow("both") << QStringLiteral(" flip=\"true\"") << QStringLiteral("<flip flipAxis=\"both\"/>")
+                          << QString() << true;
     QTest::newRow("flip off") << QStringLiteral(" flip=\"false\"") << QString() << QString() << true;
-    QTest::newRow("unknown side") << QStringLiteral(" flip=\"true\"")
-                                  << QStringLiteral("<flip horizontal=\"diagonal\"/>") << QString() << false;
+    QTest::newRow("unknown axis") << QStringLiteral(" flip=\"true\"")
+                                  << QStringLiteral("<flip flipAxis=\"diagonal\"/>") << QString() << false;
+    QTest::newRow("missing axis") << QStringLiteral(" flip=\"true\"")
+                                  << QStringLiteral("<flip mx=\"0\" my=\"0\"/>") << QString() << false;
+    QTest::newRow("old side attribute") << QStringLiteral(" flip=\"true\"")
+                                        << QStringLiteral("<flip horizontal=\"right\"/>") << QString() << false;
     QTest::newRow("two flip elements") << QStringLiteral(" flip=\"true\"")
-                                       << QStringLiteral("<flip horizontal=\"right\"/><flip vertical=\"up\"/>")
+                                       << QStringLiteral("<flip flipAxis=\"horizontal\"/>"
+                                                         "<flip flipAxis=\"vertical\"/>")
                                        << QString() << false;
     QTest::newRow("empty flip attribute") << QStringLiteral(" flip=\"\"") << QString() << QString() << false;
     QTest::newRow("union with flipped copy") << QStringLiteral(" flip=\"true\"")
-                                             << QStringLiteral("<flip horizontal=\"left\" vertical=\"up\"/>")
-                                             << makeUnionTool() << true;
+                                             << QStringLiteral("<flip flipAxis=\"both\"/>")
+                                             << makeUnionTool(QStringLiteral("flipAxisD2=\"vertical\""))
+                                             << true;
+    QTest::newRow("union without flip") << QString() << QString() << makeUnionTool(QString()) << true;
+    QTest::newRow("union with unknown axis") << QString() << QString()
+                                             << makeUnionTool(QStringLiteral("flipAxisD2=\"up\""))
+                                             << false;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

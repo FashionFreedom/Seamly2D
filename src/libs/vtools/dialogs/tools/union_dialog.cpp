@@ -2,6 +2,8 @@
 //  @file   union_dialog.cpp
 //  @author Douglas S Caskey
 //  @date   Dec 27, 2022
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2024 Seamly, LLC
@@ -58,6 +60,7 @@
 #include "../vpatterndb/vpiecenode.h"
 #include "dialogtool.h"
 #include "ui_union_dialog.h"
+#include "../../tools/flip_piece_tool.h"
 
 //---------------------------------------------------------------------------------------------------------------------
 /**
@@ -72,6 +75,8 @@ UnionDialog::UnionDialog(const VContainer *data, const quint32 &toolId, QWidget 
     , piece2_Index(0)
     , d1(NULL_ID)
     , d2(NULL_ID)
+    , flip1(FlipAxis::None)
+    , flip2(FlipAxis::None)
     , numberD(0)
     , numberP(0)
     , p1(NULL_ID)
@@ -107,11 +112,11 @@ void UnionDialog::ChosenObject(quint32 id, const SceneObject &type)
 {
     if (numberD == 0)
     {
-        chosenPiece(id, type, d1, piece1_Index);
+        chosenPiece(id, type, d1, piece1_Index, flip1);
     }
     else
     {
-        chosenPiece(id, type, d2, piece2_Index);
+        chosenPiece(id, type, d2, piece2_Index, flip2);
     }
 }
 
@@ -157,18 +162,26 @@ bool UnionDialog::isPieceValid(const quint32 &pieceId) const
  * @param type type selected object
  * @param pieceId id of piece
  * @param index index of edge
+ * @param flip receives the flip axis if the user chooses the flipped copy of a piece; FlipAxis::None otherwise.
  */
 void UnionDialog::chosenPiece(const quint32 &id, const SceneObject &type, quint32 &pieceId,
-                                       int &index)
+                                       int &index, FlipAxis &flip)
 {
     if (pieceId == NULL_ID)
     {
-        if (type == SceneObject::Piece)
+        // Flip Piece: the flipped copy of a piece can be one input. Only one input can be a flipped copy.
+        if (type == SceneObject::FlippedPiece && flip1 != FlipAxis::None)
+        {
+            emit ToolTip(tr("Only one piece can be a flipped copy"));
+            return;
+        }
+        if (type == SceneObject::Piece || type == SceneObject::FlippedPiece)
         {
             m_beep->play();
             if (isPieceValid(id))
             {
                 pieceId = id;
+                flip = type == SceneObject::FlippedPiece ? data->GetPiece(id).getFlip().axis : FlipAxis::None;
                 emit ToolTip(tr("Select the first point"));
                 return;
             }
@@ -200,11 +213,12 @@ void UnionDialog::chosenPiece(const quint32 &id, const SceneObject &type, quint3
                 emit ToolTip(tr("Select a unique point"));
                 return;
             }
-            VPiece piece = data->GetPiece(pieceId);
-            if (piece.GetPath().OnEdge(p1, id))
+            // Flip Piece: for a flipped copy, find the edge on the flipped path, which can be in reverse order.
+            const VPiecePath path = FlipPieceTool::flippedMainPath(data->GetPiece(pieceId).GetPath(), flip);
+            if (path.OnEdge(p1, id))
             {
                 p2 = id;
-                index = piece.GetPath().Edge(p1, p2);
+                index = path.Edge(p1, p2);
                 ++numberD;
                 if (numberD > 1)
                 {

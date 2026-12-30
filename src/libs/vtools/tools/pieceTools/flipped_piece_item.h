@@ -36,6 +36,7 @@
 #include <QGraphicsPathItem>
 #include <QObject>
 #include <QPainterPath>
+#include <QPair>
 #include <QPen>
 #include <QPoint>
 #include <QPointF>
@@ -44,6 +45,7 @@
 #include <QtGlobal>
 
 #include "../vmisc/def.h"
+#include "../vwidgets/vscenepoint.h"
 
 class QFont;
 class QGraphicsSimpleTextItem;
@@ -81,6 +83,31 @@ struct FlippedPiecePens
     QBrush foldLabel;
 };
 
+class FlippedPieceItem;
+
+/**
+ * @brief The FlippedNodeItem class shows one main path point of the flipped copy. A click chooses the node, as a
+ *        click on a node point of a piece does, so tools such as Union can use the copy.
+ */
+class FlippedNodeItem : public VScenePoint
+{
+public:
+                            FlippedNodeItem(FlippedPieceItem *owner, quint32 nodeId);
+    virtual                ~FlippedNodeItem() = default;
+
+    void                    setNodeId(quint32 nodeId);
+
+protected:
+    virtual void            mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+    virtual void            mouseReleaseEvent(QGraphicsSceneMouseEvent *event) override;
+
+private:
+    Q_DISABLE_COPY(FlippedNodeItem)
+
+    FlippedPieceItem       *m_owner;
+    quint32                 m_nodeId;
+};
+
 /**
  * @brief The FlippedPieceItem class shows the flipped copy of a piece.
  *
@@ -100,6 +127,9 @@ public:
     void                    setFoldLabel(const pattern_piece::FoldLineGraphic &graphic, const QFont &base);
     void                    setInternalPaths(const QVector<QPainterPath> &paths);
     void                    setInternalPathPens(const QVector<QPen> &pens);
+    void                    setPieceId(quint32 pieceId);
+    void                    setNodes(const QVector<QPair<quint32, QPointF>> &nodes);
+    void                    chooseNode(quint32 nodeId);
 
     VTextGraphicsItem      *pieceLabel() const;
     VTextGraphicsItem      *patternLabel() const;
@@ -114,7 +144,7 @@ public:
 signals:
     void                    itemMoved(const QPointF &pos);
     void                    menuRequested(const QPoint &screenPos);
-    void                    itemSelected();
+    void                    chosenTool(quint32 id, SceneObject type);
 
 protected:
     virtual void            mousePressEvent(QGraphicsSceneMouseEvent *event) override;
@@ -132,6 +162,8 @@ private:
     QGraphicsPathItem      *m_foldArrowHeads;
     QGraphicsSimpleTextItem *m_foldLabel;
     QVector<QGraphicsPathItem *> m_internalPaths;
+    QVector<FlippedNodeItem *> m_nodes;
+    quint32                 m_pieceId;
     VTextGraphicsItem      *m_pieceLabel;
     VTextGraphicsItem      *m_patternLabel;
     VGrainlineItem         *m_grainline;

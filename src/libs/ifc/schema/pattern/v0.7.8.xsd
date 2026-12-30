@@ -539,10 +539,7 @@
                           <xs:attribute name="type" type="xs:string"/>
                           <xs:attribute name="indexD1" type="xs:unsignedInt"/>
                           <xs:attribute name="indexD2" type="xs:unsignedInt"/>
-                          <xs:attribute name="flipH1" type="flipHorizontalSides"/>
-                          <xs:attribute name="flipV1" type="flipVerticalSides"/>
-                          <xs:attribute name="flipH2" type="flipHorizontalSides"/>
-                          <xs:attribute name="flipV2" type="flipVerticalSides"/>
+                          <xs:attribute name="flipAxisD2" type="flipAxisType"/>
                           <xs:attribute name="inUse" type="xs:boolean"/>
                         </xs:complexType>
                       </xs:element>
@@ -694,8 +691,7 @@
                                 <xs:element name="patternInfo" type="flipPosition" minOccurs="0" maxOccurs="1"/>
                                 <xs:element name="grainline" type="flipPosition" minOccurs="0" maxOccurs="1"/>
                               </xs:sequence>
-                              <xs:attribute name="horizontal" type="flipHorizontalSides"/>
-                              <xs:attribute name="vertical" type="flipVerticalSides"/>
+                              <xs:attribute name="flipAxis" type="flipAxisType" use="required"/>
                               <xs:attribute name="mx" type="xs:double"/>
                               <xs:attribute name="my" type="xs:double"/>
                             </xs:complexType>
@@ -1092,16 +1088,11 @@
       <xs:enumeration value="end"/>
     </xs:restriction>
   </xs:simpleType>
-  <xs:simpleType name="flipHorizontalSides">
+  <xs:simpleType name="flipAxisType">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="right"/>
-      <xs:enumeration value="left"/>
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:simpleType name="flipVerticalSides">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="up"/>
-      <xs:enumeration value="down"/>
+      <xs:enumeration value="horizontal"/>
+      <xs:enumeration value="vertical"/>
+      <xs:enumeration value="both"/>
     </xs:restriction>
   </xs:simpleType>
   <xs:complexType name="flipPosition">

@@ -33,16 +33,14 @@
 
 namespace
 {
-const QString sideRight = QStringLiteral("right");
-const QString sideLeft  = QStringLiteral("left");
-const QString sideUp    = QStringLiteral("up");
-const QString sideDown  = QStringLiteral("down");
+const QString axisHorizontal = QStringLiteral("horizontal");
+const QString axisVertical   = QStringLiteral("vertical");
+const QString axisBoth       = QStringLiteral("both");
 }
 
 //---------------------------------------------------------------------------------------------------------------------
 PieceFlipData::PieceFlipData()
-    : horizontal(FlipHorizontal::None)
-    , vertical(FlipVertical::None)
+    : axis(FlipAxis::None)
     , mx(0)
     , my(0)
     , pieceLabelPos()
@@ -52,37 +50,56 @@ PieceFlipData::PieceFlipData()
 
 //---------------------------------------------------------------------------------------------------------------------
 // @brief  Tells if the piece has a flipped copy.
-// @return true if a horizontal or a vertical side is set.
+// @return true if an axis is set.
 bool PieceFlipData::isOn() const
 {
-    return horizontal != FlipHorizontal::None || vertical != FlipVertical::None;
+    return axis != FlipAxis::None;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Compares the sides only.
+// @brief  Compares the axis only.
 // @param  other flip data to compare.
-// @return true if both have the same horizontal and vertical sides.
-bool PieceFlipData::hasSameSides(const PieceFlipData &other) const
+// @return true if both have the same axis.
+bool PieceFlipData::hasSameAxis(const PieceFlipData &other) const
 {
-    return horizontal == other.horizontal && vertical == other.vertical;
+    return axis == other.axis;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Converts a horizontal side to its XML value.
-// @param  side horizontal side.
-// @return "right", "left", or an empty string for no horizontal flip.
-QString PieceFlipData::horizontalToString(FlipHorizontal side)
+// @brief  Tells if the copy flips across the right edge.
+// @return true for a horizontal flip or both.
+bool PieceFlipData::hasHorizontal() const
+{
+    return axis == FlipAxis::Horizontal || axis == FlipAxis::Both;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Tells if the copy flips across the bottom edge.
+// @return true for a vertical flip or both.
+bool PieceFlipData::hasVertical() const
+{
+    return axis == FlipAxis::Vertical || axis == FlipAxis::Both;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Converts an axis to its XML value.
+// @param  axis flip axis.
+// @return "horizontal", "vertical", "both", or an empty string for no flip.
+QString PieceFlipData::axisToString(FlipAxis axis)
 {
     QString value;
-    switch (side)
+    switch (axis)
     {
-        case FlipHorizontal::Right:
-            value = sideRight;
+        case FlipAxis::Horizontal:
+            value = axisHorizontal;
             break;
-        case FlipHorizontal::Left:
-            value = sideLeft;
+        case FlipAxis::Vertical:
+            value = axisVertical;
             break;
-        case FlipHorizontal::None:
+        case FlipAxis::Both:
+            value = axisBoth;
+            break;
+        case FlipAxis::None:
         default:
             break;
     }
@@ -90,59 +107,46 @@ QString PieceFlipData::horizontalToString(FlipHorizontal side)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Converts an XML value to a horizontal side.
-// @param  value "right" or "left".
-// @return horizontal side; FlipHorizontal::None for any other value.
-FlipHorizontal PieceFlipData::stringToHorizontal(const QString &value)
+// @brief  Converts an XML value to an axis.
+// @param  value "horizontal", "vertical", or "both".
+// @return flip axis; FlipAxis::None for any other value.
+FlipAxis PieceFlipData::stringToAxis(const QString &value)
 {
-    FlipHorizontal side = FlipHorizontal::None;
-    if (value == sideRight)
+    FlipAxis axis = FlipAxis::None;
+    if (value == axisHorizontal)
     {
-        side = FlipHorizontal::Right;
+        axis = FlipAxis::Horizontal;
     }
-    else if (value == sideLeft)
+    else if (value == axisVertical)
     {
-        side = FlipHorizontal::Left;
+        axis = FlipAxis::Vertical;
     }
-    return side;
+    else if (value == axisBoth)
+    {
+        axis = FlipAxis::Both;
+    }
+    return axis;
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-// @brief  Converts a vertical side to its XML value.
-// @param  side vertical side.
-// @return "up", "down", or an empty string for no vertical flip.
-QString PieceFlipData::verticalToString(FlipVertical side)
+// @brief  Makes an axis from the two direction choices.
+// @param  horizontal true to flip across the right edge.
+// @param  vertical true to flip across the bottom edge.
+// @return flip axis; FlipAxis::None if neither is set.
+FlipAxis PieceFlipData::makeAxis(bool horizontal, bool vertical)
 {
-    QString value;
-    switch (side)
+    FlipAxis axis = FlipAxis::None;
+    if (horizontal && vertical)
     {
-        case FlipVertical::Up:
-            value = sideUp;
-            break;
-        case FlipVertical::Down:
-            value = sideDown;
-            break;
-        case FlipVertical::None:
-        default:
-            break;
+        axis = FlipAxis::Both;
     }
-    return value;
-}
-
-//---------------------------------------------------------------------------------------------------------------------
-// @brief  Converts an XML value to a vertical side.
-// @param  value "up" or "down".
-// @return vertical side; FlipVertical::None for any other value.
-FlipVertical PieceFlipData::stringToVertical(const QString &value)
-{
-    FlipVertical side = FlipVertical::None;
-    if (value == sideUp)
+    else if (horizontal)
     {
-        side = FlipVertical::Up;
+        axis = FlipAxis::Horizontal;
     }
-    else if (value == sideDown)
+    else if (vertical)
     {
-        side = FlipVertical::Down;
+        axis = FlipAxis::Vertical;
     }
-    return side;
+    return axis;
 }

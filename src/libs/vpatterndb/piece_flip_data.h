@@ -44,15 +44,15 @@ struct PieceFlipData
     PieceFlipData();
 
     bool isOn() const;
-    bool hasSameSides(const PieceFlipData &other) const;
+    bool hasSameAxis(const PieceFlipData &other) const;
+    bool hasHorizontal() const;
+    bool hasVertical() const;
 
-    static QString        horizontalToString(FlipHorizontal side);
-    static FlipHorizontal stringToHorizontal(const QString &value);
-    static QString        verticalToString(FlipVertical side);
-    static FlipVertical   stringToVertical(const QString &value);
+    static QString  axisToString(FlipAxis axis);
+    static FlipAxis stringToAxis(const QString &value);
+    static FlipAxis makeAxis(bool horizontal, bool vertical);
 
-    FlipHorizontal horizontal;      ///< Right or left side, or no horizontal flip.
-    FlipVertical   vertical;        ///< Up or down side, or no vertical flip.
+    FlipAxis       axis;            ///< Horizontal (to the right), vertical (down), both, or no flip.
     qreal          mx;              ///< Position of the flipped copy, in pixels.
     qreal          my;              ///< Position of the flipped copy, in pixels.
     QPointF        pieceLabelPos;   ///< Unpinned piece label position on the copy.

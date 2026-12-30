@@ -2,6 +2,8 @@
  **  @file   union_tool.h
  **  @author Douglas S Caskey
  **  @date   Dec 27, 2022
+ **  @author slspencer
+ **  @date   29 December, 2026
  **
  **  @copyright
  **  Copyright (C) 2017 - 2022 Seamly, LLC
@@ -83,7 +85,8 @@ struct UnionToolInitData
           data(nullptr),
           parse(Document::FullParse),
           typeCreation(Source::FromFile),
-          retainPieces(false)
+          retainPieces(false),
+          piece2Flip(FlipAxis::None)
     {}
 
     quint32 piece1_Id;
@@ -96,6 +99,7 @@ struct UnionToolInitData
     Document parse;
     Source typeCreation;
     bool retainPieces;
+    FlipAxis piece2Flip; // Flip Piece: flip axis if the second piece is a flipped copy.
 };
 
 /**
@@ -116,6 +120,7 @@ public:
     static const QString TagChild;
     static const QString AttrIndexD1;
     static const QString AttrIndexD2;
+    static const QString AttrFlipAxisD2;
     static const QString AttrIdObject;
     static const QString AttrNodeType;
     static const QString NodeTypeContour;
@@ -146,6 +151,7 @@ private:
     quint32 piece2_Id;    /** @brief d2 second detail id. */
     quint32 piece1_Index; /** @brief piece1_Index index edge in first detail. */
     quint32 piece2_Index; /** @brief piece2_Index index edge in second detail. */
+    FlipAxis piece2Flip;  /** @brief piece2Flip Flip Piece: flip axis if the second piece is a flipped copy. */
 
     UnionTool(quint32 id, const UnionToolInitData &initData, QObject *parent = nullptr);
 
