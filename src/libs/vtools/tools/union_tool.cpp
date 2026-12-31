@@ -1054,18 +1054,38 @@ void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &pie
     QVector<quint32> children;
     VPiecePath newPath;
     const int piece1_Pt1_Index = piece1.GetPath().indexOfNode(pRotate);
+
+    // Flip Piece: the joined edges can have different lengths. The part of the longer edge that stays open keeps the
+    // seam allowance width of its own piece along its whole length. Without this the width changes along the part.
+    VPieceNode piece1EdgeStart;
+    VPieceNode piece1EdgeEnd;
+    piece1.GetPath().NodeOnEdge(initData.piece1_Index, piece1EdgeStart, piece1EdgeEnd);
+    VPieceNode piece2EdgeStart;
+    VPieceNode piece2EdgeEnd;
+    piece2.GetPath().NodeOnEdge(initData.piece2_Index, piece2EdgeStart, piece2EdgeEnd);
+    const QPointF edge1Start = static_cast<QPointF>(*initData.data->GeometricObject<VPointF>(piece1EdgeStart.GetId()));
+    const QPointF edge1End = static_cast<QPointF>(*initData.data->GeometricObject<VPointF>(piece1EdgeEnd.GetId()));
+    const QPointF edge2Start = static_cast<QPointF>(*source2->GeometricObject<VPointF>(piece2EdgeStart.GetId()));
+    const QPointF edge2End = static_cast<QPointF>(*source2->GeometricObject<VPointF>(piece2EdgeEnd.GetId()));
+    const qreal length1 = QLineF(edge1Start, edge1End).length();
+    const qreal length2 = QLineF(edge2Start, edge2End).length();
+    const bool piece1Longer = length1 - length2 > 0.1;
+    const bool piece2Longer = length2 - length1 > 0.1;
+
     do
     {
-        AddNodeToNewPath(initData, initData.data, newPath, piece1Path.at(i), id, children, blockName);
+        VPieceNode node1 = piece1Path.at(i);
+        if (piece2Longer && node1.GetId() == piece1EdgeEnd.GetId())
+        {
+            node1.setBeforeSAFormula(piece2EdgeStart.GetFormulaSAAfter());
+        }
+        AddNodeToNewPath(initData, initData.data, newPath, node1, id, children, blockName);
         ++i;
         if (i > piece1_Pt1_Index && piece2Points < piece2NodeCount-1)
         {
-            // The first node of piece 2 on the joined edge is not added, so the segment that leaves the join must
-            // use the seam allowance width after that node. The width after the first node of piece 1 belongs to
-            // the joined edge, which can be 0.
-            VPieceNode piece2EdgeStart;
-            VPieceNode piece2EdgeEnd;
-            piece2.GetPath().NodeOnEdge(initData.piece2_Index, piece2EdgeStart, piece2EdgeEnd);
+            // Flip Piece: the first node of piece 2 on the joined edge is not added, so the segment that leaves
+            // the join must use the seam allowance width after that node. The width after the first node of
+            // piece 1 belongs to the joined edge, which can be 0.
             newPath[newPath.nodeCount() - 1].setAfterSAFormula(piece2EdgeEnd.GetFormulaSAAfter());
 
             qint32 j = 0;
@@ -1076,7 +1096,12 @@ void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &pie
                 {
                     j=0;
                 }
-                AddNodeToNewPath(initData, source2, newPath, piece2Path.at(j), id, children, blockName, dx, dy,
+                VPieceNode node2 = piece2Path.at(j);
+                if (piece1Longer && node2.GetId() == piece2EdgeStart.GetId())
+                {
+                    node2.setAfterSAFormula(piece1EdgeEnd.GetFormulaSABefore());
+                }
+                AddNodeToNewPath(initData, source2, newPath, node2, id, children, blockName, dx, dy,
                                  pRotate, angle);
                 ++piece2Points;
                 ++j;
