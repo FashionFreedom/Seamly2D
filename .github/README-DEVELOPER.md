@@ -98,6 +98,25 @@ Applies to new and edited cpp source code going forward (as of 2026/06/09)
 * For icons and pixmaps use an svg, unless the svg contains text, in which case use a png to avoid missing font issues for the user.
 * Images imported into a pattern can be in either png, jpg, or bmp format, and are stored in the pattern file as a bytearray.
 
+## Translations
+
+* Use `QCoreApplication::translate()` instead of `tr()`, where the first argument is the exact class name, as a string literal. Example: `QCoreApplication::translate("MoveOperationLabel", "text")`
+
+* `Q_OBJECT` rule: keep `Q_OBJECT` only if the class needs it for signals, slots, `Q_PROPERTY`, `Q_INVOKABLE`, or `qobject_cast`. Remove it if only `tr()` needed it.
+
+* Run `lupdate-pro` before pushing your branch to origin and before building locally.
+
+  * Windows example
+
+    ```powershell
+    # Qt bin directory should be in PATH
+    lupdate-pro.exe -noobsolete -locations none share\translations\translations.pro
+    lupdate-pro.exe -noobsolete share\translations\measurements.pro
+    ```
+
+  * Run the commands from the repository root. The `.pro` paths are relative to it.
+  * Run from "x64 Native Tools Command Prompt for VS", or run `vcvars64.bat` first. `lupdate-pro` needs `cl.exe` on `PATH`.
+
 ---
 
 ## Install Build tools
@@ -125,6 +144,7 @@ Applies to new and edited cpp source code going forward (as of 2026/06/09)
 #### ... on Linux
 
 * Install Qt/QtCreator from Qt unified installer (see above), Or install Qt from https://github.com/miurahr/aqtinstallor and QtCreator from https://wiki.qt.io/VendorPackages.
+
 * Install Additional libraries
 
   * gnu compiler
@@ -140,6 +160,8 @@ sudo apt install -y build-essential git poppler-utils \
 ```
 
 * Build and install:
+
+(Remember to run lupdate-pro before building)
 
 ```bash
 qmake
