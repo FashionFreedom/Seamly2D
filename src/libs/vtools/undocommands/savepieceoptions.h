@@ -2,6 +2,8 @@
 //  @file   savepieceoptions.h
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   31 Dec, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2023 Seamly, LLC
@@ -58,6 +60,9 @@
 
 class SavePieceOptions : public VUndoCommand
 {
+    // Q_OBJECT lets lupdate and tr() find the translation context for SavePieceOptions.
+    Q_OBJECT
+
 public:
                   SavePieceOptions(const VPiece &oldPiece, const VPiece &newPiece, VAbstractPattern *doc,
                                    quint32 id, QUndoCommand *parent = nullptr);

@@ -31,6 +31,9 @@ class QGraphicsScene;
 
 class ShowPointName : public VUndoCommand
 {
+    // Q_OBJECT lets lupdate and tr() find the translation context for ShowPointName.
+    Q_OBJECT
+
 public:
                     ShowPointName(VAbstractPattern *doc, quint32 id, bool visible, QUndoCommand *parent = nullptr);
     virtual        ~ShowPointName()=default;
