@@ -5468,7 +5468,6 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
         <translation>
             <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
-            <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
         </translation>
     </message>
     <message>
@@ -5479,7 +5478,6 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
         <translation>
             <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilir.</numerusform>
-            <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilirler.</numerusform>
         </translation>
     </message>
     <message>

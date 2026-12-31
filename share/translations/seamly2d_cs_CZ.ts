@@ -5451,6 +5451,10 @@ Program je poskytován TAK, JAK JE, BEZ JAKÉKOLI ZÁRUKY, VČETNĚ ZÁRUKY DESI
         <translation>Opravdu chcete přesunout &apos;%1&apos; do koše?</translation>
     </message>
     <message>
+        <source>Delete Failed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Could not move &apos;%1&apos; to the trash. It may be locked by the active session.</source>
         <translation>Soubor &apos;%1&apos; se nepodařilo přesunout do koše. Může být uzamčen aktivní relací.</translation>
     </message>

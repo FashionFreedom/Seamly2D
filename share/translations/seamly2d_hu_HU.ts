@@ -5467,7 +5467,6 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
         <translation>
             <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
-            <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
         </translation>
     </message>
     <message>
@@ -5478,7 +5477,6 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
         <translation>
             <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja.</numerusform>
-            <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja őket.</numerusform>
         </translation>
     </message>
     <message>
