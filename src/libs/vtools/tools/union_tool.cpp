@@ -209,7 +209,8 @@ QVector<CustomSARecord> GetPiece2CSAPaths(VAbstractPattern *doc, quint32 id)
 }
 
 //---------------------------------------------------------------------------------------------------------------------
-QVector<quint32> GetPiece2InternalPaths(VAbstractPattern *doc, quint32 id)
+// Flip Piece: reads the internal paths of one piece of a union; piece is 1 or 2.
+QVector<quint32> getPieceInternalPaths(int piece, VAbstractPattern *doc, quint32 id)
 {
     const QDomElement tool = doc->elementById(id, VAbstractPattern::TagTools);
     if (tool.isNull())
@@ -222,7 +223,7 @@ QVector<quint32> GetPiece2InternalPaths(VAbstractPattern *doc, quint32 id)
     for (qint32 i = 0; i < nodesList.size(); ++i)
     {
         const QDomElement element = nodesList.at(i).toElement();
-        if (!element.isNull() && element.tagName() == UnionTool::TagUnionPiece && i+1 == 2)
+        if (!element.isNull() && element.tagName() == UnionTool::TagUnionPiece && i+1 == piece)
         {
             const QDomNodeList pieceList = element.childNodes();
             for (qint32 j = 0; j < pieceList.size(); ++j)
@@ -237,6 +238,12 @@ QVector<quint32> GetPiece2InternalPaths(VAbstractPattern *doc, quint32 id)
     }
 
     return QVector<quint32>();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+QVector<quint32> GetPiece2InternalPaths(VAbstractPattern *doc, quint32 id)
+{
+    return getPieceInternalPaths(2, doc, id);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -1157,13 +1164,16 @@ void CreateUnitedInternalPaths(VPiece &newPiece, const VPiece &piece1, const VPi
                                quint32 id, const QString &blockName, const UnionToolInitData &initData, qreal dx,
                                qreal dy, quint32 pRotate, qreal angle)
 {
-    for (int i = 0; i < piece1.getInternalPaths().size(); ++i)
-    {
-        newPiece.getInternalPaths().append(piece1.getInternalPaths().at(i));
-    }
+    // Flip Piece: copy the internal paths of piece 1 as for piece 2, with no move. One path item has one parent,
+    // so a shared path would leave the original piece and show only in the union piece.
+    QVector<quint32> piece1Children;
+    createUnionInternalPaths(newPiece, piece1, initData.data, piece1Children, id, blockName, initData, 0, 0, NULL_ID,
+                             0);
 
+    // The children of piece 2 come first; the children of piece 1 follow. Update reads them in this order.
     QVector<quint32> children;
     createUnionInternalPaths(newPiece, piece2, source2, children, id, blockName, initData, dx, dy, pRotate, angle);
+    children += piece1Children;
 
     SaveInternalPathsChildren(initData.doc, id, children);
 }
@@ -1279,7 +1289,7 @@ void UpdateUnitedNodes(quint32 id, const UnionToolInitData &initData, const VPie
 
 //---------------------------------------------------------------------------------------------------------------------
 void createUnionPaths(const UnionToolInitData &initData, const VContainer *source, qreal dx, qreal dy, quint32 pRotate,
-                             qreal angle, const QVector<quint32> &records, QVector<quint32> children)
+                             qreal angle, const QVector<quint32> &records, QVector<quint32> &children)
 {
     for (int i=0; i < records.size(); ++i)
     {
@@ -1311,7 +1321,8 @@ void updateUnionCSA(quint32 id, const UnionToolInitData &initData, const VContai
     {
         idRecords.append(records.at(i).path);
     }
-    createUnionPaths(initData, source, dx, dy, pRotate, angle, idRecords, GetCSAChildren(initData.doc, id));
+    QVector<quint32> children = GetCSAChildren(initData.doc, id);
+    createUnionPaths(initData, source, dx, dy, pRotate, angle, idRecords, children);
 }
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -1319,7 +1330,16 @@ void updateUnionInternalPaths(quint32 id, const UnionToolInitData &initData, con
                               qreal dx, qreal dy,
                                      quint32 pRotate, qreal angle, const QVector<quint32> &records)
 {
-    createUnionPaths(initData, source, dx, dy, pRotate, angle, records, getInternalPathsChildren(initData.doc, id));
+    QVector<quint32> children = getInternalPathsChildren(initData.doc, id);
+    createUnionPaths(initData, source, dx, dy, pRotate, angle, records, children);
+
+    // Flip Piece: the children of piece 1 follow those of piece 2. A union saved before the paths of piece 1 were
+    // copied has none left, so piece 1 keeps its shared paths.
+    if (!children.isEmpty())
+    {
+        createUnionPaths(initData, initData.data, 0, 0, NULL_ID, 0, getPieceInternalPaths(1, initData.doc, id),
+                         children);
+    }
 }
 
 //---------------------------------------------------------------------------------------------------------------------
