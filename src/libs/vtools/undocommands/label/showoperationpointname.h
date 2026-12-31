@@ -32,6 +32,9 @@
 
  class ShowOperationPointName : public VUndoCommand
  {
+     // Q_OBJECT lets lupdate and tr() find the translation context for ShowOperationPointName.
+     Q_OBJECT
+
  public:
                      ShowOperationPointName(VAbstractPattern *doc, quint32 idTool, quint32 idPoint,
                                             bool visible, QUndoCommand *parent = nullptr);
