@@ -76,7 +76,7 @@ QStyle::StandardPixmap standardPixmap(QMessageBox::Icon icon)
 //---------------------------------------------------------------------------------------------------------------------
 /// @brief ErrorMessageDialog shows all of an error message, in a scroll area.
 ///
-/// The first line of the message shows as the error type, next to the icon. The scroll area shows all of the message.
+/// The first line of the message shows as the error type, next to the icon. The error type is cut to 60 characters. The scroll area shows all of the message.
 /// The dialog opens at half the width and half the height of the main window. The user can save the message to a
 /// text file.
 ///
@@ -103,7 +103,14 @@ ErrorMessageDialog::ErrorMessageDialog(QMessageBox::Icon icon, const QString& ti
         icon_label->setPixmap(style()->standardIcon(standardPixmap(icon), nullptr, this).pixmap(icon_size, icon_size));
         type_layout->addWidget(icon_label, 0, Qt::AlignTop);
     }
-    auto* type_label = new QLabel(message.section(QLatin1Char('\n'), 0, 0).trimmed(), this);
+    // Truncate the error type to 60 characters. The scroll area shows all of the message.
+    const int max_type_length = 60;
+    QString type_text = message.section(QLatin1Char('\n'), 0, 0).trimmed();
+    if (type_text.length() > max_type_length)
+    {
+        type_text = type_text.left(max_type_length).trimmed() + QChar(0x2026);
+    }
+    auto* type_label = new QLabel(type_text, this);
     type_label->setTextFormat(Qt::PlainText);
     type_label->setWordWrap(true);
     type_layout->addWidget(type_label, 1);

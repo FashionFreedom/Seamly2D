@@ -1646,11 +1646,11 @@ p, li { white-space: pre-wrap; }
         <translation>Peças organizadas: %1 de %2</translation>
     </message>
     <message>
-        <source>Could not prepare data for creating the Layout Image.</source>
+        <source>Could not prepare data for creating the Layout.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout. To create a Layout large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7388,16 +7388,16 @@ Pressione Enter para adicioná-lo temporariamente à lista.</translation>
         <translation>Não foi possível abrir a impressora %1</translation>
     </message>
     <message>
+        <source>Could not prepare data for creating the Layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout. To create a Layout large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
         <translation>Para visualizar um documento com várias páginas, todas as folhas devem ter o mesmo tamanho.</translation>
-    </message>
-    <message>
-        <source>Could not prepare data for creating the Layout Image.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are larger than the paper size you selected for the Layout Image. To create a Layout Image large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout Image to a tiled PDF file or other file format for printing or other usage.</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For printing multipages document all sheet should have the same size.</source>
