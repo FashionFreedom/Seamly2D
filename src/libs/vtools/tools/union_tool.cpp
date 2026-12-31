@@ -1060,6 +1060,14 @@ void CreateUnitedNodes(VPiece &newPiece, const VPiece &piece1, const VPiece &pie
         ++i;
         if (i > piece1_Pt1_Index && piece2Points < piece2NodeCount-1)
         {
+            // The first node of piece 2 on the joined edge is not added, so the segment that leaves the join must
+            // use the seam allowance width after that node. The width after the first node of piece 1 belongs to
+            // the joined edge, which can be 0.
+            VPieceNode piece2EdgeStart;
+            VPieceNode piece2EdgeEnd;
+            piece2.GetPath().NodeOnEdge(initData.piece2_Index, piece2EdgeStart, piece2EdgeEnd);
+            newPath[newPath.nodeCount() - 1].setAfterSAFormula(piece2EdgeEnd.GetFormulaSAAfter());
+
             qint32 j = 0;
             FindIndexJ(piece2Points, piece2.GetPath(), initData.piece2_Index, j);
             do
