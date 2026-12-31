@@ -62,6 +62,9 @@
 
 class MoveLabel : public MoveAbstractLabel
 {
+    // Q_OBJECT lets lupdate and tr() find the translation context for MoveLabel.
+    Q_OBJECT
+
 public:
                     MoveLabel(VAbstractPattern *doc, const QPointF &pos, const quint32 &id,
                               QUndoCommand *parent = nullptr);
