@@ -20,6 +20,7 @@ SOURCES += \
     $$PWD/variables/vcurveclength.cpp \
     $$PWD/fold_line_graphic.cpp \
     $$PWD/vpiece.cpp \
+    $$PWD/piece_flip_data.cpp \
     $$PWD/vpiecenode.cpp \
     $$PWD/vpiecepath.cpp \
     $$PWD/floatItemData/vpiecelabeldata.cpp \
@@ -61,6 +62,7 @@ HEADERS += \
     $$PWD/variables/vcurveclength.h \
     $$PWD/fold_line_graphic.h \
     $$PWD/vpiece.h \
+    $$PWD/piece_flip_data.h \
     $$PWD/vpiece_p.h \
     $$PWD/vpiecenode.h \
     $$PWD/vpiecenode_p.h \

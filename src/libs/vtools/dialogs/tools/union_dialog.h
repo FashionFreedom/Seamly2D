@@ -2,6 +2,8 @@
  **  @file   union_dialog.h
  **  @author Douglas S Caskey
  **  @date   Dec 27, 2022
+ **  @author slspencer
+ **  @date   29 December, 2026
  **
  **  @copyright
  **  Copyright (C) 2017 - 2022 Seamly, LLC
@@ -83,6 +85,8 @@ public:
     quint32      getPiece2Id() const;
     int          getPiece1Index() const;
     int          getPiece2Index() const;
+    FlipAxis     getPiece1Flip() const;
+    FlipAxis     getPiece2Flip() const;
 
 public slots:
     virtual void ChosenObject(quint32 id, const SceneObject &type) override;
@@ -96,6 +100,8 @@ private:
     int      piece2_Index; /** @brief piece2_Index index edge second piece */
     quint32  d1;           /** @brief d1 id first piece */
     quint32  d2;           /** @brief d2 id second piece */
+    FlipAxis flip1;        /** @brief flip1 Flip Piece: flip axis if the first piece is a flipped copy */
+    FlipAxis flip2;        /** @brief flip2 Flip Piece: flip axis if the second piece is a flipped copy */
     qint32   numberD;      /** @brief numberD number of piece, what we already have */
     qint32   numberP;      /** @brief numberP number of points, what we already have */
     quint32  p1;           /** @brief p1 id first point of piece */
@@ -106,7 +112,7 @@ private:
     bool     isPieceValid(const quint32 &pieceId) const;
 
     void     chosenPiece(const quint32 &id, const SceneObject &type, quint32 &pieceId,
-                         int &index);
+                         int &index, FlipAxis &flip);
 };
 
 //---------------------------------------------------------------------------------------------------------------------
@@ -147,6 +153,22 @@ inline int UnionDialog::getPiece1Index() const
 inline int UnionDialog::getPiece2Index() const
 {
     return piece2_Index;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: gives the flip axis of the first piece.
+// @return flip axis if the first piece is a flipped copy; FlipAxis::None otherwise.
+inline FlipAxis UnionDialog::getPiece1Flip() const
+{
+    return flip1;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: gives the flip axis of the second piece.
+// @return flip axis if the second piece is a flipped copy; FlipAxis::None otherwise.
+inline FlipAxis UnionDialog::getPiece2Flip() const
+{
+    return flip2;
 }
 
 #endif // UNION_DIALOG_H

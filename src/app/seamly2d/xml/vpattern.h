@@ -2,6 +2,8 @@
  **  @file   vpattern.h
  **  @author Douglas S Caskey
  **  @date   Dec 11, 2022
+ **  @author slspencer
+ **  @date   29 December, 2026
  **
  **  @copyright
  **  Copyright (C) 2017 - 2022 Seamly, LLC
@@ -155,6 +157,7 @@ private:
     void           ParsePiecePatternInfo(const QDomElement &domElement, VPiece &piece) const;
     void           ParsePieceGrainline(const QDomElement &domElement, VPiece &piece) const;
     void           parsePieceFoldLine(const QDomElement& dom_element, VPiece& piece) const;
+    void           parsePieceFlip(const QDomElement &domElement, VPiece &piece) const; // Flip Piece
     void           parsePatternPieces(const QDomElement &domElement, const Document &parse);
 
     void           ParsePointElement(VMainGraphicsScene *scene, QDomElement &domElement,

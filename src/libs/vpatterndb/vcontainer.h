@@ -2,6 +2,8 @@
 //  @file   vcontainer.h
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2025 Seamly, LLC
@@ -312,6 +314,10 @@ public:
 
     void               UpdatePiece(quint32 id, const VPiece &piece);
     void               UpdatePiecePath(quint32 id, const VPiecePath &path);
+
+    // Flip Piece: build a flipped container without changes to the source container.
+    void               replaceGObject(quint32 id, const QSharedPointer<VGObject> &obj);
+    void               separatePiecePaths();
 
     void               Clear();
     void               ClearForFullParse();

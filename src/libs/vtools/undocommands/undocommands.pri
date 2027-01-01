@@ -32,6 +32,7 @@ HEADERS += \
     $$PWD/deletepiece.h \
     $$PWD/movepiece.h \
     $$PWD/savepieceoptions.h \
+    $$PWD/save_piece_flip.h \
     $$PWD/togglepieceinlayout.h \
     $$PWD/savepiecepathoptions.h
 
@@ -66,6 +67,7 @@ SOURCES += \
     $$PWD/deletepiece.cpp \
     $$PWD/movepiece.cpp \
     $$PWD/savepieceoptions.cpp \
+    $$PWD/save_piece_flip.cpp \
     $$PWD/togglepieceinlayout.cpp \
     $$PWD/savepiecepathoptions.cpp
 

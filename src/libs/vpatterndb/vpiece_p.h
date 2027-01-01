@@ -62,6 +62,7 @@
 #include "floatItemData/vpiecelabeldata.h"
 #include "floatItemData/vpatternlabeldata.h"
 #include "floatItemData/vgrainlinedata.h"
+#include "piece_flip_data.h"
 
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_GCC("-Weffc++")
@@ -86,6 +87,8 @@ public:
         , m_fold_line_arrow_length()
         , m_fold_line_arrow_width()
         , m_formulaWidth('0')
+        , m_flip()
+        , m_wasFlipped(false)
     {}
 
     VPieceData(const VPieceData &piece)
@@ -105,6 +108,8 @@ public:
         , m_fold_line_arrow_length(piece.m_fold_line_arrow_length)
         , m_fold_line_arrow_width(piece.m_fold_line_arrow_width)
         , m_formulaWidth(piece.m_formulaWidth)
+        , m_flip(piece.m_flip)
+        , m_wasFlipped(piece.m_wasFlipped)
     {}
 
     ~VPieceData();
@@ -124,6 +129,8 @@ public:
     QString                 m_fold_line_arrow_length; ///< Formula: arrow head length; empty for the default.
     QString                 m_fold_line_arrow_width;  ///< Formula: arrow head width; empty for the default.
     QString                 m_formulaWidth;
+    PieceFlipData           m_flip;       ///< Flip Piece: settings of the flipped copy.
+    bool                    m_wasFlipped; ///< Flip Piece: the file keeps a flip attribute for this piece.
 
 private:
     VPieceData              &operator=(const VPieceData &) Q_DECL_EQ_DELETE;

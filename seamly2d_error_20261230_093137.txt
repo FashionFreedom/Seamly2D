@@ -1,0 +1,122 @@
+Error parsing file.
+
+ExceptionObjectError: Error creating or updating union pieces
+
+
+ExceptionBadId: Can't cast object, id = 777
+tag: tools in line -1
+    <tools flipAxisD2="vertical" id="720" inUse="true" indexD1="7" indexD2="3" type="union">
+        <unionPiece>
+            <nodes>
+                <node idObject="682" type="NodePoint"/>
+                <node idObject="683" reverse="0" type="NodeSplinePath"/>
+                <node idObject="684" notch="true" notchAngle="0" notchCount="2" notchLength="0.5" notchSubtype="straightforward" notchType="vExternal" notchWidth="0.25" showNotch="true" showSecondNotch="true" type="NodePoint"/>
+                <node idObject="685" reverse="0" type="NodeSplinePath"/>
+                <node idObject="686" notch="true" notchAngle="0" notchCount="1" notchLength="0.5" notchSubtype="straightforward" notchType="tNotch" notchWidth="0.25" showNotch="true" showSecondNotch="true" type="NodePoint"/>
+                <node idObject="687" reverse="0" type="NodeSplinePath"/>
+                <node idObject="688" notch="true" notchAngle="0" notchCount="1" notchLength="0.5" notchSubtype="straightforward" notchType="vExternal" notchWidth="0.25" showNotch="true" showSecondNotch="true" type="NodePoint"/>
+                <node idObject="689" reverse="0" type="NodeSplinePath"/>
+                <node idObject="690" type="NodePoint"/>
+                <node idObject="691" type="NodePoint"/>
+                <node idObject="692" reverse="1" type="NodeSplinePath"/>
+                <node idObject="693" type="NodePoint"/>
+                <node idObject="694" reverse="1" type="NodeSplinePath"/>
+                <node idObject="695" type="NodePoint"/>
+            </nodes>
+            <iPaths>
+                <record path="699"/>
+            </iPaths>
+            <anchors>
+                <record>702</record>
+                <record>703</record>
+            </anchors>
+        </unionPiece>
+        <unionPiece>
+            <nodes>
+                <node idObject="525" type="NodePoint"/>
+                <node idObject="526" reverse="0" type="NodeSplinePath"/>
+                <node idObject="527" notch="true" notchAngle="0" notchCount="1" notchLength="0.5" notchSubtype="straightforward" notchType="vExternal" notchWidth="0.25" showNotch="true" showSecondNotch="true" type="NodePoint"/>
+                <node idObject="528" reverse="0" type="NodeSplinePath"/>
+                <node idObject="529" notch="true" notchAngle="0" notchCount="1" notchLength="0.5" notchSubtype="straightforward" notchType="tNotch" notchWidth="0.25" showNotch="true" showSecondNotch="true" type="NodePoint"/>
+                <node idObject="530" type="NodePoint"/>
+                <node idObject="574" type="NodePoint"/>
+                <node idObject="531" type="NodePoint"/>
+                <node idObject="532" reverse="0" type="NodeSpline"/>
+                <node after="0" idObject="533" type="NodePoint"/>
+                <node before="0" idObject="534" type="NodePoint"/>
+                <node idObject="535" type="NodePoint"/>
+                <node idObject="536" type="NodePoint"/>
+                <node idObject="537" type="NodePoint"/>
+            </nodes>
+            <iPaths>
+                <record path="546"/>
+                <record path="548"/>
+                <record path="550"/>
+                <record path="552"/>
+                <record path="558"/>
+                <record path="564"/>
+            </iPaths>
+            <anchors>
+                <record>541</record>
+                <record>542</record>
+            </anchors>
+        </unionPiece>
+        <children>
+            <nodes>
+                <child>721</child>
+                <child>723</child>
+                <child>725</child>
+                <child>727</child>
+                <child>729</child>
+                <child>731</child>
+                <child>733</child>
+                <child>735</child>
+                <child>737</child>
+                <child>739</child>
+                <child>741</child>
+                <child>743</child>
+                <child>745</child>
+                <child>747</child>
+                <child>749</child>
+                <child>751</child>
+                <child>753</child>
+                <child>755</child>
+                <child>757</child>
+                <child>759</child>
+                <child>761</child>
+                <child>763</child>
+                <child>765</child>
+                <child>767</child>
+                <child>769</child>
+                <child>771</child>
+                <child>773</child>
+            </nodes>
+            <iPaths>
+                <child>809</child>
+                <child>804</child>
+                <child>793</child>
+                <child>789</child>
+                <child>785</child>
+                <child>781</child>
+                <child>775</child>
+                <child>777</child>
+                <child>779</child>
+                <child>783</child>
+                <child>787</child>
+                <child>791</child>
+                <child>794</child>
+                <child>796</child>
+                <child>798</child>
+                <child>800</child>
+                <child>802</child>
+                <child>805</child>
+                <child>807</child>
+            </iPaths>
+            <anchors>
+                <child>810</child>
+                <child>812</child>
+                <child>813</child>
+                <child>811</child>
+            </anchors>
+        </children>
+    </tools>

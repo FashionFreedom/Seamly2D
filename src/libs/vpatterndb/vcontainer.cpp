@@ -2,6 +2,8 @@
 //  @file   vcontainer.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2025 Seamly, LLC
@@ -882,6 +884,28 @@ void VContainer::UpdatePiecePath(quint32 id, const VPiecePath &path)
     Q_ASSERT_X(id != NULL_ID, Q_FUNC_INFO, "id == 0"); //-V654 //-V712
     d->piecePaths->insert(id, path);
     UpdateId(id);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Puts a new object pointer under an id. Used by Flip Piece.
+// @param  id object id.
+// @param  obj new object. Other containers that share the old object do not change.
+void VContainer::replaceGObject(quint32 id, const QSharedPointer<VGObject> &obj)
+{
+    Q_ASSERT_X(id != NULL_ID, Q_FUNC_INFO, "id == 0"); //-V654 //-V712
+    SCASSERT(not obj.isNull())
+    obj->setId(id);
+    d->gObjects.insert(id, obj);
+    UpdateId(id);
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Gives this container its own copy of the piece paths. Used by Flip Piece.
+//
+// Copies of a container share one piece path table. After this call, UpdatePiecePath changes only this container.
+void VContainer::separatePiecePaths()
+{
+    d->piecePaths = QSharedPointer<QHash<quint32, VPiecePath>>(new QHash<quint32, VPiecePath>(*d->piecePaths));
 }
 
 /**

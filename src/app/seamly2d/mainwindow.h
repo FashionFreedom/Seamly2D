@@ -2,6 +2,8 @@
 ///  @file   mainwindow.h
 ///  @author Douglas S Caskey
 ///  @date   14 Jul, 2023
+///  @author slspencer
+///  @date   28 December, 2026
 ///
 ///  @brief
 ///  @copyright
@@ -245,6 +247,7 @@ private slots:
 
     void handlePatternPieceTool(bool checked);
     void handleUnionTool(bool checked);
+    void handleFlipPieceTool(bool checked);
 
     void handleNewLayout(bool checked);
 
@@ -260,6 +263,7 @@ private slots:
     void Open();
 
     void closeUnionDialog(int result);
+    void closeFlipPieceDialog(int result);
     void ClosedEditGroupDialog(int result);
     void ClosedInternalPathDialog(int result);
     void ClosedDialogAnchorPoint(int result);

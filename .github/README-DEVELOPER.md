@@ -73,9 +73,10 @@ Applies to new and edited cpp source code going forward (as of 2026/06/09)
     * Avoid unions (AV Rule 153).
     * Never mix signed and unsigned types in arithmetic (AV Rule 162).
 
-  * Exceptions:
+  * Specific usages:
 
-    * variables: snake_case
+    * XML attributes: lowerCamelCase
+    * variables: lower_snake_case
     * functions: lowerCamelCase
     * classes: UpperCamelCase
     * pointers: int* correct_pointer (bind the asterisk to the type not the name)
@@ -83,6 +84,15 @@ Applies to new and edited cpp source code going forward (as of 2026/06/09)
     * line limit: 120 chars max
     * indents: spaces, no tabs, for uniformity in rendering
     * comments: single line // only, not /*...*/ multiline to prevent accidental nesting
+    * slots: lower_snake_case; name the slot for its action; reserve `on_` prefix for slots intended as event handlers; example: `on_button_clicked`
+
+      **Slot Type** | **Prefix** | **Example** | **Purpose**
+      | ---| --- | --- | --- |
+      UI Event Handlers | on | on_login_button_clicked() | Directly responds to a UI signal
+      Business Logic | handle | handle_network_reply() | Processes data or triggers logic
+      State Changes | update or reset	| update_cache(), reset_state()	| Modifies internal state
+      Async/Worker | process	| process_results() | Handles background work completion
+      General Slots	| slot	| slot_save_document() | Generic slot when no other prefix fits
 
 ### Code Documentation
 

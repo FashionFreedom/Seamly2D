@@ -2,6 +2,8 @@
 //  @file   vpiece.h
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2026 Seamly, LLC
@@ -58,6 +60,7 @@
 #include <QSharedPointer>
 
 #include "../vlayout/vabstractpiece.h"
+#include "piece_flip_data.h"
 
 struct NotchData
 {
@@ -193,6 +196,14 @@ public:
 
     VGrainlineData&          GetGrainlineGeometry();
     const VGrainlineData&    GetGrainlineGeometry() const;
+
+    // Flip Piece: settings of the flipped copy.
+    PieceFlipData&           getFlip();
+    const PieceFlipData&     getFlip() const;
+    void                     setFlip(const PieceFlipData &flip);
+    bool                     isFlipped() const;
+    bool                     wasFlipped() const;
+    void                     setWasFlipped(bool value);
 
 private:
     QSharedDataPointer<VPieceData> d;

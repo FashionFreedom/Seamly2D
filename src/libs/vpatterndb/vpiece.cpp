@@ -2,6 +2,8 @@
 //  @file   vpiece.cpp
 //  @author Douglas S Caskey
 //  @date   17 Sep, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @copyright
 //  Copyright (C) 2017 - 2026 Seamly, LLC
@@ -1148,6 +1150,54 @@ VGrainlineData &VPiece::GetGrainlineGeometry()
 const VGrainlineData &VPiece::GetGrainlineGeometry() const
 {
     return d->m_glGrainline;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: full access to the settings of the flipped copy.
+// @return reference to the flip settings.
+PieceFlipData &VPiece::getFlip()
+{
+    return d->m_flip;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: read-only access to the settings of the flipped copy.
+// @return reference to the flip settings.
+const PieceFlipData &VPiece::getFlip() const
+{
+    return d->m_flip;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: sets the settings of the flipped copy.
+// @param  flip new flip settings.
+void VPiece::setFlip(const PieceFlipData &flip)
+{
+    d->m_flip = flip;
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: tells if the piece has a flipped copy.
+// @return true if a side is set.
+bool VPiece::isFlipped() const
+{
+    return d->m_flip.isOn();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: tells if the file keeps a flip attribute for this piece.
+// @return true if the piece is or was flipped.
+bool VPiece::wasFlipped() const
+{
+    return d->m_wasFlipped || d->m_flip.isOn();
+}
+
+//---------------------------------------------------------------------------------------------------------------------
+// @brief  Flip Piece: marks that the file keeps a flip attribute for this piece.
+// @param  value true if the file has a flip attribute.
+void VPiece::setWasFlipped(bool value)
+{
+    d->m_wasFlipped = value;
 }
 
 //---------------------------------------------------------------------------------------------------------------------

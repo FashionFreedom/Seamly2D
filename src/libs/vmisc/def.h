@@ -5,6 +5,8 @@
 ///
 /// @author Douglas S Caskey
 /// @date   7.31.2022
+/// @author slspencer
+/// @date   28 December, 2026
 ///
 /// @brief
 /// @copyright
@@ -172,7 +174,8 @@ struct ExportFormat
 };
 
 enum class NodeDetail : char { Contour, Modeling };
-enum class SceneObject : char { Point, Line, Spline, Arc, ElArc, SplinePath, Piece, Unknown };
+// Flip Piece: FlippedPiece is the flipped copy of a piece, chosen on the scene.
+enum class SceneObject : char { Point, Line, Spline, Arc, ElArc, SplinePath, Piece, FlippedPiece, Unknown };
 enum class MeasurementsType : char { Multisize, Individual , Unknown};
 enum class Unit : char { Mm = 0, Cm, Inch, Px, LAST_UNIT_DO_NOT_USE};
 enum class Source : char { FromGui, FromFile, FromTool };
@@ -281,6 +284,16 @@ enum class FoldLineEnd : unsigned char
 QString      foldLineEndToString(FoldLineEnd end);
 FoldLineEnd  stringToFoldLineEnd(const QString& value);
 
+// Flip Piece: axis of the flipped copy. A horizontal flip places the copy to the right;
+// a vertical flip places it down; both turns it 180 degrees about the bottom-right corner.
+enum class FlipAxis : unsigned char
+{
+    None = 0, // Default
+    Horizontal,
+    Vertical,
+    Both
+};
+
 
 Unit         StrToUnits(const QString &unit);
 QString      UnitsToStr(const Unit &unit, const bool translate = false);
@@ -351,6 +364,7 @@ enum class Tool : ToolVisHolderType
     AnchorPoint,
     InsertNodes,
     BackgroundImage,
+    FlipPiece,
     LAST_ONE_DO_NOT_USE //add new stuffs above this, this constant must be last and never used
 };
 

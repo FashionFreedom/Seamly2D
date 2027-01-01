@@ -2,6 +2,8 @@
 //  @file   shortcuts_dialog.h
 //  @author DSCaskey <dscaskey@gmail.com>
 //  @date   21 Oct, 2023
+//  @author slspencer
+//  @date   29 December, 2026
 //
 //  @brief
 //  @copyright
@@ -310,7 +312,7 @@ ShortcutsDialog::ShortcutsDialog(QWidget *parent)
                                   .arg(tr("Edit Properties")).arg(QString("P"))       //10 & 11
                                   .arg(tr("Toggle Lock")).arg(tr("Ctrl+L"))           //12 & 13
                                   .arg(tr("Include in Layout")).arg(QString("I"))     //14 & 15
-                                  .arg(tr("Forbid Flipping")).arg(QString("F"))       //16 & 17
+                                  .arg(tr("Forbid flipping in Layout")).arg(QString("F")) //16 & 17; Flip Piece: names Layout
                                   .arg(tr("Raise To Top")).arg(tr("Ctrl+Home"))       //18 & 19
                                   .arg(tr("Lower To Bottom")).arg(tr("Ctrl+End"))     //20 & 21
                                   .arg(tr("Rename")).arg(QString("F2"))                    //21 & 23
