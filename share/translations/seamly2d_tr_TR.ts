@@ -1653,10 +1653,6 @@ p, li { boşluk: ön sarma; }
 <context>
     <name>DialogLayoutProgress</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Yaratılış düzeni için veriler hazırlanamadı</translation>
-    </message>
-    <message>
         <source>Create a Layout</source>
         <translation>Bir Düzen Oluştur</translation>
     </message>
@@ -1665,12 +1661,16 @@ p, li { boşluk: ön sarma; }
         <translation>Düzenlenen iş parçaları: %1&apos;den %2&apos;ye</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;İş parçaları için en iyi pozisyonu buluyorum. Lütfen bekleyin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <source>Could not prepare data for creating the Layout.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Bir veya daha fazla desen parçası seçtiğiniz kağıt formatından daha büyük. Lütfen daha büyük bir kağıt formatı seçin.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout. To create a Layout large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Finding best position for workpieces. Please, wait.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;İş parçaları için en iyi pozisyonu buluyorum. Lütfen bekleyin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
 </context>
 <context>
@@ -5468,7 +5468,6 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
         <translation>
             <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
-            <numerusform>%n eski günlük dosyasını çöp kutusuna taşımak istediğinizden emin misiniz?</numerusform>
         </translation>
     </message>
     <message>
@@ -5479,7 +5478,6 @@ Program, TASARIM, SATILABİLİRLİK VE BELİRLİ BİR AMACA UYGUNLUK GARANTİSİ
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
         <translation>
             <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilir.</numerusform>
-            <numerusform>%n günlük dosyası çöp kutusuna taşınamadı. Çalışan başka bir oturum tarafından kilitlenmiş olabilirler.</numerusform>
         </translation>
     </message>
     <message>
@@ -7399,12 +7397,16 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
         <translation>Düzen, son desen değişikliğinden bu yana güncellenmedi. Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Yaratılış düzeni için veriler hazırlanamadı</translation>
-    </message>
-    <message>
         <source>Can&apos;t open printer %1</source>
         <translation>Yazıcı %1 açılamıyor</translation>
+    </message>
+    <message>
+        <source>Could not prepare data for creating the Layout.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout. To create a Layout large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>For previewing multipage document all sheet should have the same size.</source>
@@ -7425,10 +7427,6 @@ Geçici olarak listeye eklemek için enter&apos;a basın.</translation>
     <message>
         <source>Can&apos;t create a path</source>
         <translation>Bir yol oluşturulamıyor</translation>
-    </message>
-    <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Bir veya daha fazla desen parçası seçtiğiniz kağıt formatından daha büyük. Lütfen daha büyük bir kağıt formatı seçin.</translation>
     </message>
 </context>
 <context>

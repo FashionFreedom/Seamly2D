@@ -60,7 +60,7 @@ enum class LayoutErrors : char
 {
     NoError,
     PrepareLayoutError,
-    ProcessStoped,
+    ProcessStopped,
     EmptyPaperError
 };
 

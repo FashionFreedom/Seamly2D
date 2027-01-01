@@ -249,7 +249,7 @@ void VLayoutGenerator::Generate()
 /// @returns m_state Could be one one the following:
 ///     - NoError
 ///     - PrepareLayoutError
-///     - ProcessStoped
+///     - ProcessStopped
 ///     - EmptyPaperError
 //---------------------------------------------------------------------------------------------------------------------
 LayoutErrors VLayoutGenerator::State() const
@@ -321,7 +321,7 @@ QVector<QVector<VLayoutPiece> > VLayoutGenerator::getAllPieces() const
 void VLayoutGenerator::Abort()
 {
     m_stopGeneration.store(true);
-    m_state = LayoutErrors::ProcessStoped;
+    m_state = LayoutErrors::ProcessStopped;
     QThreadPool::globalInstance()->clear();
 }
 

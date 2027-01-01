@@ -1665,12 +1665,12 @@ p, li { white-space: pre-wrap; }
         <translation>Elrendezett munkadarabok: %1 - %2</translation>
     </message>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Nem sikerült előkészíteni az adatokat a létrehozási elrendezéshez</translation>
+        <source>Could not prepare data for creating the Layout.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Egy vagy több mintadarab nagyobb, mint a kiválasztott papírformátum. Kérjük, válasszon nagyobb papírformátumot.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout. To create a Layout large enough to contain all pattern pieces, select a larger paper size in the Layout Dialog then export to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -5467,7 +5467,6 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
         <source>Are you sure you want to move %n old log file(s) to the trash?</source>
         <translation>
             <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
-            <numerusform>Biztosan a kukába szeretne helyezni %n régi naplófájlt?</numerusform>
         </translation>
     </message>
     <message>
@@ -5478,7 +5477,6 @@ A programot A JELENLEGI ÁLLAPOTUKBAN biztosítjuk, SEMMILYEN GARANCIA NÉLKÜL,
         <source>Could not move %n log file(s) to the trash. They may be locked by another running session.</source>
         <translation>
             <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja.</numerusform>
-            <numerusform>%n naplófájlt nem sikerült a kukába helyezni. Lehet, hogy egy másik futó munkamenet zárolja őket.</numerusform>
         </translation>
     </message>
     <message>
@@ -7366,12 +7364,12 @@ Menti a módosításokat?</translation>
 <context>
     <name>MainWindowsNoGUI</name>
     <message>
-        <source>Couldn&apos;t prepare data for creation layout</source>
-        <translation>Nem sikerült előkészíteni az adatokat a létrehozási elrendezéshez</translation>
+        <source>Could not prepare data for creating the Layout.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One or more pattern pieces are bigger than the paper format you selected. Please select a bigger paper format.</source>
-        <translation>Egy vagy több mintadarab nagyobb, mint a kiválasztott papírformátum. Kérjük, válasszon nagyobb papírformátumot.</translation>
+        <source>One or more pattern pieces are larger than the paper size you selected for the Layout. To create a Layout large enough to contain all pattern pieces, select a larger paper size: Use --pageformat &lt;papersize&gt; to select a larger standard size, or use --pagew &lt;width&gt; --pageh &lt;height&gt; --pageunits &lt;unit&gt; to define a custom size. Then use --format &lt;formatnumber&gt; to export the Layout to a tiled PDF file or other file format for printing or other usage.</source>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Can&apos;t create a path</source>
