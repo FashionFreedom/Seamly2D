@@ -18,7 +18,7 @@ jobs:
           script: |
             const maxPRs = 1;
             const approvedLabels = ['accepted', 'help wanted', 'good first issue'];
-            const exemptUsers = ['weblate', 'weblate[bot]', 'dependabot'];
+            const exemptUsers = ['weblate', 'weblate[bot]', 'dependabot', 'dependabot[bot]'];
             const exemptRoles = ['OWNER', 'MEMBER', 'COLLABORATOR'];
 
             const pr = context.payload.pull_request;
