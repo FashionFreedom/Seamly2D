@@ -231,7 +231,7 @@ jobs:
       # aqt/py7zr run on the x64 host, before the ARM cross-compiler environment.
       # Python 3.15 currently lacks wheels for several py7zr native dependencies.
       - name: Setup host Python for Qt installer
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v7
         with:
           python-version: '3.14'
           architecture: 'x64'
@@ -247,7 +247,7 @@ jobs:
           aqtsource: git+https://github.com/miurahr/aqtinstall.git  # TODO: Remove once aqtinstall 3.4.0 is released, see https://github.com/miurahr/aqtinstall/issues/1007
 
       - name: Setup MSVC Developer Command Prompt
-        uses: TheMrMilchmann/setup-msvc-dev@v4.1.0
+        uses: TheMrMilchmann/setup-msvc-dev@v4.1.1
         with:
           arch: ${{ matrix.msvc-arch }}
 
